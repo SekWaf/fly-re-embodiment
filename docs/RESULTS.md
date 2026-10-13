@@ -166,8 +166,10 @@ a replicated full-brain study.
   [the preserved reference source archive](results/source-small-circuit-reference.tar.gz),
   created before adding the full-brain CLI option. Earlier exploratory `m1-baseline`/`m3-connectome-probe` and
   `m4-paired` directories predate some recording improvements and remain preserved.
-- GitHub's Ubuntu workflow was written, but has not executed remotely. Local
-  success does not establish Ubuntu rendering or RTX 5090 acceptance.
+- At the time of these 2026-10-12 experiments, the Ubuntu workflow had not run
+  remotely. Current Ubuntu and Windows CAD checks are reported in
+  [GitHub Actions](https://github.com/SekWaf/fly-re-embodiment/actions).
+  CPU CI does not establish RTX 5090 performance or physical acceptance.
 
 ## Remaining engineering work
 

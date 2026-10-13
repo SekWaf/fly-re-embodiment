@@ -7,7 +7,7 @@ for Linux as well as macOS; CI executes CPU physics without a display.
 ```bash
 # Ubuntu 24.04 or a compatible recent installation
 sudo apt-get update
-sudo apt-get install -y libegl1 libgl1 libosmesa6 ffmpeg build-essential
+sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libosmesa6 ffmpeg build-essential
 uv sync --frozen
 export MUJOCO_GL=egl
 export MPLBACKEND=Agg
@@ -15,6 +15,10 @@ uv run --frozen fly-reembodiment doctor
 uv run --frozen pytest -q
 uv run --frozen fly-reembodiment baseline --output runs/ubuntu-baseline
 ```
+
+The CI workflow installs the EGL/GL system libraries explicitly before testing;
+Python wheels alone do not supply them. An error such as
+`NoneType ... eglQueryString` at MuJoCo import can indicate a missing EGL runtime.
 
 For CPU-only servers where EGL has no suitable driver use `MUJOCO_GL=osmesa`.
 Without rendering, `--no-video` avoids creating an OpenGL context.
