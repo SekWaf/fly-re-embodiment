@@ -1,0 +1,27 @@
+[
+  {
+    "file": "robotis_download_center.html",
+    "url": "https://en.robotis.com/service/downloadpage.php?ca_id=70",
+    "sha256": "4f66c1e7f98d9eda2fadeb30f0d08a2f76e5001f878a0c21efa4b5e422d6b6e5"
+  },
+  {
+    "file": "xc330-t288_emanual.html",
+    "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+    "sha256": "188ca69b42c357a7b353e485b1e6a097dfff745a901ae06f01981a9b11318f39"
+  },
+  {
+    "file": "fpx330-h101_product.html",
+    "url": "https://en.robotis.com/shop_en/item.php?it_id=903-0302-000",
+    "sha256": "f76425154d8b98e328bc4940ada94cb7f472803c6a6398991858c693235c11a4"
+  },
+  {
+    "file": "fpx330-s101_product.html",
+    "url": "https://en.robotis.com/shop_en/item.php?it_id=903-0301-000",
+    "sha256": "88ca6fd43e0b2811d3da89d11c51cb8ebc6c85181baa28ca3491f56d91545560"
+  },
+  {
+    "file": "fpx330-s102_product.html",
+    "url": "https://en.robotis.com/shop_en/item.php?it_id=903-0300-000",
+    "sha256": "559fe87a634ff01b209ec47db8d261450746c15c0f4d417ba1729d0471e83e99"
+  }
+]

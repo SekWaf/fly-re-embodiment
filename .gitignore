@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+data/raw/
+data/processed/
+runs/
+.DS_Store
+.local-publish-backup/
+
+# Windows / SOLIDWORKS transient files; native design files may be versioned.
+Thumbs.db
+Desktop.ini
+~$*
+*.sldbak
+*.SLDBAK
+*.sldrecovery
+*.SLDRECOVERY
+**/solidworks/**/Backup*/
+**/solidworks/**/AutoRecover*/
+
+# Manufacturer reference assets retain third-party rights; re-fetch by hash.
+hardware/single_leg_v0/vendor/*.step
+hardware/single_leg_v0/vendor/*.pdf
+hardware/single_leg_v0/vendor/*.png
+hardware/single_leg_v0/vendor/*.html
+hardware/single_leg_v0/vendor/*_drawing.txt
+hardware/single_leg_v0/vendor/renders/
+hardware/single_leg_v0/vendor/derived/*.step
+# Locally delivered assemblies/previews contain manufacturer geometry.
+hardware/single_leg_v0/generated/*assembly.step
+hardware/single_leg_v0/generated/*preview.png
+hardware/single_leg_v0/generated/*review_drawings.pdf
+hardware/single_leg_v0/generated/preview_meshes.json
+hardware/single_leg_v0/SL0-R1_design_package.zip
+hardware/single_leg_v0/generated/package_manifest.json

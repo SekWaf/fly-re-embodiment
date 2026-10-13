@@ -1,0 +1,82 @@
+[
+  {
+    "file": "x330_cad.step",
+    "official_url": "https://www.robotis.com/service/download.php?no=1987",
+    "download_url": "https://www.dropbox.com/s/qlzmp8mlvzrxmzu/XL,XC-330.stp?dl=1",
+    "sha256": "e2f7b060801a1d6a21f23bca2554f29a402f7d73b8498cb201c9e6adf3139eb6",
+    "bytes": 791238,
+    "mime": "application/binary"
+  },
+  {
+    "file": "x330_drawing.pdf",
+    "official_url": "https://www.robotis.com/service/download.php?no=1986",
+    "download_url": "https://www.dropbox.com/s/gxgye7wt5sbt4i4/XL,XC-330.pdf?dl=1",
+    "sha256": "948b707cb26a64501c03fc45b1a9557b69a554dd5d6934f02e8e6f86cf2b46c2",
+    "bytes": 149731,
+    "mime": "application/binary"
+  },
+  {
+    "file": "hnx330-n101_cad.step",
+    "official_url": "https://www.robotis.com/service/download.php?no=2164",
+    "download_url": "https://www.dropbox.com/scl/fi/wt1935y66yu0mjaholq6z/HNX330-N101.stp?rlkey=58x68we0y2uvm4wwjuoxq42rm&dl=1",
+    "sha256": "ba3b0cb98bc66ee69d3c57891c3c169f54e2e270ffc235427220c1d5dfa6b692",
+    "bytes": 216163,
+    "mime": "application/binary"
+  },
+  {
+    "file": "hnx330-n101_drawing.pdf",
+    "official_url": "https://www.robotis.com/service/download.php?no=2163",
+    "download_url": "https://www.dropbox.com/scl/fi/aw1bmzftsohk0iah1w9ue/HNX330-N101.pdf?rlkey=ega0yp5ufs5cc6p1fb2e8kabu&dl=1",
+    "sha256": "41b69529bcc290f8ee3e3d7ae1270c15cccffb39b2d2e5439cd6ae618b520a36",
+    "bytes": 196067,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-h101_cad.step",
+    "official_url": "https://www.robotis.com/service/download.php?no=2017",
+    "download_url": "https://www.dropbox.com/scl/fi/tl2hh62ikesv59918pase/fpx330-h101.stp?rlkey=4d1i8afwgeeklycky22xn96y3&dl=1",
+    "sha256": "c284cc3a0d420c3ac8096ab4c74e8b3e01ec3379e5d565b409a3fea654170a21",
+    "bytes": 1134483,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-h101_drawing.pdf",
+    "official_url": "https://www.robotis.com/service/download.php?no=2016",
+    "download_url": "https://www.dropbox.com/scl/fi/sh1c6jnlwfzivh3cou5b0/fpx330-h101.pdf?rlkey=d6q47aq7djfc0i3g6fd8nlknc&dl=1",
+    "sha256": "3a2fea7f8002adc2e7e76b3f170a72aec9309e2bf5f26ee63b769980c34e775a",
+    "bytes": 113037,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-s101_cad.step",
+    "official_url": "https://www.robotis.com/service/download.php?no=2021",
+    "download_url": "https://www.dropbox.com/s/0r7j3hrj1vbjeab/fpx330-s101.stp?dl=1",
+    "sha256": "4ffee845a49fadf7b91862ebecee8debfe3801e7213f35bebc3d9007cc25300e",
+    "bytes": 933875,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-s101_drawing.pdf",
+    "official_url": "https://www.robotis.com/service/download.php?no=2020",
+    "download_url": "https://www.dropbox.com/s/ty8x4406mq84l1f/fpx330-s101.pdf?dl=1",
+    "sha256": "177c5f3ea6803cd1f68dc1342c5ba6f687e3580eeb8c8d90f53b523e1606c357",
+    "bytes": 86902,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-s102_cad.step",
+    "official_url": "https://www.robotis.com/service/download.php?no=2025",
+    "download_url": "https://www.dropbox.com/s/fkaish4t16zn4r8/fpx330-s102.stp?dl=1",
+    "sha256": "2a29d92d7a56bf977031191fdd14ec168bca6480632b2518cd4a879c70b5d904",
+    "bytes": 595462,
+    "mime": "application/binary"
+  },
+  {
+    "file": "fpx330-s102_drawing.pdf",
+    "official_url": "https://www.robotis.com/service/download.php?no=2024",
+    "download_url": "https://www.dropbox.com/s/y93i0bnf8x16wsy/fpx330-s102.pdf?dl=1",
+    "sha256": "b9e4cfa2986fb362b83eac0ae385a1ef53b400ea7730a51802d59bad8f320f27",
+    "bytes": 74158,
+    "mime": "application/binary"
+  }
+]

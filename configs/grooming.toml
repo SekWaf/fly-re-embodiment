@@ -1,0 +1,19 @@
+# Real connectome pilot, not a validated autonomous grooming animal.
+mode = "connectome"
+circuit = "configs/circuits/grooming_ce_v783.json"
+duration_s = 0.8
+coupling_s = 0.02
+seed = 0
+shuffle_seed = 42
+codegen_target = "numpy"
+video = true
+input_mode = "replay"
+onset_s = 0.1
+offset_s = 0.6
+rate_hz = 200.0
+probe_radius_mm = 0.8
+decoder_ids = ["720575940616185531", "720575940624319124"]
+silence_ids = ["720575940630907434"]
+decoder_threshold_hz = 5.0
+decoder_scale_hz = 20.0
+decoder_tau_s = 0.05

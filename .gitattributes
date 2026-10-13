@@ -1,0 +1,12 @@
+# Stable source bytes across Linux, macOS and Windows.
+* text=auto eol=lf
+
+# Preserve CAD exports and native SOLIDWORKS documents byte for byte.
+*.step -text -whitespace
+*.stl binary
+*.SLDPRT binary
+*.SLDASM binary
+*.SLDDRW binary
+*.sldprt binary
+*.sldasm binary
+*.slddrw binary

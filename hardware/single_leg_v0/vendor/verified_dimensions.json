@@ -1,0 +1,72 @@
+{
+  "unit": "mm",
+  "reference_only": true,
+  "physical_fit_verified": false,
+  "coordinate_convention": "front casing upper-left origin, x right, z down; not vendor STEP global axes",
+  "x330": {
+    "body_width": 20,
+    "body_height": 34,
+    "body_depth": 23,
+    "output_axis_z_from_top": 9.5,
+    "output_axis_x_from_left_derived": 10,
+    "body_mount_center_spacing": [
+      16,
+      30
+    ],
+    "body_mount_centers_derived": [
+      [
+        2,
+        2
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        18,
+        32
+      ]
+    ],
+    "plastic_horn_diameter": 16,
+    "plastic_horn_pcd": 12,
+    "plastic_horn_pilot_hole_diameter": 1.6,
+    "plastic_horn_max_hole_depth": 3,
+    "idler_installed_total_span": 29
+  },
+  "fpx330_h101": {
+    "inner_span": 29,
+    "outer_span": 34.6,
+    "height": 25,
+    "plate_thickness": 3,
+    "side_pcd": 12,
+    "side_center_hole_diameter": 6,
+    "side_attachment_hole_diameter": 2.05
+  },
+  "fpx330_s101": {
+    "overall_length": 34,
+    "inner_span": 23,
+    "outer_span": 28.6,
+    "height": 7,
+    "end_mount_spacing": 30,
+    "face_center_spacing": 15
+  },
+  "fpx330_s102": {
+    "overall_length": 20,
+    "inner_span": 23,
+    "outer_span": 28.6,
+    "height": 7,
+    "end_mount_spacing": 16
+  },
+  "hnx330_n101": {
+    "outer_diameter": 16,
+    "pcd": 12,
+    "thread": "4 x M2x0.4 through",
+    "total_part_axial_length_not_installed_projection": 5.6,
+    "xc330_center_screw": "BHS M2.5x06 NYLOC",
+    "xl330_center_screw": "BHS M2.6x06 TAP"
+  }
+}

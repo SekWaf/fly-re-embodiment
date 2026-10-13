@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    env:
+      MUJOCO_GL: egl
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.16"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q
+      - run: uv run --frozen ruff check src tests scripts
+  windows-cad:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.16"
+          enable-cache: true
+      - run: uv sync --project hardware/single_leg_v0 --frozen
+      - run: uv run --project hardware/single_leg_v0 --frozen pytest hardware/single_leg_v0/tests -q
+      - name: Fetch pinned manufacturer reference geometry
+        run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/fetch_vendor.py
+      - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/analysis.py
+      - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/build.py
+      - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/check_cad.py
+      - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/render.py
+# No vendor-derived assemblies or images are uploaded as public CI artifacts.
+# Real data experiments are explicit downloads and are not hidden in unit tests.

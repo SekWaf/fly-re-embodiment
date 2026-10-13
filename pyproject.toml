@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fly-reembodiment"
+version = "0.1.0"
+description = "Auditable connectome-to-body experiments with NeuroMechFly"
+requires-python = ">=3.12,<3.13"
+license = "GPL-3.0-or-later"
+dependencies = [
+  "flygym==2.1.0",
+  "brian2==2.10.1",
+  "pandas>=2.2,<4",
+  "pyarrow>=20,<25",
+]
+
+[project.scripts]
+fly-reembodiment = "fly_reembodiment.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fly_reembodiment"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: runs MuJoCo or real connectome data",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

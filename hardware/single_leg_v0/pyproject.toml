@@ -1,0 +1,7 @@
+[project]
+name = "fly-single-leg-cad"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["cadquery==2.6.1", "matplotlib==3.10.7", "pytest==8.4.2"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

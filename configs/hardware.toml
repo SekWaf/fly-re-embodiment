@@ -1,0 +1,198 @@
+# Proposal only: every zero/sign/limit must be measured before real deployment.
+[robot]
+name = "fly-host-18dof-v0"
+calibration_measured = false
+body_length_m = 0.12
+body_width_m = 0.075
+body_height_m = 0.035
+coxa_length_m = 0.025
+femur_length_m = 0.045
+tibia_length_m = 0.065
+mass_target_kg = 0.65
+# Order is LF, LM, LH, RF, RM, RH, each coxa/femur/tibia.
+
+[protocol]
+version = 1
+watchdog_s = 0.2
+command_rate_hz = 50
+max_frame_bytes = 4096
+
+[[joints]]
+name = "LF_coxa"
+servo_id = 1
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LF_femur"
+servo_id = 2
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LF_tibia"
+servo_id = 3
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LM_coxa"
+servo_id = 4
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LM_femur"
+servo_id = 5
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LM_tibia"
+servo_id = 6
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LH_coxa"
+servo_id = 7
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LH_femur"
+servo_id = 8
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "LH_tibia"
+servo_id = 9
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = 1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RF_coxa"
+servo_id = 10
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RF_femur"
+servo_id = 11
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RF_tibia"
+servo_id = 12
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RM_coxa"
+servo_id = 13
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RM_femur"
+servo_id = 14
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RM_tibia"
+servo_id = 15
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RH_coxa"
+servo_id = 16
+minimum = -0.65
+maximum = 0.65
+neutral = 0.0
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RH_femur"
+servo_id = 17
+minimum = -0.65
+maximum = 1.1
+neutral = 0.35
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096
+
+[[joints]]
+name = "RH_tibia"
+servo_id = 18
+minimum = -2.1
+maximum = -0.1
+neutral = -1.55
+direction = -1
+zero_tick = 2048
+ticks_per_turn = 4096

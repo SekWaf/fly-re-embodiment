@@ -1,0 +1,189 @@
+{
+  "revision": "SL0-R1",
+  "physical_validation": false,
+  "model": "vertical foot force + conservative moving-weight allowances; no dynamics/friction/thermal validation",
+  "neutral": {
+    "foot_x_from_hip_mm": 37.00915976610294,
+    "foot_z_from_hip_mm": -76.95345620091956,
+    "foot_x_from_yaw_mm": 82.00915976610294,
+    "foot_height_above_base_bottom_mm": 196.54654379908044,
+    "hip_torque_at_2N_Nm": 0.09976956953220588
+  },
+  "loaded_grid": {
+    "max_hip_torque_Nm": 0.13575125,
+    "max_knee_torque_Nm": 0.03769516085844298,
+    "points": [
+      {
+        "x_mm": 35,
+        "z_mm": -85,
+        "hip_deg": -24.63917873959552,
+        "knee_deg": -74.61019204729533,
+        "hip_torque_Nm": 0.09575125000000002,
+        "knee_torque_Nm": 0.02947887445247628
+      },
+      {
+        "x_mm": 35,
+        "z_mm": -80,
+        "hip_deg": -18.87651525482419,
+        "knee_deg": -82.04116811845614,
+        "hip_torque_Nm": 0.09575125000000001,
+        "knee_torque_Nm": 0.03320555486056326
+      },
+      {
+        "x_mm": 35,
+        "z_mm": -75,
+        "hip_deg": -13.242679080634527,
+        "knee_deg": -88.89809016066295,
+        "hip_torque_Nm": 0.09575124999999998,
+        "knee_torque_Nm": 0.03592460363990492
+      },
+      {
+        "x_mm": 35,
+        "z_mm": -70,
+        "hip_deg": -7.643816408954094,
+        "knee_deg": -95.29638091185232,
+        "hip_torque_Nm": 0.09575125000000004,
+        "knee_torque_Nm": 0.03769516085844298
+      },
+      {
+        "x_mm": 40,
+        "z_mm": -85,
+        "hip_deg": -23.89329974067264,
+        "knee_deg": -71.15089340771608,
+        "hip_torque_Nm": 0.10575124999999999,
+        "knee_torque_Nm": 0.02001388268825041
+      },
+      {
+        "x_mm": 40,
+        "z_mm": -80,
+        "hip_deg": -17.98775500751127,
+        "knee_deg": -78.68786404552961,
+        "hip_torque_Nm": 0.10575125,
+        "knee_torque_Nm": 0.023696003627686195
+      },
+      {
+        "x_mm": 40,
+        "z_mm": -75,
+        "hip_deg": -12.247728134117686,
+        "knee_deg": -85.58827421422983,
+        "hip_torque_Nm": 0.10575124999999998,
+        "knee_torque_Nm": 0.02630770188658678
+      },
+      {
+        "x_mm": 40,
+        "z_mm": -70,
+        "hip_deg": -6.573084445869421,
+        "knee_deg": -91.9837117347101,
+        "hip_torque_Nm": 0.10575125,
+        "knee_torque_Nm": 0.027926414944511327
+      },
+      {
+        "x_mm": 45,
+        "z_mm": -85,
+        "hip_deg": -23.58470082491432,
+        "knee_deg": -67.14119435027088,
+        "hip_torque_Nm": 0.11575124999999999,
+        "knee_torque_Nm": 0.010230709848279345
+      },
+      {
+        "x_mm": 45,
+        "z_mm": -80,
+        "hip_deg": -17.523988987310346,
+        "knee_deg": -74.83863139338968,
+        "hip_torque_Nm": 0.11575125,
+        "knee_torque_Nm": 0.013942846560648058
+      },
+      {
+        "x_mm": 45,
+        "z_mm": -75,
+        "hip_deg": -11.678557846651676,
+        "knee_deg": -81.81859546193533,
+        "hip_torque_Nm": 0.11575125000000001,
+        "knee_torque_Nm": 0.016513613239026975
+      },
+      {
+        "x_mm": 45,
+        "z_mm": -70,
+        "hip_deg": -5.937819308378606,
+        "knee_deg": -88.23677464242768,
+        "hip_torque_Nm": 0.11575125,
+        "knee_torque_Nm": 0.018047225000990912
+      },
+      {
+        "x_mm": 50,
+        "z_mm": -80,
+        "hip_deg": -17.507191254482457,
+        "knee_deg": -70.45084861472058,
+        "hip_torque_Nm": 0.12575125000000004,
+        "knee_torque_Nm": 0.01321582986697091
+      },
+      {
+        "x_mm": 50,
+        "z_mm": -75,
+        "hip_deg": -11.546170057693903,
+        "knee_deg": -77.56190718494483,
+        "hip_torque_Nm": 0.12575125,
+        "knee_torque_Nm": 0.01060737680901536
+      },
+      {
+        "x_mm": 50,
+        "z_mm": -70,
+        "hip_deg": -5.739727177676714,
+        "knee_deg": -84.03930737376061,
+        "hip_torque_Nm": 0.12575124999999998,
+        "knee_torque_Nm": 0.009085103456585626
+      },
+      {
+        "x_mm": 55,
+        "z_mm": -80,
+        "hip_deg": -17.97143542200499,
+        "knee_deg": -65.45646012102199,
+        "hip_torque_Nm": 0.13575125,
+        "knee_torque_Nm": 0.023462704273631476
+      },
+      {
+        "x_mm": 55,
+        "z_mm": -75,
+        "hip_deg": -11.869251649539692,
+        "knee_deg": -72.77326006460206,
+        "hip_torque_Nm": 0.13575125,
+        "knee_torque_Nm": 0.020721799428186145
+      },
+      {
+        "x_mm": 55,
+        "z_mm": -70,
+        "hip_deg": -5.9859201259462145,
+        "knee_deg": -79.36129068498751,
+        "hip_torque_Nm": 0.13575125,
+        "knee_torque_Nm": 0.019128994781935138
+      }
+    ],
+    "excluded_by_joint_limits": [
+      [
+        50,
+        -85,
+        -23.750951301028653,
+        -62.51357374961872
+      ],
+      [
+        55,
+        -85,
+        -24.450871661884136,
+        -57.159127938509265
+      ]
+    ],
+    "note": "a sampled planar envelope, not a full collision-free gait workspace"
+  },
+  "full_extension_2N": {
+    "hip_torque_Nm": 0.25575125,
+    "knee_torque_Nm": 0.13858375,
+    "permitted": false
+  },
+  "whole_robot_tripod": {
+    "mass_assumption_kg": 0.75,
+    "middle_leg_weight_fraction": 0.42,
+    "force_N": 3.09015,
+    "hip_torque_at_55mm_plus_weight_Nm": 0.1957095,
+    "accepted": false
+  }
+}

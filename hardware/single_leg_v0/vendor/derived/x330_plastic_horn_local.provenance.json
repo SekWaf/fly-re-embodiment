@@ -1,0 +1,12 @@
+{
+  "source": "../x330_cad.step",
+  "source_sha256": "e2f7b060801a1d6a21f23bca2554f29a402f7d73b8498cb201c9e6adf3139eb6",
+  "method": "Transitive original STEP entity dependency closure rooted at #11719 SHAPE_DEFINITION_REPRESENTATION; original #2116 protocol declaration retained. No vertices/surfaces changed. Assembly placements intentionally excluded; native part coordinate system preserved.",
+  "root_entity": 11719,
+  "entity_count": 1670,
+  "derived_file": "x330_plastic_horn_local.step",
+  "sha256": "c26b713a6ad3b96c0627287150b62299ad630672d51855b9f2598cb8ed4e51f4",
+  "units": "mm",
+  "license": "Derived from ROBOTIS vendor CAD. Per-file reuse license unresolved; not project GPL.",
+  "validation": "OpenCascade STEPControl_Reader transferred 1 root/1 solid; BRepCheck_Analyzer.IsValid true. Original X330 assembly and metal horn also valid. See ../horn_cad_kernel_validation.json. Bounding boxes include STEP tolerances; exact plane dimensions are in ../horn_alignment_audit.json."
+}
