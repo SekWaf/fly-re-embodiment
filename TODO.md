@@ -41,6 +41,8 @@ evidence, not by the number of interfaces present. No RL policy is used.
 - [ ] Expand null ensemble to multiple shuffled graphs, circuit sizes and stimulus rates; predeclare meaningful biological endpoints.
 
 ## M5 — physical preparation
+- [x] SL0-P1 PETG printed root, modular feet, split columns and rigid cap; oriented STL/STEP and colleague print package.
+- [ ] Print P1 fit coupons; verify support removal, fastener fit, root clearance and stiffness before suspended movement.
 - [x] Simulated 18-DOF transport with nominal joint limits/calibration, watchdog and E-stop tests.
 - [x] Preliminary mechanical dimensions, kinematics, power budget, BOM, wiring and assembly plan.
 - [x] SL0-R1 single-leg and structural bench CAD, STEP/STL, review drawings and explicit actuator selection.

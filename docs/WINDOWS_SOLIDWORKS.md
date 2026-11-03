@@ -1,5 +1,9 @@
 # Windows + SOLIDWORKS 开发说明
 
+**PETG 全打印样机：** 优先按 [SL0-P1 打印与装配说明](../hardware/single_leg_v0/PRINTED_PROTOTYPE.md)
+取得打印包；其中 STEP 可在 SOLIDWORKS 中编辑，STL 已按建议打印方向落床。
+以下原有生成命令对应 SL0-R1；SL0-P1 使用独立的 `build_printed.py` / `check_printed.py`，不覆盖 R1。
+
 本项目的机械开发转向 Windows + SOLIDWORKS。当前交付仍是 **SL0-R1 的 CadQuery 源码、STEP 几何和检查记录**；没有生成原生 `.SLDPRT` / `.SLDASM`，也没有在 SOLIDWORKS 中完成导入验收。Windows 上的 CadQuery 自动检查状态见 [GitHub Actions](https://github.com/SekWaf/fly-re-embodiment/actions)；自动几何检查不能代替 SOLIDWORKS 导入或实物验收。
 
 ## 先恢复当前 STEP

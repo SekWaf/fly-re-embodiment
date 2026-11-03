@@ -20,7 +20,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1
       - run: uv sync --frozen
       - run: uv run --frozen pytest -q
-      - run: uv run --frozen ruff check src tests scripts
+      - run: uv run --frozen ruff check src tests scripts hardware/single_leg_v0/cad hardware/single_leg_v0/tests
   windows-cad:
     runs-on: windows-2022
     timeout-minutes: 25
@@ -40,5 +40,12 @@ jobs:
       - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/build.py
       - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/check_cad.py
       - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/render.py
+      - name: Generate PETG printed variant
+        run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/build_printed.py
+      - name: Check printed solids, STL topology and assembled clearance
+        run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/check_printed.py
+      - run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/render_printed.py
+      - name: Package verified printable parts only
+        run: uv run --project hardware/single_leg_v0 --frozen python hardware/single_leg_v0/cad/package_printed.py
 # No vendor-derived assemblies or images are uploaded as public CI artifacts.
 # Real data experiments are explicit downloads and are not hidden in unit tests.

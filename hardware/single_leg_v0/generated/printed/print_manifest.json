@@ -1,0 +1,234 @@
+{
+  "revision": "SL0-P1",
+  "physical_validation": false,
+  "units": "mm",
+  "build_volume_mm": [
+    220,
+    220,
+    250
+  ],
+  "yaw_output_height_mm": 292.0,
+  "cage_clearance_per_side_mm": 0.25,
+  "frame_step_sha256": "245ca3016bf90a2ab3b1759859dd3e70df661d2adda9ec21a145beaf093cd797",
+  "source_sha256": {
+    "cad/build.py": "d1188f112c0f7837563cba091aceeb86d146df763c994a409963f6de4dff65e2",
+    "cad/build_printed.py": "8cb37f730c5909019b157a9d81171803e3c755c0a9bd5b364660523e835ef0e3",
+    "cad/printed_fixture.py": "a292d38b5f46f0d2d0174584b1ec666868a7f468fda1d37248bee9d9e75363f0",
+    "cad/check_cad.py": "0a2fad908219f3b2007712ca471c1a404b1b4e57d7ce0f7e24f358635c67bc0e",
+    "cad/check_printed.py": "f602a72a07eb930f488571b6f17f50c62b963c30a0d4ce7677427488c0414af9",
+    "cad/stl_audit.py": "be09fd92a5daf284c79150194ab78dafd30fa43ec4f3c01e5815dfbbe5e7c1f5",
+    "design.json": "47b16b882595ce77331ef2f325a47d26dca965dbf3e00888a2d3dc31f420b841"
+  },
+  "parts": {
+    "SL01P_root_mount": {
+      "quantity": 1,
+      "material": "PETG FDM; PLA dimensional-fit prototype only",
+      "print_rotation_deg": [
+        180,
+        0,
+        0
+      ],
+      "support_notes": "Place the common servo/beam top face (local Z=-26) on the bed after rotation and bounding-box recentering. Rear ribs face upward. Centre aperture is 17mm and the front edge is X=12mm. Front counterbores open inward through 1.5mm relief slots only within their 2mm depth; do not fill these intentional slots in the slicer. The remaining 2mm bearing floor and 1.366mm hole ligament need a fit sample. Retained M2x6 TAP + 0.5mm washers still require physical fit verification.",
+      "solid_count": 1,
+      "volume_mm3": 100722.5881376701,
+      "print_dimensions_mm": [
+        97.0,
+        120.0,
+        16.000000000000014
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "01e909b87af3fa4c3ea2afe197dc6f9e0b3f7c8920ba9d6d342726ee255cb688",
+      "stl_sha256": "611e4f133147091aac03e5e50fae6c3f938a959204c7d8f12a47fe264d543831"
+    },
+    "TB01P_foot": {
+      "quantity": 2,
+      "material": "PETG FDM; PLA dimensional-fit prototype only",
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "support_notes": "Bottom on bed; removable support may be needed in open underside tool pockets. Remove every support before inserting washers/nuts. 200mm length + 5mm brim each end = 210mm; check actual slicer usable bed.",
+      "solid_count": 1,
+      "volume_mm3": 96992.70957419719,
+      "print_dimensions_mm": [
+        200.0,
+        44.0,
+        18.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "36d544e1e1acdc138096c10fa5f48bdec1789f93fcf3ceb80e09a87afc105a60",
+      "stl_sha256": "8b6341ffe3f0cffc0bbead1e45986d2b217a932fa6f04f2c3041be8c87d81220"
+    },
+    "TB02P_column_segment": {
+      "quantity": 4,
+      "material": "PETG FDM; PLA dimensional-fit prototype only",
+      "print_rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "support_notes": "Print on a 116x30 side face after rotation/recentering. Clean the 5.5mm axial hole and both sets of blind pin holes. Horizontal bore quality and layer strength require a sample; the orientation is a starting proposal, not a validated strength setting.",
+      "solid_count": 1,
+      "volume_mm3": 101250.11982499003,
+      "print_dimensions_mm": [
+        116.00000000000001,
+        30.0,
+        30.000000000000014
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "a7436fbb6de8da2ed3d386381363c4ce53b3119b89a59f49affafda62d86afb8",
+      "stl_sha256": "87682543d725e840a858ca8d30ff7c752f6d4bec9621ccc326a2850929f5e8ca"
+    },
+    "TB03P_rear_beam": {
+      "quantity": 1,
+      "material": "PETG FDM; PLA dimensional-fit prototype only",
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "support_notes": "Place the broad 20x134 face on bed; drill/clear both M5 holes.",
+      "solid_count": 1,
+      "volume_mm3": 18427.38387780118,
+      "print_dimensions_mm": [
+        20.0,
+        134.0,
+        7.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "fda973972b9cc5f5f0422394ac35ce1d99dc399d77eff673af991aedadd5ddc2",
+      "stl_sha256": "68b52256ec31f48d64b381e125d6d8b0fa41efd545d1baed7e3d4862e87c07f7"
+    },
+    "TB04P_alignment_pin": {
+      "quantity": 12,
+      "material": "PETG FDM; PLA dimensional-fit prototype only",
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "support_notes": "Print vertically with a removable brim. Trial the nominal 0.4mm diametral socket clearance first; pins must insert without splitting.",
+      "solid_count": 1,
+      "volume_mm3": 157.07963267948966,
+      "print_dimensions_mm": [
+        5.0,
+        5.0,
+        8.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "5dea06cee622cdd07f138711a3935d31340fe7063941fdbff413c5feb3137cd9",
+      "stl_sha256": "e5dd01b14a389439eaf1f608997e73dfecc1cbc982b98c686ec5c5cc139fd4ad"
+    },
+    "SL02P_yaw_carrier": {
+      "quantity": 1,
+      "material": "PETG",
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "support_notes": "Supports required for upper arm and case bridges; manually keep supports removable through front/side openings. Fit and suspended-motion trial only.",
+      "solid_count": 1,
+      "volume_mm3": 18735.477748231453,
+      "print_dimensions_mm": [
+        65.5,
+        29.0,
+        37.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "02be7ddb8217e519c1a7c387623a3d14884972c48562bf2c5b83676d0d86ab60",
+      "stl_sha256": "4d4a37a7592ae4e303bc3f64976a5c91dd05fed334f6c936389ad22425b86cd0"
+    },
+    "SL03P_femur_yoke": {
+      "quantity": 1,
+      "material": "PETG",
+      "print_rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "support_notes": "One outer cheek on bed. Support upper cheek/cage; remove through open cage. Fit packing at case screw positions; do not bend cheeks using screws.",
+      "solid_count": 1,
+      "volume_mm3": 9167.477748231466,
+      "print_dimensions_mm": [
+        70.5,
+        26.000000000000004,
+        37.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "98e2257ea340d66b9a779745be8846d740777fc4803103740c74f4ba3bfbe583",
+      "stl_sha256": "25619f42a2f678bdaa7e179064e7b08fbdf6863157c9236a70b865a08a82f013"
+    },
+    "SL04P_tibia_yoke": {
+      "quantity": 1,
+      "material": "PETG",
+      "print_rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "support_notes": "One outer cheek on bed. Support the upper cheek and distal shank. Tap 2.5-mm pilot for M3 after printing; verify retention on a sample.",
+      "solid_count": 1,
+      "volume_mm3": 4865.844189023337,
+      "print_dimensions_mm": [
+        69.5,
+        17.000000000000007,
+        37.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "6ad5ad2d1ebd54320812d0b087b3fa95527a3128615d6106aa9cb3e7bd86a5fa",
+      "stl_sha256": "dd35441126846fe6df6c9683cda6bb19c23fe3c7a348871c7c6fd99aec64db19"
+    },
+    "SL05P_tip_cap": {
+      "quantity": 1,
+      "material": "PETG rigid trial cap",
+      "print_rotation_deg": [
+        0,
+        -90,
+        0
+      ],
+      "support_notes": "Blind-hole opening on bed; inspect first-layer closure. Tap 2.5x4.5-mm blind pilot M3 with bottoming tap; stud entry 4mm. No compliant contact or traction claim.",
+      "solid_count": 1,
+      "volume_mm3": 338.1466342660764,
+      "print_dimensions_mm": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "101fafaef512696fbb2c44e4c93ee33ed429f410f859aaa29b3223fbd1b73359",
+      "stl_sha256": "43cf157c393afc403bdab1a86022facde9524b169cb41e6303f7539a92a3509d"
+    },
+    "CP01_case_fit_coupon": {
+      "quantity": 1,
+      "material": "Same material/process as the cage",
+      "print_rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "support_notes": "No supports. 1/2/3 dots identify 23.3/23.5/23.7-mm gaps. Gauge only, not part of assembly.",
+      "solid_count": 1,
+      "volume_mm3": 18129.65097263182,
+      "print_dimensions_mm": [
+        130.0,
+        34.0,
+        12.0
+      ],
+      "step_coordinate_system": "engineering/assembly",
+      "stl_coordinate_system": "print orientation, bounding-box minimum XYZ = 0; mm",
+      "step_sha256": "7aec608f3f37ca80e858c74d51e2a87a06783aa1b5c92fae30126851adcef1be",
+      "stl_sha256": "f03a6fa3da7b54c13717623c3e2861b105c76c0d8d0838f6fb4890f2eaa55fd1"
+    }
+  }
+}

@@ -38,3 +38,8 @@ hardware/single_leg_v0/generated/*review_drawings.pdf
 hardware/single_leg_v0/generated/preview_meshes.json
 hardware/single_leg_v0/SL0-R1_design_package.zip
 hardware/single_leg_v0/generated/package_manifest.json
+
+# Printed variant: manufacturer-containing assemblies and previews stay local.
+hardware/single_leg_v0/generated/printed/*assembly.step
+hardware/single_leg_v0/generated/printed/bench_preview.png
+hardware/single_leg_v0/generated/printed/preview_meshes.json

@@ -10,6 +10,11 @@ motor program, a demonstrated touch-withdrawal reflex, or an autonomous robot fl
 
 ## Windows + SOLIDWORKS mechanical development
 
+新增 **[SL0-P1 全打印结构单腿样机](hardware/single_leg_v0/PRINTED_PROTOTYPE.md)**：
+使用 PETG，含分段立柱、模块脚座、加筋根支座、打印方向和数量清单。
+[下载给打印同事的 ZIP](hardware/single_leg_v0/generated/printed/SL0-P1_PETG_print_package.zip)。
+该版用于试配和悬空运动调试，尚未实物验收；SL0-R1 铝台架仍保留。
+
 机械开发采用 **Windows + SOLIDWORKS**。从 [Windows 开发指南](docs/WINDOWS_SOLIDWORKS.md)
 开始：克隆仓库，在独立 CadQuery 环境中恢复单腿/台架 STEP，再导入 SOLIDWORKS。
 自制零件 STEP/STL 已包含在仓库；原厂参考 CAD 和含其几何的完整装配需要按固定
