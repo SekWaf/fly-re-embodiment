@@ -5,12 +5,53 @@ import argparse
 import copy
 import json
 import platform
-import resource
 import sys
 from pathlib import Path
 from time import perf_counter
 
 from fly_reembodiment.brain import FlyWireBrain
+
+
+def peak_rss_bytes() -> int:
+    """Peak resident memory of this process in bytes (Windows, macOS, Linux)."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class ProcessMemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", wintypes.DWORD),
+                ("PageFaultCount", wintypes.DWORD),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        counters = ProcessMemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        psapi.GetProcessMemoryInfo.argtypes = [
+            wintypes.HANDLE,
+            ctypes.POINTER(ProcessMemoryCounters),
+            wintypes.DWORD,
+        ]
+        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+        if not psapi.GetProcessMemoryInfo(
+            kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb
+        ):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return int(counters.PeakWorkingSetSize)
+    import resource
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak * (1 if sys.platform == "darwin" else 1024)
 
 
 def main():
@@ -46,7 +87,7 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f"Refusing to overwrite existing evidence: {args.output}")
-    circuit = json.loads(args.circuit.read_text())
+    circuit = json.loads(args.circuit.read_text(encoding="utf-8"))
     report = {
         "status": "incomplete",
         "label": "Real FlyWire v783 computational experiment; not biological or hardware validation",
@@ -74,7 +115,7 @@ def main():
         ],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x") as stream:
+    with args.output.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(report, indent=2) + "\n")
     for condition in args.conditions:
         start = perf_counter()
@@ -114,16 +155,16 @@ def main():
                 "simulated_seconds_per_wall_second": args.duration / elapsed,
             }
             report["results"].append(row)
-            report["peak_process_rss_bytes"] = resource.getrusage(
-                resource.RUSAGE_SELF
-            ).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
-            args.output.write_text(json.dumps(report, indent=2) + "\n")
+            report["peak_process_rss_bytes"] = peak_rss_bytes()
+            args.output.write_text(
+                json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
             print(
                 json.dumps({key: value for key, value in row.items() if key != "model_metadata"}),
                 flush=True,
             )
     report["status"] = "complete"
-    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(args.output)
 
 

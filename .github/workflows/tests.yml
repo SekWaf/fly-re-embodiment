@@ -21,6 +21,21 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen pytest -q
       - run: uv run --frozen ruff check src tests scripts hardware/single_leg_v0/cad hardware/single_leg_v0/tests
+  windows:
+    # Native Windows neural/physics development; MuJoCo uses WGL, so MUJOCO_GL stays unset.
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.16"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q
+      - run: uv run --frozen ruff check src tests scripts
   windows-cad:
     runs-on: windows-2022
     timeout-minutes: 25

@@ -130,7 +130,7 @@ def main(argv=None):
     if args.command == "doctor":
         print(json.dumps(environment_metadata(), indent=2))
         return 0
-    config = tomllib.loads(args.config.read_text())
+    config = tomllib.loads(args.config.read_text(encoding="utf-8"))
     if args.no_video:
         config["video"] = False
     if getattr(args, "full_brain", False):

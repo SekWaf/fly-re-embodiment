@@ -212,11 +212,11 @@ class HardwareTests(unittest.TestCase):
             original.replace("servo_id = 2\n", "servo_id = 1\n", 1),
             original.replace("watchdog_s = 0.2", "watchdog_s = inf"),
         ):
-            with tempfile.NamedTemporaryFile(suffix=".toml", mode="w") as output:
-                output.write(altered)
-                output.flush()
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "hardware.toml"
+                path.write_text(altered, encoding="utf-8")
                 with self.assertRaises(ValueError):
-                    load_hardware_config(output.name)
+                    load_hardware_config(path)
 
     def test_status_decoder_rejects_impossible_enabled_disarmed_report(self):
         raw = json.loads(encode_status(self.device.snapshot()))
@@ -234,11 +234,14 @@ class HardwareTests(unittest.TestCase):
         self.assertFalse(self.device.snapshot().outputs_enabled)
 
     def test_configuration_boolean_is_not_a_protocol_version(self):
-        with tempfile.NamedTemporaryFile(suffix=".toml", mode="w") as output:
-            output.write(CONFIG.read_text().replace("version = 1", "version = true"))
-            output.flush()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "hardware.toml"
+            path.write_text(
+                CONFIG.read_text(encoding="utf-8").replace("version = 1", "version = true"),
+                encoding="utf-8",
+            )
             with self.assertRaises(ValueError):
-                load_hardware_config(output.name)
+                load_hardware_config(path)
 
     def test_estop_input_is_remembered_even_when_clock_is_invalid(self):
         self.arm()

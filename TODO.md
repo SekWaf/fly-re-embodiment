@@ -52,6 +52,7 @@ evidence, not by the number of interfaces present. No RL policy is used.
 
 ## Verification and release preparation
 - [x] Document Windows + SOLIDWORKS workflow and define Windows CAD CI; see Actions for execution status.
+- [x] Native Windows neural/physics: tests, M1–M4 and parity reproduced with identical results (docs/WINDOWS.md); Windows CI job added.
 - [x] Run full test suite (49 passed, 19 subtests), Ruff and inspect annotated videos/plots.
 - [x] Independent scientific and software review; repair completion marker, source fingerprint and plot timing findings.
 - [x] README with exact commands, measured results, limitations and next milestone.

@@ -1,6 +1,8 @@
 """FlyGym 2.x adapter using the released hybrid controller, not a learned policy."""
 
 import math
+import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +45,14 @@ class FlyGymBody:
         self._render = render
         self._frame_times_s = []
         if render:
+            if sys.platform == "win32" and os.environ.get("MUJOCO_GL", "").lower() in {
+                "egl",
+                "osmesa",
+            }:
+                raise RuntimeError(
+                    "MUJOCO_GL=egl/osmesa is Linux-only; unset MUJOCO_GL on Windows "
+                    "(MuJoCo uses WGL there) or pass --no-video"
+                )
             self.sim.set_renderer(
                 [cam],
                 camera_res=(480, 640),

@@ -63,12 +63,14 @@ def fetch_connectome(destination=None):
         "upstream_code_license": "GPL-2.0-or-later (paper code separately MIT)",
         "files_sha256": DATA_FILES,
     }
-    (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (destination / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     return destination
 
 
 def validate_manifest(path, allow_synthetic=False):
-    manifest = json.loads((Path(path) / "manifest.json").read_text())
+    manifest = json.loads((Path(path) / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("kind") == "synthetic_test_fixture":
         if not allow_synthetic:
             raise ValueError(

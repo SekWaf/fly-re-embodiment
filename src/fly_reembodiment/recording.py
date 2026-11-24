@@ -5,6 +5,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,7 +15,9 @@ def write_json(path: Path, data: dict):
     payload = json.dumps(data, indent=2, allow_nan=False) + "\n"
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
+        ) as stream:
             temporary = Path(stream.name)
             stream.write(payload)
             stream.flush()
@@ -27,7 +30,8 @@ def write_json(path: Path, data: dict):
 
 def source_fingerprint(paths, root: Path):
     files = {
-        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)
+        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(paths)
     }
     digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
     return {"tree_sha256": digest, "files_sha256": files}
@@ -49,6 +53,8 @@ def environment_metadata():
         )
     return {
         "platform": platform.platform(),
+        "sys_platform": sys.platform,
+        "mujoco_gl": os.environ.get("MUJOCO_GL"),
         "machine": platform.machine(),
         "python": platform.python_version(),
         "packages": versions,
@@ -68,7 +74,7 @@ class RunRecorder:
             "environment": environment_metadata(),
         }
         write_json(self.path / "manifest.json", self.manifest)
-        self._stream = (self.path / "trace.jsonl").open("w")
+        self._stream = (self.path / "trace.jsonl").open("w", encoding="utf-8", newline="\n")
 
     def append(self, row: dict):
         payload = json.dumps(row, allow_nan=False)

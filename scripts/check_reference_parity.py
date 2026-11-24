@@ -220,7 +220,7 @@ def main():
     if output.exists():
         parser.error(f"Refusing to overwrite existing output: {output}")
     started = perf_counter()
-    circuit = json.loads(circuit_path.read_text())
+    circuit = json.loads(circuit_path.read_text(encoding="utf-8"))
     pre, post, weights, audit = read_reference_graph(dataset, circuit, args.verify_data)
     brain = FlyWireBrain(
         dataset,
@@ -292,7 +292,8 @@ def main():
         "wall_time_s": perf_counter() - started,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("x") as stream:  # Exclusive creation also protects against races.
+    # Exclusive creation also protects against races.
+    with output.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(receipt, stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(json.dumps({"passed": passed, "output": str(output), "data_audit": audit}))

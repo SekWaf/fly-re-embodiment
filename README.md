@@ -20,9 +20,10 @@ motor program, a demonstrated touch-withdrawal reflex, or an autonomous robot fl
 自制零件 STEP/STL 已包含在仓库；原厂参考 CAD 和含其几何的完整装配需要按固定
 SHA256 下载后本地生成。当前没有原生 `.SLDPRT` / `.SLDASM`，也没有实物验收结果。
 
-Neural/physics development retains the [Ubuntu workflow](docs/UBUNTU.md).
-Windows CAD CI checks generation and geometry; it does not run SOLIDWORKS,
-certify physical fit, or establish Windows/WSL2 neural-simulation support.
+Neural/physics development runs on Ubuntu ([workflow](docs/UBUNTU.md)), macOS, and
+natively on Windows ([Windows guide](docs/WINDOWS.md)). The Windows results match the
+macOS reference. Windows CI runs the test suite; the CAD job checks generation and
+geometry but does not run SOLIDWORKS or certify physical fit. WSL2 is untested.
 
 ## What runs now
 
