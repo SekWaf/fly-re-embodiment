@@ -1,0 +1,1083 @@
+{
+ "date": "2026-11-23",
+ "host": "Windows 11 Pro x86-64 laptop, 64 GB RAM; Brian2 numpy CPU runtime",
+ "note": "Computational pilot, 3 seeds per condition, 0.5 s per trial; not biological evidence. Full receipts stay in Git-ignored runs/.",
+ "open_loop": {
+  "original_150hz": {
+   "receipt": "runs/olfaction-test-1/report.json",
+   "receipt_sha256": "4c71b1a74d3f168b41a1e86f7c5490647e9c72b23a57bbcf9cdd51ad2a7bbd3f",
+   "rate_hz": 150.0,
+   "ipsi_boost": 1.0,
+   "balanced": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "no odor": {
+     "DM1_lPN left": [
+      0,
+      0,
+      0
+     ],
+     "DM1_lPN right": [
+      0,
+      0,
+      0
+     ],
+     "VA2_adPN left": [
+      0,
+      0,
+      0
+     ],
+     "VA2_adPN right": [
+      0,
+      0,
+      0
+     ],
+     "DNa02 left": [
+      0,
+      0,
+      0
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 right": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      0,
+      0,
+      0
+     ]
+    },
+    "left antenna": {
+     "DM1_lPN left": [
+      138,
+      136,
+      139
+     ],
+     "DM1_lPN right": [
+      128,
+      129,
+      127
+     ],
+     "VA2_adPN left": [
+      125,
+      124,
+      122
+     ],
+     "VA2_adPN right": [
+      100,
+      99,
+      100
+     ],
+     "DNa02 left": [
+      26,
+      25,
+      26
+     ],
+     "DNa02 right": [
+      2,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      9,
+      11,
+      10
+     ],
+     "DNa01 right": [
+      8,
+      5,
+      3
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      1
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8376,
+      8408,
+      8394
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      132,
+      135,
+      134
+     ],
+     "DM1_lPN right": [
+      128,
+      127,
+      129
+     ],
+     "VA2_adPN left": [
+      123,
+      123,
+      124
+     ],
+     "VA2_adPN right": [
+      97,
+      95,
+      99
+     ],
+     "DNa02 left": [
+      22,
+      29,
+      23
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      11,
+      5,
+      9
+     ],
+     "DNa01 right": [
+      4,
+      5,
+      7
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8405,
+      8382,
+      8405
+     ]
+    },
+    "both antennae": {
+     "DM1_lPN left": [
+      145,
+      147,
+      146
+     ],
+     "DM1_lPN right": [
+      137,
+      139,
+      139
+     ],
+     "VA2_adPN left": [
+      136,
+      133,
+      134
+     ],
+     "VA2_adPN right": [
+      115,
+      114,
+      115
+     ],
+     "DNa02 left": [
+      30,
+      29,
+      28
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      10,
+      10,
+      11
+     ],
+     "DNa01 right": [
+      5,
+      2,
+      3
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      1,
+      0,
+      1
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8514,
+      8485,
+      8532
+     ]
+    }
+   }
+  },
+  "ipsi_boost_1.4_150hz": {
+   "receipt": "runs/olfaction-boost-150/report.json",
+   "receipt_sha256": "3d8b0454cfecb634506d38ff41f38faf5435b78050343a3cf6fe96720d8e4472",
+   "rate_hz": 150.0,
+   "ipsi_boost": 1.4,
+   "balanced": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "left antenna": {
+     "DM1_lPN left": [
+      142,
+      141,
+      143
+     ],
+     "DM1_lPN right": [
+      125,
+      127,
+      128
+     ],
+     "VA2_adPN left": [
+      127,
+      131,
+      127
+     ],
+     "VA2_adPN right": [
+      101,
+      99,
+      99
+     ],
+     "DNa02 left": [
+      26,
+      26,
+      23
+     ],
+     "DNa02 right": [
+      2,
+      0,
+      1
+     ],
+     "DNa01 left": [
+      7,
+      10,
+      7
+     ],
+     "DNa01 right": [
+      4,
+      3,
+      4
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8433,
+      8431,
+      8441
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      134,
+      136,
+      135
+     ],
+     "DM1_lPN right": [
+      132,
+      132,
+      133
+     ],
+     "VA2_adPN left": [
+      124,
+      122,
+      124
+     ],
+     "VA2_adPN right": [
+      103,
+      103,
+      104
+     ],
+     "DNa02 left": [
+      23,
+      26,
+      23
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      8,
+      13,
+      10
+     ],
+     "DNa01 right": [
+      3,
+      2,
+      4
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8428,
+      8395,
+      8396
+     ]
+    }
+   }
+  },
+  "original_50hz": {
+   "receipt": "runs/olfaction-noboost-50/report.json",
+   "receipt_sha256": "5609653cc6dae2b31f8c1e5a8d4dde0226c4e1975cd9458549cb69b664f6f22f",
+   "rate_hz": 50.0,
+   "ipsi_boost": 1.0,
+   "balanced": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "left antenna": {
+     "DM1_lPN left": [
+      124,
+      122,
+      124
+     ],
+     "DM1_lPN right": [
+      115,
+      117,
+      118
+     ],
+     "VA2_adPN left": [
+      112,
+      110,
+      110
+     ],
+     "VA2_adPN right": [
+      84,
+      81,
+      79
+     ],
+     "DNa02 left": [
+      26,
+      22,
+      26
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      11,
+      7,
+      8
+     ],
+     "DNa01 right": [
+      6,
+      7,
+      5
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8384,
+      8390,
+      8353
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      125,
+      126,
+      126
+     ],
+     "DM1_lPN right": [
+      115,
+      118,
+      117
+     ],
+     "VA2_adPN left": [
+      112,
+      111,
+      112
+     ],
+     "VA2_adPN right": [
+      79,
+      80,
+      81
+     ],
+     "DNa02 left": [
+      26,
+      28,
+      26
+     ],
+     "DNa02 right": [
+      0,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      11,
+      11,
+      7
+     ],
+     "DNa01 right": [
+      2,
+      6,
+      6
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8345,
+      8391,
+      8390
+     ]
+    }
+   }
+  },
+  "ipsi_boost_1.4_50hz": {
+   "receipt": "runs/olfaction-boost-50/report.json",
+   "receipt_sha256": "9d24ad96137d61490a7e4e3094a6cab3cf0de35dc33e0884d8921c7f1a30ec31",
+   "rate_hz": 50.0,
+   "ipsi_boost": 1.4,
+   "balanced": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "left antenna": {
+     "DM1_lPN left": [
+      129,
+      127,
+      128
+     ],
+     "DM1_lPN right": [
+      119,
+      114,
+      115
+     ],
+     "VA2_adPN left": [
+      112,
+      112,
+      115
+     ],
+     "VA2_adPN right": [
+      82,
+      81,
+      84
+     ],
+     "DNa02 left": [
+      24,
+      26,
+      20
+     ],
+     "DNa02 right": [
+      1,
+      0,
+      0
+     ],
+     "DNa01 left": [
+      10,
+      11,
+      6
+     ],
+     "DNa01 right": [
+      5,
+      4,
+      4
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8367,
+      8374,
+      8374
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      122,
+      123,
+      125
+     ],
+     "DM1_lPN right": [
+      120,
+      120,
+      120
+     ],
+     "VA2_adPN left": [
+      110,
+      112,
+      111
+     ],
+     "VA2_adPN right": [
+      85,
+      85,
+      86
+     ],
+     "DNa02 left": [
+      28,
+      26,
+      28
+     ],
+     "DNa02 right": [
+      0,
+      1,
+      1
+     ],
+     "DNa01 left": [
+      9,
+      15,
+      10
+     ],
+     "DNa01 right": [
+      5,
+      1,
+      4
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8378,
+      8395,
+      8364
+     ]
+    }
+   }
+  },
+  "balanced_150hz": {
+   "receipt": "runs/olfaction-balanced/report.json",
+   "receipt_sha256": "bf49ab1f3f50b059389677bdf2dc462b9b336f44d7d1bba5a2a212aed681e7e0",
+   "rate_hz": 150.0,
+   "ipsi_boost": 1.0,
+   "balanced": true,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "left antenna": {
+     "DM1_lPN left": [
+      132,
+      131,
+      133
+     ],
+     "DM1_lPN right": [
+      132,
+      130,
+      132
+     ],
+     "VA2_adPN left": [
+      114,
+      112,
+      112
+     ],
+     "VA2_adPN right": [
+      113,
+      113,
+      113
+     ],
+     "DNa02 left": [
+      7,
+      7,
+      12
+     ],
+     "DNa02 right": [
+      6,
+      14,
+      10
+     ],
+     "DNa01 left": [
+      9,
+      10,
+      6
+     ],
+     "DNa01 right": [
+      5,
+      5,
+      8
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      1,
+      0,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8556,
+      8537,
+      8521
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      131,
+      133,
+      133
+     ],
+     "DM1_lPN right": [
+      132,
+      134,
+      133
+     ],
+     "VA2_adPN left": [
+      113,
+      113,
+      111
+     ],
+     "VA2_adPN right": [
+      111,
+      111,
+      111
+     ],
+     "DNa02 left": [
+      10,
+      6,
+      5
+     ],
+     "DNa02 right": [
+      12,
+      13,
+      11
+     ],
+     "DNa01 left": [
+      9,
+      6,
+      5
+     ],
+     "DNa01 right": [
+      4,
+      6,
+      8
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      1,
+      1
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8524,
+      8526,
+      8483
+     ]
+    }
+   }
+  },
+  "balanced_ipsi_boost_1.4_150hz": {
+   "receipt": "runs/olfaction-balanced-boost/report.json",
+   "receipt_sha256": "3370c956531f52de8c8833769f1064f48d44a413b2629d722b4a2f7295f5d5b2",
+   "rate_hz": 150.0,
+   "ipsi_boost": 1.4,
+   "balanced": true,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "spikes_per_0p5s_by_condition": {
+    "left antenna": {
+     "DM1_lPN left": [
+      136,
+      138,
+      136
+     ],
+     "DM1_lPN right": [
+      131,
+      131,
+      132
+     ],
+     "VA2_adPN left": [
+      119,
+      117,
+      117
+     ],
+     "VA2_adPN right": [
+      114,
+      113,
+      112
+     ],
+     "DNa02 left": [
+      7,
+      6,
+      7
+     ],
+     "DNa02 right": [
+      8,
+      9,
+      7
+     ],
+     "DNa01 left": [
+      6,
+      6,
+      10
+     ],
+     "DNa01 right": [
+      10,
+      6,
+      3
+     ],
+     "DNg97 left": [
+      1,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      0,
+      1,
+      0
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8615,
+      8569,
+      8546
+     ]
+    },
+    "right antenna": {
+     "DM1_lPN left": [
+      134,
+      131,
+      132
+     ],
+     "DM1_lPN right": [
+      136,
+      137,
+      138
+     ],
+     "VA2_adPN left": [
+      112,
+      114,
+      113
+     ],
+     "VA2_adPN right": [
+      118,
+      117,
+      121
+     ],
+     "DNa02 left": [
+      7,
+      4,
+      5
+     ],
+     "DNa02 right": [
+      9,
+      6,
+      10
+     ],
+     "DNa01 left": [
+      6,
+      8,
+      8
+     ],
+     "DNa01 right": [
+      8,
+      6,
+      6
+     ],
+     "DNg97 left": [
+      0,
+      0,
+      0
+     ],
+     "DNg97 right": [
+      1,
+      0,
+      1
+     ],
+     "DNp09 left": [
+      0,
+      0,
+      0
+     ],
+     "DNp09 right": [
+      0,
+      0,
+      0
+     ],
+     "active_neurons": [
+      8547,
+      8543,
+      8556
+     ]
+    }
+   }
+  }
+ },
+ "bilateral_balance": {
+  "rows": 15091983,
+  "rows_rescaled": 12776240,
+  "synapse_count_total": 54492922.0,
+  "synapse_count_in_balanced_groups": 50321460.0,
+  "unmatched_one_sided_synapse_count": 2940890.0,
+  "factor_percentiles_1_50_99": [
+   0.5833333333333334,
+   1.0,
+   2.5
+  ],
+  "neurons_with_counterpart_type": 136858,
+  "annotation_sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+ },
+ "handmade_food_search": {
+  "receipt": "runs/watch-food-handmade-20261123T224703Z",
+  "config": "configs/food.toml",
+  "simulated_s": 5.0200000000000005,
+  "foods": 3,
+  "foods_found": 3,
+  "found_events": [
+   {
+    "food": 0,
+    "time_s": 1.0,
+    "distance_mm": 1.0128008766283498
+   },
+   {
+    "food": 1,
+    "time_s": 2.74,
+    "distance_mm": 1.1163201905730327
+   },
+   {
+    "food": 2,
+    "time_s": 4.62,
+    "distance_mm": 1.0016874028907885
+   }
+  ],
+  "path_length_mm": 49.28256810224225,
+  "upright_fraction": 1.0,
+  "loop_wall_s": 95.37111180000647,
+  "neural_computation": false
+ },
+ "brain_food_search_smoke": {
+  "receipt": "runs/watch-food-brain-20261123T231810Z",
+  "config": "configs/food_brain.toml with max_duration_s = 0.3",
+  "simulated_s": 0.3,
+  "foods_found": 0,
+  "steering_spikes": {
+   "left": 19,
+   "right": 3
+  },
+  "yaw_change_rad": 0.8537191129039726,
+  "loop_wall_s": 40.38608599999861
+ }
+}

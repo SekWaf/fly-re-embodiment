@@ -148,6 +148,8 @@ across many shuffled topologies and stimulus strengths is still required.
 - [Upstream audit](docs/UPSTREAM_AUDIT.md), [circuit identities](docs/CIRCUITS.md),
   [dataset provenance](data/README.md), [brain dynamics](docs/BRAIN.md).
 - [Measured session results](docs/RESULTS.md).
+- [Food seeking: hand-made baseline and first whole-brain attempt](docs/FOOD_SEEKING.md);
+  `scripts/watch_fly.py` shows the touch, walking and food scenes in a 3D window.
 - [Hardware design, BOM, wiring and calibration](docs/HARDWARE.md).
 - [Single-leg prototype: CAD, actuator decision, bench and procurement](hardware/single_leg_v0/README.md).
 - `src/fly_reembodiment/interfaces.py`: replaceable typed boundaries.

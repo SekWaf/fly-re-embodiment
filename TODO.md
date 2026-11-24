@@ -32,6 +32,9 @@ evidence, not by the number of interfaces present. No RL policy is used.
 - [ ] Verified touch-withdrawal pathway and neural DNa01/DNa02/oDN1 locomotion.
 - [x] Full 138,639-neuron brain coupled to the same body/probe/foreleg interface.
 - [ ] Natural grooming kinematics and food-seeking.
+  - [x] Hand-made odor-steering food-search baseline and 3D viewer; see docs/FOOD_SEEKING.md.
+  - [x] Whole-brain odor test: vinegar ORNs reach DNa01/DNa02 but odor side is not encoded; fixed left lean traced to wiring asymmetry; balanced and +40% ipsilateral variants recorded.
+  - [ ] Neural food seeking: unsaturated odor drive on the balanced brain, second connectome (BANC), complete closed-loop runs.
 
 ## M4 — controlled comparisons
 - [x] Paired real/baseline/shuffled/silenced/no-neural-input trials with fixed input; shared decoder for neural modes.

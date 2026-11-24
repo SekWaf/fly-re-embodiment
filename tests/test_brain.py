@@ -136,3 +136,27 @@ def test_neuron_id_order_is_lossless_and_subset_remaps_indices(synthetic_dataset
     assert brain.metadata["dataset_kind"] == "synthetic_test_fixture"
     with pytest.raises(KeyError):
         brain.silence(["999"])
+
+
+def test_scaling_connections_changes_drive_until_reset(synthetic_dataset):
+    brain = make_brain(synthetic_dataset, seed=3)
+    assert brain.scale_connections([("101", "102")], 0.0, label="cut") == 1
+    assert brain.metadata["scaled_connections"][0]["rows"] == 1
+    assert brain.step(0.1, {"101": 1000.0})["102"] == 0
+    brain.reset(seed=3)
+    assert brain.metadata["scaled_connections"] == []
+    assert brain.step(0.1, {"101": 1000.0})["102"] > 0
+    with pytest.raises(KeyError):
+        brain.scale_connections([("101", "999")], 2.0, label="bad")
+    with pytest.raises(ValueError):
+        brain.scale_connections([("101", "102")], float("nan"), label="bad")
+
+
+def test_scale_all_weights_needs_one_factor_per_row_and_resets(synthetic_dataset):
+    brain = make_brain(synthetic_dataset, seed=5)
+    with pytest.raises(ValueError):
+        brain.scale_all_weights(np.ones(3), label="wrong length")
+    brain.scale_all_weights(np.array([0.0, 1.0, 1.0, 1.0, 1.0]), label="cut 101->102")
+    assert brain.step(0.1, {"101": 1000.0})["102"] == 0
+    brain.reset(seed=5)
+    assert brain.step(0.1, {"101": 1000.0})["102"] > 0

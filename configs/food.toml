@@ -1,0 +1,19 @@
+# Food search with a hand-made odor-steering rule. Engineering baseline: no neurons.
+seed = 0
+video = false
+coupling_s = 0.02
+max_duration_s = 8.0
+# Static odor field around each food: 1 / (1 + (distance / odor_length_mm)^2).
+odor_length_mm = 2.0
+# Steering: turn toward the antenna that smells more, averaged over contrast_tau_s so
+# the body's sway at each step does not flip the turn.
+steering_gain = 40.0
+contrast_tau_s = 0.08
+base_drive = 1.0
+max_reverse = 0.4
+# The head within reach_mm of the food centre counts as found; the fly then stops to eat.
+reach_mm = 1.3
+eat_s = 0.4
+# Food patches in world millimetres; the fly starts near the origin facing +x.
+# Each patch appears after the previous one is eaten.
+foods_mm = [[12.0, 6.0], [18.0, -6.0], [8.0, -10.0]]

@@ -205,6 +205,7 @@ class FlyWireBrain:
                 b2.get_device().set_random_state(external)
         self.metadata["seed"] = self._seed
         self.metadata["silenced_ids"] = []
+        self.metadata["scaled_connections"] = []
         self.last_spike_counts = dict.fromkeys(self.readout_ids, 0)
 
     def step(self, duration_s, stimulus_rates_hz):
@@ -253,6 +254,49 @@ class FlyWireBrain:
                 )
                 self._synapses.w[incident] = 0 * self._b2.mV
         self.metadata["silenced_ids"] = sorted(set(self.metadata["silenced_ids"]) | set(ids))
+
+    def scale_connections(self, pairs, factor, *, label):
+        """Multiply the weights of the listed (pre_id, post_id) connections until reset.
+
+        An explicit, recorded model change for sensitivity experiments, such as the
+        measured ipsilateral release asymmetry of bilateral olfactory receptor neurons.
+        The connectivity data itself is not altered. Returns the number of scaled rows.
+        """
+        if not np.isfinite(factor) or factor < 0:
+            raise ValueError("factor must be finite and nonnegative")
+        pairs = list(pairs)
+        self._validate_ids([p for pair in pairs for p in pair], self._index)
+        n = len(self.neuron_ids)
+        wanted = np.array([self._index[a] * n + self._index[b] for a, b in pairs], dtype=np.int64)
+        rows = np.flatnonzero(np.isin(self._pre * n + self._post, wanted))
+        with _BRIAN_LOCK:
+            self._synapses.w[rows] = self._synapses.w[rows] * factor
+        self.metadata.setdefault("scaled_connections", []).append(
+            {"label": label, "factor": float(factor), "pairs": len(pairs), "rows": len(rows)}
+        )
+        return len(rows)
+
+    def scale_all_weights(self, factors, *, label):
+        """Multiply every connection row's weight by ``factors[row]`` until reset.
+
+        ``factors`` follows the loaded connection order; for the full brain that is the
+        connectivity file's row order. Recorded in metadata; the data is not altered.
+        """
+        factors = np.asarray(factors, dtype=float)
+        if factors.shape != self._pre.shape:
+            raise ValueError("factors must have one entry per loaded connection row")
+        if not np.isfinite(factors).all() or np.any(factors < 0):
+            raise ValueError("factors must be finite and nonnegative")
+        with _BRIAN_LOCK:
+            self._synapses.w = self._synapses.w[:] * factors
+        self.metadata.setdefault("scaled_connections", []).append(
+            {
+                "label": label,
+                "rows": int(np.sum(factors != 1.0)),
+                "factor_min": float(factors.min()),
+                "factor_max": float(factors.max()),
+            }
+        )
 
     def state_snapshot(self):
         """Copied physical state for diagnostics; delay/RNG remain owned by Brian2."""
