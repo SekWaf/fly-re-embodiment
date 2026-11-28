@@ -31,6 +31,8 @@ STEPS, FROM = 30, 10
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--per-node-rest", action="store_true")
+    parser.add_argument("--only", nargs="+", default=None)
     args = parser.parse_args()
     import flygym
 
@@ -105,6 +107,8 @@ def main() -> int:
         ("random_t20", "random", None),
         ("grey_t20_weak", 20.0, 5.0),
     ):
+        if args.only and name not in args.only:
+            continue
         if tonic is None:
             drive_fn = dict
         elif tonic == "random":
@@ -112,7 +116,7 @@ def main() -> int:
             drive_fn = lambda c=chosen: dict.fromkeys(c, 20.0)
         else:
             rates.tonic_hz = tonic
-            sense = FlyVisSense(client, columns, rates, omm_uv)
+            sense = FlyVisSense(client, columns, rates, omm_uv, per_node_rest=args.per_node_rest)
             sense.reset()
             drive_fn = lambda s=sense: s.stimulus(ctx)
             if weight is not None:
@@ -146,7 +150,7 @@ def main() -> int:
     # grey_t0: which types carry nonzero rates; grey_t20: same
     for name, tonic in (("grey_t0", 0.0), ("grey_t20", 20.0)):
         rates.tonic_hz = tonic
-        sense = FlyVisSense(client, columns, rates, omm_uv)
+        sense = FlyVisSense(client, columns, rates, omm_uv, per_node_rest=args.per_node_rest)
         sense.reset()
         d = sense.stimulus(ctx)
         by_type = {}

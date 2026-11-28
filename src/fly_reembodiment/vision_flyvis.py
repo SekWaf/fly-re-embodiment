@@ -229,8 +229,12 @@ class RateMap:
             {k: v for k, v in d.items() if k != "types"},
         )
 
-    def apply(self, activity: np.ndarray, type_names: list, tix: np.ndarray) -> np.ndarray:
-        rest = np.array([self.rest[t] for t in type_names])[tix]
+    def apply(
+        self, activity: np.ndarray, type_names: list, tix: np.ndarray, rest_node=None
+    ) -> np.ndarray:
+        # rest_node: each column's own grey-screen activity (edge columns differ from the type
+        # mean); without it, the type mean is used (registered run 1)
+        rest = np.array([self.rest[t] for t in type_names])[tix] if rest_node is None else rest_node
         gain = np.array([self.gain[t] for t in type_names])[tix]
         return np.clip(self.tonic_hz + gain * (activity - rest), 0.0, self.ceiling_hz)
 
@@ -245,7 +249,7 @@ class FlyVisSense:
 
     name = "vision_flyvis"
 
-    def __init__(self, engine, columns: ColumnMap, rates: RateMap, omm_uv, types=None, exclude=()):
+    def __init__(self, engine, columns: ColumnMap, rates: RateMap, omm_uv, types=None, exclude=(), per_node_rest=False):
         self.engine = engine
         table = engine.table
         self.perm = input_permutation(table["input_u"], table["input_v"], omm_uv)
@@ -255,6 +259,11 @@ class FlyVisSense:
         self.eye, self.node, self.tix = eye[keep], node[keep], tix[keep]
         self.names = names
         self.rate_map = rates
+        self.rest_node = (
+            np.asarray(table["rest"], dtype=float)[self.node]
+            if per_node_rest and "rest" in table
+            else None
+        )
         self.provenance = Provenance(
             "stand-in",
             "FlyVis optic-lobe model (graded cells) stands in for the optic lobe the spiking "
@@ -280,7 +289,7 @@ class FlyVisSense:
 
     def rates_from_readouts(self, readouts: np.ndarray) -> dict:
         activity = self.engine.step(self.frames(readouts))
-        values = self.rate_map.apply(activity[self.eye, self.node], self.names, self.tix)
+        values = self.rate_map.apply(activity[self.eye, self.node], self.names, self.tix, self.rest_node)
         self.last = {
             "flyvis_mean_rate_hz": float(values.mean()),
             "flyvis_driven": int((values > 0).sum()),
