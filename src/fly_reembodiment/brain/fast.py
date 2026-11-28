@@ -174,6 +174,10 @@ class FastBrain:
     ):
         from .adapter import FlyWireBrain, shuffle_connectivity
 
+        if not allow_synthetic:  # a real whole brain: at most four at once on this PC
+            from ..slots import acquire_brain_slot
+
+            acquire_brain_slot("FastBrain")
         self._validate_ids = FlyWireBrain._validate_ids
         self.dataset_path = Path(dataset_path).expanduser()
         manifest = validate_manifest(self.dataset_path, allow_synthetic)

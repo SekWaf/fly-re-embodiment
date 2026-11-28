@@ -936,8 +936,11 @@ difference from the real fly and fix it the real way").** All pre-registered unl
   eaten 5/8 with resting firing, 1/8 without (Fisher p = 0.12; not a planned test). After
   judging (exploratory): the runs that ate stayed in the smell 98–100% of the time and pointed
   13–36° off the food; the rest lost the smell. Distance walked was the same.
-  [Paths](results/2026-11-27-resting-smell-paths.png). Confirmation on 16 fresh seeds with
-  eating as the primary rule: `runs/spont-confirm/`.
+  [Paths](results/2026-11-27-resting-smell-paths.png).
+- Confirmation (`runs/spont-confirm/`, 16 fresh seeds, eating food 1 as the primary rule): NOT
+  met. Food 1 eaten 0/16 with resting firing, 1/16 without; pointing error 94° both; link r
+  0.001 vs 0.033. The 5/8 above was chance: resting receptor firing makes the relay realistic
+  but does not help the walking fly find food.
 
 Where this leaves the brain path: the brain does carry the smell side to the steering
 neurons, even for a 4% difference, and fast. What keeps it from steering in the closed

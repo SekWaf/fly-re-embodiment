@@ -1,0 +1,80 @@
+"""Closed-loop part contracts (pipeline.py) and parts (parts.py). Synthetic IDs only."""
+
+import pytest
+
+from fly_reembodiment.parts import (
+    LegTasteSense,
+    MouthTasteSense,
+    SmellSense,
+    SteeringReadout,
+    WalkingStateDrive,
+    turn_to_drive,
+)
+from fly_reembodiment.pipeline import Provenance, StepContext, ledger, merge_stimuli
+
+
+def _ctx(**kw):
+    base = {"t": 0.0, "dt": 0.02, "obs": None, "body": None, "food": None}
+    return StepContext(**(base | kw))
+
+
+def test_provenance_needs_a_known_kind_and_words():
+    assert Provenance("brain", "aDN1 -> groom").kind == "brain"
+    with pytest.raises(ValueError):
+        Provenance("magic", "x")
+    with pytest.raises(ValueError):
+        Provenance("hand-made", " ")
+
+
+def test_merge_takes_the_highest_rate_but_keeps_smell_exclusive():
+    merged = merge_stimuli([("wind", {"j": 10.0}), ("dust", {"j": 200.0, "k": 5.0})])
+    assert merged == {"j": 200.0, "k": 5.0}
+    with pytest.raises(ValueError, match="overlaps"):
+        merge_stimuli([("smell", {"o": 8.0}), ("vision", {"o": 1.0})], exclusive=("smell",))
+    with pytest.raises(ValueError, match="overlaps"):
+        merge_stimuli([("vision", {"o": 1.0}), ("smell", {"o": 8.0})], exclusive=("smell",))
+
+
+def test_smell_adds_odor_on_top_of_resting_firing_on_its_own_side():
+    smell = SmellSense({"left": ["1"], "right": ["2"]}, spontaneous={"1": 8.0, "2": 8.0, "3": 8.0})
+    rates = smell.stimulus(_ctx(odor=(1.0, 0.0)))
+    assert rates == {"1": 158.0, "2": 8.0, "3": 8.0}
+    assert smell.row() == {"stimulus_rate_hz": [150.0, 0.0]}
+    assert smell.provenance.kind == "hand-made" and "8 Hz" in smell.provenance.what
+
+
+def test_steering_readout_turns_toward_the_busier_side_and_resets():
+    readout = SteeringReadout({"left": ["a"], "right": ["b"]}, scale_hz=20.0, tau_s=0.1)
+    for _ in range(30):
+        turn = readout.read({"a": 40.0, "b": 0.0}, _ctx())["turn"]
+    assert turn > 0.5 and readout.steer_hz == [40.0, 0.0]
+    readout.reset()
+    assert readout.filtered == 0.0
+    left, right = turn_to_drive(turn, 1.0, 0.4)
+    assert left < right == 1.0
+    assert turn_to_drive(0.0, 1.0, 0.4) == (1.0, 1.0)
+
+
+def test_walking_drive_installs_its_weight_once_and_drives_only_its_neurons():
+    class Brain:
+        def set_drive_weight(self, ids, weight_mV, *, label):
+            self.weight = (list(ids), weight_mV, label)
+
+    brain, drive = Brain(), WalkingStateDrive(["a", "b"], 400.0, 2.0)
+    drive.install(brain)
+    assert brain.weight == (["a", "b"], 2.0, "DN background drive")
+    assert drive.stimulus(_ctx()) == {"a": 400.0, "b": 400.0}
+    assert drive.provenance.kind == "stand-in"
+    with pytest.raises(ValueError):
+        WalkingStateDrive(["a"], -1.0)
+
+
+def test_taste_parts_follow_eating_and_feet():
+    mouth = MouthTasteSense(["s", "w"], 100.0)
+    assert mouth.stimulus(_ctx(eating=False)) == {"s": 0.0, "w": 0.0}
+    assert mouth.stimulus(_ctx(eating=True)) == {"s": 100.0, "w": 100.0}
+    legs = LegTasteSense({"left": ["L"], "right": ["R"]}, 50.0)
+    assert legs.stimulus(_ctx(extra={"feet_on_food": ["rf", "rm"]})) == {"R": 50.0}
+    assert legs.stimulus(_ctx()) == {}
+    rows = ledger([mouth, legs])
+    assert [r["kind"] for r in rows] == ["hand-made", "stand-in"]
