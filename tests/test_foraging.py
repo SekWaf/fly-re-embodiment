@@ -2,6 +2,7 @@ import math
 import tomllib
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from fly_reembodiment.foraging import (
@@ -118,3 +119,201 @@ def test_brain_encoder_drives_each_antennas_neurons_log_compressed():
     assert stimulus["1"] == stimulus["2"] == pytest.approx(150.0)
     assert stimulus["3"] == pytest.approx(50.0)
     assert steer.encode(0.0) == 0.0 and steer.encode(1e-4) == 0.0
+
+
+class _RecordingBrain:
+    """Stands in for FlyWireBrain; records the weight changes applied to it."""
+
+    def __init__(self, dataset, ids, seed, codegen_target):
+        self.changes = []
+
+    def scale_all_weights(self, factors, *, label):
+        self.changes.append(("all", label))
+
+    def scale_connections(self, pairs, factor, *, label):
+        self.changes.append(("pairs", label, factor, len(pairs)))
+
+
+def _brain_config(**extra):
+    config = tomllib.loads((ROOT / "configs/food_brain.toml").read_text(encoding="utf-8"))
+    config["circuit"] = str(ROOT / config["circuit"])
+    return {**config, **extra}
+
+
+def test_brain_variants_are_applied_only_when_requested(monkeypatch):
+    import fly_reembodiment.brain as brain_module
+    from fly_reembodiment.brain import symmetry
+    from fly_reembodiment.foraging import make_steering
+
+    monkeypatch.setattr(brain_module, "FlyWireBrain", _RecordingBrain)
+    monkeypatch.setattr(symmetry, "bilateral_balance_factors", lambda d: ([1.0], {}))
+    monkeypatch.setattr(symmetry, "ipsilateral_orn_pairs", lambda d: [("1", "2")] * 3)
+
+    plain, _ = make_steering(_brain_config(), Path("unused"))
+    assert plain.brain.changes == []
+    varied, _ = make_steering(_brain_config(brain_balance=True, ipsi_boost=1.4), Path("unused"))
+    assert varied.brain.changes == [
+        ("all", "bilateral type balance"),
+        ("pairs", "ORN ipsi boost", 1.4, 3),
+    ]
+    with pytest.raises(ValueError, match="ipsi_boost"):
+        make_steering(_brain_config(ipsi_boost=0.0), Path("unused"))
+
+
+def test_antennal_lobe_variant_is_applied_only_when_requested(monkeypatch):
+    import fly_reembodiment.brain as brain_module
+    from fly_reembodiment.brain import antennal_lobe
+    from fly_reembodiment.foraging import make_steering
+
+    # Synthetic: one receptor neuron and one relay neuron, not biological data.
+    table = pd.DataFrame(
+        {"cell_class": ["olfactory", "ALPN"], "cell_type": ["ORN_DM1", "DM1_lPN"]},
+        index=["orn", "pn"],
+    )
+    rows = pd.DataFrame({"pre": ["orn"], "post": ["pn"], "excitatory": [True], "synapses": [9]})
+    monkeypatch.setattr(brain_module, "FlyWireBrain", _RecordingBrain)
+    monkeypatch.setattr(antennal_lobe, "load_annotations", lambda d: table)
+    monkeypatch.setattr(antennal_lobe, "load_rows", lambda d: rows)
+
+    plain, _ = make_steering(_brain_config(antennal_lobe="source"), Path("unused"))
+    assert plain.brain.changes == []
+    cut, _ = make_steering(_brain_config(antennal_lobe="cut", receptor_factor=0.16), Path("unused"))
+    assert cut.brain.changes == [("all", "antennal lobe cut, receptor output x0.16")]
+    with pytest.raises(ValueError, match="variant"):
+        make_steering(_brain_config(antennal_lobe="other"), Path("unused"))
+    with pytest.raises(ValueError, match="receptor_factor"):
+        make_steering(_brain_config(receptor_factor=0.0), Path("unused"))
+
+
+def test_odor_cloud_has_a_sharp_edge_and_matches_the_plain_field_inside():
+    food = FoodPatch(0.0, 0.0)
+    plain = odor_intensity((1.0, 0.0), food, 2.0)
+    inside = odor_intensity((1.0, 0.0), food, 2.0, 7.0, 0.3)
+    assert inside == pytest.approx(plain, rel=1e-6)
+    at_edge = odor_intensity((7.0, 0.0), food, 2.0, 7.0, 0.3)
+    assert at_edge == pytest.approx(odor_intensity((7.0, 0.0), food, 2.0) / 2)
+    assert odor_intensity((9.0, 0.0), food, 2.0, 7.0, 0.3) < at_edge / 100
+    assert odor_intensity((100.0, 0.0), food, 2.0, 7.0, 0.3) == 0.0
+    with pytest.raises(ValueError, match="go together"):
+        validate_food_config({**_brain_config(), "odor_cloud_radius_mm": 7.0})
+
+
+def test_hill_encoder_is_half_maximal_at_ec50():
+    from fly_reembodiment.foraging import BrainOdorSteering
+
+    ids = {"left": ["a"], "right": ["b"]}
+    steering = BrainOdorSteering(None, ids, ids, 150.0, encoder="hill", ec50=0.05, hill=1.0)
+    assert steering.encode(0.05) == pytest.approx(75.0)
+    assert steering.encode(0.0) == 0.0
+    with pytest.raises(ValueError, match="encoder"):
+        BrainOdorSteering(None, ids, ids, encoder="other")
+
+
+def test_dust_drives_the_grooming_inputs_until_grooming_clears_it():
+    from fly_reembodiment.control import GroomingDecoder
+    from fly_reembodiment.foraging import Dust
+
+    # Synthetic IDs, not biological data.
+    dust = Dust(["11"], GroomingDecoder(["22"], 5.0, 20.0, 0.05), [0.1], 200.0, 0.4)
+    assert dust.stimulus(0.0, 0.02) == {}
+    assert dust.stimulus(0.1, 0.02) == {"11": 200.0}
+    assert dust.update({"22": 0.0}, 0.02) == 0.0 and dust.level == 1.0
+    for _ in range(200):
+        dust.update({"22": 100.0}, 0.02)
+    assert dust.level == 0.0
+    assert dust.stimulus(0.5, 0.02) == {}
+
+
+def test_both_antennae_dust_manifest_covers_each_side_and_feeds_make_dust():
+    import json
+
+    from fly_reembodiment.foraging import make_dust
+
+    path = ROOT / "configs/circuits/dust_jo_ce_both_v783.json"
+    manifest = json.loads(path.read_text("utf-8"))
+    ids = manifest["input_ids"]
+    assert len(ids) == len(set(ids)) == sum(manifest["input_counts"].values())
+    assert all(i.isdecimal() for i in ids)
+    assert min(manifest["input_counts"].values()) > 100
+    left_only = json.loads((ROOT / "configs/circuits/grooming_ce_v783.json").read_text("utf-8"))
+    assert len(ids) > len(left_only["input_ids"])
+    dust = make_dust(
+        {"dust_times_s": [1.0], "groom_circuit": str(path), "groom_decoder_ids": ["22"]}
+    )
+    assert dust.input_ids == ids
+
+
+def test_steering_lean_removes_a_proportional_left_bias():
+    from dataclasses import replace
+
+    # Synthetic rates: left fires twice the right; a lean of 1/3 makes that "straight".
+    steer = _brain_steering({"10": 20.0, "11": 0.0, "20": 10.0, "21": 0.0})
+    for _ in range(20):
+        biased, _ = steer.drive(0.5, 0.5, 0.02)
+    assert biased[0] < biased[1]
+    steer = replace(_brain_steering({"10": 20.0, "11": 0.0, "20": 10.0, "21": 0.0}), lean=1 / 3)
+    for _ in range(20):
+        straight, _ = steer.drive(0.5, 0.5, 0.02)
+    assert straight[0] == pytest.approx(straight[1])
+    with pytest.raises(ValueError, match="lean"):
+        replace(steer, lean=1.5)
+
+
+def test_constant_dust_keeps_full_rate_until_cleared():
+    from fly_reembodiment.control import GroomingDecoder
+    from fly_reembodiment.foraging import Dust
+
+    # Synthetic IDs, not biological data.
+    dust = Dust(["11"], GroomingDecoder(["22"], 5.0, 20.0, 0.05), [0.1], 200.0, 0.4)
+    dust.encoding = "constant"
+    dust.stimulus(0.1, 0.02)
+    dust.update({"22": 100.0}, 0.02)
+    assert 0 < dust.level < 1
+    assert dust.stimulus(0.12, 0.02) == {"11": 200.0}
+    with pytest.raises(ValueError, match="encoding"):
+        Dust(["11"], dust.decoder, [0.1], encoding="loud")
+
+
+def test_dn_background_drive_reaches_only_the_steering_neurons():
+    from fly_reembodiment.foraging import BrainOdorSteering
+
+    class Brain(_StubBrain):
+        def set_drive_weight(self, ids, weight_mV, *, label):
+            self.drive_weight = (sorted(ids), weight_mV)
+            return len(ids)
+
+    brain = Brain({"10": 0.0, "11": 0.0, "20": 0.0, "21": 0.0})
+    steer = BrainOdorSteering(
+        brain,
+        input_ids={"left": ["1"], "right": ["3"]},
+        steering_ids={"left": ["10", "11"], "right": ["20", "21"]},
+        dn_drive_hz=400.0,
+    )
+    assert brain.drive_weight == (["10", "11", "20", "21"], 2.0)
+    steer.drive(0.5, 0.5, 0.02)
+    assert all(brain.stimuli[-1][i] == 400.0 for i in ("10", "11", "20", "21"))
+    with pytest.raises(ValueError, match="dn_drive_hz"):
+        BrainOdorSteering(
+            brain,
+            input_ids={"left": ["1"], "right": ["3"]},
+            steering_ids={"left": ["10"], "right": ["20"]},
+            dn_drive_hz=-1.0,
+        )
+
+
+def test_plume_navigation_is_accepted_and_unknown_navigation_rejected():
+    from fly_reembodiment.foraging import validate_food_config
+
+    config = {
+        "foods_mm": [[12.0, 6.0]],
+        "coupling_s": 0.02,
+        "max_duration_s": 1.0,
+        "odor_length_mm": 2.0,
+        "reach_mm": 1.3,
+        "eat_s": 0.4,
+        "contrast_tau_s": 0.08,
+        "navigation": "plume",
+    }
+    assert validate_food_config(config)
+    with pytest.raises(ValueError, match="navigation"):
+        validate_food_config(config | {"navigation": "smell"})

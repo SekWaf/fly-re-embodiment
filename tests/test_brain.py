@@ -160,3 +160,64 @@ def test_scale_all_weights_needs_one_factor_per_row_and_resets(synthetic_dataset
     assert brain.step(0.1, {"101": 1000.0})["102"] == 0
     brain.reset(seed=5)
     assert brain.step(0.1, {"101": 1000.0})["102"] > 0
+
+
+def test_background_drive_is_weaker_than_a_forced_spike_and_resets(synthetic_dataset):
+    forced = make_brain(synthetic_dataset, seed=3)
+    forced.step(0.1, {"104": 300.0})
+    forced_spikes = forced.last_spike_counts["104"]
+    weak = make_brain(synthetic_dataset, seed=3)
+    assert weak.set_drive_weight(["104"], 2.0, label="test background") == 1
+    weak.step(0.1, {"104": 300.0})
+    assert weak.last_spike_counts["104"] < forced_spikes  # 2 mV events rarely cross threshold
+    assert weak.metadata["drive_weights"][0]["weight_mV"] == 2.0
+    weak.reset(seed=3)
+    weak.step(0.1, {"104": 300.0})
+    assert weak.last_spike_counts["104"] == forced_spikes  # reset restores forced spikes
+    with pytest.raises(ValueError, match="weight_mV"):
+        weak.set_drive_weight(["104"], 80.0, label="too strong")
+
+
+def test_clamped_neurons_ignore_brain_input_and_reset_restores(synthetic_dataset):
+    brain = make_brain(synthetic_dataset, seed=5)
+    brain.step(0.1, {"101": 400.0})
+    assert brain.last_spike_counts["102"] > 0  # driven through the 101 -> 102 synapse
+    brain.reset(seed=5)
+    assert brain.clamp_inputs(["102"], label="receptor") == 2  # rows from 101 and 104
+    brain.step(0.1, {"101": 400.0})
+    assert brain.last_spike_counts["102"] == 0
+    assert brain.metadata["clamped_inputs"] == [{"label": "receptor", "neurons": 1, "rows": 2}]
+    brain.reset(seed=5)
+    assert brain.metadata["clamped_inputs"] == []
+    brain.step(0.1, {"101": 400.0})
+    assert brain.last_spike_counts["102"] > 0
+
+
+def test_type_pairs_finds_the_same_side_relay_to_junction_connections():
+    from pathlib import Path
+
+    from fly_reembodiment.brain.symmetry import ANNOTATIONS, type_pairs
+
+    dataset = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
+    if not ANNOTATIONS.exists() or not (dataset / "2025_Connectivity_783.parquet").exists():
+        pytest.skip("FlyWire data not downloaded")
+    pairs = type_pairs(dataset, "M_l2PNl20", "SIP022")
+    assert len(pairs) == 2 and len({pre for pre, _ in pairs}) == 2  # one per side
+    with pytest.raises(ValueError):
+        type_pairs(dataset, "M_l2PNl20", "no such type")
+
+
+def test_one_sided_rows_cover_exactly_the_unmatched_synapses():
+    from pathlib import Path
+
+    from fly_reembodiment.brain.symmetry import ANNOTATIONS, _balance
+
+    dataset = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
+    if not ANNOTATIONS.exists() or not (dataset / "2025_Connectivity_783.parquet").exists():
+        pytest.skip("FlyWire data not downloaded")
+    factors, report, one_sided = _balance(dataset, ANNOTATIONS)
+    synapses = pd.read_parquet(
+        dataset / "2025_Connectivity_783.parquet", columns=["Connectivity"]
+    ).Connectivity.to_numpy()
+    assert synapses[one_sided].sum() == report["unmatched_one_sided_synapse_count"]
+    assert np.all(factors[one_sided] == 1.0)  # the balance leaves them untouched

@@ -163,12 +163,13 @@ class FlyWireBrain:
             self._drive = b2.Synapses(
                 self._inputs,
                 self._neurons,
-                on_pre="v_post += drive_weight * int(not silenced_post)",
-                namespace=params,
+                "drive_w : volt",
+                on_pre="v_post += drive_w * int(not silenced_post)",
                 clock=clock,
                 codeobj_class=code,
             )
             self._drive.connect(j="i")
+            self._drive.drive_w = params["drive_weight"]
             self._monitor = b2.SpikeMonitor(self._neurons, record=False, codeobj_class=code)
             self._network = b2.Network(
                 self._neurons, self._synapses, self._inputs, self._drive, self._monitor
@@ -206,6 +207,8 @@ class FlyWireBrain:
         self.metadata["seed"] = self._seed
         self.metadata["silenced_ids"] = []
         self.metadata["scaled_connections"] = []
+        self.metadata["drive_weights"] = []
+        self.metadata["clamped_inputs"] = []
         self.last_spike_counts = dict.fromkeys(self.readout_ids, 0)
 
     def step(self, duration_s, stimulus_rates_hz):
@@ -224,7 +227,10 @@ class FlyWireBrain:
             rates[self._index[value]] = rate
         with _BRIAN_LOCK:
             self._inputs.rates = rates * b2.Hz
-            self._neurons.rfc = np.where(rates > 0, 0, 0.0022) * b2.second
+            # Forced neurons (each input event is a spike) have no refractory period;
+            # neurons with a weaker background drive keep theirs.
+            forced = np.asarray(self._drive.drive_w[:] / b2.mV) >= 68.75 - 1e-9
+            self._neurons.rfc = np.where((rates > 0) & forced, 0, 0.0022) * b2.second
             before = np.asarray(self._monitor.count[:], dtype=np.int64).copy()
             external = b2.get_device().get_random_state()
             b2.get_device().set_random_state(self._random_state)
@@ -254,6 +260,45 @@ class FlyWireBrain:
                 )
                 self._synapses.w[incident] = 0 * self._b2.mV
         self.metadata["silenced_ids"] = sorted(set(self.metadata["silenced_ids"]) | set(ids))
+
+    def clamp_inputs(self, ids, *, label):
+        """Remove every brain connection onto the listed neurons, until reset.
+
+        For receptor neurons: their spikes start in the sense organ, so their rate is set
+        by the stimulus alone. Brain input onto receptor terminals (e.g. presynaptic
+        inhibition) changes how much they release, not whether they fire, but in this
+        point-neuron model it would suppress forced spikes. Returns the number of rows.
+        """
+        ids = list(ids)
+        self._validate_ids(ids, self._index)
+        indices = np.array([self._index[value] for value in ids], dtype=int)
+        rows = np.flatnonzero(np.isin(self._post, indices)) if len(self._post) else []
+        with _BRIAN_LOCK:
+            if len(rows):
+                self._synapses.w[rows] = 0 * self._b2.mV
+        self.metadata.setdefault("clamped_inputs", []).append(
+            {"label": label, "neurons": len(indices), "rows": len(rows)}
+        )
+        return len(rows)
+
+    def set_drive_weight(self, ids, weight_mV, *, label):
+        """Make the Poisson stimulus of the listed neurons a background drive of
+        ``weight_mV`` per input event instead of a forced spike (68.75 mV), until reset.
+
+        A recorded model change, e.g. a tonic depolarization standing in for inputs the
+        model lacks. Returns the number of neurons changed.
+        """
+        ids = list(ids)
+        self._validate_ids(ids, self._index)
+        if not np.isfinite(weight_mV) or not 0 <= weight_mV <= 68.75:
+            raise ValueError("weight_mV must be finite and in [0, 68.75]")
+        indices = np.array([self._index[value] for value in ids], dtype=int)
+        with _BRIAN_LOCK:
+            self._drive.drive_w[indices] = weight_mV * self._b2.mV
+        self.metadata.setdefault("drive_weights", []).append(
+            {"label": label, "weight_mV": float(weight_mV), "neurons": len(indices)}
+        )
+        return len(indices)
 
     def scale_connections(self, pairs, factor, *, label):
         """Multiply the weights of the listed (pre_id, post_id) connections until reset.

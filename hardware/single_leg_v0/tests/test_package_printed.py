@@ -126,7 +126,9 @@ def test_complete_inputs_create_a_verified_scoped_print_package(inputs):
             or "unrelated" in name
             for name in names
         )
-        document = (root / "PRINTED_PROTOTYPE.md").read_text(encoding="utf-8")
+        # The package embeds the file's raw bytes; read_text would turn
+        # Windows CRLF into LF and make this comparison fail on Windows.
+        document = (root / "PRINTED_PROTOTYPE.md").read_bytes().decode("utf-8")
         assert document in archive.read(prefix + "01_START_HERE.txt").decode("utf-8")
         readme = archive.read(prefix + "README.txt").decode("utf-8")
         assert "https://github.com/SekWaf/fly-re-embodiment" in readme

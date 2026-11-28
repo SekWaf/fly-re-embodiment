@@ -20,3 +20,11 @@ reach_mm = 1.3
 eat_s = 0.4
 # Same food patches as configs/food.toml.
 foods_mm = [[12.0, 6.0], [18.0, -6.0], [8.0, -10.0]]
+# Senses fed to the brain: "smell" always; add "vision" and "taste" (watch_fly --all-senses).
+senses = ["smell"]
+senses_manifest = "configs/circuits/senses_v783.json"
+# Vision encoder: photoreceptor rate = this x mean brightness (0..1) of its eye band.
+vision_rate_max_hz = 50.0
+# Taste encoder: sugar and water taste neurons fire at this rate while the fly eats
+# (Shiu et al. 2024 drove sugar neurons at 10-200 Hz).
+taste_rate_hz = 100.0

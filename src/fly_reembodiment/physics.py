@@ -9,9 +9,20 @@ import numpy as np
 
 from .interfaces import MotorCommand, Observation
 
+FEET = ("lf", "lm", "lh", "rf", "rm", "rh")  # left/right front, middle, hind legs
+
 
 class FlyGymBody:
-    def __init__(self, *, seed: int = 0, render: bool = False):
+    def __init__(
+        self,
+        *,
+        seed: int = 0,
+        render: bool = False,
+        vision: bool = False,
+        food_marks: list[tuple[float, float, float]] | None = None,
+    ):
+        """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
+        yellow food blobs that only the eyes render (geom group 3, no collisions)."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -25,6 +36,9 @@ class FlyGymBody:
         )
 
         self.fly = make_locomotion_fly(name="fly", add_adhesion=True, colorize=True)
+        self._vision = vision
+        if vision:
+            self.fly.add_vision()
         cam = self.fly.add_tracking_camera(
             name="body_cam",
             pos_offset=(-0.5, -7.5, 0.0),
@@ -32,6 +46,22 @@ class FlyGymBody:
             fovy=35.0,
         )
         world = FlatGroundWorld()
+        self._food_names = []
+        for index, (x, y, radius) in enumerate(food_marks or []):
+            import mujoco
+
+            name = f"food_mark_{index}"
+            world.mjcf_root.worldbody.add_geom(
+                name=name,
+                type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
+                size=[radius, radius, 0.55 * radius],
+                pos=[x, y, 0.3 * radius],
+                rgba=[0.98, 0.80, 0.22, 0.0],
+                contype=0,
+                conaffinity=0,
+                group=3,
+            )
+            self._food_names.append(name)
         world.add_fly(
             self.fly,
             [0, 0, 0.8],
@@ -40,6 +70,27 @@ class FlyGymBody:
             add_ground_contact_sensors=False,
         )
         self.sim = Simulation(world)
+        import mujoco
+
+        self._food_geoms = [
+            mujoco.mj_name2id(self.sim.mj_model, mujoco.mjtObj.mjOBJ_GEOM, name)
+            for name in self._food_names
+        ]
+        if any(geom < 0 for geom in self._food_geoms):
+            raise RuntimeError("Food mark geoms not found in the compiled model")
+        if vision:
+            # FlyGym builds this lazily and hides groups 1-2; also show group 3 (food).
+            from flygym.vision.retina import Retina
+
+            self.sim.retina = Retina()
+            self.sim.eye_renderer = mujoco.Renderer(
+                self.sim.mj_model, height=self.sim.retina.nrows, width=self.sim.retina.ncols
+            )
+            option = mujoco.MjvOption()
+            option.geomgroup[1] = 0
+            option.geomgroup[2] = 0
+            option.geomgroup[3] = 1
+            self.sim.eye_renderer_scene_option = option
         self.timestep = self.sim.timestep
         self._steps = 0
         self._render = render
@@ -88,6 +139,10 @@ class FlyGymBody:
             self.fly.get_bodysegs_order().index(BodySegment(s))
             for s in ("l_funiculus", "r_funiculus")
         ]
+        order = self.fly.get_bodysegs_order()
+        self._foot_indices = [  # last tarsal segment of each leg: where the fly touches
+            order.index(BodySegment(f"{leg}_tarsus5")) for leg in FEET
+        ]
 
     def observe(self) -> Observation:
         pos = self.sim.get_body_positions(self.fly.name)[self._thorax_idx]
@@ -106,6 +161,21 @@ class FlyGymBody:
                 for v in self.sim.get_body_positions(self.fly.name)[self._antenna_indices[1]]
             ),
         )
+
+    def feet_mm(self) -> np.ndarray:
+        """Positions (6 x 3, mm) of the last tarsal segment of each leg, in FEET order."""
+        return np.asarray(self.sim.get_body_positions(self.fly.name)[self._foot_indices], float)
+
+    def show_food(self, index: int | None) -> None:
+        """Make only food mark ``index`` visible to the eyes (None hides all)."""
+        for i, geom in enumerate(self._food_geoms):
+            self.sim.mj_model.geom_rgba[geom, 3] = 1.0 if i == index else 0.0
+
+    def ommatidia(self) -> np.ndarray:
+        """Eye readouts, shape (2 eyes: left, right; 721 ommatidia; 2 channels)."""
+        if not self._vision:
+            raise RuntimeError("Body constructed without vision")
+        return self.sim.get_ommatidia_readouts(self.fly.name)
 
     def foreleg_angles(self) -> tuple[float, ...]:
         # get_joint_angles includes passive tarsi, so resolve active DOFs explicitly.
@@ -247,7 +317,7 @@ class FlyGymBody:
                 writer.append_data(np.asarray(canvas))
 
     def close(self) -> None:
-        self.sim.close()
+        self.sim.close()  # also closes the eye renderer
 
     def __enter__(self):
         return self

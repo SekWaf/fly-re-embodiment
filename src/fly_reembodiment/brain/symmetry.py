@@ -14,6 +14,9 @@ on disk is not changed, and the result is a model variant, not fly data.
 """
 
 import hashlib
+import inspect
+import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -21,10 +24,57 @@ import pandas as pd
 
 ANNOTATIONS = Path.home() / ".cache/fly-reembodiment/data/flywire_annotations.tsv"
 ANNOTATIONS_SHA256 = "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+DERIVED = Path.home() / ".cache/fly-reembodiment/derived"
 
 
 def bilateral_balance_factors(dataset_path: Path, annotations_path: Path = ANNOTATIONS):
     """Per-row weight factors (in connectivity-file row order) and a summary report."""
+    factors, report, _ = _balance_cached(dataset_path, annotations_path)
+    return factors, report
+
+
+def one_sided_rows(dataset_path: Path, annotations_path: Path = ANNOTATIONS):
+    """Rows (connectivity-file order) in input groups that exist on one side only.
+
+    A group is (postsynaptic type, presynaptic type, same/opposite/midline, sign) per
+    postsynaptic side; ``bilateral_balance_factors`` cannot equalize a group whose
+    mirror group is empty, so these rows keep any left/right asymmetry they carry.
+    """
+    return _balance_cached(dataset_path, annotations_path)[2]
+
+
+def _balance_cached(dataset_path: Path, annotations_path: Path):
+    """``_balance`` stored on disk: about 10 minutes of pandas work becomes a 1 s load.
+
+    The key covers the connectivity and completeness files (size and modification time),
+    the annotation table's content hash (checked inside ``_balance``) and the source code
+    of ``_balance`` itself, so any change recomputes.
+    """
+    dataset_path = Path(dataset_path).expanduser()
+    stamp = [
+        (f.name, f.stat().st_size, f.stat().st_mtime_ns)
+        for f in (
+            dataset_path / "2025_Connectivity_783.parquet",
+            dataset_path / "2025_Completeness_783.csv",
+            Path(annotations_path),
+        )
+    ]
+    key = hashlib.sha256(
+        json.dumps([stamp, ANNOTATIONS_SHA256, inspect.getsource(_balance)]).encode()
+    ).hexdigest()[:16]
+    path = DERIVED / f"bilateral-balance-{key}.npz"
+    if path.exists():
+        saved = np.load(path, allow_pickle=False)
+        return saved["factors"], json.loads(str(saved["report"])), saved["one_sided"]
+    factors, report, one_sided = _balance(dataset_path, annotations_path)
+    DERIVED.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.stem}.{os.getpid()}.tmp.npz")
+    np.savez(tmp, factors=factors, one_sided=one_sided, report=json.dumps(report, default=str))
+    tmp.replace(path)
+    return factors, json.loads(json.dumps(report, default=str)), one_sided
+
+
+def _balance(dataset_path: Path, annotations_path: Path):
     dataset_path = Path(dataset_path).expanduser()
     digest = hashlib.sha256(Path(annotations_path).read_bytes()).hexdigest()
     if digest != ANNOTATIONS_SHA256:
@@ -115,4 +165,50 @@ def bilateral_balance_factors(dataset_path: Path, annotations_path: Path = ANNOT
         "neurons_with_counterpart_type": int(has_both.values.sum()),
         "annotation_sha256": digest,
     }
-    return factors, report
+    one_sided = np.zeros(len(con), dtype=bool)
+    flag = pd.Series(True, index=unmatched.index, name="one_sided")
+    hit = frame[keys].join(flag, on=keys)["one_sided"].fillna(False).to_numpy(dtype=bool)
+    one_sided[np.flatnonzero(lateral)] = hit
+    return factors, report, one_sided
+
+
+def ipsilateral_orn_pairs(dataset_path: Path, annotations_path: Path = ANNOTATIONS):
+    """(pre, post) root-ID pairs from every annotated ORN to partners on its own side."""
+    dataset_path = Path(dataset_path).expanduser()
+    digest = hashlib.sha256(Path(annotations_path).read_bytes()).hexdigest()
+    if digest != ANNOTATIONS_SHA256:
+        raise ValueError(f"Annotation table hash mismatch: {digest}")
+    ann = pd.read_csv(annotations_path, sep="	", dtype=str).set_index("root_id")
+    con = pd.read_parquet(
+        dataset_path / "2025_Connectivity_783.parquet",
+        columns=["Presynaptic_ID", "Postsynaptic_ID"],
+    ).astype(str)
+    orn_side = ann.side[ann.cell_type.fillna("").str.startswith("ORN_")]
+    orn_side = orn_side[orn_side.isin(["left", "right"])]
+    con = con[con.Presynaptic_ID.isin(orn_side.index)]
+    same = (
+        ann.side.reindex(con.Postsynaptic_ID).to_numpy()
+        == orn_side.reindex(con.Presynaptic_ID).to_numpy()
+    )
+    return list(zip(con.Presynaptic_ID[same], con.Postsynaptic_ID[same], strict=True))
+
+
+def type_pairs(
+    dataset_path: Path, pre_type: str, post_type: str, annotations_path: Path = ANNOTATIONS
+):
+    """(pre, post) root-ID pairs of every connection from one cell type to another."""
+    dataset_path = Path(dataset_path).expanduser()
+    digest = hashlib.sha256(Path(annotations_path).read_bytes()).hexdigest()
+    if digest != ANNOTATIONS_SHA256:
+        raise ValueError(f"Annotation table hash mismatch: {digest}")
+    ann = pd.read_csv(annotations_path, sep="\t", dtype=str).set_index("root_id")
+    cell_type = ann.cell_type.fillna("")
+    pre, post = set(ann.index[cell_type == pre_type]), set(ann.index[cell_type == post_type])
+    if not pre or not post:
+        raise ValueError(f"no neurons of type {pre_type!r} or {post_type!r}")
+    con = pd.read_parquet(
+        dataset_path / "2025_Connectivity_783.parquet",
+        columns=["Presynaptic_ID", "Postsynaptic_ID"],
+    ).astype(str)
+    con = con[con.Presynaptic_ID.isin(pre) & con.Postsynaptic_ID.isin(post)]
+    return list(zip(con.Presynaptic_ID, con.Postsynaptic_ID, strict=True))

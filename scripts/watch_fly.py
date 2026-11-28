@@ -13,6 +13,7 @@ neuron spikes and leg command drawn on top.
     uv run --frozen python scripts/watch_fly.py --scene food     # smell-guided food search
     uv run --frozen python scripts/watch_fly.py --scene food-brain  # the whole brain steers
     uv run --frozen python scripts/watch_fly.py --preview DIR    # no window: write stills
+    uv run --frozen python scripts/watch_fly.py --replay runs/watch-...  # reopen, no recompute
 
 Window controls: left-drag rotates, right-drag pans, scroll zooms, Space pauses,
 - and = change the replay speed. The probe drawing, text and charts are display
@@ -24,6 +25,7 @@ import itertools
 import json
 import math
 import os
+import textwrap
 import time
 import tomllib
 from datetime import UTC, datetime
@@ -35,8 +37,16 @@ import numpy as np
 from fly_reembodiment import cli, experiment, foraging, physics, recording
 
 ROOT = Path(__file__).resolve().parents[1]
+PLAIN_BODY = physics.FlyGymBody  # before main() swaps in the recording subclass
+CAMERA_SHIFT = (0.27, 0.12)  # food overview offset, in units of the scene's span
+CAMERA_ZOOM = 1.75
 FRAME_STEPS = 20  # one recorded frame per 2 ms of simulated time (0.1 ms physics step)
 SPEEDS = (0.05, 0.1, 0.2, 0.5, 1.0)
+EYE_STEP_S = 0.02  # the fly's-eye pictures are redrawn every 20 ms of simulated time
+FOLLOW_RAISE_MM = 1.3  # follow view aims this far above the fly (room for the eyes)
+LINE_SPACING = 1.15  # MuJoCo overlay text: lines are this many character heights apart
+BRAIN_GLOW_S = 0.1  # in the brain picture a neuron stays lit this long after a spike
+BRAIN_TABLE = Path.home() / ".cache/fly-reembodiment/data/flywire_annotations.tsv"
 PROBE_DIRECTION = np.array([0.3, 0.05, 0.95]) / np.linalg.norm([0.3, 0.05, 0.95])
 COLORS = {
     "touch": (1.0, 0.62, 0.12),
@@ -57,8 +67,28 @@ MODE_NOTES = {
     "baseline": "CONTROL RUN: no brain; the touch moves the leg directly",
 }
 NORMAL = mujoco.mjtFont.mjFONT_NORMAL
+OVERLAY_CHARS = 500  # mjr_overlay keeps at most this many characters of each text
+
+
+def fit_overlay(text: str) -> str:
+    """Text MuJoCo will draw in full: past OVERLAY_CHARS it would be cut mid-word, so
+    end with a visible '...' instead."""
+    if len(text) < OVERLAY_CHARS:
+        return text
+    return text[: OVERLAY_CHARS - 4] + "..."
+
+
+def split_overlay(lines: list[str]) -> tuple[list[str], list[str]]:
+    """Keep the leading lines that MuJoCo draws in full; the rest move to another box."""
+    top, rest = list(lines), []
+    while len(top) > 1 and len("\n".join(top)) >= OVERLAY_CHARS:
+        rest.insert(0, top.pop())
+    return top, rest
+
+
 GRID = mujoco.mjtGridPos
 GLFW_SPACE, GLFW_MINUS, GLFW_EQUAL, GLFW_KP_SUBTRACT, GLFW_KP_ADD = 32, 45, 61, 333, 334
+GLFW_C = 67
 
 SESSION = None  # The one Session of this process, used by the hooks below.
 
@@ -73,6 +103,11 @@ class WatchedBody(physics.FlyGymBody):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         SESSION.attach(self)
+        # Live fly's-eye panel only when the run itself has the eyes (sight on): adding
+        # eye cameras for display alone moved the body by 0.3 um in the first 20 ms
+        # (checked 2026-11-27), so the run's body is never changed. Replays add them.
+        if SESSION.eye_view and SESSION.scene == "food" and kwargs.get("vision"):
+            SESSION.bind_eyes(self, show_food=False)
 
 
 class WatchedRecorder(recording.RunRecorder):
@@ -107,9 +142,20 @@ class Session:
         self.duration = float(config.get("duration_s", config.get("max_duration_s")))
         self.speed = {"touch": 0.2, "walk": 0.25, "food": 0.5}[scene]
         self.paused = False
+        self.follow = False
         self.phase = "computing"
         self.compute_wall_s = None
         self.figures: dict[str, mujoco.MjvFigure] = {}
+        self.eye_view = True  # food scenes: show what the compound eyes see
+        self.eye_body = None
+        self.eye_cache: dict[int, np.ndarray] = {}
+        self.bottom_lines = 2
+        self.top_lines = 0
+        # Whole-brain activity: neuron IDs, then per coupling window the indices of the
+        # neurons that spiked and how often (fast engine only; read, never changed).
+        self.brain_ids: np.ndarray | None = None
+        self.resume_t: float | None = None  # continuing a saved run from this time
+        self.brain_windows: dict[int, tuple[np.ndarray, np.ndarray]] = {}
         if scene == "food":
             self.foods = [tuple(f) for f in config["foods_mm"]]
         if self.mode == "brain":
@@ -133,7 +179,8 @@ class Session:
 
     # -- hooks called from inside the project's own experiment loop ------------------
 
-    def attach(self, body):
+    def bind(self, body):
+        """Use this body's MuJoCo model and data for drawing (no recording)."""
         self.model, self.data = body.sim.mj_model, body.sim.mj_data
         name = f"{body.fly.name}/c_thorax"
         self.thorax_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, name)
@@ -149,13 +196,18 @@ class Session:
         self.start_xy = self.data.xpos[self.thorax_id, :2].copy()
         # Same point the experiment's AntennaProbe uses: the left antenna at t = 0.
         self.probe_center = np.asarray(body.observe().antenna_left_mm, dtype=float)
-        self.frames.append((0.0, self.data.qpos.copy()))
-        self.trail.append((0.0, *self.start_xy))
+
+    def attach(self, body):
+        self.bind(body)
+        if self.resume_t is None:
+            self.frames.append((0.0, self.data.qpos.copy()))
+            self.trail.append((0.0, *self.start_xy))
         if self.window:
             self.open_window()
         original_step = body.sim.step
         timestep = body.timestep
-        count = 0
+        # A continued run: the saved frames are already here and the body resumes there.
+        count = 0 if self.resume_t is None else round(self.resume_t / timestep)
 
         def recorded_step():
             nonlocal count
@@ -184,6 +236,80 @@ class Session:
         if self.scene == "food":
             self.duration = len(self.rows) * self.dt
         self.phase = "replay"
+        np.savez_compressed(
+            output / "replay.npz",
+            times=self.frame_times,
+            qpos=np.array([q for _, q in self.frames]),
+            trail=np.array(self.trail),
+            scene=self.scene,
+            config=json.dumps(self.config),
+            compute_wall_s=wall_s,
+        )
+        self.save_brain(output)
+
+    @classmethod
+    def load(cls, folder: Path, window: bool):
+        """A finished run from ``replay.npz`` plus its ``trace.jsonl``, ready to show."""
+        saved = np.load(folder / "replay.npz")
+        session = cls(str(saved["scene"]), json.loads(str(saved["config"])), window=False)
+        session.window = window
+        session.frames = list(zip(saved["times"], saved["qpos"], strict=True))
+        session.trail = [tuple(row) for row in saved["trail"]]
+        with (folder / "trace.jsonl").open(encoding="utf-8") as lines:
+            session.rows = [json.loads(line) for line in lines]
+        session.load_brain(folder)
+        return session, float(saved["compute_wall_s"])
+
+    def record_brain(self, brain):
+        """After each brain step: keep the spike count of every neuron that fired."""
+        counts = getattr(brain, "last_all_counts", None)
+        if counts is None:
+            return
+        if self.brain_ids is None:
+            self.brain_ids = np.array([int(x) for x in brain.neuron_ids], dtype=np.int64)
+        k = len(self.rows)  # the window being computed; its row is appended after
+        idx = np.flatnonzero(counts).astype(np.int32)
+        if k in self.brain_windows:  # a second step in the same window: add up
+            total = np.zeros(len(counts), dtype=np.int64)
+            for i, c in (self.brain_windows[k], (idx, counts[idx])):
+                total[i] += c
+            idx = np.flatnonzero(total).astype(np.int32)
+            counts = total
+        self.brain_windows[k] = (idx, counts[idx].astype(np.uint16))
+
+    def preload(self, folder: Path):
+        """Continue a saved run: its frames, path and brain record come first."""
+        saved = np.load(folder / "replay.npz")
+        self.frames = list(zip(saved["times"], saved["qpos"], strict=True))
+        self.trail = [tuple(row) for row in saved["trail"]]
+        self.load_brain(folder)
+        self.resume_t = float(saved["times"][-1])
+
+    def save_brain(self, output: Path):
+        if self.brain_ids is None:
+            return
+        windows = sorted(self.brain_windows)
+        sizes = [len(self.brain_windows[k][0]) for k in windows]
+        np.savez_compressed(
+            output / "brain_activity.npz",
+            neuron_ids=self.brain_ids,
+            windows=np.array(windows, dtype=np.int32),
+            offsets=np.concatenate([[0], np.cumsum(sizes)]).astype(np.int64),
+            index=np.concatenate([self.brain_windows[k][0] for k in windows]),
+            counts=np.concatenate([self.brain_windows[k][1] for k in windows]),
+            window_s=self.dt,
+        )
+
+    def load_brain(self, folder: Path):
+        path = folder / "brain_activity.npz"
+        if not path.exists():
+            return
+        saved = np.load(path)
+        self.brain_ids = saved["neuron_ids"]
+        offsets, index, counts = saved["offsets"], saved["index"], saved["counts"]
+        for j, k in enumerate(saved["windows"]):
+            a, b = offsets[j], offsets[j + 1]
+            self.brain_windows[int(k)] = (index[a:b], counts[a:b])
 
     # -- window ------------------------------------------------------------------
 
@@ -204,6 +330,10 @@ class Session:
     def on_key(self, key: int):
         if key == GLFW_SPACE:
             self.paused = not self.paused
+        elif key == GLFW_C and self.scene == "food":
+            self.follow = not self.follow
+            with self.viewer.lock():
+                self.setup_camera(self.viewer.cam)
         elif key in (GLFW_MINUS, GLFW_KP_SUBTRACT, GLFW_EQUAL, GLFW_KP_ADD):
             step = 1 if key in (GLFW_EQUAL, GLFW_KP_ADD) else -1
             index = min(range(len(SPEEDS)), key=lambda i: abs(SPEEDS[i] - self.speed))
@@ -225,13 +355,28 @@ class Session:
             cam.distance = 9.0
             cam.azimuth = 235.0
             cam.elevation = -28.0
-        else:
-            # Overview from the side and above: the start and every food patch in view.
-            points = np.array([self.start_xy, *self.foods])  # start, not current position
-            low, high = points.min(axis=0), points.max(axis=0)
+        elif getattr(self, "follow", False):
+            # Close behind-and-beside view that follows the fly (key C toggles); aim()
+            # keeps it on the fly, a little above, every frame.
             cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-            cam.lookat[:] = [*((low + high) / 2 + np.array([4.5, 0.0])), 0.0]
-            cam.distance = 1.55 * float(np.max(high - low)) + 6.0
+            cam.lookat[:] = center + (0.0, 0.0, FOLLOW_RAISE_MM)
+            cam.distance = 9.0
+            cam.azimuth = 215.0
+            cam.elevation = -16.0
+        else:
+            # Overview from the side and above: the start and every food patch in view,
+            # and in a replay the whole path too. Screen right is +x, screen up is +y;
+            # the view is shifted so the scene sits left of and above the chart panel.
+            points = [self.start_xy, *self.foods]  # start, not current position
+            if self.phase == "replay":
+                points += [xy[1:] for xy in self.trail]
+            points = np.array(points, dtype=float)
+            low, high = points.min(axis=0), points.max(axis=0)
+            span = float(np.max(high - low))
+            cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+            shift = np.array([CAMERA_SHIFT[0] * span + 2.0, CAMERA_SHIFT[1] * span])
+            cam.lookat[:] = [*((low + high) / 2 + shift), 0.0]
+            cam.distance = CAMERA_ZOOM * span + 6.0
             cam.azimuth = 90.0
             cam.elevation = -58.0
 
@@ -243,11 +388,20 @@ class Session:
         else:
             width, height = 1280, 800
         texts, figures = self.overlay(t, width, height)
+        line_px = window_line_px()
+        with viewer.lock():
+            self.aim(viewer.cam, width, height, line_px)
+        pictures, arrows = self.panels(t, viewer.cam, width, height, line_px)
         with viewer.lock():
             viewer.user_scn.ngeom = 0
             self.add_geoms(viewer.user_scn, t)
+            self.add_arrows(viewer.user_scn, arrows)
         viewer.set_texts(texts)
         viewer.set_figures(figures)
+        if pictures:
+            viewer.set_images(pictures)
+        else:
+            viewer.clear_images()
         viewer.sync()
 
     def replay(self):
@@ -296,10 +450,7 @@ class Session:
             return f"COMPUTING LIVE: {t:.2f} of {limit}{self.duration:.2f} s (slow; smooth replay next)"
         speed = "real speed" if self.speed >= 1 else f"{self.speed:g}x slow motion"
         paused = "    PAUSED" if self.paused else ""
-        return (
-            f"REPLAY at {speed}, repeating. Computed in {self.compute_wall_s:.0f} s "
-            f"on this PC.{paused}"
-        )
+        return f"REPLAY at {speed}, repeating. Computed in {self.compute_wall_s:.0f} s.{paused}"
 
     def overlay(self, t: float, width: int, height: int):
         k = self.row_index(t)
@@ -319,13 +470,39 @@ class Session:
                 head.append(MODE_NOTES[self.mode])
             labels, values = self.touch_panel(t, k, row)
             charts = [self.touch_chart(t, k), self.spike_chart(t, k)]  # bottom first
+        elif self.scene == "food" and self.wind:
+            brain = self.mode == "brain"
+            head = [
+                "FLY RE-EMBODIMENT  -  simulated on this PC",
+                "Smell: wind carries a drifting odor plume from the food (yellow puffs)",
+                "Steering: published walking-fly model (Alvarez-Salvado et al. 2018):",
+                "    upwind while smelling, searching when the smell is lost",
+                (
+                    "Brain (138,639 neurons) senses smell, touch and taste;"
+                    if brain
+                    else "No brain in this run: the model alone steers"
+                ),
+            ]
+            if brain:  # the senses are named above; senses_label() would repeat them
+                head.append("    it grooms and eats, but does not steer")
+            head.append("Hand-made: odor plume, model-to-legs rule, walking speed")
+            labels, values = self.wind_panel(t, k, row)
+            charts = [self.distance_chart(t, k), self.wind_chart(t, k)]  # bottom first
         elif self.scene == "food" and self.mode == "brain":
             n = self.input_count["left"] + self.input_count["right"]
             head = [
                 "FLY RE-EMBODIMENT  -  simulated on this PC",
-                "Food search steered by the REAL BRAIN: whole fly wiring, 138,639 neurons",
+                "Steered by the REAL BRAIN: whole fly wiring, 138,639 neurons",
+                *(
+                    ["Smell: wind carries a drifting odor plume from the food (yellow puffs)"]
+                    if self.has_plume
+                    else []
+                ),
+                *textwrap.wrap(self.variant_label(), 58, subsequent_indent="    "),
+                self.senses_label(),
                 f"Smell -> {n} vinegar-smell neurons -> brain -> steering neurons",
-                "Hand-made: smell coding, walking speed, neurons-to-turn rule",
+                "Hand-made: smell coding, walking speed, neurons-to-turn rule"
+                + (", foot-on-food starts eating" if self.config.get("leg_taste") else ""),
             ]
             labels, values = self.brain_food_panel(t, k, row)
             charts = [self.distance_chart(t, k), self.steer_chart(t, k)]  # bottom first
@@ -349,14 +526,27 @@ class Session:
             labels = ["Simulated time", "Steering drive L / R", "Distance from start"]
             values = [f"{t:.3f} s", f"{drive[0]:.2f} / {drive[1]:.2f}", f"{walked:.1f} mm"]
             charts = [self.drive_chart(t, k)]
-        head.append(self.status(t))
         help_text = (
             "Drag to rotate, right-drag to pan, scroll to zoom\nSpace pauses, - and = change speed"
         )
+        # MuJoCo cuts each overlay text at OVERLAY_CHARS characters (measured); if the
+        # header would be cut, its last lines and the status line go to the bottom box.
+        head, overflow = split_overlay(head)
+        if not overflow and len("\n".join([*head, self.status(t)])) < OVERLAY_CHARS:
+            head.append(self.status(t))
+        else:
+            help_text = "\n".join([*overflow, self.status(t), help_text])
+        self.bottom_lines = help_text.count("\n") + 1
+        self.top_lines = max(len(head), len(labels))  # the taller of the two top boxes
         texts = [
-            (NORMAL, GRID.mjGRID_TOPLEFT, "\n".join(head), ""),
-            (NORMAL, GRID.mjGRID_TOPRIGHT, "\n".join(labels), "\n".join(values)),
-            (NORMAL, GRID.mjGRID_BOTTOMLEFT, help_text, ""),
+            (NORMAL, GRID.mjGRID_TOPLEFT, fit_overlay("\n".join(head)), ""),
+            (
+                NORMAL,
+                GRID.mjGRID_TOPRIGHT,
+                fit_overlay("\n".join(labels)),
+                fit_overlay("\n".join(values)),
+            ),
+            (NORMAL, GRID.mjGRID_BOTTOMLEFT, fit_overlay(help_text), ""),
         ]
         # The bottom chart carries the time axis; the one above it does not need it.
         fig_w = int(min(width * 0.38, 700))
@@ -417,8 +607,9 @@ class Session:
             self.figures[key] = fig
         # One grid line per tick label, at round values on both axes.
         if self.scene == "food":
-            x_max = float(math.ceil(self.duration - 1e-9))
-            fig.gridsize[:] = (int(x_max) + 1, y_ticks)
+            step = 1 if self.duration <= 10 else 2 if self.duration <= 20 else 5
+            x_max = float(step * math.ceil(self.duration / step - 1e-9))
+            fig.gridsize[:] = (int(x_max / step) + 1, y_ticks)
             fig.xformat = "%.0f"
         else:
             x_max = self.duration
@@ -427,7 +618,11 @@ class Session:
         fig.range[0] = (0.0, x_max)
         fig.range[1] = y_range
         fig.linepnt[:] = 0
+        cap = fig.linedata.shape[1] // 2  # MuJoCo holds at most this many points per line
         for i, (name, rgb, xs, ys) in enumerate([*lines, ("", COLORS["now"], [t, t], y_range)]):
+            if len(xs) > cap:  # long runs: thin the drawn line (display only)
+                keep = np.linspace(0, len(xs) - 1, cap).round().astype(int)
+                xs, ys = np.asarray(xs)[keep], np.asarray(ys)[keep]
             n = len(xs)
             fig.linename[i] = name
             fig.linergb[i] = rgb
@@ -495,6 +690,55 @@ class Session:
         title = "Steering neurons: spikes per 20 ms"
         return self.chart("steer", title, (0.0, 4.0), "%.0f", 5, lines, t)
 
+    def senses_label(self) -> str:
+        senses = self.config.get("senses", ["smell"])
+        names = {"smell": "smell", "vision": "sight", "taste": "taste"}
+        dust = bool(self.config.get("dust_times_s"))
+        return (
+            "Senses into the brain: "
+            + ", ".join(names[s] for s in senses)
+            + (", touch (dust on antennae)" if dust else "")
+            + (", wind" if self.config.get("wind_sense_hz") else "")
+            + ("  (touch: not connected)" if len(senses) > 1 and not dust else "")
+        )
+
+    def variant_label(self) -> str:
+        parts = []
+        if self.config.get("brain_balance"):
+            parts.append("left/right balanced")
+        boost = float(self.config.get("ipsi_boost", 1.0))
+        if boost != 1.0:
+            parts.append(f"same-side smell x{boost:g}")
+        lobe = self.config.get("antennal_lobe", "source")
+        if lobe != "source":
+            parts.append(f"antennal lobe {lobe}")
+        factor = float(self.config.get("receptor_factor", 1.0))
+        if factor != 1.0:
+            parts.append(f"receptor output x{factor:g}")
+        feedback = float(self.config.get("al_feedback_scale", 1.0))
+        if feedback != 1.0:
+            parts.append(f"lobe feedback x{feedback:g}")
+        if "vinegar6" in str(self.config.get("circuit", "")):
+            parts.append("six vinegar channels")
+        if "odor_cloud_radius_mm" in self.config:
+            parts.append(f"smell cloud {self.config['odor_cloud_radius_mm']:g} mm")
+        scale = float(self.config.get("steer_scale_hz", 50.0))
+        if scale != 50.0:
+            parts.append(f"turn gain x{50.0 / scale:.2g}")
+        tau = float(self.config.get("steer_tau_s", 0.1))
+        if tau != 0.1:
+            parts.append(f"turn smoothing {tau:g} s")
+        if self.config.get("drop_one_sided"):
+            parts.append("one-sided connections removed")
+        if self.config.get("swap_antennae"):
+            parts.append("CONTROL: antennae swapped (smell side reversed)")
+        relay = float(self.config.get("relay_junction_scale", 1.0))
+        if relay != 1.0:
+            parts.append(f"DIAGNOSTIC: smell relay into side junction x{relay:g}")
+        if self.config.get("steer_lean"):
+            parts.append(f"left lean {self.config['steer_lean']:g} removed")
+        return "Brain variant: " + (", ".join(parts) if parts else "original wiring, unchanged")
+
     def brain_food_panel(self, t: float, k: int, row: dict | None):
         found = {i: s for i, s in self.found_times().items() if s <= t}
         labels = [
@@ -505,8 +749,18 @@ class Session:
             "Steering neurons L / R",
             "Turning",
         ]
+        senses = self.config.get("senses", ["smell"])
+        if "vision" in senses:
+            labels.append("Eye floor light L / R")
+        if "taste" in senses:
+            labels.append("Taste: feeding MN9")
+        dusty = bool(self.config.get("dust_times_s"))
+        if dusty:
+            labels.append("Dust on antennae / grooming")
+        if self.config.get("leg_taste"):
+            labels.append("Feet on food (leg taste)")
         if row is None:
-            return labels, [f"{t:.2f} s", f"0 of {len(self.foods)}", "-", "-", "-", "-"]
+            return labels, [f"{t:.2f} s", f"0 of {len(self.foods)}"] + ["-"] * (len(labels) - 2)
         totals = [
             sum(r["spike_counts"][i] for r in self.rows[: k + 1] for i in self.steer_ids[side])
             for side in ("left", "right")
@@ -526,12 +780,85 @@ class Session:
             f"{totals[0]} / {totals[1]} spikes so far",
             turning,
         ]
+        if "vision" in senses:
+            light = row["eye_light"]  # per eye: sky, middle, floor band (0..1)
+            values.append(f"{light[0][-1]:.2f} / {light[1][-1]:.2f}")
+        if "taste" in senses:
+            fed = sum(r["feeding_spikes"] for r in self.rows[: k + 1])
+            values.append(f"{'TASTING' if row['taste_on'] else 'off'}, {fed} spikes")
+        if dusty:
+            groom = "GROOMING" if row.get("behavior") == "groom" else "walking"
+            values.append(f"{row.get('dust', 0.0):.0%}  /  {groom}")
+        if self.config.get("leg_taste"):
+            feet = row.get("feet_on_food", [])
+            values.append(" ".join(f.upper() for f in feet) + "  TASTING" if feet else "-")
         return labels, values
+
+    @property
+    def wind(self) -> bool:
+        return self.config.get("navigation") == "wind"
+
+    @property
+    def has_plume(self) -> bool:
+        return self.config.get("navigation") in ("wind", "plume")
+
+    def wind_panel(self, t: float, k: int, row: dict | None):
+        found = {i: s for i, s in self.found_times().items() if s <= t}
+        labels = ["Simulated time", "Food found", "Distance to food", "Smell at antennae"]
+        labels += ["Model: smelling / lost", "Walking speed", "Turning"]
+        brain = self.mode == "brain"
+        senses = self.config.get("senses", ["smell"])
+        if brain:
+            labels.append("Smell neurons L / R")
+        if brain and "taste" in senses:
+            labels.append("Taste: feeding MN9")
+        dusty = brain and bool(self.config.get("dust_times_s"))
+        if dusty:
+            labels.append("Dust on antennae / grooming")
+        if row is None:
+            return labels, [f"{t:.2f} s", f"0 of {len(self.foods)}"] + ["-"] * (len(labels) - 2)
+        left_drive, right_drive = row["drive"]
+        if row["eating"] or row.get("behavior") == "groom":
+            turning = "-"
+        elif abs(left_drive - right_drive) < 0.05:
+            turning = "straight"
+        else:
+            turning = "LEFT" if left_drive < right_drive else "RIGHT"
+        odor = sum(row["odor"]) / 2
+        values = [
+            f"{t:.2f} s",
+            f"{len(found)} of {len(self.foods)}",
+            "EATING" if row["eating"] else f"{row['distance_to_food_mm']:.1f} mm",
+            f"{odor:.3f}" if odor >= 0.001 else "none",
+            f"{row.get('model_on', 0.0):.2f} / {row.get('model_off', 0.0):.2f}",
+            f"{row.get('model_speed_mm_s', 0.0):.1f} mm/s (model)",
+            turning,
+        ]
+        if brain:
+            rate = row["stimulus_rate_hz"]
+            values.append(f"{rate[0]:.0f} / {rate[1]:.0f} Hz")
+        if brain and "taste" in senses:
+            fed = sum(r.get("feeding_spikes", 0) for r in self.rows[: k + 1])
+            values.append(f"{'TASTING' if row.get('taste_on') else 'off'}, {fed} spikes")
+        if dusty:
+            groom = "GROOMING" if row.get("behavior") == "groom" else "walking"
+            values.append(f"{row.get('dust', 0.0):.0%}  /  {groom}")
+        return labels, values
+
+    def wind_chart(self, t: float, k: int):
+        lines = [
+            ("smelling (ON)", COLORS["food"], *self.steps(t, k, lambda r: r.get("model_on", 0))),
+            ("lost (OFF)", COLORS["right"], *self.steps(t, k, lambda r: r.get("model_off", 0))),
+        ]
+        return self.chart("wind", "Walking model: smell responses", (0.0, 1.0), "%.1f", 3, lines, t)
 
     def distance_chart(self, t: float, k: int):
         xs, ys = self.steps(t, k, lambda r: r["distance_to_food_mm"])
         lines = [("distance", COLORS["food"], xs, ys)]
-        return self.chart("distance", "Distance to food (mm)", (0.0, 20.0), "%.0f", 5, lines, t)
+        # Room for the farthest point of the whole run (so far, while computing).
+        farthest = max((r["distance_to_food_mm"] for r in self.rows), default=0.0)
+        top = 20.0 * max(1, math.ceil(farthest / 20.0))
+        return self.chart("distance", "Distance to food (mm)", (0.0, top), "%.0f", 5, lines, t)
 
     def found_times(self) -> dict[int, float]:
         """Sensing time at which each food patch was reached (first eating window)."""
@@ -563,6 +890,350 @@ class Session:
             f"{row['drive'][0]:.2f} / {row['drive'][1]:.2f}",
         ]
         return labels, values
+
+    # -- the fly's-eye pictures and the live brain picture ---------------------------
+
+    def eye_marks(self) -> list[tuple[float, float, float]]:
+        """Food marks for the eyes, as the run itself adds them when sight is on."""
+        return [(x, y, foraging.FoodPatch(x, y).radius_mm) for x, y in self.foods]
+
+    def bind_eyes(self, body, show_food: bool):
+        """Draw the fly's-eye pictures from ``body``'s compound eyes (FlyGym: 721 lenses
+        per eye). ``show_food``: this code shows the current food to the eyes, as the
+        run does when sight is on."""
+        import flygym
+
+        id_map = np.load(
+            Path(flygym.__file__).parent.parent
+            / "flygym/assets/model/neuromechfly/vision/ommatidia_id_map.npy"
+        )
+        self.eye_ids = id_map.astype(int) - 1  # lens index of each pixel, -1 outside
+        self.eye_cam_ids = np.asarray(body.sim._intern_eye_camera_ids_by_fly[body.fly.name])
+        self.eye_body, self.eye_show_food = body, show_food
+        self.eye_cache = {}
+
+    def eye_lenses(self, t: float) -> np.ndarray:
+        """Brightness of every lens (2 eyes x 721) at time t: the same readout the
+        brain gets when sight is on."""
+        key = int(t / EYE_STEP_S + 1e-9)
+        if key not in self.eye_cache:
+            k = self.row_index(t)
+            if self.eye_show_food and k >= 0:
+                self.eye_body.show_food(self.rows[k]["food_index"])
+            lock = self.viewer.lock() if self.viewer is not None else _NoLock()
+            with lock:
+                readout = self.eye_body.ommatidia()
+            # Each lens is one type; the other type's channel reads 0.
+            self.eye_cache[key] = np.asarray(readout).max(axis=2)
+        return self.eye_cache[key]
+
+    def eye_slot(self, width: int, height: int, line_px: float) -> dict:
+        """The eye panel's fixed place: just under the top text, centred, sized to leave
+        the fly room below it. Text lines are ``line_px`` apart."""
+        font_px = max(11, round(height * 0.017))
+        pad, line = font_px // 2 + 2, font_px + 4
+        fixed = 2 * pad + 5 * line  # title, names, front marks, two note lines
+        top_text = round(self.top_lines * line_px) + 12
+        bottom_text = round(self.bottom_lines * line_px) + 12
+        room = height - top_text - bottom_text - fixed - round(0.20 * height)
+        eye_h = int(np.clip(room, 0.10 * height, 0.16 * height))
+        eye_w = round(eye_h * 450 / 512)  # FlyGym's eye picture is 512 x 450
+        gap = round(font_px * 1.5)
+        font, bold = self.fonts(font_px)
+        texts = [
+            bold.getlength("WHAT EACH EYE SEES"),
+            font.getlength("Not wired to the brain in this run."),
+            2 * bold.getlength("RIGHT EYE") + gap,
+            2 * eye_w + gap,
+        ]
+        w, h = round(max(texts)) + 2 * pad, fixed + eye_h
+        column = (w - 2 * pad - gap) / 2  # each eye's picture is centred in its half
+        left = int(np.clip(width / 2 - w / 2, 8, width - w - 8))
+        bottom = height - top_text - h
+        return {
+            "rect": (left, bottom, w, h),
+            "eye": (eye_w, eye_h),
+            "font_px": font_px,
+            "pad": pad,
+            "line": line,
+            "gap": gap,
+            "column": column,
+        }
+
+    def aim(self, cam, width: int = 1280, height: int = 800, line_px: float = 32.0):
+        """Follow view: keep the camera on the fly. With the eye pictures shown, the fly's
+        head sits a little below their panel (whatever the window size or zoom), so the
+        panel never covers the fly; otherwise the camera aims a little above the fly."""
+        if not (self.scene == "food" and getattr(self, "follow", False)):
+            return
+        if self.eye_body is None or getattr(self, "clean", False):
+            cam.lookat[:] = self.data.xpos[self.thorax_id] + (0.0, 0.0, FOLLOW_RAISE_MM)
+            return
+        head_pos = self.data.cam_xpos[self.eye_cam_ids].mean(axis=0)
+        cam.lookat[:] = head_pos
+        _, forward, up, _ = (np.zeros(3) for _ in range(4))
+        mujoco.mjv_cameraFrame(np.zeros(3), forward, up, np.zeros(3), self.data, cam)
+        bottom = self.eye_slot(width, height, line_px)["rect"][1]
+        head_y = bottom - 0.09 * height  # pixels from the bottom: arrow room below the panel
+        ndc = 2 * head_y / height - 1
+        tan_v = math.tan(math.radians(self.model.vis.global_.fovy) / 2)
+        cam.lookat[:] = head_pos - up * ndc * cam.distance * tan_v
+
+    def panels(self, t: float, cam, width: int, height: int, line_px: float):
+        """Pictures drawn over the scene, as [(rect, image)], and the arrows from each eye
+        picture to its eye, as [(tail, tip, width_mm, rgb)] in world coordinates.
+        ``line_px``: line spacing of the overlay text (top and bottom boxes)."""
+        if getattr(self, "clean", False):
+            return [], []
+        pictures, arrows = [], []
+        brain = self.brain_picture(t, width, height)
+        if brain is not None:
+            bottom = round(self.bottom_lines * line_px) + 12
+            pictures.append((mujoco.MjrRect(8, bottom, *brain.size), np.asarray(brain)))
+        if self.eye_body is not None:
+            eyes = self.eye_pictures(t, cam, width, height, line_px)
+            if eyes is not None:
+                pictures.append(eyes[0])
+                arrows = eyes[1]
+        return pictures, arrows
+
+    @staticmethod
+    def fonts(px: int):
+        from PIL import ImageFont
+
+        try:
+            return ImageFont.truetype("arial.ttf", px), ImageFont.truetype("arialbd.ttf", px)
+        except OSError:
+            font = ImageFont.load_default(px)
+            return font, font
+
+    def eye_pictures(self, t: float, cam, width: int, height: int, line_px: float):
+        """Both eyes' lens pictures in one panel under the top text, each with an arrow
+        down to its own eye. The pictures are ordered as the eyes appear on screen, so
+        the arrows never cross."""
+        from PIL import Image, ImageDraw
+
+        head, forward, up, right = (np.zeros(3) for _ in range(4))
+        mujoco.mjv_cameraFrame(head, forward, up, right, self.data, cam)
+        tan_v = math.tan(math.radians(self.model.vis.global_.fovy) / 2)
+        tan_h = tan_v * width / height
+
+        def to_screen(p):  # pixels from the bottom left, and depth along the view
+            v = np.asarray(p) - head
+            z = float(v @ forward)
+            sx = (v @ right / z / tan_h + 1) * width / 2
+            return sx, (v @ up / z / tan_v + 1) * height / 2, z
+
+        def to_world(px, py, z):
+            x = (2 * px / width - 1) * tan_h * z
+            y = (2 * py / height - 1) * tan_v * z
+            return head + forward * z + right * x + up * y
+
+        screen = [to_screen(p) for p in self.data.cam_xpos[self.eye_cam_ids]]  # left, right
+        if min(z for _, _, z in screen) <= 0.5:
+            return None  # an eye is behind or right at the camera
+        slot = self.eye_slot(width, height, line_px)
+        left, bottom, w, h = slot["rect"]
+        eye_w, eye_h = slot["eye"]
+        pad, line, gap = slot["pad"], slot["line"], slot["gap"]
+        font, bold = self.fonts(slot["font_px"])
+        lenses = self.eye_lenses(t)
+        background = (22, 24, 30)
+        panel = Image.new("RGB", (w, h), background)
+        draw = ImageDraw.Draw(panel)
+        draw.text((pad, pad), "WHAT EACH EYE SEES", font=bold, fill=(255, 255, 255))
+        order = [0, 1] if screen[0][0] <= screen[1][0] else [1, 0]
+        inside = self.eye_ids >= 0
+        colors = (COLORS["left"], COLORS["right"])
+        # Each eye's picture has the fly's front at its inner edge (checked with a food
+        # mark ahead-left / ahead-right: runs/sight-lamina/views.npz).
+        names, fronts = ("LEFT EYE", "RIGHT EYE"), ("front >", "< front")
+        tails = []
+        column = slot["column"]
+        for slot_i, e in enumerate(order):
+            x = round(pad + slot_i * (column + gap) + (column - eye_w) / 2)
+            color = tuple(round(255 * c) for c in colors[e])
+            draw.text((x, pad + line), names[e], font=bold, fill=color)
+            top = pad + 2 * line
+            gray = lenses[e][np.maximum(self.eye_ids, 0)]
+            rgb = np.where(inside[..., None], (gray[..., None] * 255).clip(0, 255), background)
+            eye = Image.fromarray(rgb.astype(np.uint8)).resize((eye_w, eye_h), Image.BOX)
+            panel.paste(eye, (x, top))
+            draw.rectangle((x - 2, top - 2, x + eye_w + 1, top + eye_h + 1), outline=color, width=2)
+            label = fronts[e]
+            lx = x + eye_w - draw.textlength(label, font=font) if e == 0 else x
+            draw.text((lx, top + eye_h + 3), label, font=font, fill=(170, 170, 170))
+            tails.append((x + eye_w / 2, e))
+        sight = "vision" in self.config.get("senses", ["smell"])
+        notes = (
+            "721 lenses per eye.",
+            "Sight on: this goes to the brain." if sight else "Not wired to the brain in this run.",
+        )
+        for i, note in enumerate(notes):
+            draw.text((pad, h - pad - (2 - i) * line + 3), note, font=font, fill=(255, 196, 110))
+        arrows = []
+        for tail_x, e in tails:
+            ex, ey, ez = screen[e]
+            z = ez - 0.4  # just in front of the eye, so the head does not hide the arrow
+            px_mm = 2 * tan_v * z / height  # one pixel at that depth, in mm
+            tail = to_world(left + tail_x, bottom, z)
+            tip = to_world(ex, ey, z)
+            length = float(np.linalg.norm(tip - tail))
+            if length > 12 * px_mm:
+                tip = tip + (tail - tip) * (6 * px_mm / length)  # stop just short of the eye
+                arrows.append((tail, tip, 2.6 * px_mm, colors[e]))
+        return (mujoco.MjrRect(left, bottom, w, h), np.asarray(panel)), arrows
+
+    def add_arrows(self, scn, arrows):
+        for tail, tip, width_mm, rgb in arrows:
+            if scn.ngeom >= scn.maxgeom:
+                return
+            geom = scn.geoms[scn.ngeom]
+            mujoco.mjv_initGeom(
+                geom,
+                mujoco.mjtGeom.mjGEOM_ARROW,
+                np.zeros(3),
+                np.zeros(3),
+                np.eye(3).ravel(),
+                np.array([*rgb, 1.0], dtype=np.float32),
+            )
+            mujoco.mjv_connector(geom, mujoco.mjtGeom.mjGEOM_ARROW, width_mm, tail, tip)
+            geom.emission = 1.0
+            scn.ngeom += 1
+
+    def brain_layout(self, pw: int, ph: int):
+        """Every simulated neuron's pixel in a pw x ph picture of the brain seen from
+        behind (fly's left on the left, top of the head up), from the FlyWire
+        annotation table's position for each neuron; plus the outline of the whole
+        brain and of labelled regions, drawn whether or not they are active."""
+        if getattr(self, "_brain_layout", None) and self._brain_layout[0] == (pw, ph):
+            return self._brain_layout[1]
+        import pandas as pd
+        from scipy.ndimage import binary_erosion, binary_fill_holes, gaussian_filter
+
+        if getattr(self, "_brain_table", None) is None:
+            columns = ["root_id", "pos_x", "pos_y", "super_class", "cell_class", "side"]
+            table = pd.read_csv(BRAIN_TABLE, sep="\t", usecols=columns, dtype=str)
+            table = table.drop_duplicates("root_id")
+            table["root_id"] = table["root_id"].astype(np.int64)
+            table = table.set_index("root_id").reindex(self.brain_ids)
+            table[["pos_x", "pos_y"]] = table[["pos_x", "pos_y"]].astype(float)
+            self._brain_table = table
+        table = self._brain_table
+        x, y = table.pos_x.to_numpy(), table.pos_y.to_numpy()
+        known = np.isfinite(x) & np.isfinite(y)
+        x0, x1 = np.nanpercentile(x, [0.05, 99.95])
+        y0, y1 = np.nanpercentile(y, [0.05, 99.95])
+        col = np.clip((np.nan_to_num(x) - x0) / (x1 - x0) * (pw - 1), 0, pw - 1).astype(int)
+        row = np.clip((np.nan_to_num(y) - y0) / (y1 - y0) * (ph - 1), 0, ph - 1).astype(int)
+
+        def density(mask):
+            d = np.zeros((ph, pw))
+            np.add.at(d, (row[mask & known], col[mask & known]), 1.0)
+            return d
+
+        everything = density(np.ones(len(table), bool))
+        base = np.log1p(everything) / np.log1p(everything.max())
+        sigma = max(1.0, pw / 180)
+
+        def outline(mask, level):
+            d = gaussian_filter(density(mask), sigma)
+            inside = binary_fill_holes(d > level * d.max())
+            return inside & ~binary_erosion(inside, iterations=1)
+
+        sc, cc, side = table.super_class, table.cell_class, table.side
+        regions = [
+            ("optic lobe", ((sc == "optic") & (side == "left")).to_numpy(), (110, 150, 220)),
+            ("optic lobe", ((sc == "optic") & (side == "right")).to_numpy(), (110, 150, 220)),
+            ("smell", cc.isin(["olfactory", "ALPN", "ALLN"]).to_numpy(), (120, 200, 150)),
+            ("taste", (cc == "gustatory").to_numpy(), (220, 150, 120)),
+            ("memory", (cc == "Kenyon_Cell").to_numpy(), (200, 150, 220)),
+        ]
+        lines, labels = [], []
+        for name, mask, color in regions:
+            if not (mask & known).any():
+                continue
+            lines.append((outline(mask, 0.06), color))
+            labels.append(
+                (name, float(np.median(col[mask & known])), float(np.median(row[mask & known])))
+            )
+        brain_edge = outline(np.ones(len(table), bool), 0.01)
+        layout = {
+            "col": col,
+            "row": row,
+            "known": known,
+            "base": base,
+            "edge": brain_edge,
+            "lines": lines,
+            "regions": labels,
+        }
+        self._brain_layout = ((pw, ph), layout)
+        return layout
+
+    def brain_picture(self, t: float, width: int, height: int):
+        """The whole brain as dots, with region outlines, each neuron lit for a moment
+        when it fires: the spikes of the last BRAIN_GLOW_S, from the run's own record."""
+        if self.brain_ids is None or not self.brain_windows:
+            return None
+        from PIL import Image, ImageDraw
+        from scipy.ndimage import gaussian_filter
+
+        pw = round(width * 0.30)
+        ph = round(pw / 2.05)
+        layout = self.brain_layout(pw, ph)
+        k = self.row_index(t)
+        activity = np.zeros((ph, pw))
+        glow = max(1, round(BRAIN_GLOW_S / self.dt))
+        firing_now = 0
+        for age in range(glow):
+            window = self.brain_windows.get(k - age)
+            if window is None:
+                continue
+            idx, counts = window
+            keep = layout["known"][idx]
+            idx, counts = idx[keep], counts[keep]
+            if age == 0:
+                firing_now = len(idx)
+            weight = math.exp(-age / glow * 2.0)
+            np.add.at(activity, (layout["row"][idx], layout["col"][idx]), counts * weight)
+        lit = 1 - np.exp(-gaussian_filter(activity, 0.7) * 2.5)
+        rgb = layout["base"][..., None] * np.array([95, 108, 140])  # every neuron, dim
+        rgb[layout["edge"]] = (150, 150, 165)
+        for mask, color in layout["lines"]:
+            rgb[mask] = color
+        hot = np.array([255, 205, 70])
+        rgb = rgb * (1 - lit[..., None]) + hot * lit[..., None]
+        brain = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
+        font_px = max(10, round(height * 0.016))
+        font, bold = self.fonts(font_px)
+        pad, line = font_px // 2 + 2, font_px + 4
+        panel = Image.new("RGB", (pw + 2 * pad, ph + 2 * line + 2 * pad + 2), (22, 24, 30))
+        draw = ImageDraw.Draw(panel)
+        draw.text(
+            (pad, pad),
+            f"WHOLE BRAIN, LIVE: {len(self.brain_ids):,} neurons, seen from behind",
+            font=bold,
+            fill=(255, 255, 255),
+        )
+        top = pad + line
+        panel.paste(brain, (pad, top))
+        colors = {
+            name: color for (name, _, _), (_, color) in zip(layout["regions"], layout["lines"])
+        }
+        for name, cx, cy in layout["regions"]:
+            tw = draw.textlength(name, font=font)
+            tx, ty = pad + cx - tw / 2, top + cy - font_px / 2
+            draw.text((tx + 1, ty + 1), name, font=font, fill=(0, 0, 0))  # readable on yellow
+            draw.text((tx, ty), name, font=font, fill=colors[name])
+        draw.text((pad, top + 2), "L", font=bold, fill=(200, 200, 200))
+        draw.text((pad + pw - font_px, top + 2), "R", font=bold, fill=(200, 200, 200))
+        draw.text(
+            (pad, top + ph + 3),
+            f"Yellow = fired in the last {BRAIN_GLOW_S:g} s.  Firing now: {firing_now:,} neurons",
+            font=font,
+            fill=(255, 205, 70),
+        )
+        return panel
 
     def add_geoms(self, scn, t: float):
         """Draw the touch probe, or the food, its smell and the path walked so far."""
@@ -616,7 +1287,11 @@ class Session:
             return geom
 
         # The path walked so far, as a line on the ground (thorax every 10 ms).
-        points = [(x, y) for when, x, y in self.trail[::5] if when <= t]
+        points = (
+            []
+            if getattr(self, "clean", False)
+            else [(x, y) for when, x, y in self.trail[::5] if when <= t]
+        )
         points.append(tuple(self.data.xpos[self.thorax_id, :2]))
         capsule = mujoco.mjtGeom.mjGEOM_CAPSULE
         for a, b in itertools.pairwise(points):
@@ -625,6 +1300,17 @@ class Session:
             geom = add(capsule, (0, 0, 0), (0, 0, 0), (*COLORS["path"], 0.9))
             if geom is not None:
                 mujoco.mjv_connector(geom, capsule, 0.07, [*a, 0.03], [*b, 0.03])
+        # Dust on the antennae: white specks around the head, as many as the dust level.
+        dust = row.get("dust", 0.0)
+        if dust > 0:
+            head = self.data.xpos[self.thorax_id] + 0.0
+            yaw = math.atan2(*self.data.xmat[self.thorax_id].reshape(3, 3)[[1, 0], 0])
+            forward = np.array([math.cos(yaw), math.sin(yaw), 0.0])
+            centre = head + 1.1 * forward + np.array([0.0, 0.0, 0.35])
+            rng = np.random.default_rng(7)
+            for _ in range(round(14 * dust)):
+                offset = rng.normal(0.0, 0.28, 3) * (1.0, 1.0, 0.5)
+                add(mujoco.mjtGeom.mjGEOM_SPHERE, (0.028, 0, 0), centre + offset, (1, 1, 1, 0.95))
         # The current food patch with its smell, shrinking while it is being eaten.
         found = self.found_times()
         index = row["food_index"]
@@ -634,12 +1320,64 @@ class Session:
             if scale <= 0:
                 return
         x, y = self.foods[index]
-        for radius, alpha in ((7.0, 0.06), (4.0, 0.09), (2.0, 0.13)):
-            disc = (radius, 0, 0.004)
-            add(mujoco.mjtGeom.mjGEOM_CYLINDER, disc, (x, y, 0.01), (*COLORS["food"], alpha))
+        cloud = self.config.get("odor_cloud_radius_mm")
+        if self.has_plume:
+            # Wind arrow on the ground beside the food, pointing where the wind blows.
+            to = row.get("wind_to_rad", 0.0)
+            down = np.array([math.cos(to), math.sin(to), 0.0])
+            side = np.array([-down[1], down[0], 0.0])
+            # Overview only: in the close follow view the arrow shows as a stray wedge.
+            tail = np.array([x, y, 0.06]) + side * 4.0 + down * 1.0
+            arrow = None
+            if not getattr(self, "follow", False):
+                color = (0.85, 0.9, 1.0, 0.45)
+                arrow = add(mujoco.mjtGeom.mjGEOM_ARROW, (0, 0, 0), (0, 0, 0), color)
+            if arrow is not None:
+                head = tail + down * 3.5
+                mujoco.mjv_connector(arrow, mujoco.mjtGeom.mjGEOM_ARROW, 0.12, tail, head)
+            # The odor puffs the antennae sample: yellow haze, fainter as they spread.
+            # Each puff's opacity is its peak smell (r0^2 / r^2), so overlapping puffs
+            # look about as thick as the smell they add up to.
+            r0 = 0.4
+            for px, py, r2 in row.get("puffs", []):
+                radius = math.sqrt(r2)
+                alpha = min(0.4, r0 * r0 / r2)
+                puff = (radius, radius, 0.6 * radius)
+                add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, puff, (px, py, 0.6), (*COLORS["food"], alpha))
+        elif cloud:
+            # The smell cloud the antennae sample, as a yellow haze: nested translucent
+            # domes at the radii where the smell falls to 1/3, 1/8 and 1/20 of the
+            # centre's (odor_intensity with the run's settings).
+            levels = self.cloud_radii(cloud)
+            for radius, alpha in zip(levels, (0.07, 0.09, 0.12), strict=True):
+                dome = (radius, radius, min(1.6, 0.35 * radius))
+                add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, dome, (x, y, 0.0), (*COLORS["food"], alpha))
+        else:
+            for radius, alpha in ((7.0, 0.06), (4.0, 0.09), (2.0, 0.13)):
+                disc = (radius, 0, 0.004)
+                add(mujoco.mjtGeom.mjGEOM_CYLINDER, disc, (x, y, 0.01), (*COLORS["food"], alpha))
         r = foraging.FoodPatch(x, y).radius_mm * max(scale, 0.05)
-        blob = (r, r, 0.55 * r)
-        add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, blob, (x, y, 0.3 * r), (*COLORS["food"], 1), 0.25)
+        if self.config.get("odor_cloud_radius_mm") or self.has_plume:
+            # A banana slice, as in Eon Systems' demo: yellow rim, cream flesh, seeds.
+            disc = mujoco.mjtGeom.mjGEOM_CYLINDER
+            add(disc, (r, 0, 0.12 * r), (x, y, 0.12 * r), (0.93, 0.78, 0.25, 1), 0.1)
+            add(disc, (0.88 * r, 0, 0.125 * r), (x, y, 0.125 * r), (0.98, 0.94, 0.72, 1), 0.1)
+            for angle in np.linspace(0, 2 * np.pi, 6, endpoint=False):
+                seed = (x + 0.3 * r * math.cos(angle), y + 0.3 * r * math.sin(angle), 0.26 * r)
+                add(mujoco.mjtGeom.mjGEOM_SPHERE, (0.05 * r, 0, 0), seed, (0.35, 0.25, 0.15, 1))
+        else:
+            blob = (r, r, 0.55 * r)
+            add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, blob, (x, y, 0.3 * r), (*COLORS["food"], 1), 0.25)
+
+    def cloud_radii(self, cloud_radius: float) -> list[float]:
+        """Radii (outermost first) where the run's odor falls to 1/20, 1/8 and 1/3 of
+        the level at 1 mm from the food centre (factors 20, 8, 3)."""
+        food = foraging.FoodPatch(0.0, 0.0)
+        args = (self.config["odor_length_mm"], cloud_radius, self.config["odor_cloud_edge_mm"])
+        ref = foraging.odor_intensity((1.0, 0.0), food, *args)
+        radii = np.linspace(0.0, cloud_radius * 1.5, 1501)
+        values = np.array([foraging.odor_intensity((r, 0.0), food, *args) for r in radii])
+        return [float(radii[np.argmax(values < ref / f)]) for f in (20, 8, 3)]
 
     def render_stills(self, folder: Path, width: int = 1706, height: int = 1066) -> list[Path]:
         """Draw what the window shows into PNG files, using the same MuJoCo drawing calls.
@@ -665,10 +1403,15 @@ class Session:
         for t in times:
             self.set_state(t)
             if self.scene == "walk":
-                cam.lookat[:] = self.data.xpos[self.thorax_id]
+                cam.lookat[:] = self.data.xpos[self.thorax_id]  # free camera: re-aim each still
+            texts, figures = self.overlay(t, width, height)
+            line_px = renderer._mjr_context.charHeight * LINE_SPACING
+            self.aim(cam, width, height, line_px)
+            # Before the main renderer takes the GL context: the eyes render with their own.
+            pictures, arrows = self.panels(t, cam, width, height, line_px)
             renderer.update_scene(self.data, cam)
             self.add_geoms(renderer.scene, t)
-            texts, figures = self.overlay(t, width, height)
+            self.add_arrows(renderer.scene, arrows)
             ctx = renderer._mjr_context
             renderer._gl_context.make_current()
             mujoco.mjr_render(rect, renderer.scene, ctx)
@@ -676,6 +1419,7 @@ class Session:
                 mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
             for fig_rect, fig in figures:
                 mujoco.mjr_figure(fig_rect, fig, ctx)
+            _draw_pictures(pictures, ctx)
             rgb = np.empty((height, width, 3), dtype=np.uint8)
             mujoco.mjr_readPixels(rgb, None, rect, ctx)
             path = folder / f"{self.scene}-{self.mode}-{t:.2f}s.png"
@@ -683,6 +1427,77 @@ class Session:
             paths.append(path)
         renderer.close()
         return paths
+
+    def render_video(
+        self, path: Path, *, clean: bool = False, width: int = 1280, height: int = 800
+    ) -> Path:
+        """Write the replay to an MP4 at the session speed, 30 frames per second, with the
+        current camera (overview, or the follow camera when ``self.follow``). ``clean``
+        leaves out the text panel and charts."""
+        import imageio.v2 as imageio
+
+        self.clean = clean
+        renderer = mujoco.Renderer(
+            self.model, height, width, font_scale=mujoco.mjtFontScale.mjFONTSCALE_150
+        )
+        cam = mujoco.MjvCamera()
+        self.setup_camera(cam)
+        rect = mujoco.MjrRect(0, 0, width, height)
+        end = float(self.frame_times[-1])
+        fps = 30
+        times = np.arange(0.0, end, self.speed / fps)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with imageio.get_writer(path, fps=fps, codec="libx264", quality=8) as writer:
+            for t in times:
+                self.set_state(float(t))
+                pictures, arrows = [], []
+                line_px = renderer._mjr_context.charHeight * LINE_SPACING
+                if not clean:
+                    texts, figures = self.overlay(float(t), width, height)
+                self.aim(cam, width, height, line_px)
+                if not clean:
+                    pictures, arrows = self.panels(float(t), cam, width, height, line_px)
+                renderer.update_scene(self.data, cam)
+                self.add_geoms(renderer.scene, float(t))
+                self.add_arrows(renderer.scene, arrows)
+                ctx = renderer._mjr_context
+                renderer._gl_context.make_current()
+                mujoco.mjr_render(rect, renderer.scene, ctx)
+                if not clean:
+                    for font, grid, left, right in texts:
+                        mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
+                    for fig_rect, fig in figures:
+                        mujoco.mjr_figure(fig_rect, fig, ctx)
+                    _draw_pictures(pictures, ctx)
+                rgb = np.empty((height, width, 3), dtype=np.uint8)
+                mujoco.mjr_readPixels(rgb, None, rect, ctx)
+                writer.append_data(np.flipud(rgb))
+        renderer.close()
+        return path
+
+
+def window_line_px() -> float:
+    """Line spacing of the MuJoCo window's overlay text, in screen pixels. The viewer
+    picks its font size from the screen scaling: 200% at 100% scaling, so 300% on this
+    PC's 150% (matches the stills, which were checked against the window)."""
+    scale = 1.0
+    if os.name == "nt":
+        import ctypes
+
+        try:
+            scale = ctypes.windll.user32.GetDpiForSystem() / 96
+        except (AttributeError, OSError):
+            scale = 1.0
+    font = int(np.clip(50 * round(scale * 200 / 50), 100, 300))
+    char_height = {100: 18, 150: 28, 200: 37, 250: 45, 300: 54}[font]  # measured, MuJoCo 3.9
+    return char_height * LINE_SPACING
+
+
+def _draw_pictures(pictures, ctx):
+    """Offscreen renders (video, stills): draw [(rect, image)] into the current frame."""
+    for rect, image in pictures:
+        pixels = np.ascontiguousarray(np.flipud(image), dtype=np.uint8).ravel()
+        mujoco.mjr_drawPixels(pixels, None, rect, ctx)
 
 
 class _NoLock:
@@ -705,13 +1520,233 @@ def main(argv=None) -> int:
         type=Path,
         default=Path.home() / ".cache/fly-reembodiment/data/flywire-v783",
     )
+    parser.add_argument(
+        "--balanced", action="store_true", help="food-brain: left/right-balanced wiring"
+    )
+    parser.add_argument(
+        "--mirror-food", action="store_true", help="food scenes: swap food left/right (control)"
+    )
+    parser.add_argument("--seed", type=int, help="Override the config's seed (brain and body)")
+    parser.add_argument(
+        "--eye-map",
+        action="store_true",
+        help="food-brain sight: drive each photoreceptor from its own ommatidium "
+        "(configs/circuits/eye_map_v783.json) instead of three bands per eye",
+    )
+    parser.add_argument(
+        "--engine",
+        choices=["brian2", "fast"],
+        default="brian2",
+        help="food-brain: brian2 (reference) or fast (compiled twin, src/fly_reembodiment/brain/fast.py)",
+    )
+    parser.add_argument(
+        "--leg-taste",
+        action="store_true",
+        help="food-brain: feet on food drive the leg taste neurons (LgAG1-9) and start "
+        "eating (stand-in for the nerve cord's leg-taste pathway)",
+    )
+    parser.add_argument(
+        "--eye-lamina",
+        action="store_true",
+        help="food-brain sight: drive each L1-L3 lamina cell from its own lenses, sign-"
+        "corrected (photoreceptors silent; src/fly_reembodiment/senses.py)",
+    )
+    parser.add_argument(
+        "--all-senses", action="store_true", help="food-brain: add sight and taste to smell"
+    )
+    parser.add_argument(
+        "--ipsi-boost", type=float, default=1.0, help="food-brain: same-side ORN factor, e.g. 1.4"
+    )
+    parser.add_argument(
+        "--antennal-lobe",
+        choices=("source", "measured", "cut"),
+        default="source",
+        help="food-brain: antennal-lobe variant (fly_reembodiment.brain.antennal_lobe)",
+    )
+    parser.add_argument(
+        "--receptor-factor", type=float, default=1.0, help="food-brain: ORN output factor"
+    )
+    parser.add_argument(
+        "--al-feedback-scale",
+        type=float,
+        default=1.0,
+        help="food-brain: remaining antennal-lobe excitatory feedback factor (fitted)",
+    )
+    parser.add_argument(
+        "--vinegar6",
+        action="store_true",
+        help="food-brain: drive all six vinegar glomeruli (olfactory_vinegar6_v783.json)",
+    )
+    parser.add_argument(
+        "--dust",
+        type=float,
+        nargs="+",
+        metavar="TIME_S",
+        help="food-brain: dust lands on the antennae at these times; the brain's grooming "
+        "circuit (JON-CE -> aDN1) makes the fly stop and groom (like Eon Systems' demo)",
+    )
+    parser.add_argument(
+        "--dust-constant",
+        action="store_true",
+        help="with --dust: touch neurons fire at the full rate until the dust is gone, "
+        "not in proportion to how much is left",
+    )
+    parser.add_argument(
+        "--duration", type=float, help="food scenes: run length in simulated seconds"
+    )
+    parser.add_argument(
+        "--dust-both",
+        action="store_true",
+        help="with --dust: dust drives JO-C/E of both antennae (dust_jo_ce_both_v783.json), "
+        "not the grooming circuit's 69 left-antenna inputs",
+    )
+    parser.add_argument(
+        "--taste", action="store_true", help="food-brain: add taste (sugar, water) to smell"
+    )
+    parser.add_argument(
+        "--steer-scale",
+        type=float,
+        help="food-brain: decoder scale in Hz (smaller = sharper turns; config default 50)",
+    )
+    parser.add_argument(
+        "--steer-tau",
+        type=float,
+        help="food-brain: decoder smoothing time in s (longer = steadier turns; default 0.1)",
+    )
+    parser.add_argument(
+        "--steer-lean",
+        type=float,
+        help="food-brain: subtract this x (left + right) steering rate, the lean measured "
+        "with the same smell on both antennae (runs/olf-symmetric)",
+    )
+    parser.add_argument(
+        "--wind",
+        action="store_true",
+        help="food scenes: wind carries a drifting odor plume from the first food toward the "
+        "start, and the fly turns with the published walking-fly model (Alvarez-Salvado et al. "
+        "2018); with food-brain the brain still senses, grooms and eats but does not steer",
+    )
+    parser.add_argument(
+        "--wind-drive",
+        type=float,
+        default=0.43,
+        help="with --wind: walking drive at the model's 6 mm/s baseline speed (0.43 ~ 6 mm/s)",
+    )
+    parser.add_argument(
+        "--plume",
+        action="store_true",
+        help="food scenes: the same wind and drifting plume as --wind, but the usual steering "
+        "source steers (with food-brain: the brain); walking drive --wind-drive",
+    )
+    parser.add_argument(
+        "--same-odor-both",
+        action="store_true",
+        help="with --plume: control, both antennae get the mean of the two (no side information)",
+    )
+    parser.add_argument(
+        "--swap-antennae",
+        action="store_true",
+        help="with --plume: control, each antenna gets the other's smell (side reversed)",
+    )
+    parser.add_argument(
+        "--dn-drive",
+        type=float,
+        help="food-brain: hand-set background drive (Hz, 2 mV events) to DNa01/DNa02, a "
+        "stand-in for the walking-state input the model lacks",
+    )
+    parser.add_argument(
+        "--wind-sense",
+        type=float,
+        metavar="HZ",
+        help="food-brain with --plume: the antennae feel the wind; Johnston's organ zones C/E "
+        "fire up to HZ by the wind's direction relative to the heading (Yorozu et al. 2009)",
+    )
+    parser.add_argument(
+        "--clamp-receptors",
+        action="store_true",
+        help="food-brain: no brain input onto receptor neurons (their spikes are set by the "
+        "stimulus, as receptor spikes start in the sense organ)",
+    )
+    parser.add_argument(
+        "--drop-one-sided",
+        action="store_true",
+        help="food-brain: remove input groups present on one side of the brain only",
+    )
+    parser.add_argument(
+        "--relay-scale",
+        type=float,
+        metavar="F",
+        help="food-brain diagnostic: multiply the two-antennae smell relay M_l2PNl20 -> SIP022 "
+        "connections, where the smell side is diluted, by F",
+    )
+    parser.add_argument(
+        "--encoder-hill",
+        type=float,
+        metavar="EC50",
+        help="food-brain: odor -> receptor rate as rate_max x I / (I + EC50) instead of the "
+        "log encoder",
+    )
+    parser.add_argument(
+        "--odor-cloud",
+        type=float,
+        nargs=2,
+        metavar=("RADIUS_MM", "EDGE_MM"),
+        help="food scenes: confine each food's smell to a cloud of this radius with a "
+        "sharp edge of this width, drawn as a yellow haze (like Eon Systems' demo)",
+    )
+    parser.add_argument(
+        "--replay", type=Path, help="Reopen a finished runs/watch-... folder; no recompute"
+    )
     parser.add_argument("--preview", type=Path, help="Write stills here instead of a window")
+    parser.add_argument("--video", type=Path, help="with --replay: write an MP4, no window")
+    parser.add_argument(
+        "--follow", action="store_true", help="food scenes: close camera that follows the fly"
+    )
+    parser.add_argument("--clean", action="store_true", help="--video without text or charts")
+    parser.add_argument(
+        "--no-eye-view",
+        action="store_true",
+        help="food scenes: leave out the panel of what the fly's compound eyes see",
+    )
     parser.add_argument(
         "--after", action="store_true", help="Compute without a window, then open the replay"
     )
+    parser.add_argument(
+        "--continue",
+        dest="continue_run",
+        type=Path,
+        help="food scenes: continue this finished runs/watch-... folder from where it "
+        "stopped up to --duration, computing only the new seconds (same settings)",
+    )
     args = parser.parse_args(argv)
     os.chdir(ROOT)
-    if args.scene == "touch":
+    if args.replay:
+        return replay_saved(
+            args.replay.resolve(),
+            args.preview,
+            args.speed,
+            args.video,
+            args.follow,
+            args.clean,
+            eye_view=not args.no_eye_view,
+        )
+    previous = args.continue_run.resolve() if args.continue_run else None
+    if previous is not None:
+        # The saved run's own settings; only the length changes. Any other flag that
+        # would change them is refused when the run loads the save point.
+        saved = np.load(previous / "replay.npz")
+        config = json.loads(str(saved["config"]))
+        if str(saved["scene"]) != "food" or not (previous / "checkpoint.pkl").exists():
+            raise SystemExit(
+                f"{previous} has no save point (food runs save one since 2026-11-27); "
+                "it cannot be continued"
+            )
+        before = float(config["max_duration_s"])
+        if not args.duration or args.duration <= before:
+            raise SystemExit(f"--duration must be longer than the saved run's {before:g} s")
+        config.update(max_duration_s=args.duration, resume_from=str(previous / "checkpoint.pkl"))
+        args.scene = "food"
+    elif args.scene == "touch":
         config = tomllib.loads(Path("configs/grooming.toml").read_text(encoding="utf-8"))
         config.update(mode=args.mode, input_mode="probe", video=False)
         config["full_brain"] = args.full_brain
@@ -719,21 +1754,165 @@ def main(argv=None) -> int:
         name = "food_brain" if args.scene == "food-brain" else "food"
         config = tomllib.loads(Path(f"configs/{name}.toml").read_text(encoding="utf-8"))
         config["video"] = False
+        if args.scene == "food-brain":
+            config["brain_balance"] = args.balanced
+            config["ipsi_boost"] = args.ipsi_boost
+            config["antennal_lobe"] = args.antennal_lobe
+            config["receptor_factor"] = args.receptor_factor
+            config["al_feedback_scale"] = args.al_feedback_scale
+            if args.vinegar6:
+                config["circuit"] = "configs/circuits/olfactory_vinegar6_v783.json"
+            if args.all_senses:
+                config["senses"] = ["smell", "vision", "taste"]
+        if args.odor_cloud:
+            config["odor_cloud_radius_mm"], config["odor_cloud_edge_mm"] = args.odor_cloud
+        if args.wind:
+            config["navigation"] = "wind"
+            config["wind_base_drive"] = args.wind_drive
+        if args.plume:
+            config["navigation"] = "plume"
+            config["base_drive"] = args.wind_drive
+        if args.dn_drive:
+            config["dn_drive_hz"] = args.dn_drive
+        if args.same_odor_both:
+            config["same_odor_both_antennae"] = True
+        if args.swap_antennae:
+            config["swap_antennae"] = True
+        if args.wind_sense:
+            config["wind_sense_hz"] = args.wind_sense
+        if args.clamp_receptors:
+            config["clamp_receptors"] = True
+        if args.drop_one_sided:
+            config["drop_one_sided"] = True
+        if args.engine != "brian2":
+            config["engine"] = args.engine
+        if args.eye_map:
+            if not args.all_senses:
+                raise SystemExit("--eye-map needs --all-senses (sight)")
+            config["eye_map"] = "configs/circuits/eye_map_v783.json"
+        if args.eye_lamina:
+            if not args.all_senses:
+                raise SystemExit("--eye-lamina needs --all-senses (sight)")
+            config["eye_map"] = "configs/circuits/eye_map_v783.json"
+            config["eye_encoder"] = "lamina"
+        if args.leg_taste:
+            config["leg_taste"] = "configs/circuits/leg_taste_v783.json"
+        if args.relay_scale is not None:
+            config["relay_junction_scale"] = args.relay_scale
+        if args.encoder_hill:
+            config["encoder"], config["encoder_ec50"] = "hill", args.encoder_hill
+        if args.steer_scale:
+            config["steer_scale_hz"] = args.steer_scale
+        if args.steer_tau:
+            config["steer_tau_s"] = args.steer_tau
+        if args.steer_lean:
+            config["steer_lean"] = args.steer_lean
+        if args.taste and args.scene == "food-brain" and not args.all_senses:
+            config["senses"] = ["smell", "taste"]
+        if args.dust:
+            groom = tomllib.loads(Path("configs/grooming.toml").read_text(encoding="utf-8"))
+            config.update(
+                dust_times_s=args.dust,
+                groom_circuit=(
+                    "configs/circuits/dust_jo_ce_both_v783.json"
+                    if args.dust_both
+                    else groom["circuit"]
+                ),
+                groom_decoder_ids=groom["decoder_ids"],
+                groom_rate_hz=groom["rate_hz"],
+                groom_threshold_hz=groom["decoder_threshold_hz"],
+                groom_scale_hz=groom["decoder_scale_hz"],
+                groom_tau_s=groom["decoder_tau_s"],
+                dust_encoding="constant" if args.dust_constant else "level",
+            )
+        if args.duration:
+            config["max_duration_s"] = args.duration
         args.scene = "food"
     else:
         config = tomllib.loads(Path("configs/baseline.toml").read_text(encoding="utf-8"))
         config["video"] = False
+    if args.seed is not None and previous is None:
+        config["seed"] = args.seed
+    if args.mirror_food and previous is None:
+        if "foods_mm" not in config:
+            raise SystemExit("--mirror-food applies to the food scenes only")
+        config["foods_mm"] = [[x, -y] for x, y in config["foods_mm"]]
     live = args.preview is None and not args.after
     SESSION = Session(args.scene, config, window=live)
+    if previous is not None:
+        SESSION.preload(previous)
+    SESSION.follow = args.follow
+    SESSION.eye_view = not args.no_eye_view
     if args.speed:
         SESSION.speed = args.speed
     physics.FlyGymBody = WatchedBody  # experiment/cli import it from physics at call time
+    if SESSION.scene == "food" and SESSION.mode == "brain":
+        from fly_reembodiment.brain import fast as fast_engine
+
+        plain_step = fast_engine.FastBrain.step
+
+        def watched_step(brain, duration_s, stimulus_rates_hz):
+            result = plain_step(brain, duration_s, stimulus_rates_hz)
+            SESSION.record_brain(brain)
+            return result
+
+        fast_engine.FastBrain.step = watched_step
     experiment.RunRecorder = WatchedRecorder
     cli.RunRecorder = WatchedRecorder
     foraging.RunRecorder = WatchedRecorder
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     label = SESSION.mode
+    if args.scene == "food" and label != "brain" and config.get("navigation") == "wind":
+        label += f"-seed{config['seed']}-wind" + ("-mirrored" if args.mirror_food else "")
+    if args.scene == "food" and label == "brain":  # parallel runs may share a second
+        label += f"-seed{config['seed']}"
+        if config.get("brain_balance") or config.get("ipsi_boost", 1.0) != 1.0:
+            label += "-variant"
+        if config.get("antennal_lobe", "source") != "source":
+            label += f"-al{config['antennal_lobe']}"
+        if "vinegar6" in config.get("circuit", ""):
+            label += "-vinegar6"
+        if "odor_cloud_radius_mm" in config:
+            label += "-cloud"
+        if config.get("navigation") == "wind":
+            label += "-wind"
+        if config.get("navigation") == "plume":
+            label += "-plume"
+        if config.get("dn_drive_hz"):
+            label += f"-dn{config['dn_drive_hz']:g}"
+        if config.get("same_odor_both_antennae"):
+            label += "-sameodor"
+        if config.get("swap_antennae"):
+            label += "-swapped"
+        if config.get("wind_sense_hz"):
+            label += f"-windsense{config['wind_sense_hz']:g}"
+        if config.get("clamp_receptors"):
+            label += "-clamp"
+        if config.get("drop_one_sided"):
+            label += "-twosided"
+        if config.get("engine", "brian2") != "brian2":
+            label += f"-{config['engine']}"
+        if config.get("relay_junction_scale", 1.0) != 1.0:
+            label += f"-relay{config['relay_junction_scale']:g}"
+        if config.get("dust_times_s"):
+            label += "-dustboth" if "both" in config["groom_circuit"] else "-dust"
+        if config.get("senses", ["smell"]) != ["smell"]:
+            label += "-allsenses" if "vision" in config["senses"] else "-taste"
+        if config.get("leg_taste"):
+            label += "-legtaste"
+        if config.get("eye_encoder") == "lamina":
+            label += "-lamina"
+        elif config.get("eye_map"):
+            label += "-eyemap"
+        if config.get("steer_lean"):
+            label += "-lean"
+        if args.mirror_food:
+            label += "-mirrored"
+    if previous is not None:
+        label += f"-continued{args.duration:g}s"
     output = ROOT / "runs" / f"watch-{args.scene}-{label}-{stamp}"
+    if args.scene == "food":
+        config["checkpoint_path"] = str(output / "checkpoint.pkl")  # to continue it later
     print(json.dumps({"event": "computing", "output": str(output)}), flush=True)
     start = time.perf_counter()
     try:
@@ -770,6 +1949,49 @@ def main(argv=None) -> int:
         SESSION.open_window()
     print(json.dumps({"event": "replaying"}), flush=True)
     SESSION.replay()
+    return 0
+
+
+def replay_saved(
+    folder: Path,
+    preview: Path | None,
+    speed: float | None,
+    video: Path | None = None,
+    follow: bool = False,
+    clean: bool = False,
+    eye_view: bool = True,
+) -> int:
+    global SESSION
+    SESSION, wall_s = Session.load(folder, window=preview is None and video is None)
+    if speed:
+        SESSION.speed = speed
+    SESSION.follow = follow
+    eyes = eye_view and SESSION.scene == "food"
+    marks = SESSION.eye_marks() if eyes else None
+    with PLAIN_BODY(
+        seed=SESSION.config["seed"], render=False, vision=eyes, food_marks=marks
+    ) as body:
+        SESSION.bind(body)
+        if eyes:
+            if body.sim.mj_data.qpos.size != SESSION.frames[0][1].size:
+                raise RuntimeError("Eye cameras changed the body's joints; replay would not fit")
+            SESSION.bind_eyes(body, show_food=True)
+        SESSION.compute_wall_s = wall_s
+        SESSION.frame_times = np.array([t for t, _ in SESSION.frames])
+        if SESSION.scene == "food":
+            SESSION.duration = len(SESSION.rows) * SESSION.dt
+        SESSION.phase = "replay"
+        if preview:
+            paths = SESSION.render_stills(preview)
+            print(json.dumps({"event": "stills", "paths": [str(p) for p in paths]}), flush=True)
+            return 0
+        if video:
+            path = SESSION.render_video(video, clean=clean)
+            print(json.dumps({"event": "video", "path": str(path)}), flush=True)
+            return 0
+        SESSION.open_window()
+        print(json.dumps({"event": "replaying", "run": str(folder)}), flush=True)
+        SESSION.replay()
     return 0
 
 

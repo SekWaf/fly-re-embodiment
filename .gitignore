@@ -43,3 +43,4 @@ hardware/single_leg_v0/generated/package_manifest.json
 hardware/single_leg_v0/generated/printed/*assembly.step
 hardware/single_leg_v0/generated/printed/bench_preview.png
 hardware/single_leg_v0/generated/printed/preview_meshes.json
+.venv-flyvis/
