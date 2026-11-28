@@ -34,6 +34,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from fly_reembodiment import camera as cam_math
 from fly_reembodiment import cli, experiment, foraging, physics, recording
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +152,14 @@ class Session:
         self.eye_cache: dict[int, np.ndarray] = {}
         self.bottom_lines = 2
         self.top_lines = 0
+        # Video look: layout "detail" (all text, charts, pictures: for analysis) or the
+        # viewer-friendly "minimal" / "brain"; camera None = the classic fixed views, or a
+        # camera.CameraStyle (smart chase camera, path computed once per run).
+        self.layout = "detail"
+        self.camera_style: cam_math.CameraStyle | None = None
+        self.cam_path = None
+        self.cam_times = None
+        self._hud_boxes: list[tuple[int, int, int, int]] = []
         # Whole-brain activity: neuron IDs, then per coupling window the indices of the
         # neurons that spiked and how often (fast engine only; read, never changed).
         self.brain_ids: np.ndarray | None = None
@@ -387,11 +396,18 @@ class Session:
             width, height = viewport.width, viewport.height
         else:
             width, height = 1280, 800
-        texts, figures = self.overlay(t, width, height)
+        friendly = self.layout != "detail"
+        texts, figures = ([], []) if friendly else self.overlay(t, width, height)
         line_px = window_line_px()
         with viewer.lock():
-            self.aim(viewer.cam, width, height, line_px)
-        pictures, arrows = self.panels(t, viewer.cam, width, height, line_px)
+            if self.camera_style is not None:
+                self.apply_camera(viewer.cam, t)
+            else:
+                self.aim(viewer.cam, width, height, line_px)
+        if friendly:
+            pictures, arrows = self.hud_pictures(t, width, height), []
+        else:
+            pictures, arrows = self.panels(t, viewer.cam, width, height, line_px)
         with viewer.lock():
             viewer.user_scn.ngeom = 0
             self.add_geoms(viewer.user_scn, t)
@@ -1180,34 +1196,11 @@ class Session:
         if self.brain_ids is None or not self.brain_windows:
             return None
         from PIL import Image, ImageDraw
-        from scipy.ndimage import gaussian_filter
 
         pw = round(width * 0.30)
         ph = round(pw / 2.05)
         layout = self.brain_layout(pw, ph)
-        k = self.row_index(t)
-        activity = np.zeros((ph, pw))
-        glow = max(1, round(BRAIN_GLOW_S / self.dt))
-        firing_now = 0
-        for age in range(glow):
-            window = self.brain_windows.get(k - age)
-            if window is None:
-                continue
-            idx, counts = window
-            keep = layout["known"][idx]
-            idx, counts = idx[keep], counts[keep]
-            if age == 0:
-                firing_now = len(idx)
-            weight = math.exp(-age / glow * 2.0)
-            np.add.at(activity, (layout["row"][idx], layout["col"][idx]), counts * weight)
-        lit = 1 - np.exp(-gaussian_filter(activity, 0.7) * 2.5)
-        rgb = layout["base"][..., None] * np.array([95, 108, 140])  # every neuron, dim
-        rgb[layout["edge"]] = (150, 150, 165)
-        for mask, color in layout["lines"]:
-            rgb[mask] = color
-        hot = np.array([255, 205, 70])
-        rgb = rgb * (1 - lit[..., None]) + hot * lit[..., None]
-        brain = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
+        brain, firing_now = self.brain_raster(t, pw, ph, layout)
         font_px = max(10, round(height * 0.016))
         font, bold = self.fonts(font_px)
         pad, line = font_px // 2 + 2, font_px + 4
@@ -1238,6 +1231,234 @@ class Session:
             fill=(255, 205, 70),
         )
         return panel
+
+    def brain_raster(self, t: float, pw: int, ph: int, layout: dict):
+        """The brain dots with outlines and the recently fired neurons lit, as a pw x ph
+        picture, and how many neurons fired in the current window."""
+        from PIL import Image
+        from scipy.ndimage import gaussian_filter
+
+        k = self.row_index(t)
+        activity = np.zeros((ph, pw))
+        glow = max(1, round(BRAIN_GLOW_S / self.dt))
+        firing_now = 0
+        for age in range(glow):
+            window = self.brain_windows.get(k - age)
+            if window is None:
+                continue
+            idx, counts = window
+            keep = layout["known"][idx]
+            idx, counts = idx[keep], counts[keep]
+            if age == 0:
+                firing_now = len(idx)
+            weight = math.exp(-age / glow * 2.0)
+            np.add.at(activity, (layout["row"][idx], layout["col"][idx]), counts * weight)
+        lit = 1 - np.exp(-gaussian_filter(activity, 0.7) * 2.5)
+        rgb = layout["base"][..., None] * np.array([95, 108, 140])  # every neuron, dim
+        rgb[layout["edge"]] = (150, 150, 165)
+        for mask, color in layout["lines"]:
+            rgb[mask] = color
+        hot = np.array([255, 205, 70])
+        rgb = rgb * (1 - lit[..., None]) + hot * lit[..., None]
+        return Image.fromarray(rgb.clip(0, 255).astype(np.uint8)), firing_now
+
+    # -- the viewer-friendly look: smart camera and a few big readable cards -------------
+
+    def ensure_camera_path(self):
+        """The smart camera for every sampling window of the run, computed once."""
+        if self.cam_path is not None:
+            return
+        rows = self.rows
+        times = np.arange(len(rows)) * self.dt
+        fly = np.array([r["position_mm"][:2] for r in rows], dtype=float)
+        food = np.array([r["food_mm"][:2] for r in rows], dtype=float)
+        busy = np.array([bool(r["eating"]) or r.get("behavior") == "groom" for r in rows])
+        settled = cam_math.settle_flags(busy, self.dt)
+        fovy = float(self.model.vis.global_.fovy)
+        self.cam_times = times
+        self.cam_path = cam_math.camera_path(
+            times, fly, food, settled, self.camera_style, fovy_deg=fovy
+        )
+
+    def apply_camera(self, cam, t: float):
+        self.ensure_camera_path()
+        lookat, distance, azimuth, elevation = cam_math.sample_path(
+            self.cam_path, self.cam_times, t
+        )
+        cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+        cam.lookat[:] = lookat
+        cam.distance = distance
+        cam.azimuth = azimuth
+        cam.elevation = elevation
+
+    def what_now(self, t: float, k: int) -> tuple[str, str, tuple[int, int, int]]:
+        """(headline, detail line, colour) for the viewer: what the fly is doing now."""
+        row = self.rows[k] if k >= 0 else None
+        total = len(self.foods)
+        found = self.found_times()
+        if row is None:
+            return "STARTING", f"{total} food patches", (200, 200, 200)
+        done = len(found) == total and t >= max(found.values()) + self.config["eat_s"]
+        number = f"food {row['food_index'] + 1} of {total}"
+        if done:
+            return "ALL FOOD EATEN", f"{total} of {total} found", (120, 220, 140)
+        if row["eating"]:
+            return "EATING", number, (120, 220, 140)
+        if row.get("behavior") == "groom":
+            return "GROOMING", "cleaning dust off the antennae", (150, 190, 255)
+        return (
+            "SEEKING FOOD",
+            f"{number}  -  {row['distance_to_food_mm']:.0f} mm away",
+            (
+                255,
+                205,
+                70,
+            ),
+        )
+
+    def hud_layer(self, t: float, width: int, height: int):
+        """The viewer's overlay as a transparent full-size picture: a title and what the
+        fly is doing (top left), the time (top right), and, in the "brain" layout, small
+        pictures of the brain (and of the eyes when sight is on) in the bottom corners.
+        Everything sits in the corners, inside one margin, away from the fly."""
+        from PIL import Image, ImageDraw
+
+        layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(layer)
+        self._hud_boxes = []
+        margin = round(0.025 * height)
+        pad = round(0.018 * height)
+        panel = (14, 16, 22, 185)
+
+        def card(left, top, w, h):
+            draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
+            self._hud_boxes.append((left, top, left + w, top + h))
+
+        k = self.row_index(t)
+        headline, detail, color = self.what_now(t, k)
+        small, mid, big = (round(height * f) for f in (0.032, 0.036, 0.062))
+        _, f_small_bold = self.fonts(small)
+        f_mid, _ = self.fonts(mid)
+        _, f_big = self.fonts(big)
+        brain = self.mode == "brain"
+        title = "Simulated fly finds food" + (" with a brain" if brain else "")
+        w = round(
+            max(
+                f_small_bold.getlength(title),
+                f_big.getlength(headline) + big,
+                f_mid.getlength(detail),
+            )
+            + 2 * pad
+        )
+        h = 2 * pad + small + big + mid + 2 * round(0.012 * height) + round(0.014 * height)
+        card(margin, margin, w, h)
+        y = margin + pad
+        draw.text((margin + pad, y), title, font=f_small_bold, fill=(200, 205, 215))
+        y += small + round(0.012 * height)
+        dot = round(big * 0.42)
+        draw.ellipse(
+            (margin + pad, y + big * 0.30, margin + pad + dot, y + big * 0.30 + dot), fill=color
+        )
+        draw.text((margin + pad + dot + big * 0.3, y), headline, font=f_big, fill=color)
+        y += big + round(0.012 * height)
+        draw.text((margin + pad, y), detail, font=f_mid, fill=(240, 240, 245))
+        y += mid + round(0.014 * height)
+        bar_w, bar_h = w - 2 * pad, max(4, round(0.008 * height))
+        draw.rounded_rectangle(
+            (margin + pad, y, margin + pad + bar_w, y + bar_h), bar_h // 2, (60, 64, 76, 255)
+        )
+        row = self.rows[k] if k >= 0 else None
+        if row is not None:
+            same = [r for r in self.rows if r["food_index"] == row["food_index"]]
+            start = max(r["distance_to_food_mm"] for r in same[:25])
+            near = (
+                1.0
+                if row["eating"]
+                else float(np.clip(1.0 - row["distance_to_food_mm"] / max(start, 1.0), 0.0, 1.0))
+            )
+            if near > 0:
+                end = margin + pad + max(bar_h, round(bar_w * near))
+                draw.rounded_rectangle((margin + pad, y, end, y + bar_h), bar_h // 2, color)
+        # Time, top right.
+        label = f"{t:4.1f} s"
+        total = f"/ {self.frame_times[-1]:.0f} s"
+        tw = f_big.getlength(label) + f_mid.getlength(" " + total)
+        cw, ch = round(tw + 2 * pad), big + 2 * pad
+        left = width - margin - cw
+        card(left, margin, cw, ch)
+        draw.text((left + pad, margin + pad), label, font=f_big, fill=(255, 255, 255))
+        draw.text(
+            (left + pad + f_big.getlength(label), margin + pad + big - mid * 1.05),
+            " " + total,
+            font=f_mid,
+            fill=(170, 175, 190),
+        )
+        if self.layout == "brain":
+            self.hud_corner_pictures(layer, draw, t, width, height, margin, pad, panel)
+        return layer
+
+    def hud_corner_pictures(self, layer, draw, t, width, height, margin, pad, panel):
+        """Small brain picture (bottom right) and, if sight is on, eye pictures (bottom
+        left)."""
+        from PIL import Image
+
+        font_px = max(12, round(height * 0.030))
+        _, bold = self.fonts(font_px)
+        if self.brain_ids is not None and self.brain_windows:
+            pw = round(width * 0.21)
+            ph = round(pw / 2.05)
+            raster, _ = self.brain_raster(t, pw, ph, self.brain_layout(pw, ph))
+            w, h = pw + 2 * pad, ph + 2 * pad + font_px + 6
+            left, top = width - margin - w, height - margin - h
+            draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
+            self._hud_boxes.append((left, top, left + w, top + h))
+            draw.text((left + pad, top + pad * 0.7), "Brain activity", font=bold, fill=(255,) * 3)
+            layer.paste(raster.convert("RGBA"), (left + pad, top + pad + font_px + 2))
+        if self.eye_body is not None and "vision" in self.config.get("senses", ["smell"]):
+            lenses = self.eye_lenses(t)
+            inside = self.eye_ids >= 0
+            eh = round(height * 0.17)
+            ew = round(eh * 450 / 512)
+            w, h = 2 * ew + 3 * pad, eh + 2 * pad + font_px + 6
+            left, top = margin, height - margin - h
+            draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
+            self._hud_boxes.append((left, top, left + w, top + h))
+            draw.text(
+                (left + pad, top + pad * 0.7), "What the eyes see", font=bold, fill=(255,) * 3
+            )
+            for slot, e in enumerate((0, 1)):
+                gray = lenses[e][np.maximum(self.eye_ids, 0)]
+                rgb = np.where(
+                    inside[..., None], (gray[..., None] * 255).clip(0, 255), (22, 24, 30)
+                )
+                eye = Image.fromarray(rgb.astype(np.uint8)).resize((ew, eh), Image.BOX)
+                layer.paste(
+                    eye.convert("RGBA"), (left + pad + slot * (ew + pad), top + pad + font_px + 2)
+                )
+
+    def compose_hud(self, frame: np.ndarray, t: float) -> np.ndarray:
+        """``frame`` (height x width x 3, top row first) with the viewer overlay blended on."""
+        from PIL import Image
+
+        height, width = frame.shape[:2]
+        base = Image.fromarray(frame).convert("RGBA")
+        base.alpha_composite(self.hud_layer(t, width, height))
+        return np.asarray(base.convert("RGB"))
+
+    def hud_pictures(self, t: float, width: int, height: int):
+        """The overlay as opaque [(rect, image)] for the live window (no blending there)."""
+        from PIL import Image
+
+        layer = self.hud_layer(t, width, height)
+        backdrop = Image.new("RGBA", layer.size, (14, 16, 22, 255))
+        pictures = []
+        for left, top, right, bottom in self._hud_boxes:
+            tile = Image.alpha_composite(
+                backdrop.crop((left, top, right, bottom)), layer.crop((left, top, right, bottom))
+            )
+            rect = mujoco.MjrRect(left, height - bottom, right - left, bottom - top)
+            pictures.append((rect, np.asarray(tile.convert("RGB"))))
+        return pictures
 
     def add_geoms(self, scn, t: float):
         """Draw the touch probe, or the food, its smell and the path walked so far."""
@@ -1333,7 +1554,7 @@ class Session:
             # Overview only: in the close follow view the arrow shows as a stray wedge.
             tail = np.array([x, y, 0.06]) + side * 4.0 + down * 1.0
             arrow = None
-            if not getattr(self, "follow", False):
+            if not getattr(self, "follow", False) and self.camera_style is None:
                 color = (0.85, 0.9, 1.0, 0.45)
                 arrow = add(mujoco.mjtGeom.mjGEOM_ARROW, (0, 0, 0), (0, 0, 0), color)
             if arrow is not None:
@@ -1383,99 +1604,118 @@ class Session:
         values = np.array([foraging.odor_intensity((r, 0.0), food, *args) for r in radii])
         return [float(radii[np.argmax(values < ref / f)]) for f in (20, 8, 3)]
 
-    def render_stills(self, folder: Path, width: int = 1706, height: int = 1066) -> list[Path]:
+    @property
+    def friendly(self) -> bool:
+        return self.layout != "detail"
+
+    def render_frame(self, renderer, cam, t: float, width: int, height: int) -> np.ndarray:
+        """One picture (height x width x 3, top row first) of the state set for time ``t``:
+        the detail layout with MuJoCo's text and charts, the friendly layout with the
+        overlay blended on, or the bare scene (``self.clean``)."""
+        rect = mujoco.MjrRect(0, 0, width, height)
+        detail = not self.friendly and not getattr(self, "clean", False)
+        texts = figures = pictures = arrows = []
+        line_px = renderer._mjr_context.charHeight * LINE_SPACING
+        if detail:
+            texts, figures = self.overlay(t, width, height)
+        if self.camera_style is not None:
+            self.apply_camera(cam, t)
+        else:
+            self.aim(cam, width, height, line_px)
+        if detail:  # before the main renderer takes the GL context: the eyes render with theirs
+            pictures, arrows = self.panels(t, cam, width, height, line_px)
+        renderer.update_scene(self.data, cam)
+        self.add_geoms(renderer.scene, t)
+        self.add_arrows(renderer.scene, arrows)
+        ctx = renderer._mjr_context
+        renderer._gl_context.make_current()
+        mujoco.mjr_render(rect, renderer.scene, ctx)
+        if detail:
+            for font, grid, left, right in texts:
+                mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
+            for fig_rect, fig in figures:
+                mujoco.mjr_figure(fig_rect, fig, ctx)
+            _draw_pictures(pictures, ctx)
+        rgb = np.empty((height, width, 3), dtype=np.uint8)
+        mujoco.mjr_readPixels(rgb, None, rect, ctx)
+        frame = np.flipud(rgb)
+        if self.friendly and not getattr(self, "clean", False):
+            frame = self.compose_hud(np.ascontiguousarray(frame), t)
+        return frame
+
+    def render_stills(
+        self,
+        folder: Path,
+        width: int | None = None,
+        height: int | None = None,
+        times=None,
+    ) -> list[Path]:
         """Draw what the window shows into PNG files, using the same MuJoCo drawing calls.
 
-        The default size and font match the window on a 2560x1600 screen at 150% scaling.
+        The default size and font match the window on a 2560x1600 screen at 150% scaling
+        (detail layout); the friendly layout defaults to 1280 x 720. ``times``: seconds.
         """
         from PIL import Image
 
+        if width is None or height is None:
+            width, height = (1280, 720) if self.friendly else (1706, 1066)
         folder.mkdir(parents=True, exist_ok=True)
-        times = {
-            "touch": (0.05, 0.13, 0.22, 0.40, 0.70),
-            "walk": (0.3, 1.0, 1.7),
-            "food": tuple(np.linspace(0.3, self.duration - 0.05, 6).round(2)),
-        }[self.scene]
+        if times is None:
+            times = {
+                "touch": (0.05, 0.13, 0.22, 0.40, 0.70),
+                "walk": (0.3, 1.0, 1.7),
+                "food": tuple(np.linspace(0.3, self.duration - 0.05, 6).round(2)),
+            }[self.scene]
         renderer = mujoco.Renderer(
             self.model, height, width, font_scale=mujoco.mjtFontScale.mjFONTSCALE_200
         )
         cam = mujoco.MjvCamera()
         self.setup_camera(cam)
         cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-        rect = mujoco.MjrRect(0, 0, width, height)
         paths = []
         for t in times:
             self.set_state(t)
             if self.scene == "walk":
                 cam.lookat[:] = self.data.xpos[self.thorax_id]  # free camera: re-aim each still
-            texts, figures = self.overlay(t, width, height)
-            line_px = renderer._mjr_context.charHeight * LINE_SPACING
-            self.aim(cam, width, height, line_px)
-            # Before the main renderer takes the GL context: the eyes render with their own.
-            pictures, arrows = self.panels(t, cam, width, height, line_px)
-            renderer.update_scene(self.data, cam)
-            self.add_geoms(renderer.scene, t)
-            self.add_arrows(renderer.scene, arrows)
-            ctx = renderer._mjr_context
-            renderer._gl_context.make_current()
-            mujoco.mjr_render(rect, renderer.scene, ctx)
-            for font, grid, left, right in texts:
-                mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
-            for fig_rect, fig in figures:
-                mujoco.mjr_figure(fig_rect, fig, ctx)
-            _draw_pictures(pictures, ctx)
-            rgb = np.empty((height, width, 3), dtype=np.uint8)
-            mujoco.mjr_readPixels(rgb, None, rect, ctx)
-            path = folder / f"{self.scene}-{self.mode}-{t:.2f}s.png"
-            Image.fromarray(np.flipud(rgb)).save(path)
+            frame = self.render_frame(renderer, cam, float(t), width, height)
+            tag = f"{self.layout}-{self.camera_style.name}" if self.friendly else self.mode
+            path = folder / f"{self.scene}-{tag}-{t:.2f}s.png"
+            Image.fromarray(frame).save(path)
             paths.append(path)
         renderer.close()
         return paths
 
     def render_video(
-        self, path: Path, *, clean: bool = False, width: int = 1280, height: int = 800
+        self,
+        path: Path,
+        *,
+        clean: bool = False,
+        width: int | None = None,
+        height: int | None = None,
+        fps: int = 30,
+        start: float = 0.0,
+        stop: float | None = None,
     ) -> Path:
-        """Write the replay to an MP4 at the session speed, 30 frames per second, with the
-        current camera (overview, or the follow camera when ``self.follow``). ``clean``
-        leaves out the text panel and charts."""
+        """Write the replay to an MP4 at the session speed, ``fps`` frames per second, with
+        the current camera and layout. ``clean`` leaves out the text, charts and cards.
+        ``start`` / ``stop``: only this part of the run (the camera path still starts at 0)."""
         import imageio.v2 as imageio
 
+        if width is None or height is None:
+            width, height = (1280, 720) if self.friendly else (1280, 800)
         self.clean = clean
         renderer = mujoco.Renderer(
             self.model, height, width, font_scale=mujoco.mjtFontScale.mjFONTSCALE_150
         )
         cam = mujoco.MjvCamera()
         self.setup_camera(cam)
-        rect = mujoco.MjrRect(0, 0, width, height)
-        end = float(self.frame_times[-1])
-        fps = 30
-        times = np.arange(0.0, end, self.speed / fps)
+        end = float(self.frame_times[-1]) if stop is None else min(stop, self.frame_times[-1])
+        times = np.arange(start, end, self.speed / fps)
         path.parent.mkdir(parents=True, exist_ok=True)
         with imageio.get_writer(path, fps=fps, codec="libx264", quality=8) as writer:
             for t in times:
                 self.set_state(float(t))
-                pictures, arrows = [], []
-                line_px = renderer._mjr_context.charHeight * LINE_SPACING
-                if not clean:
-                    texts, figures = self.overlay(float(t), width, height)
-                self.aim(cam, width, height, line_px)
-                if not clean:
-                    pictures, arrows = self.panels(float(t), cam, width, height, line_px)
-                renderer.update_scene(self.data, cam)
-                self.add_geoms(renderer.scene, float(t))
-                self.add_arrows(renderer.scene, arrows)
-                ctx = renderer._mjr_context
-                renderer._gl_context.make_current()
-                mujoco.mjr_render(rect, renderer.scene, ctx)
-                if not clean:
-                    for font, grid, left, right in texts:
-                        mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
-                    for fig_rect, fig in figures:
-                        mujoco.mjr_figure(fig_rect, fig, ctx)
-                    _draw_pictures(pictures, ctx)
-                rgb = np.empty((height, width, 3), dtype=np.uint8)
-                mujoco.mjr_readPixels(rgb, None, rect, ctx)
-                writer.append_data(np.flipud(rgb))
+                writer.append_data(self.render_frame(renderer, cam, float(t), width, height))
         renderer.close()
         return path
 
@@ -1715,6 +1955,41 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--clean", action="store_true", help="--video without text or charts")
     parser.add_argument(
+        "--layout",
+        choices=("detail", "minimal", "brain"),
+        default="detail",
+        help="what is drawn over the scene: detail = every text, chart and picture (for "
+        "analysis, the default); minimal = a title, what the fly is doing now, which food, "
+        "how far, and the time, in big readable cards; brain = minimal plus a small live "
+        "brain picture (and the eyes when sight is on)",
+    )
+    parser.add_argument(
+        "--camera",
+        choices=("classic", *cam_math.STYLES),
+        default="classic",
+        help="classic = the fixed overview / --follow views; chase = smooth chase camera "
+        "behind and above the fly looking toward the food; chase-intro = chase after a slow "
+        "overhead opening shot; side = lower camera beside the line to the food",
+    )
+    parser.add_argument(
+        "--size", type=int, nargs=2, metavar=("W", "H"), help="--video / --preview picture size"
+    )
+    parser.add_argument("--fps", type=int, default=30, help="--video frames per second")
+    parser.add_argument(
+        "--clip",
+        type=float,
+        nargs=2,
+        metavar=("FROM_S", "TO_S"),
+        help="--video: only this part of the run, in simulated seconds",
+    )
+    parser.add_argument(
+        "--stills-at",
+        type=float,
+        nargs="+",
+        metavar="S",
+        help="--preview: draw stills at these simulated times",
+    )
+    parser.add_argument(
         "--no-eye-view",
         action="store_true",
         help="food scenes: leave out the panel of what the fly's compound eyes see",
@@ -1740,6 +2015,7 @@ def main(argv=None) -> int:
             args.follow,
             args.clean,
             eye_view=not args.no_eye_view,
+            look=args,
         )
     previous = args.continue_run.resolve() if args.continue_run else None
     if previous is not None:
@@ -1856,6 +2132,7 @@ def main(argv=None) -> int:
         SESSION.preload(previous)
     SESSION.follow = args.follow
     SESSION.eye_view = not args.no_eye_view
+    set_look(SESSION, args)
     if args.speed:
         SESSION.speed = args.speed
     physics.FlyGymBody = WatchedBody  # experiment/cli import it from physics at call time
@@ -1967,6 +2244,16 @@ def main(argv=None) -> int:
     return 0
 
 
+def set_look(session: "Session", args) -> None:
+    """Layout and camera from the command line (friendly looks need a food scene)."""
+    session.layout = args.layout
+    session.camera_style = None if args.camera == "classic" else cam_math.STYLES[args.camera]
+    if (session.friendly or session.camera_style) and session.scene != "food":
+        raise SystemExit("--layout minimal/brain and --camera chase/side are for food scenes")
+    if session.friendly and not args.speed:
+        session.speed = 1.0  # a friendly video runs in real time
+
+
 def replay_saved(
     folder: Path,
     preview: Path | None,
@@ -1975,13 +2262,16 @@ def replay_saved(
     follow: bool = False,
     clean: bool = False,
     eye_view: bool = True,
+    look=None,
 ) -> int:
     global SESSION
     SESSION, wall_s = Session.load(folder, window=preview is None and video is None)
+    if look is not None:
+        set_look(SESSION, look)
     if speed:
         SESSION.speed = speed
     SESSION.follow = follow
-    eyes = eye_view and SESSION.scene == "food"
+    eyes = eye_view and SESSION.scene == "food" and SESSION.layout != "minimal"
     marks = SESSION.eye_marks() if eyes else None
     with PLAIN_BODY(
         seed=SESSION.config["seed"], render=False, vision=eyes, food_marks=marks
@@ -1997,11 +2287,23 @@ def replay_saved(
             SESSION.duration = len(SESSION.rows) * SESSION.dt
         SESSION.phase = "replay"
         if preview:
-            paths = SESSION.render_stills(preview)
+            size = tuple(look.size) if look is not None and look.size else (None, None)
+            times = look.stills_at if look is not None else None
+            paths = SESSION.render_stills(preview, *size, times=times)
             print(json.dumps({"event": "stills", "paths": [str(p) for p in paths]}), flush=True)
             return 0
         if video:
-            path = SESSION.render_video(video, clean=clean)
+            size = tuple(look.size) if look is not None and look.size else (None, None)
+            clip = look.clip if look is not None and look.clip else (0.0, None)
+            path = SESSION.render_video(
+                video,
+                clean=clean,
+                width=size[0],
+                height=size[1],
+                fps=look.fps if look is not None else 30,
+                start=clip[0],
+                stop=clip[1],
+            )
             print(json.dumps({"event": "video", "path": str(path)}), flush=True)
             return 0
         SESSION.open_window()
