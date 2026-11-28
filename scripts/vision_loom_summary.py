@@ -52,7 +52,9 @@ def main() -> int:
     static = np.array([o["static"][s]["gf_response"] for s in seeds])
     recede = np.array([o["recede"][s]["gf_response"] for s in seeds])
     base = np.mean([o["loom"][s]["gf_baseline_hz"] for s in seeds])
+    base_all = np.mean([v["gf_baseline_hz"] for st in o.values() for v in st.values()])
     rules = {
+        "R0_quiet_grey": bool(base_all < 1.0),
         "R1_fires": int((loom >= 1).sum()) >= 6,
         "R2_selective": bool(
             (loom > static).sum() >= 6

@@ -62,3 +62,12 @@ LPLC2/LC4. Rules passed: R1 (trivially), R4a. Failed: R2, R3, R4b.
 An exploratory rerun with tonic 0 Hz on new seeds 800-807 (runs/vision-explore) was started; its
 result is not in this file.
 
+
+## Follow-up (exploratory diagnosis, then registered rerun v2: runs/vision-v2/PLAN.md)
+Run 1's grey-screen giant-fiber firing (about 107 Hz) came from my rate map: rest was the type average, but each column has its own grey activity,
+and large gains turned those offsets into rates (14,594 optic cells driven at grey). The giant fiber's strongest excitatory inputs (DNp70) followed it.
+Not the forced-spike drive (5 mV drive and 51,471 random neurons both ruled out). Fix: per-column rest and tonic 0 Hz (criterion: giant fiber < 1 Hz at grey).
+Rerun v2 (new seeds 900-907): grey is now quiet (0 Hz), shuffled wiring about 0, silencing LPLC2/LC4 cuts the response, but the giant fiber fires most for the
+static disk (26 spikes) and the receding disk (14), least for looming (2.4): it reacts to a large dark disk appearing abruptly, not to expansion. Rule R2 failed;
+overall FAIL. Next: stimuli that separate onset from expansion (all three starting from the same small visible disk), and ask why LPLC2 stays silent
+(check its T4/T5/Tm inputs; LC4 responds).

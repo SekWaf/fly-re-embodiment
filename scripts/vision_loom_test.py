@@ -35,6 +35,7 @@ def main() -> int:
     parser.add_argument("--stimuli", nargs="+", default=["loom", "static", "recede"])
     parser.add_argument("--types", nargs="+", default=None, help="limit driven FlyVis cell types")
     parser.add_argument("--tonic", type=float, default=None, help="exploratory: override tonic Hz")
+    parser.add_argument("--per-node-rest", action="store_true", help="v2 rate map")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -83,7 +84,9 @@ def main() -> int:
     client = FlyVisClient(root_dir=FLYVIS_ROOT, log=args.output.with_suffix(".worker.log"))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     client.start()
-    sense = FlyVisSense(client, columns, rates, omm_uv, types=args.types)
+    sense = FlyVisSense(
+        client, columns, rates, omm_uv, types=args.types, per_node_rest=args.per_node_rest
+    )
     body = type("Body", (), {})()
     ctx = StepContext(0.0, 0.02, None, body, None)
     silence_ids = groups["LPLC2_L"] + groups["LPLC2_R"] + groups["LC4_L"] + groups["LC4_R"]

@@ -154,6 +154,9 @@ class FakeEngine:
     def reset(self, batch=2):
         self.steps = 0
 
+    def rest_activity(self):
+        return np.zeros(self.n_nodes, dtype=np.float32)
+
     def step(self, frames, substeps=2):
         self.steps += 1
         d = np.asarray(frames, dtype=np.float32) - 0.5
@@ -183,6 +186,7 @@ def node_table(engine) -> dict:
         "types": engine.node_type.tolist(),
         "u": engine.node_u.tolist(),
         "v": engine.node_v.tolist(),
+        "rest": engine.rest_activity().astype(float).round(5).tolist(),
         "input_u": engine.input_u.tolist(),
         "input_v": engine.input_v.tolist(),
     }
