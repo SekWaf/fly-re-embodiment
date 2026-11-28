@@ -19,9 +19,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
-ROOT = Path("runs/feed-brake")
+# Study -> (folder, seeds). brake2 is the larger replication (runs/feed-brake2/PLAN.md).
+STUDIES = {
+    "brake": ("runs/feed-brake", range(710, 718)),
+    "brake2": ("runs/feed-brake2", range(720, 736)),
+}
+STUDY = "brake"
+ROOT = Path(STUDIES[STUDY][0])
 CONDITIONS = {"sugar": ("sugar", False), "bitter_any": ("bitter", True), "none_any": ("none", True)}
-SEEDS = range(710, 718)
+SEEDS = STUDIES[STUDY][1]
 BRAKE = {"factor": 0.15, "hold_s": 0.5}
 
 
@@ -73,12 +79,22 @@ def summary() -> dict:
             "mean_contact_s": round(sum(v["contact_s"] for v in touched) / max(len(touched), 1), 2),
         }
     s, b, n = out["sugar"], out["bitter_any"], out["none_any"]
-    out["primary_met"] = bool(
-        s["contact_runs"] >= 4
-        and s["ate_of_contact"] >= 0.75 * s["contact_runs"]
-        and b["ate_runs"] <= 1
-        and n["ate_runs"] == 0
-    )
+    if STUDY == "brake":
+        out["primary_met"] = bool(
+            s["contact_runs"] >= 4
+            and s["ate_of_contact"] >= 0.75 * s["contact_runs"]
+            and b["ate_runs"] <= 1
+            and n["ate_runs"] == 0
+        )
+    else:  # brake2: judged on the runs where the mouth reached the food
+        out["primary_met"] = bool(
+            s["contact_runs"] >= 4
+            and s["ate_of_contact"] >= 0.75 * s["contact_runs"]
+            and b["contact_runs"] >= 3
+            and b["ate_of_contact"] <= 1
+            and n["contact_runs"] >= 3
+            and n["ate_of_contact"] == 0
+        )
     (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "runs"}, indent=1))
     return out
@@ -88,12 +104,15 @@ def jobs() -> None:
     for c in CONDITIONS:
         for s in SEEDS:
             print(
-                f"{c}{s}|uv run --frozen python scripts/feed_brake_test.py run --condition {c} --seed {s}"
+                f"{c}{s}|uv run --frozen python scripts/feed_brake_test.py --study {STUDY} "
+                f"run --condition {c} --seed {s}"
             )
 
 
 def main() -> int:
+    global STUDY, ROOT, SEEDS
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--study", choices=STUDIES, default="brake")
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--condition", choices=CONDITIONS, required=True)
@@ -101,6 +120,8 @@ def main() -> int:
     sub.add_parser("summary")
     sub.add_parser("jobs")
     args = parser.parse_args()
+    STUDY = args.study
+    ROOT, SEEDS = Path(STUDIES[STUDY][0]), STUDIES[STUDY][1]
     if args.cmd == "run":
         run(args.condition, args.seed)
     elif args.cmd == "jobs":

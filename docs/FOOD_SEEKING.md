@@ -960,7 +960,12 @@ parts"); four helpers worked in parallel.
   not in the data. Stand-in `leg_sugar_brake` (off by default): a foot on sugar slows walking to
   x0.15 until 0.5 s after the last foot leaves. Body-only check: the mouth then stays on the food
   0.50-0.70 s. Pre-registered test `runs/feed-brake/` (seeds 710-717; bitter and plain food brake
-  too, so only the brain can refuse them): result below when judged.
+  too, so only the brain can refuse them): NOT met, because the mouth reached the food in only 3
+  of 8 sugar runs (rule: 4). In those 3 the brain decided to eat every time, 0.12-0.18 s after
+  contact; bitter and plain food were under the mouth longer (0.7-2.1 s, 3 runs each) and never
+  eaten. In the other runs the fly came at the food from the side, a leg touched the edge, and it
+  crept past with the mouth 1.4-2 mm away: smell steering did not turn it to the food. A larger
+  replication judged on contact runs (`runs/feed-brake2/`, 16 new seeds each) is running.
 - Navigation centre (`docs/tracks/nav.md`): a compass ring of 16 heading groups found from the
   wiring alone, with left/right PFL3 offset by 138 degrees (the real fly: 135). All three
   pre-registered tests failed: a goal plus heading does not lift PFL3 above either alone, and
@@ -970,8 +975,13 @@ parts"); four helpers worked in parallel.
 - Eyes through FlyVis (`docs/tracks/vision.md`): FlyVis (a trained model of the fly's optic
   lobe) turns the FlyGym eye images into activity of 44 optic-lobe cell types, mapped to 51,471
   FlyWire neurons. Pre-registered looming test failed: the giant fiber fires as much for a
-  static disk as for a looming one and is not carried by LPLC2/LC4; it fires about 120 Hz even
-  on a grey screen (a diagnosis is running).
+  static disk as for a looming one and is not carried by LPLC2/LC4; it fired about 107 Hz on a
+  grey screen. Diagnosis: the rate map used each cell type's average grey activity as rest, so
+  column-to-column differences became spurious firing. With each column's own rest the grey screen
+  is silent (0 Hz). Rerun on new seeds (`runs/vision-v2/`): fails one rule of six. The response now
+  needs the real wiring (shuffled wiring about 0) and LC4, but the giant fiber fires most for a
+  dark disk that appears all at once (26 spikes) and least for a looming one (2.4); LPLC2, the
+  looming detector, stays nearly silent.
 
 Where this leaves the brain path: the brain does carry the smell side to the steering
 neurons, even for a 4% difference, and fast. What keeps it from steering in the closed
