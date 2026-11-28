@@ -942,6 +942,37 @@ difference from the real fly and fix it the real way").** All pre-registered unl
   0.001 vs 0.033. The 5/8 above was chance: resting receptor firing makes the relay realistic
   but does not help the walking fly find food.
 
+**19. The brain decides to eat; navigation centre and eyes (2026-11-28, owner's full plan with
+defaults).** The loop is now built from parts with fixed contracts (ARCHITECTURE.md "Closed-loop
+parts"); four helpers worked in parallel.
+- Eating by the brain (`eating_rule = "brain"`): the labellum (FlyGym's resting proboscis tip)
+  inside the food drives the labellar sugar (50 Hz) or bitter (40 Hz, UNVERIFIED) receptor
+  neurons; eating starts only when the 24 proboscis motor neurons reach 3 spikes per 0.2 s
+  (threshold fixed in open loop, `runs/feed-calibration`, 0 false alarms in 192 windows).
+  Pre-registered closed-loop test (`runs/feed-closed/`, seeds 700-707, one food 3.5 mm ahead):
+  NOT met. Sugar touched the mouth in 6 of 8 runs and was eaten in 1; bitter 0/8, plain 0/8. The
+  fly walks straight over the food: the mouth is on it for 0.04-0.14 s.
+- How long the brain needs (`runs/feed-timing/`, open loop, the loop's exact brain): sugar pulses
+  of 0.24 s lead to an eat decision in 7 of 8, 0.4 s in 8 of 8, 0.12 s in 5 of 8. So the brain
+  responds to sugar; it just needs about a quarter of a second.
+- Real flies stop on sugar, through leg sweet neurons that project to the nerve cord (Thoma et
+  al. 2016 Nat Commun 7:10678; from a search summary, UNVERIFIED in detail); the nerve cord is
+  not in the data. Stand-in `leg_sugar_brake` (off by default): a foot on sugar slows walking to
+  x0.15 until 0.5 s after the last foot leaves. Body-only check: the mouth then stays on the food
+  0.50-0.70 s. Pre-registered test `runs/feed-brake/` (seeds 710-717; bitter and plain food brake
+  too, so only the brain can refuse them): result below when judged.
+- Navigation centre (`docs/tracks/nav.md`): a compass ring of 16 heading groups found from the
+  wiring alone, with left/right PFL3 offset by 138 degrees (the real fly: 135). All three
+  pre-registered tests failed: a goal plus heading does not lift PFL3 above either alone, and
+  odor or wind barely reach the compass (wind moves it by under 1 Hz). Exploratory: PFL3's part
+  of the DNa02 steering difference follows sin(heading - goal) in 8/8 seeds. Cause found: every
+  model neuron is silent at rest and weak pathways never reach threshold.
+- Eyes through FlyVis (`docs/tracks/vision.md`): FlyVis (a trained model of the fly's optic
+  lobe) turns the FlyGym eye images into activity of 44 optic-lobe cell types, mapped to 51,471
+  FlyWire neurons. Pre-registered looming test failed: the giant fiber fires as much for a
+  static disk as for a looming one and is not carried by LPLC2/LC4; it fires about 120 Hz even
+  on a grey screen (a diagnosis is running).
+
 Where this leaves the brain path: the brain does carry the smell side to the steering
 neurons, even for a 4% difference, and fast. What keeps it from steering in the closed
 loop is a real left lean larger than that signal, which comes mostly from one-sided
