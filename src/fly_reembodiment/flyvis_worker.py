@@ -82,9 +82,8 @@ class FlyVisEngine:
         )
         self.node_u = np.asarray(conn.nodes.u[:], dtype=np.int16)
         self.node_v = np.asarray(conn.nodes.v[:], dtype=np.int16)
-        first = [t.decode() if isinstance(t, bytes) else str(t) for t in conn.input_cell_types[:]][
-            0
-        ]
+        raw = conn.input_cell_types[:][0]
+        first = raw.decode() if isinstance(raw, bytes) else str(raw)
         sel = np.asarray(self.net.stimulus.layer_index[first])
         self.input_u, self.input_v = self.node_u[sel], self.node_v[sel]
         self.n_nodes = len(self.node_type)

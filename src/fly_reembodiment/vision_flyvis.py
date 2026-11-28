@@ -34,9 +34,9 @@ EXTENT = 15
 REPO = Path(__file__).resolve().parents[2]
 WORKER = Path(__file__).with_name("flyvis_worker.py")
 CONFIGS = REPO / "configs" / "circuits"
-FLYVIS_PYTHON_CANDIDATES = (
-    REPO / ".venv-flyvis" / "Scripts" / "python.exe",
-    REPO.parents[2] / ".venv-flyvis" / "Scripts" / "python.exe",  # from a git worktree
+# The checkout itself, then its parents (a git worktree sits inside .claude/worktrees).
+FLYVIS_PYTHON_CANDIDATES = tuple(
+    root / ".venv-flyvis" / "Scripts" / "python.exe" for root in (REPO, *REPO.parents)
 )
 
 

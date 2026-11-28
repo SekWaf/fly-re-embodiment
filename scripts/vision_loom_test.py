@@ -13,8 +13,8 @@ FlyWire optic-lobe neurons it covers, and the spiking brain carries the rest.
 """
 
 import argparse
-import sys
 import json
+import sys
 import time
 from pathlib import Path
 

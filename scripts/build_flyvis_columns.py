@@ -43,9 +43,68 @@ from fly_reembodiment.vision_flyvis import (
 
 DATASET = bem.DATASET
 ROOT = Path(__file__).resolve().parents[1]
-FLYVIS_TYPES = ["C2", "C3", "L1", "L2", "L3", "L4", "L5", "Lawf1", "Lawf2", "Mi1", "Mi10", "Mi13", "Mi14", "Mi15", "Mi2", "Mi4", "Mi9", "T1", "T2", "T2a", "T3", "T4a", "T4b", "T4c", "T4d", "T5a", "T5b", "T5c", "T5d", "Tm1", "Tm16", "Tm2", "Tm20", "Tm3", "Tm4", "Tm5a", "Tm5b", "Tm5c", "Tm9", "TmY10", "TmY14", "TmY15", "TmY3", "TmY4", "TmY5a"]
+FLYVIS_TYPES = [
+    "C2",
+    "C3",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "Lawf1",
+    "Lawf2",
+    "Mi1",
+    "Mi10",
+    "Mi13",
+    "Mi14",
+    "Mi15",
+    "Mi2",
+    "Mi4",
+    "Mi9",
+    "T1",
+    "T2",
+    "T2a",
+    "T3",
+    "T4a",
+    "T4b",
+    "T4c",
+    "T4d",
+    "T5a",
+    "T5b",
+    "T5c",
+    "T5d",
+    "Tm1",
+    "Tm16",
+    "Tm2",
+    "Tm20",
+    "Tm3",
+    "Tm4",
+    "Tm5a",
+    "Tm5b",
+    "Tm5c",
+    "Tm9",
+    "TmY10",
+    "TmY14",
+    "TmY15",
+    "TmY3",
+    "TmY4",
+    "TmY5a",
+]
 # FlyVis types with no FlyWire cell_type of that name in the pinned table (or a single cell):
-SKIPPED = ["Am", "CT1(Lo1)", "CT1(M10)", "Mi11", "Mi12", "Mi3", "Tm28", "Tm30", "Tm5Y", "TmY13", "TmY18", "TmY9"]
+SKIPPED = [
+    "Am",
+    "CT1(Lo1)",
+    "CT1(M10)",
+    "Mi11",
+    "Mi12",
+    "Mi3",
+    "Tm28",
+    "Tm30",
+    "Tm5Y",
+    "TmY13",
+    "TmY18",
+    "TmY9",
+]
 ANCHORS = ("L1", "L2", "L3")
 MIN_COVERAGE = 0.20
 EYES = ("left", "right")
