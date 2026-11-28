@@ -185,3 +185,20 @@ def test_leg_sugar_brake_slows_walking_on_sugar_and_holds():
         make_brake({"leg_sugar_brake": {"factor": 0.3, "hold_s": 0.5, "speed": 1}})
     with pytest.raises(ValueError):
         LegSugarBrake(1.5, 0.1)
+
+
+def test_brake_is_refused_where_the_brain_does_not_walk():
+    import tomllib
+    from pathlib import Path
+
+    from fly_reembodiment.foraging import validate_food_config
+
+    toml = Path(__file__).resolve().parents[1] / "configs" / "food_brain.toml"
+    base = tomllib.loads(toml.read_text(encoding="utf-8")) | {
+        "steering": "brain",
+        "leg_sugar_brake": {"factor": 0.2, "hold_s": 0.5},
+    }
+    with pytest.raises(ValueError, match="wind model"):
+        validate_food_config(base | {"navigation": "wind"})
+    with pytest.raises(ValueError, match="steering = brain"):
+        validate_food_config(base | {"steering": "handmade"})

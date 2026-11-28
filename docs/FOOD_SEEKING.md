@@ -964,8 +964,17 @@ parts"); four helpers worked in parallel.
   of 8 sugar runs (rule: 4). In those 3 the brain decided to eat every time, 0.12-0.18 s after
   contact; bitter and plain food were under the mouth longer (0.7-2.1 s, 3 runs each) and never
   eaten. In the other runs the fly came at the food from the side, a leg touched the edge, and it
-  crept past with the mouth 1.4-2 mm away: smell steering did not turn it to the food. A larger
-  replication judged on contact runs (`runs/feed-brake2/`, 16 new seeds each) is running.
+  crept past with the mouth 1.4-2 mm away: smell steering did not turn it to the food.
+- Larger replication judged on the runs where the mouth reached the food (`runs/feed-brake2/`,
+  16 new seeds per food, rule written before running): MET. Sugar eaten in 11 of 11 contact
+  runs, 0.06-0.36 s after the mouth touched it; bitter 0 of 11 and plain food 0 of 11, although
+  they stayed under the mouth longer (mean 0.9 and 1.1 s), and the proboscis motor neurons did
+  not fire once for them. Videos: `docs/results/2026-11-28-fly-brain-eats-sugar.mp4` and
+  `-refuses-bitter.mp4` (quarter speed; not in git). Hand-made or stand-in here: the contact
+  geometry, taste rates, the 0.2 s window and 3-spike threshold (from open-loop calibration), the
+  0.4 s meal, the brake. The decision itself is the brain's. Not tested in the loop: sugar mixed
+  with bitter (the brain lowered the response in open loop), hunger, and getting the mouth to
+  the food (5 of 16 runs per food never reached it).
 - Navigation centre (`docs/tracks/nav.md`): a compass ring of 16 heading groups found from the
   wiring alone, with left/right PFL3 offset by 138 degrees (the real fly: 135). All three
   pre-registered tests failed: a goal plus heading does not lift PFL3 above either alone, and

@@ -54,10 +54,12 @@ measured one without touching the loop:
   "groom", ...) from rates, spike counts, time and the eating state only; two readouts may
   not emit the same signal.
 - **Behaviour chooser** (`foraging.BehaviourChooser`, hand-made): eat > groom > walk.
-  Eating starts and ends by an eating rule (now `ReachEating`: head within reach, or a foot
-  on food as a stand-in; a brain rule can use last step's "eat" signal). Walking: "stop"
-  halts it, "forward" sets the drive (else the fixed `base_drive`), "turn" becomes
-  left/right leg drives (`turn_to_drive`), held for the next interval.
+  Eating starts and ends by an eating rule (`ReachEating`: head within reach, or a foot on
+  food as a stand-in; `BrainEating`: last step's "eat" signal from the proboscis motor
+  neurons, `eating_rule = "brain"`). Walking: "stop" halts it, "forward" sets the drive (else
+  the fixed `base_drive`), an optional `leg_sugar_brake` (stand-in for leg sweet neurons in the
+  nerve cord) scales it while a foot is on sugar, "turn" becomes left/right leg drives
+  (`turn_to_drive`), held for the next interval.
 - **Provenance**: every part declares brain / measured / hand-made / stand-in; each run
   writes the list to `parts.json` and its manifest, so the hand-made share is visible.
 - `scripts/loop_parity.py` checks that a change to the loop leaves runs identical

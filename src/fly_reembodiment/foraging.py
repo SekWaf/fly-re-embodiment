@@ -390,6 +390,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("eating_rule = brain needs steering = brain")
     if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
         raise ValueError("leg_sugar_brake needs steering = brain")
+    if config.get("leg_sugar_brake") and config.get("navigation", "odor") == "wind":
+        raise ValueError("leg_sugar_brake slows the brain's walking; the wind model walks instead")
     if config.get("tastant", "sugar") not in ("sugar", "bitter", "both", "none"):
         raise ValueError("tastant must be sugar, bitter, both or none")
     senses = validate_senses(config.get("senses", ("smell",)))
@@ -944,6 +946,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 for row in rows:
                     recorder.append(row)
                 target, chooser = saved["target"], saved["chooser"]
+                if target >= len(foods):
+                    raise ValueError("this run already found every food; nothing to continue")
                 pending, groom_pending = saved["pending"], saved["groom_pending"]
                 last_signals = saved["last_signals"]
                 initial, prior_loop_wall_s = saved["initial"], saved["loop_wall_s"]
@@ -1084,6 +1088,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 last_signals = signals
                 if eating and chooser.finish_eating(t, dt, signals):
                     target += 1
+                    last_signals = {}  # the meal's "eat" must not start a meal at the next food
                     for part in [*parts.all(), chooser.eat_rule]:
                         part.reset()
                     if chooser.brake is not None:

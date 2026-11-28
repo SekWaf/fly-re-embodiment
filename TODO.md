@@ -68,6 +68,11 @@ evidence, not by the number of interfaces present. No RL policy is used.
     - [x] Resting ORN firing in the walking fly (runs/spont-closed, 8 seeds): primary not met (link r 0.076 < 0.10, higher in 6/8); food 1 eaten 5/8 vs 1/8 (secondary). docs/results/2026-11-27-resting-smell-paths.png.
     - [x] Confirm on 16 fresh seeds (runs/spont-confirm): NOT met, food 1 eaten 0/16 vs 1/16; the 5/8 was chance.
     - [ ] Full plan (owner 2026-11-27 23:49 "开始，用默认": all stages, parallel helpers; defaults: no background activity, navigation tests without the two antennal-lobe edits, keep one-sided removal, no BANC): closed loop rebuilt from parts (pipeline.py, parts.py, loop_parity.py, slots.py); Track A navigation centre, B stop/feeding/speed, C vision via FlyVis, D watchable video with a smart camera (owner 2026-11-28 00:03); then stage 4 (remove hand-made adjustments) and an independent review.
+    - [x] Eating decided by the brain (2026-11-28, docs/FOOD_SEEKING.md step 19): first loop test NOT met (fly walks over food in 0.1 s); the brain needs ~0.24 s of sugar (runs/feed-timing); with a leg-sugar brake stand-in, replication MET: sugar eaten 11/11 contact runs, bitter 0/11, plain 0/11 (runs/feed-brake2).
+    - [x] Navigation centre (docs/tracks/nav.md) and FlyVis eyes (docs/tracks/vision.md): all pre-registered tests failed; causes found (silent-at-rest neurons; vision rate-map rest per type, fixed; giant fiber now answers sudden dark disks, not looming).
+    - [ ] Compass steering in the walking fly (nav helper, pre-registered plume test with PFL3-silenced control).
+    - [ ] Owner decision: resting activity for central-complex neurons (conflicts with the no-background default).
+    - [ ] Sugar mixed with bitter in the loop; a looming test whose stimuli all start from the same small disk; why LPLC2 stays silent.
     - [ ] Fair sight test: several seeds, sight on vs off (proposed to the owner 2026-11-27; a body with eyes moves 0.3 um differently from the first step, so single runs cannot separate sight from chance).
 
 ## M4 — controlled comparisons

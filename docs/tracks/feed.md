@@ -39,5 +39,5 @@ rates, 0.2 s window, 0.4 s hold, walking-state drive (400 Hz x 2 mV on DNa01/02/
 calibration). Stand-in: the stop. Not carried: speed readout (class exists, unused).
 
 ## Not checked
-No closed-loop run with these parts; the real Sapkal et al. IDs; how fast flies stop on sugar
+Closed-loop runs came later (docs/FOOD_SEEKING.md step 19: runs/feed-closed, feed-timing, feed-brake, feed-brake2). Still not checked: the real Sapkal et al. IDs; how fast flies stop on sugar
 (Sapkal 2024 reports latencies only in a figure); proboscis extension in the body.
