@@ -981,6 +981,13 @@ parts"); four helpers worked in parallel.
   odor or wind barely reach the compass (wind moves it by under 1 Hz). Exploratory: PFL3's part
   of the DNa02 steering difference follows sin(heading - goal) in 8/8 seeds. Cause found: every
   model neuron is silent at rest and weak pathways never reach threshold.
+  In the walking fly (`navigation_cx`, stand-ins: heading from the body, goal = upwind while a
+  smell-driven fan-shaped-body neuron fires): the sign check narrowly missed its pre-set bar
+  (6/8, needed 7; the chosen sign beat the reverse in 8/8 pairs), and the 10 s plume test
+  failed: no arm ate, and the compass arm got no closer to the food than the current steering
+  (0/8 seeds better). Exploratory: it points upwind better (yaw error 50 vs 80 degrees) and walks
+  faster, but so does the same arm with PFL3 silenced (35 degrees), so the gain is not the
+  compass's. The smell gate is all-or-nothing (open 99.6% of the time). `docs/tracks/nav.md`.
 - Eyes through FlyVis (`docs/tracks/vision.md`): FlyVis (a trained model of the fly's optic
   lobe) turns the FlyGym eye images into activity of 44 optic-lobe cell types, mapped to 51,471
   FlyWire neurons. Pre-registered looming test failed: the giant fiber fires as much for a
