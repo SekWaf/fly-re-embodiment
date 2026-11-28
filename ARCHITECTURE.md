@@ -35,6 +35,26 @@ No implicit FlyGym-to-servo joint mapping is allowed.
 - **HardwareInterface:** packet reception, state/watchdog, E-stop and shutdown;
   only its simulated implementation is enabled in this milestone.
 
+## Closed-loop parts (2026-11-28)
+
+The food scene's brain loop (`foraging.run_food_seeking`) is built from parts with fixed
+contracts (`pipeline.py`), so each hand-made piece can be replaced by the brain or by a
+measured one without touching the loop:
+
+- **Sense** (`parts.py`): `stimulus(StepContext) -> {neuron ID: Hz}` from what the body
+  senses (odor at each antenna, eyes, feet on food, wind, dust). Senses never move the body.
+  Their rates are merged (highest rate wins; smell must be the only input to its neurons).
+- **Brain**: one `step(dt, rates)` per 20 ms with the merged rates, also while eating.
+- **Readout**: `read(rates, ctx) -> signal` (turn, groom, ...) from firing only; a readout
+  that used the world would bypass the brain.
+- **Behaviour chooser** (in the loop, hand-made): eat > groom > walk; turn and forward drive
+  become left/right leg drives (`turn_to_drive`), held for the next interval.
+- **Provenance**: every part declares brain / measured / hand-made / stand-in; each run
+  writes the list to `parts.json` and its manifest, so the hand-made share is visible.
+- `scripts/loop_parity.py` checks that a change to the loop leaves runs identical.
+- `slots.py`: at most four whole-brain processes on this PC at once, shared by every
+  script and git worktree (file locks in `~/.cache/fly-reembodiment/brain-slots`).
+
 ## Timing and evidence
 
 The low-level controller/physics loop runs at the model timestep. At each coupling

@@ -66,8 +66,8 @@ evidence, not by the number of interfaces present. No RL policy is used.
     - [x] Foot taste (owner 2026-11-27 "先试一下加上脚味觉跑一次同样测试"): `--leg-taste` (feet on food drive LgAG1-9 of that side and start eating, a labelled stand-in for the nerve cord; runs/leg-taste-screen: LgAG -> MN9 = 0 Hz). Seed 134, 30 s: ate food 1 at 4.9 s by a foot, no more food after (paths differ from the run without it after food 1). Video docs/results/2026-11-27-fly-foot-taste-30s.mp4 (not in git).
     - [x] Synapse fatigue (runs/al-depression): measured ORN depression + 8 Hz resting ORN firing does not stop the source lobe igniting (relay 177-231 Hz at rest); the cut lobe + 8 Hz passes all four relay checks (docs/FOOD_SEEKING.md step 18).
     - [x] Resting ORN firing in the walking fly (runs/spont-closed, 8 seeds): primary not met (link r 0.076 < 0.10, higher in 6/8); food 1 eaten 5/8 vs 1/8 (secondary). docs/results/2026-11-27-resting-smell-paths.png.
-    - [ ] Confirm on 16 fresh seeds (runs/spont-confirm, started 2026-11-27 23:25; primary: food 1 eaten B > A, Fisher one-sided p < 0.05). Judge with `scripts/spont_closed_summary.py`-style summary pointed at runs/spont-confirm.
-    - [ ] Then: odor-gated upwind walking (wind sense); BANC (brain + nerve cord) for the real leg-taste route needs the owner's OK to download.
+    - [x] Confirm on 16 fresh seeds (runs/spont-confirm): NOT met, food 1 eaten 0/16 vs 1/16; the 5/8 was chance.
+    - [ ] Full plan (owner 2026-11-27 23:49 "开始，用默认": all stages, parallel helpers; defaults: no background activity, navigation tests without the two antennal-lobe edits, keep one-sided removal, no BANC): closed loop rebuilt from parts (pipeline.py, parts.py, loop_parity.py, slots.py); Track A navigation centre, B stop/feeding/speed, C vision via FlyVis, D watchable video with a smart camera (owner 2026-11-28 00:03); then stage 4 (remove hand-made adjustments) and an independent review.
     - [ ] Fair sight test: several seeds, sight on vs off (proposed to the owner 2026-11-27; a body with eyes moves 0.3 um differently from the first step, so single runs cannot separate sight from chance).
 
 ## M4 — controlled comparisons
