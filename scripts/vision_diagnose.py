@@ -48,7 +48,9 @@ def main() -> int:
     )
 
     omm_uv = ommatidia_uv(
-        np.load(Path(flygym.__file__).parent / "assets/model/neuromechfly/vision/ommatidia_id_map.npy")
+        np.load(
+            Path(flygym.__file__).parent / "assets/model/neuromechfly/vision/ommatidia_id_map.npy"
+        )
     )
     table = al.load_annotations(DATASET)
     ct = table.cell_type.fillna("")
@@ -74,7 +76,12 @@ def main() -> int:
     hop1 = pd.Series(w[m1], index=pre[m1]).groupby(level=0).sum()
     top1 = hop1.reindex(hop1.abs().sort_values(ascending=False).index)[:40]
     m2 = np.isin(post, top1.index.to_numpy())
-    hop2 = pd.Series(np.abs(w[m2]), index=pre[m2]).groupby(level=0).sum().sort_values(ascending=False)[:40]
+    hop2 = (
+        pd.Series(np.abs(w[m2]), index=pre[m2])
+        .groupby(level=0)
+        .sum()
+        .sort_values(ascending=False)[:40]
+    )
     del con
 
     client = FlyVisClient(root_dir=FLYVIS_ROOT)
@@ -121,13 +128,14 @@ def main() -> int:
             drive_fn = lambda s=sense: s.stimulus(ctx)
             if weight is not None:
                 weight_ids = list(sense.ids)
+
                 # drive weight must be set after reset (reset restores forced weights)
-                def run_weak(name=name):
+                def run_weak(name=name, ids=weight_ids, w=weight, fn=drive_fn):
                     brain.reset(seed=950)
-                    brain.set_drive_weight(weight_ids, weight, label=name)
+                    brain.set_drive_weight(ids, w, label=name)
                     total = np.zeros(n)
                     for k in range(STEPS):
-                        brain.step(0.02, drive_fn())
+                        brain.step(0.02, fn())
                         if k >= FROM:
                             total += brain.last_all_counts
                     return total / ((STEPS - FROM) * 0.02)
@@ -156,7 +164,11 @@ def main() -> int:
         by_type = {}
         for t, c in columns.cells.items():
             vals = np.array([d.get(i, 0.0) for i in c["ids"]])
-            by_type[t] = {"driven": int((vals > 0).sum()), "of": len(vals), "mean_hz": round(float(vals.mean()), 2)}
+            by_type[t] = {
+                "driven": int((vals > 0).sum()),
+                "of": len(vals),
+                "mean_hz": round(float(vals.mean()), 2),
+            }
         out[f"{name}_types"] = by_type
     client.close()
 

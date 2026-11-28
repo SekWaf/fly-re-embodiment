@@ -249,7 +249,16 @@ class FlyVisSense:
 
     name = "vision_flyvis"
 
-    def __init__(self, engine, columns: ColumnMap, rates: RateMap, omm_uv, types=None, exclude=(), per_node_rest=False):
+    def __init__(
+        self,
+        engine,
+        columns: ColumnMap,
+        rates: RateMap,
+        omm_uv,
+        types=None,
+        exclude=(),
+        per_node_rest=False,
+    ):
         self.engine = engine
         table = engine.table
         self.perm = input_permutation(table["input_u"], table["input_v"], omm_uv)
@@ -289,7 +298,9 @@ class FlyVisSense:
 
     def rates_from_readouts(self, readouts: np.ndarray) -> dict:
         activity = self.engine.step(self.frames(readouts))
-        values = self.rate_map.apply(activity[self.eye, self.node], self.names, self.tix, self.rest_node)
+        values = self.rate_map.apply(
+            activity[self.eye, self.node], self.names, self.tix, self.rest_node
+        )
         self.last = {
             "flyvis_mean_rate_hz": float(values.mean()),
             "flyvis_driven": int((values > 0).sum()),
