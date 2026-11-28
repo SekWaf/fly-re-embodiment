@@ -163,8 +163,11 @@ class FeedingReadout:
             f"(threshold from open-loop calibration), held {self.hold_s:g} s (hand-made)",
         )
 
-    def read(self, rates, ctx: StepContext) -> dict:
-        counts = ctx.extra.get("spike_counts", {})
+    def read(self, rates, ctx) -> dict:
+        # pipeline.ReadoutContext in the loop; a StepContext with extra counts in old scripts.
+        counts = getattr(ctx, "spike_counts", None)
+        if counts is None:
+            counts = ctx.extra.get("spike_counts", {})
         self._recent.append(sum(counts.get(i, 0) for i in self.ids))
         size = max(1, round(self.window_s / ctx.dt))
         while len(self._recent) > size:

@@ -384,6 +384,12 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         keys += ["rate_max_hz", "steer_scale_hz", "steer_tau_s"]
     else:
         keys += ["contrast_tau_s"]
+    if config.get("eating_rule", "reach") not in ("reach", "brain"):
+        raise ValueError("eating_rule must be reach or brain")
+    if config.get("eating_rule") == "brain" and config.get("steering", "handmade") != "brain":
+        raise ValueError("eating_rule = brain needs steering = brain")
+    if config.get("tastant", "sugar") not in ("sugar", "bitter", "both", "none"):
+        raise ValueError("tastant must be sugar, bitter, both or none")
     senses = validate_senses(config.get("senses", ("smell",)))
     if senses != ("smell",):
         if config.get("steering", "handmade") != "brain":
@@ -535,6 +541,35 @@ class ReachEating:
 
 
 @dataclass
+class BrainEating:
+    """Eating starts when the brain decides: last step's "eat" signal from the proboscis
+    motor neurons (feeding.FeedingReadout, threshold from open-loop calibration). A meal lasts
+    ``eat_s`` (hand-made: the model has no satiety), and walking stops while eating (stand-in:
+    the nerve-cord halting neurons are absent from the brain data)."""
+
+    eat_s: float
+    name = "eating_rule"
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain",
+            "eating starts on the brain's eat signal (proboscis motor neurons); meal length "
+            f"{self.eat_s:g} s hand-made; walking stops while eating (stand-in)",
+            "runs/feed-calibration (threshold), Sapkal et al. 2024 (halting is in the nerve cord)",
+        )
+
+    def starts(self, distance_mm: float, feet_on: list, signals: dict) -> bool:
+        return bool(signals.get("eat"))
+
+    def ends(self, t: float, dt: float, until: float, signals: dict) -> bool:
+        return t + dt >= until - 1e-9
+
+    def reset(self) -> None:
+        pass
+
+
+@dataclass
 class BehaviourChooser:
     """The loop's one place that turns signals into a body command (hand-made).
 
@@ -669,13 +704,28 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 lamina_gain=config.get("lamina_gain", 1.0),
             )
         )
-    if "taste" in senses:
+    if config.get("eating_rule", "reach") == "brain":
+        # Track B: the labellum touching food drives taste; the brain decides to eat.
+        from .feeding import PROBOSCIS_THRESHOLD, FeedingReadout, LabellumTasteSense
+        from .feeding import load_manifest as feeding_manifest
+
+        fm = feeding_manifest(
+            Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
+        )
+        parts.senses.append(
+            LabellumTasteSense(
+                fm["sugar_ids"], fm["bitter_ids"], tastant=config.get("tastant", "sugar")
+            )
+        )
+        parts.readouts.append(FeedingReadout(fm["proboscis_motor_ids"], PROBOSCIS_THRESHOLD))
+    elif "taste" in senses:
         taste = manifest["taste"]
         parts.senses.append(
             MouthTasteSense(
                 taste["sugar_ids"] + taste["water_ids"], float(config.get("taste_rate_hz", 100.0))
             )
         )
+    if "taste" in senses:
         parts.feeding_ids = list(manifest["feeding_ids"])
     wind = make_wind_sense(config, dataset) if plume_mode else None
     if wind is not None:
@@ -809,8 +859,11 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             brain, circuit = make_brain(config, dataset, extra_readouts=needed)
             check_readouts(parts.readouts, brain.readout_ids)
             write_json(output / "circuit.json", circuit)
+        brain_eats = config.get("eating_rule", "reach") == "brain"
         chooser = BehaviourChooser(
-            ReachEating(config["reach_mm"], config["eat_s"], bool(config.get("leg_taste"))),
+            BrainEating(config["eat_s"])
+            if brain_eats
+            else ReachEating(config["reach_mm"], config["eat_s"], bool(config.get("leg_taste"))),
             config["base_drive"],
             config["max_reverse"],
         )
@@ -911,7 +964,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                             "food": target,
                             "time_s": t,
                             "distance_mm": distance,
-                            "by": "foot" if by_foot else "head",
+                            "by": "brain" if brain_eats else "foot" if by_foot else "head",
                             "feet_on_food": feet_on,
                         }
                     )

@@ -145,3 +145,13 @@ def test_groom_readout_reads_the_decoders_neurons_and_dust_clears_by_strength():
         strength = readout.read({"22": 100.0}, ReadoutContext(0.0, 0.02, False, {}))["groom"]
         dust.clear(strength, 0.02)
     assert strength > 0 and dust.level < 1.0
+
+
+def test_brain_eating_starts_on_the_eat_signal_and_lasts_a_meal():
+    from fly_reembodiment.foraging import BehaviourChooser, BrainEating
+
+    chooser = BehaviourChooser(BrainEating(0.4), base_drive=1.0, max_reverse=0.4)
+    assert not chooser.start_eating(0.0, 0.1, ["lf"], {})  # contact alone does not start it
+    assert chooser.start_eating(0.1, 9.0, [], {"eat": True})
+    assert chooser.eat_rule.provenance.kind == "brain"
+    assert chooser.finish_eating(0.48, 0.02, {"eat": True})
