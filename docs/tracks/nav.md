@@ -74,3 +74,25 @@ Where and why:
 - Helpers: `brain/compass.py` (`build_compass_map`, `pfl3_columns`, `goal_phases`, `phase_bump`).
 Scripts: `scripts/nav_map.py`, `nav_compass_test.py`, `nav_phased_test.py` (+ `nav_phased_explore.py`),
 `nav_odor_wind_test.py`.
+
+## 5. Wired into the loop, calibrated, flip-tested and run in the plume (2026-11-28, second round)
+Wiring: `config["navigation_cx"] = {...}` (keys in `navigation.CX_KEYS`) makes `make_parts` add HeadingSense,
+UpwindGoalSense gated by a `RateGate` readout on FB5AB, and CxSteeringReadout, which replaces
+`SteeringReadout` as the only "turn" emitter (`silence_pfl3` = control). Off by default: `scripts/loop_parity.py`
+brain_full, brain_sight, brain_wind and handmade are SAME against `runs/loop-parity/after3`.
+- Calibration (`runs/nav-cx-cal2`, the loop's brain with bilateral balance, ipsilateral boost and one-sided
+  connections removed): FB5AB is all-or-nothing (0 Hz without smell, 73-75 Hz from 10 Hz of receptor drive up), so the
+  gate is a smell detector, not a level. Goal set hDeltaA+I+M (PFL3 part of DNa02 left-minus-right std 6.7 Hz over
+  headings, FC2 5.8), lean 0.064. A first calibration on a brain WITHOUT the symmetry edits (`runs/nav-cx-cal`) showed
+  smell sending DNa02 almost entirely left (lean 0.97); not used. Steps 1-3 above also ran on that unedited brain.
+- Flip test (`runs/nav-flip`, 8 runs per arm, 4 s, food behind, gate forced open): pre-set rules not met (sign -1:
+  yaw error to upwind fell by >= 20 deg in 6/8, bar 7; sign +1: 2/8, bar <= 1; PFL3 silenced 3/8, met). Mean fall
+  74 deg (sign -1), 19 (sign +1), 5 (PFL3 silenced); sign -1 beat sign +1 in 8/8 paired runs. Sign -1 kept.
+- Plume test (`runs/nav-plume`, seeds 330-337, run despite the flip rule, labelled deviation): primary rule NOT MET.
+  Progress toward the first food: cx beats the current brain steering in 0/8 and the PFL3-silenced arm in 1/8; nobody
+  ate the first food in 10 s. The central-complex arm walks steadily (10.9 mm/s, current brain 5.2) and stays within
+  50 degrees of upwind on average, but the PFL3-silenced arm does as well or better (35 degrees).
+Conclusion: the compass-goal comparison turns the body the right way when forced (flip test) but gives no
+advantage in the plume. Likely reasons, not tested: the gate is a switch that is open all the time in the plume, so the
+brain adds no information about odor level or loss; the goal is a fixed-phase drive; the PFL3 signal (about 7 Hz of
+DNa02 left-minus-right) is small against the steering noise.
