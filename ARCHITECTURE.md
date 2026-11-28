@@ -2,6 +2,12 @@
 
 ## Objective and current implementation strategy
 
+**Purpose (owner, 2026-11-28):** a simulated fly that behaves like a real fruit fly (finding
+food, eating) with the real FlyWire brain driving the body; labelled stand-ins are allowed where
+the connectome lacks parts. Priority: find what is true in real flies that the simulation fails
+to replicate and that makes its behaviour unrealistic, and replicate that first. The plan lives
+in the owner's research document (TODO.md links it).
+
 Test whether measured fruit-fly connectivity contributes to sensorimotor
 computation. The brain is a stateful dynamical system, never a trained imitation
 policy. Behavioral success, biological fidelity and real-time execution are
