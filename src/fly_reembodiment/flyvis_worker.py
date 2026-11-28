@@ -48,8 +48,7 @@ def _write_h5_closing(path, val):
 
 
 def patch_datamate():
-    import datamate.directory as directory
-    import datamate.io as io
+    from datamate import directory, io
 
     io._write_h5 = _write_h5_closing
     if hasattr(directory, "_write_h5"):
@@ -78,18 +77,26 @@ class FlyVisEngine:
         for p in self.net.parameters():
             p.requires_grad_(False)
         conn = self.net.connectome
-        self.node_type = np.array([t.decode() if isinstance(t, bytes) else str(t) for t in conn.nodes.type[:]])
+        self.node_type = np.array(
+            [t.decode() if isinstance(t, bytes) else str(t) for t in conn.nodes.type[:]]
+        )
         self.node_u = np.asarray(conn.nodes.u[:], dtype=np.int16)
         self.node_v = np.asarray(conn.nodes.v[:], dtype=np.int16)
-        first = [t.decode() if isinstance(t, bytes) else str(t) for t in conn.input_cell_types[:]][0]
+        first = [t.decode() if isinstance(t, bytes) else str(t) for t in conn.input_cell_types[:]][
+            0
+        ]
         sel = np.asarray(self.net.stimulus.layer_index[first])
         self.input_u, self.input_v = self.node_u[sel], self.node_v[sel]
         self.n_nodes = len(self.node_type)
         self._states = {}
+        self._rest = {}
 
     def reset(self, batch=2):
-        with self.torch.no_grad():
-            self._states[batch] = self.net.steady_state(1.0, self.dt, batch)
+        """Back to the state after one second of grey (computed once, then reused)."""
+        if batch not in self._rest:
+            with self.torch.no_grad():
+                self._rest[batch] = self.net.steady_state(1.0, self.dt, batch)
+        self._states[batch] = self._rest[batch]
         return self._states[batch]
 
     def rest_activity(self):
@@ -121,10 +128,37 @@ class FlyVisEngine:
             state = self.reset(batch)
             for frame in movie:
                 self.net.stimulus.zero(batch, 1)
-                self.net.stimulus.add_input(torch.from_numpy(frame)[None, None, None, :].expand(batch, 1, 1, -1))
+                self.net.stimulus.add_input(
+                    torch.from_numpy(frame)[None, None, None, :].expand(batch, 1, 1, -1)
+                )
                 state = self.net(self.net.stimulus(), self.dt, state, as_states=True)[-1]
                 out.append(state.nodes.activity[0].cpu().numpy())
         return np.stack(out).astype(np.float32)
+
+
+class FakeEngine:
+    """Torch-free stand-in for tests: two cell types on the full lattice; "L1" follows the
+    luminance minus grey, "Mi1" its negative, with no dynamics."""
+
+    dt = 0.01
+
+    def __init__(self, **_):
+        sites = [(u, v) for u in range(-15, 16) for v in range(-15, 16) if abs(u + v) <= 15]
+        self.input_u = np.array([u for u, _ in sites], dtype=np.int16)
+        self.input_v = np.array([v for _, v in sites], dtype=np.int16)
+        self.node_type = np.array(["L1"] * 721 + ["Mi1"] * 721)
+        self.node_u = np.concatenate([self.input_u, self.input_u])
+        self.node_v = np.concatenate([self.input_v, self.input_v])
+        self.n_nodes = 1442
+        self.steps = 0
+
+    def reset(self, batch=2):
+        self.steps = 0
+
+    def step(self, frames, substeps=2):
+        self.steps += 1
+        d = np.asarray(frames, dtype=np.float32) - 0.5
+        return np.concatenate([d, -d], axis=1)
 
 
 def read_message(stream):
@@ -172,7 +206,9 @@ def serve(stdin, stdout, make_engine=FlyVisEngine):
             elif kind == STEP:
                 frames = np.frombuffer(payload, dtype=np.float32).reshape(2, -1)
                 activity = engine.step(frames)
-                write_message(stdout, OK, np.ascontiguousarray(activity, dtype=np.float32).tobytes())
+                write_message(
+                    stdout, OK, np.ascontiguousarray(activity, dtype=np.float32).tobytes()
+                )
             elif kind == RESET:
                 engine.reset(2)
                 write_message(stdout, OK)
@@ -181,14 +217,14 @@ def serve(stdin, stdout, make_engine=FlyVisEngine):
                 return 0
             else:
                 raise ValueError(f"unknown message kind {kind}")
-        except Exception as error:  # reported to the parent, which raises
+        except Exception as error:  # noqa: BLE001 - reported to the parent, which raises
             write_message(stdout, ERROR, f"{type(error).__name__}: {error}".encode())
 
 
 def main() -> int:
     stdin, stdout = sys.stdin.buffer, sys.stdout.buffer
     sys.stdout = sys.stderr  # stray prints must not corrupt the binary channel
-    return serve(stdin, stdout)
+    return serve(stdin, stdout, FakeEngine if "--fake" in sys.argv else FlyVisEngine)
 
 
 if __name__ == "__main__":

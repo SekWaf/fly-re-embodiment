@@ -32,9 +32,9 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-import build_eye_map as bem  # noqa: E402
+import build_eye_map as bem
 
-from fly_reembodiment.vision_flyvis import (  # noqa: E402
+from fly_reembodiment.vision_flyvis import (
     EXTENT,
     hex_distance,
     hex_site_xy,
@@ -43,13 +43,9 @@ from fly_reembodiment.vision_flyvis import (  # noqa: E402
 
 DATASET = bem.DATASET
 ROOT = Path(__file__).resolve().parents[1]
-FLYVIS_TYPES = (
-    "C2 C3 L1 L2 L3 L4 L5 Lawf1 Lawf2 Mi1 Mi10 Mi13 Mi14 Mi15 Mi2 Mi4 Mi9 T1 T2 T2a T3 "
-    "T4a T4b T4c T4d T5a T5b T5c T5d Tm1 Tm16 Tm2 Tm20 Tm3 Tm4 Tm5a Tm5b Tm5c Tm9 TmY10 "
-    "TmY14 TmY15 TmY3 TmY4 TmY5a"
-).split()
+FLYVIS_TYPES = ["C2", "C3", "L1", "L2", "L3", "L4", "L5", "Lawf1", "Lawf2", "Mi1", "Mi10", "Mi13", "Mi14", "Mi15", "Mi2", "Mi4", "Mi9", "T1", "T2", "T2a", "T3", "T4a", "T4b", "T4c", "T4d", "T5a", "T5b", "T5c", "T5d", "Tm1", "Tm16", "Tm2", "Tm20", "Tm3", "Tm4", "Tm5a", "Tm5b", "Tm5c", "Tm9", "TmY10", "TmY14", "TmY15", "TmY3", "TmY4", "TmY5a"]
 # FlyVis types with no FlyWire cell_type of that name in the pinned table (or a single cell):
-SKIPPED = "Am CT1(Lo1) CT1(M10) Mi11 Mi12 Mi3 Tm28 Tm30 Tm5Y TmY13 TmY18 TmY9".split()
+SKIPPED = ["Am", "CT1(Lo1)", "CT1(M10)", "Mi11", "Mi12", "Mi3", "Tm28", "Tm30", "Tm5Y", "TmY13", "TmY18", "TmY9"]
 ANCHORS = ("L1", "L2", "L3")
 MIN_COVERAGE = 0.20
 EYES = ("left", "right")
@@ -59,7 +55,12 @@ def lattice_sites(partial: dict, ty: str) -> np.ndarray:
     if ty in partial:
         return np.array(partial[ty])
     return np.array(
-        [(u, v) for u in range(-EXTENT, EXTENT + 1) for v in range(-EXTENT, EXTENT + 1) if abs(u + v) <= EXTENT]
+        [
+            (u, v)
+            for u in range(-EXTENT, EXTENT + 1)
+            for v in range(-EXTENT, EXTENT + 1)
+            if abs(u + v) <= EXTENT
+        ]
     )
 
 
@@ -109,7 +110,9 @@ def main() -> int:
         pos = np.full((n_total, 2), np.nan)
         placed = {}  # type -> idx array
         for ty in ANCHORS:
-            for rid, idx in zip(t.root_id[t.cell_type == ty], t.idx[t.cell_type == ty], strict=True):
+            for rid, idx in zip(
+                t.root_id[t.cell_type == ty], t.idx[t.cell_type == ty], strict=True
+            ):
                 entry = lamina.get(rid)
                 if entry is None or entry[0] != eye:
                     continue
@@ -205,8 +208,8 @@ def main() -> int:
             entry["v"] += uv[:, 1].tolist()
             per_site = np.bincount(nearest, minlength=len(sites))
             eye_checks["types"][ty] = {
-                "neurons": int(len(t[t.cell_type == ty])),
-                "placed": int(len(idx)),
+                "neurons": len(t[t.cell_type == ty]),
+                "placed": len(idx),
                 "sites_covered": f"{int((per_site > 0).sum())}/{len(sites)}",
                 "max_per_site": int(per_site.max()),
             }
@@ -225,7 +228,9 @@ def main() -> int:
         order_idx = {int(i): k for k, i in enumerate(placed["Mi1"])}
         take = np.array([order_idx[int(i)] for i in mi1.idx])
         keep = own >= 0
-        d = hex_distance(omm_uv[own[keep], 0], omm_uv[own[keep], 1], got_u[take][keep], got_v[take][keep])
+        d = hex_distance(
+            omm_uv[own[keep], 0], omm_uv[own[keep], 1], got_u[take][keep], got_v[take][keep]
+        )
         rng = np.random.default_rng(0)
         shuf = rng.permutation(np.flatnonzero(keep))
         d0 = hex_distance(
@@ -244,7 +249,9 @@ def main() -> int:
         "description": "FlyWire v783 neuron -> FlyVis cell type, eye (0 left, 1 right), hex site (u, v).",
         "method": __doc__,
         "annotation_sha256": hashlib.sha256(bem.ANNOTATIONS.read_bytes()).hexdigest(),
-        "eye_map_sha256": hashlib.sha256((ROOT / "configs/circuits/eye_map_v783.json").read_bytes()).hexdigest(),
+        "eye_map_sha256": hashlib.sha256(
+            (ROOT / "configs/circuits/eye_map_v783.json").read_bytes()
+        ).hexdigest(),
         "checks": checks,
         "cells": cells,
     }

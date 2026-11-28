@@ -101,9 +101,19 @@ def find_flyvis_python() -> Path:
 class FlyVisClient:
     """Starts ``flyvis_worker.py`` as a hidden child process and exchanges frames over pipes."""
 
-    def __init__(self, python=None, root_dir=None, model="flow/0000/000", dt=0.01, log=None):
+    def __init__(
+        self,
+        python=None,
+        root_dir=None,
+        model="flow/0000/000",
+        dt=0.01,
+        log=None,
+        fake=False,
+        threads=2,
+    ):
         self.python = Path(python) if python else find_flyvis_python()
-        config = {"model": model, "dt": dt}
+        config = {"model": model, "dt": dt, "threads": threads}
+        self.fake = fake
         if root_dir is not None:
             config["root_dir"] = str(root_dir)
         self.config = config
@@ -115,7 +125,7 @@ class FlyVisClient:
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
         stderr = open(self.log, "ab") if self.log else subprocess.DEVNULL  # noqa: SIM115
         self.proc = subprocess.Popen(
-            [str(self.python), "-I", str(WORKER)],
+            [str(self.python), "-I", str(WORKER), *(["--fake"] if self.fake else [])],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=stderr,
@@ -235,9 +245,7 @@ class FlyVisSense:
 
     name = "vision_flyvis"
 
-    def __init__(
-        self, engine, columns: ColumnMap, rates: RateMap, omm_uv, types=None, exclude=()
-    ):
+    def __init__(self, engine, columns: ColumnMap, rates: RateMap, omm_uv, types=None, exclude=()):
         self.engine = engine
         table = engine.table
         self.perm = input_permutation(table["input_u"], table["input_v"], omm_uv)

@@ -1,0 +1,351 @@
+{
+ "description": "per-cell-type rest activity and gain of the FlyVis-to-Poisson map",
+ "rule": "Set one gain per FlyVis cell type from FlyVis's own response range (not from behaviour).\n\nPre-registered rule (runs/vision/PLAN.md): for every cell type, ``rest`` = its activity after\none second of uniform grey; ``p99`` = the 99th percentile of |activity - rest| over all its\ncolumns and all frames of the reference stimuli (white and black flashes, light and dark edges\nin 6 directions at 40 deg/s; fly_reembodiment.vision_stimuli.reference_movies). Poisson rate =\nclip(tonic + gain * (activity - rest), 0, ceiling) with gain = (ceiling_response - tonic) / p99,\ntonic = 20 Hz (the L1-L3 rate of our spiking model at rest, docs/FOOD_SEEKING.md steps 16-17: a\nmodel number, not a fly measurement), response ceiling 80 Hz, hard ceiling 100 Hz. Cell types\nwith p99 < 1e-3 get gain 0 (they stay at the tonic rate). All hand-made.\n\nRun in the FlyVis environment (needs torch):\n\n    PYTHONPATH=src .venv-flyvis/Scripts/python.exe scripts/flyvis_calibrate.py\n",
+ "model": "flow/0000/000",
+ "tonic_hz": 20.0,
+ "response_hz": 80.0,
+ "ceiling_hz": 100.0,
+ "reference_movies": [
+  "flash_on",
+  "flash_off",
+  "edge_on_0",
+  "edge_off_0",
+  "edge_on_60",
+  "edge_off_60",
+  "edge_on_120",
+  "edge_off_120",
+  "edge_on_180",
+  "edge_off_180",
+  "edge_on_240",
+  "edge_off_240",
+  "edge_on_300",
+  "edge_off_300"
+ ],
+ "types": {
+  "Am": {
+   "rest": -2.4978153705596924,
+   "p99_abs_change": 1.1990046501159668,
+   "gain_hz_per_unit": 50.04150734044013
+  },
+  "C2": {
+   "rest": 0.22682425379753113,
+   "p99_abs_change": 0.032348621636629105,
+   "gain_hz_per_unit": 1854.793093627847
+  },
+  "C3": {
+   "rest": 0.3096597194671631,
+   "p99_abs_change": 0.252186119556427,
+   "gain_hz_per_unit": 237.91951795576486
+  },
+  "CT1(Lo1)": {
+   "rest": 0.47509440779685974,
+   "p99_abs_change": 0.5010085701942444,
+   "gain_hz_per_unit": 119.75843043311134
+  },
+  "CT1(M10)": {
+   "rest": 0.7525387406349182,
+   "p99_abs_change": 0.41997820138931274,
+   "gain_hz_per_unit": 142.86455773541687
+  },
+  "L1": {
+   "rest": -1.7525408267974854,
+   "p99_abs_change": 0.845624566078186,
+   "gain_hz_per_unit": 70.95347321597612
+  },
+  "L2": {
+   "rest": -1.7323285341262817,
+   "p99_abs_change": 0.8950088024139404,
+   "gain_hz_per_unit": 67.03844681546504
+  },
+  "L3": {
+   "rest": 0.08066888153553009,
+   "p99_abs_change": 0.07397516816854477,
+   "gain_hz_per_unit": 811.0829821068633
+  },
+  "L4": {
+   "rest": 1.088874101638794,
+   "p99_abs_change": 0.026416361331939697,
+   "gain_hz_per_unit": 2271.319628243226
+  },
+  "L5": {
+   "rest": 0.06937681883573532,
+   "p99_abs_change": 0.12037082016468048,
+   "gain_hz_per_unit": 498.4596758409839
+  },
+  "Lawf1": {
+   "rest": -0.7477697134017944,
+   "p99_abs_change": 0.5359057784080505,
+   "gain_hz_per_unit": 111.9599795662488
+  },
+  "Lawf2": {
+   "rest": 0.09479986876249313,
+   "p99_abs_change": 0.9054068326950073,
+   "gain_hz_per_unit": 66.26855225004849
+  },
+  "Mi1": {
+   "rest": 0.5957696437835693,
+   "p99_abs_change": 0.6134030818939209,
+   "gain_hz_per_unit": 97.81496339201003
+  },
+  "Mi10": {
+   "rest": 0.735579788684845,
+   "p99_abs_change": 0.9215470552444458,
+   "gain_hz_per_unit": 65.10790703366162
+  },
+  "Mi11": {
+   "rest": 0.6854721307754517,
+   "p99_abs_change": 0.011674106121063232,
+   "gain_hz_per_unit": 5139.579799753905
+  },
+  "Mi12": {
+   "rest": 0.5990134477615356,
+   "p99_abs_change": 0.106299489736557,
+   "gain_hz_per_unit": 564.4429728562061
+  },
+  "Mi13": {
+   "rest": 0.5905812382698059,
+   "p99_abs_change": 0.11580407619476318,
+   "gain_hz_per_unit": 518.1164771703717
+  },
+  "Mi14": {
+   "rest": 0.41641780734062195,
+   "p99_abs_change": 0.2075680047273636,
+   "gain_hz_per_unit": 289.06189120432504
+  },
+  "Mi15": {
+   "rest": 0.16720226407051086,
+   "p99_abs_change": 0.6161738038063049,
+   "gain_hz_per_unit": 97.37512310546244
+  },
+  "Mi2": {
+   "rest": 1.1663535833358765,
+   "p99_abs_change": 0.17288032174110413,
+   "gain_hz_per_unit": 347.06089967748113
+  },
+  "Mi3": {
+   "rest": 0.6546764373779297,
+   "p99_abs_change": 0.2571136951446533,
+   "gain_hz_per_unit": 233.3597981478339
+  },
+  "Mi4": {
+   "rest": 1.6633473634719849,
+   "p99_abs_change": 1.4997820854187012,
+   "gain_hz_per_unit": 40.00581189983311
+  },
+  "Mi9": {
+   "rest": 0.5292831659317017,
+   "p99_abs_change": 0.8001648187637329,
+   "gain_hz_per_unit": 74.9845514236691
+  },
+  "R1": {
+   "rest": 1.2488043308258057,
+   "p99_abs_change": 0.4988459646701813,
+   "gain_hz_per_unit": 120.27760922085399
+  },
+  "R2": {
+   "rest": 1.1301161050796509,
+   "p99_abs_change": 0.4999999701976776,
+   "gain_hz_per_unit": 120.0000071525578
+  },
+  "R3": {
+   "rest": 0.873039960861206,
+   "p99_abs_change": 0.49966365098953247,
+   "gain_hz_per_unit": 120.0807781017814
+  },
+  "R4": {
+   "rest": 1.3458393812179565,
+   "p99_abs_change": 0.4988054037094116,
+   "gain_hz_per_unit": 120.28738973917395
+  },
+  "R5": {
+   "rest": 1.644059181213379,
+   "p99_abs_change": 0.49799180030822754,
+   "gain_hz_per_unit": 120.48391150790744
+  },
+  "R6": {
+   "rest": 1.7769924402236938,
+   "p99_abs_change": 0.4972093105316162,
+   "gain_hz_per_unit": 120.67352466881201
+  },
+  "R7": {
+   "rest": 0.19954411685466766,
+   "p99_abs_change": 0.24392743408679962,
+   "gain_hz_per_unit": 245.97479256330587
+  },
+  "R8": {
+   "rest": 1.284883737564087,
+   "p99_abs_change": 0.49378252029418945,
+   "gain_hz_per_unit": 121.51098415604658
+  },
+  "T1": {
+   "rest": -0.06275598704814911,
+   "p99_abs_change": 0.3252961337566376,
+   "gain_hz_per_unit": 184.4473197609153
+  },
+  "T2": {
+   "rest": 3.1522536277770996,
+   "p99_abs_change": 2.6639981269836426,
+   "gain_hz_per_unit": 22.522538357763796
+  },
+  "T2a": {
+   "rest": 0.21090956032276154,
+   "p99_abs_change": 0.5546124577522278,
+   "gain_hz_per_unit": 108.18364997276153
+  },
+  "T3": {
+   "rest": 0.3591645658016205,
+   "p99_abs_change": 0.6621361970901489,
+   "gain_hz_per_unit": 90.61579817517676
+  },
+  "T4a": {
+   "rest": 0.08521651476621628,
+   "p99_abs_change": 0.6648200750350952,
+   "gain_hz_per_unit": 90.2499822930778
+  },
+  "T4b": {
+   "rest": 0.024454331025481224,
+   "p99_abs_change": 0.5718309283256531,
+   "gain_hz_per_unit": 104.9261189416297
+  },
+  "T4c": {
+   "rest": 0.046178292483091354,
+   "p99_abs_change": 0.5954875349998474,
+   "gain_hz_per_unit": 100.75777656708696
+  },
+  "T4d": {
+   "rest": -0.025693731382489204,
+   "p99_abs_change": 0.33897295594215393,
+   "gain_hz_per_unit": 177.00527121178087
+  },
+  "T5a": {
+   "rest": 0.08370067924261093,
+   "p99_abs_change": 0.45117098093032837,
+   "gain_hz_per_unit": 132.98727652270136
+  },
+  "T5b": {
+   "rest": 0.01778566837310791,
+   "p99_abs_change": 0.3429262042045593,
+   "gain_hz_per_unit": 174.96475703620865
+  },
+  "T5c": {
+   "rest": 0.029790285974740982,
+   "p99_abs_change": 0.45186030864715576,
+   "gain_hz_per_unit": 132.78440007186427
+  },
+  "T5d": {
+   "rest": 0.034984469413757324,
+   "p99_abs_change": 0.6840137839317322,
+   "gain_hz_per_unit": 87.71753056658912
+  },
+  "Tm1": {
+   "rest": 0.2673874497413635,
+   "p99_abs_change": 0.11680387705564499,
+   "gain_hz_per_unit": 513.6815790062875
+  },
+  "Tm16": {
+   "rest": 0.018896186724305153,
+   "p99_abs_change": 0.3439449667930603,
+   "gain_hz_per_unit": 174.44651264834442
+  },
+  "Tm2": {
+   "rest": -0.05882583186030388,
+   "p99_abs_change": 0.369533509016037,
+   "gain_hz_per_unit": 162.36687211333825
+  },
+  "Tm20": {
+   "rest": 0.5366110801696777,
+   "p99_abs_change": 0.13535255193710327,
+   "gain_hz_per_unit": 443.2868028072444
+  },
+  "Tm28": {
+   "rest": 0.13747498393058777,
+   "p99_abs_change": 0.41210901737213135,
+   "gain_hz_per_unit": 145.59254340659197
+  },
+  "Tm3": {
+   "rest": 1.240189790725708,
+   "p99_abs_change": 0.6228306293487549,
+   "gain_hz_per_unit": 96.33437594862232
+  },
+  "Tm30": {
+   "rest": 0.35385245084762573,
+   "p99_abs_change": 0.004015296697616577,
+   "gain_hz_per_unit": 14942.855912893097
+  },
+  "Tm4": {
+   "rest": 0.020157799124717712,
+   "p99_abs_change": 0.12416355311870575,
+   "gain_hz_per_unit": 483.2335938601676
+  },
+  "Tm5Y": {
+   "rest": 0.4117075204849243,
+   "p99_abs_change": 0.2571978271007538,
+   "gain_hz_per_unit": 233.2834638470558
+  },
+  "Tm5a": {
+   "rest": 0.17092828452587128,
+   "p99_abs_change": 0.4176431894302368,
+   "gain_hz_per_unit": 143.6633028347812
+  },
+  "Tm5b": {
+   "rest": 0.8222676515579224,
+   "p99_abs_change": 0.7951470017433167,
+   "gain_hz_per_unit": 75.45774538349922
+  },
+  "Tm5c": {
+   "rest": 0.9987301230430603,
+   "p99_abs_change": 0.504583477973938,
+   "gain_hz_per_unit": 118.90995765639998
+  },
+  "Tm9": {
+   "rest": 0.18299327790737152,
+   "p99_abs_change": 0.3859444856643677,
+   "gain_hz_per_unit": 155.46277308954308
+  },
+  "TmY10": {
+   "rest": 0.3877178430557251,
+   "p99_abs_change": 0.3351258933544159,
+   "gain_hz_per_unit": 179.03719524455357
+  },
+  "TmY13": {
+   "rest": 0.23965565860271454,
+   "p99_abs_change": 0.1611558496952057,
+   "gain_hz_per_unit": 372.3104070592417
+  },
+  "TmY14": {
+   "rest": -0.6201706528663635,
+   "p99_abs_change": 0.82340008020401,
+   "gain_hz_per_unit": 72.86858653831328
+  },
+  "TmY15": {
+   "rest": 0.5255610942840576,
+   "p99_abs_change": 0.3490397334098816,
+   "gain_hz_per_unit": 171.9002000541333
+  },
+  "TmY18": {
+   "rest": 1.5289205312728882,
+   "p99_abs_change": 0.6527894139289856,
+   "gain_hz_per_unit": 91.9132552087114
+  },
+  "TmY3": {
+   "rest": -0.2616596221923828,
+   "p99_abs_change": 0.7334948778152466,
+   "gain_hz_per_unit": 81.80016222978023
+  },
+  "TmY4": {
+   "rest": 0.26295608282089233,
+   "p99_abs_change": 0.8520745635032654,
+   "gain_hz_per_unit": 70.41637266263736
+  },
+  "TmY5a": {
+   "rest": 0.6120057106018066,
+   "p99_abs_change": 0.2958422303199768,
+   "gain_hz_per_unit": 202.81080201127895
+  },
+  "TmY9": {
+   "rest": 1.1515628099441528,
+   "p99_abs_change": 0.3066715598106384,
+   "gain_hz_per_unit": 195.64905215549956
+  }
+ }
+}
