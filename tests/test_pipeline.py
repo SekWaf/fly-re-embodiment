@@ -155,3 +155,33 @@ def test_brain_eating_starts_on_the_eat_signal_and_lasts_a_meal():
     assert chooser.start_eating(0.1, 9.0, [], {"eat": True})
     assert chooser.eat_rule.provenance.kind == "brain"
     assert chooser.finish_eating(0.48, 0.02, {"eat": True})
+
+
+def test_leg_sugar_brake_slows_walking_on_sugar_and_holds():
+    from fly_reembodiment.feeding import LegSugarBrake
+    from fly_reembodiment.foraging import BehaviourChooser, BrainEating, make_brake
+
+    brake = LegSugarBrake(0.2, 0.3)
+    chooser = BehaviourChooser(BrainEating(0.4), base_drive=1.0, max_reverse=0.4, brake=brake)
+    chooser.feel(0.0, [], "sugar")
+    assert chooser.walk({"turn": 0.0}) == (1.0, 1.0)
+    chooser.feel(0.1, ["lf"], "bitter")  # leg sweet neurons ignore bitter food
+    assert not brake.active
+    chooser.feel(0.2, ["lf"], "sugar")
+    assert brake.active and chooser.walk({"turn": 0.0}) == (0.2, 0.2)
+    chooser.feel(0.48, [], "sugar")  # within hold_s of the last contact
+    assert brake.active
+    chooser.feel(0.52, [], "sugar")
+    assert not brake.active and brake.row() == {"leg_brake": False}
+    assert brake.provenance.kind == "stand-in"
+    control = LegSugarBrake(0.2, 0.0, any_food=True)
+    control.feel(0.0, ["rf"], "none")
+    assert control.active
+    control.feel(0.02, [], "none")
+    assert not control.active
+    assert make_brake({}) is None
+    assert make_brake({"leg_sugar_brake": {"factor": 0.3, "hold_s": 0.5}}).factor == 0.3
+    with pytest.raises(ValueError, match="unknown"):
+        make_brake({"leg_sugar_brake": {"factor": 0.3, "hold_s": 0.5, "speed": 1}})
+    with pytest.raises(ValueError):
+        LegSugarBrake(1.5, 0.1)

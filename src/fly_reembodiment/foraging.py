@@ -388,6 +388,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("eating_rule must be reach or brain")
     if config.get("eating_rule") == "brain" and config.get("steering", "handmade") != "brain":
         raise ValueError("eating_rule = brain needs steering = brain")
+    if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
+        raise ValueError("leg_sugar_brake needs steering = brain")
     if config.get("tastant", "sugar") not in ("sugar", "bitter", "both", "none"):
         raise ValueError("tastant must be sugar, bitter, both or none")
     senses = validate_senses(config.get("senses", ("smell",)))
@@ -583,6 +585,7 @@ class BehaviourChooser:
     base_drive: float
     max_reverse: float
     eating_until: float | None = None
+    brake: object | None = None  # feeding.LegSugarBrake (stand-in), or none
     name = "behaviour_chooser"
 
     @property
@@ -609,10 +612,17 @@ class BehaviourChooser:
             return True
         return False
 
+    def feel(self, t, feet_on, what) -> None:
+        """Feet on the food (and what it contains) for the brake, if there is one."""
+        if self.brake is not None:
+            self.brake.feel(t, feet_on, what)
+
     def walk(self, signals: dict) -> tuple[float, float]:
         if signals.get("stop"):
             return (0.0, 0.0)
         forward = signals.get("forward", self.base_drive)
+        if self.brake is not None and self.brake.active:
+            forward *= self.brake.factor
         return turn_to_drive(signals["turn"], forward, self.max_reverse)
 
     def reset(self) -> None:
@@ -650,6 +660,27 @@ def extra_parts(config: dict, dataset: Path, circuit: dict) -> list:
             raise ValueError(f"extra part {spec!r} must be fly_reembodiment.module:factory")
         found += list(getattr(importlib.import_module(module), factory)(config, dataset, circuit))
     return found
+
+
+def make_brake(config: dict):
+    """``leg_sugar_brake = {factor, hold_s, any_food}`` -> feeding.LegSugarBrake, else None."""
+    spec = config.get("leg_sugar_brake")
+    if not spec:
+        return None
+    from .feeding import LegSugarBrake
+
+    unknown = set(spec) - {"factor", "hold_s", "any_food"}
+    if unknown:
+        raise ValueError(f"leg_sugar_brake: unknown keys {sorted(unknown)}")
+    return LegSugarBrake(
+        float(spec["factor"]), float(spec["hold_s"]), bool(spec.get("any_food", False))
+    )
+
+
+def food_tastant(food, default: str) -> str:
+    from .feeding import tastant
+
+    return tastant(food, default)
 
 
 def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
@@ -866,8 +897,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             else ReachEating(config["reach_mm"], config["eat_s"], bool(config.get("leg_taste"))),
             config["base_drive"],
             config["max_reverse"],
+            brake=make_brake(config),
         )
-        ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser]) + [
+        extra = [chooser.brake] if chooser.brake is not None else []
+        ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser, *extra]) + [
             {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
             for p in world_ledger(config, plume_mode, wind_mode)
         ]
@@ -946,7 +979,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 head = np.mean([obs.antenna_left_mm, obs.antenna_right_mm], axis=0)
                 distance = math.dist(head[:2], (food.x_mm, food.y_mm))
                 feet_on = []
-                if leg_taste:
+                if leg_taste or chooser.brake is not None:
                     # Feet standing inside the food patch (the fly tastes with its feet).
                     from .physics import FEET
 
@@ -954,8 +987,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     inside = np.hypot(feet[:, 0] - food.x_mm, feet[:, 1] - food.y_mm)
                     on = (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
                     feet_on = [FEET[i] for i in np.flatnonzero(on)]
-                by_foot = bool(feet_on) and distance > config["reach_mm"]
-                if chooser.start_eating(t, distance, feet_on, last_signals):
+                by_foot = leg_taste and bool(feet_on) and distance > config["reach_mm"]
+                if chooser.start_eating(t, distance, feet_on if leg_taste else [], last_signals):
                     # Foot contact starting the meal is a stand-in: in the fly, leg sugar
                     # neurons stop walking and start feeding through the nerve cord, which
                     # the brain-only data lacks (runs/leg-taste-screen: LgAG -> MN9 = 0 Hz).
@@ -969,6 +1002,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         }
                     )
                 eating = chooser.eating
+                chooser.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
                 ctx = StepContext(
                     t,
                     dt,
@@ -1033,6 +1067,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 }
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
+                if chooser.brake is not None:
+                    row |= chooser.brake.row()
                 if plume is not None:
                     row |= {"wind_to_rad": wind_to, "puffs": np.round(plume.puffs, 3).tolist()}
                 if navigator is not None:
@@ -1050,6 +1086,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     target += 1
                     for part in [*parts.all(), chooser.eat_rule]:
                         part.reset()
+                    if chooser.brake is not None:
+                        chooser.brake.reset()
                     if target == len(foods):
                         break
                     if plume is not None:

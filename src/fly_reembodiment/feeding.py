@@ -217,6 +217,50 @@ class StopStandIn:
 
 
 @dataclass
+class LegSugarBrake:
+    """A foot standing on sugar slows walking to ``factor`` of its drive, until ``hold_s`` after
+    the last foot leaves the food. Stand-in: leg sweet neurons that project to the nerve cord
+    suppress walking on sugar (Thoma et al. 2016 Nat Commun 7:10678); the nerve cord is absent
+    from the brain data, so the brain cannot do it. ``factor`` and ``hold_s`` are hand-made.
+    ``any_food`` (control only): brake on any food, so sugar, bitter and plain get equal time
+    under the mouth and only the brain tells them apart."""
+
+    factor: float
+    hold_s: float
+    any_food: bool = False
+    until: float = -math.inf
+    active: bool = False
+    name: str = "leg_sugar_brake"
+
+    def __post_init__(self):
+        if not (0.0 <= self.factor <= 1.0 and math.isfinite(self.hold_s) and self.hold_s >= 0):
+            raise ValueError("brake factor must be in [0, 1] and hold_s finite and nonnegative")
+
+    @property
+    def provenance(self) -> Provenance:
+        what = "any food" if self.any_food else "sugar"
+        return Provenance(
+            "stand-in",
+            f"a foot on {what} slows walking to x{self.factor:g} until {self.hold_s:g} s after "
+            "the last foot leaves (leg sweet neurons -> nerve cord, absent from the brain data)",
+            "Thoma et al. 2016 Nat Commun 7:10678",
+        )
+
+    def feel(self, t: float, feet_on: list, what: str) -> None:
+        """``feet_on``: feet standing on the food; ``what``: its tastant (see ``tastant``)."""
+        on = bool(feet_on) and (self.any_food or what in ("sugar", "both"))
+        if on:
+            self.until = t + self.hold_s
+        self.active = on or t < self.until - 1e-9
+
+    def row(self) -> dict:
+        return {"leg_brake": self.active}
+
+    def reset(self) -> None:
+        self.until, self.active = -math.inf, False
+
+
+@dataclass
 class StopReadout:
     """Stop when the GABAergic walk-OFF candidates' mean rate exceeds ``threshold_hz`` (low-pass
     filtered over ``tau_s``). Use only if calibration rule R2 carries."""
