@@ -85,6 +85,10 @@ def _run(
     decay_v,
     decay_g,
     coupling,
+    stp_u,
+    stp_decay,
+    stp_x,
+    stp_last,
 ):
     n = v.shape[0]
     slots = ring_n.shape[0]
@@ -132,10 +136,20 @@ def _run(
             old = (step - DELAY_STEPS) % slots
             for q in range(ring_n[old]):
                 pre = ring_ids[old, q]
+                # Short-term depression (Tsodyks-Markram, per presynaptic neuron): a spike
+                # after full recovery delivers the full weight; each spike uses a fraction
+                # u of the remaining resources, which recover with the neuron's time constant.
+                factor = 1.0
+                if stp_u[pre] > 0.0:
+                    t_spike = step - DELAY_STEPS
+                    x = 1.0 - (1.0 - stp_x[pre]) * stp_decay[pre] ** (t_spike - stp_last[pre])
+                    factor = x
+                    stp_x[pre] = x * (1.0 - stp_u[pre])
+                    stp_last[pre] = t_spike
                 for j in range(indptr[pre], indptr[pre + 1]):
                     target = post[j]
                     if last_spike[target] != step and step - last_spike[target] >= rfc[target]:
-                        g[target] += w[j]
+                        g[target] += w[j] * factor
                         n_active = _activate(target, active, is_active, n_active)
         # resets
         for q in range(k):
@@ -243,6 +257,10 @@ class FastBrain:
         self._ring_n = np.zeros(DELAY_STEPS + 1, dtype=np.int64)
         self._ring_ids = np.zeros((DELAY_STEPS + 1, n), dtype=np.int32)
         self._counts = np.zeros(n, dtype=np.int64)
+        self._stp_u = np.zeros(n)  # 0: no short-term depression (the Shiu et al. model)
+        self._stp_decay = np.ones(n)
+        self._stp_x = np.ones(n)
+        self._stp_last = np.full(n, -(10**9), dtype=np.int64)
         self._t = 0
         self._w = self._w0.copy()
         self._sync_weights()
@@ -252,6 +270,7 @@ class FastBrain:
         self.metadata["scaled_connections"] = []
         self.metadata["drive_weights"] = []
         self.metadata["clamped_inputs"] = []
+        self.metadata["short_term_depression"] = []
         self.last_spike_counts = dict.fromkeys(self.readout_ids, 0)
         self.last_all_counts = np.zeros(n, dtype=np.int64)
 
@@ -268,6 +287,10 @@ class FastBrain:
         "_ring_ids",
         "_counts",
         "last_all_counts",
+        "_stp_u",
+        "_stp_decay",
+        "_stp_x",
+        "_stp_last",
     )
 
     def get_state(self) -> dict:
@@ -340,6 +363,10 @@ class FastBrain:
             self._decay_v,
             self._decay_g,
             self._coupling,
+            self._stp_u,
+            self._stp_decay,
+            self._stp_x,
+            self._stp_last,
         )
         self._t += round(ticks)
         counts = self._counts - before
@@ -398,6 +425,20 @@ class FastBrain:
             {"label": label, "factor": float(factor), "pairs": len(pairs), "rows": len(rows)}
         )
         return len(rows)
+
+    def set_depression(self, ids, u, tau_s, *, label):
+        """Short-term depression of every output synapse of these presynaptic neurons:
+        each spike uses fraction ``u`` of the remaining resources, which recover with time
+        constant ``tau_s``; a spike after full recovery delivers the full weight."""
+        if not (0 < u <= 1) or not (np.isfinite(tau_s) and tau_s > 0):
+            raise ValueError("depression needs 0 < u <= 1 and a positive recovery time")
+        self._validate_ids(ids, self._index)
+        idx = np.array([self._index[x] for x in ids], dtype=int)
+        self._stp_u[idx] = u
+        self._stp_decay[idx] = math.exp(-self.dt_s / tau_s)
+        self.metadata["short_term_depression"].append(
+            {"label": label, "neurons": len(idx), "u": u, "tau_s": tau_s}
+        )
 
     def scale_all_weights(self, factors, *, label):
         factors = np.asarray(factors, dtype=float)

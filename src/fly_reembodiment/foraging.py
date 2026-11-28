@@ -180,6 +180,9 @@ class BrainOdorSteering:
     lean: float = 0.0
     dn_drive_hz: float = 0.0
     dn_drive_mv: float = 2.0
+    # Resting firing of olfactory receptor neurons, by ID (measured mean 8 spikes/s, Wilson
+    # 2013 review); the odor rate of the smelled ORNs is added on top.
+    spontaneous: dict = field(default_factory=dict)
     steps_during_eating = True
 
     def __post_init__(self):
@@ -223,12 +226,14 @@ class BrainOdorSteering:
     ) -> tuple[tuple[float, float], float]:
         """``extra``: further Poisson rates by root ID (other senses), added unchanged."""
         self.stimulus_hz = [self.encode(left), self.encode(right)]
-        stimulus = dict(extra or {})
         smell = set(self.input_ids["left"]) | set(self.input_ids["right"])
-        if smell & stimulus.keys():
+        if smell & (extra or {}).keys():
             raise ValueError("Extra sensory input overlaps the smell neurons")
-        stimulus.update(dict.fromkeys(self.input_ids["left"], self.stimulus_hz[0]))
-        stimulus.update(dict.fromkeys(self.input_ids["right"], self.stimulus_hz[1]))
+        stimulus = dict(self.spontaneous)
+        stimulus.update(extra or {})
+        for side, rate in zip(("left", "right"), self.stimulus_hz, strict=True):
+            for i in self.input_ids[side]:
+                stimulus[i] = self.spontaneous.get(i, 0.0) + rate
         if self.dn_drive_hz > 0:
             for side in ("left", "right"):
                 stimulus.update(dict.fromkeys(self.steering_ids[side], self.dn_drive_hz))
@@ -245,6 +250,21 @@ class BrainOdorSteering:
         if turn > 0:
             return (inner, self.base_drive), contrast
         return (self.base_drive, inner), contrast
+
+
+def orn_spontaneous(config: dict, dataset: Path, brain) -> dict:
+    """Every olfactory receptor neuron (ORN_* types) at ``orn_spontaneous_hz`` (0: none)."""
+    hz = float(config.get("orn_spontaneous_hz", 0.0))
+    if not math.isfinite(hz) or hz < 0:
+        raise ValueError("orn_spontaneous_hz must be finite and nonnegative")
+    if hz == 0:
+        return {}
+    from .brain import antennal_lobe
+
+    table = antennal_lobe.load_annotations(dataset)
+    ids = table.index[table.cell_type.fillna("").str.startswith("ORN_")]
+    simulated = set(brain.neuron_ids)
+    return {i: hz for i in ids if i in simulated}
 
 
 def make_steering(config: dict, dataset: Path):
@@ -346,6 +366,7 @@ def make_steering(config: dict, dataset: Path):
         lean=float(config.get("steer_lean", 0.0)),
         dn_drive_hz=float(config.get("dn_drive_hz", 0.0)),
         dn_drive_mv=float(config.get("dn_drive_mv", 2.0)),
+        spontaneous=orn_spontaneous(config, dataset, brain),
     )
     return steering, circuit
 

@@ -79,3 +79,26 @@ def test_saved_state_continues_exactly_with_random_input():
     brain.scale_all_weights(np.full(len(brain._w0), 1.01), label="different weights")
     with pytest.raises(ValueError, match="different weights"):
         brain.set_state(saved)
+
+
+def test_short_term_depression_weakens_repeated_input_and_reset_clears_it():
+    """set_depression: a fast-firing input drives its targets less; reset() removes it."""
+    from fly_reembodiment.brain.fast import FastBrain
+
+    members, forced, _ = _subgraph()
+    brain = FastBrain(DATASET, members, neuron_ids=members, seed=4)
+    others = [m for m in members if m not in set(forced)]
+
+    def downstream():
+        brain.step(0.05, dict.fromkeys(forced, 10000.0))  # deterministic input spikes
+        return sum(brain.last_spike_counts[i] for i in others)
+
+    plain = downstream()
+    brain.reset(seed=4)
+    brain.set_depression(forced, 0.5, 0.5, label="test")
+    depressed = downstream()
+    brain.reset(seed=4)
+    again = downstream()
+    assert plain > 100
+    assert depressed < 0.8 * plain
+    assert again == plain

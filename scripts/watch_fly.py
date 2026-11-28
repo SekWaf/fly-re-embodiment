@@ -501,8 +501,12 @@ class Session:
                 *textwrap.wrap(self.variant_label(), 58, subsequent_indent="    "),
                 self.senses_label(),
                 f"Smell -> {n} vinegar-smell neurons -> brain -> steering neurons",
-                "Hand-made: smell coding, walking speed, neurons-to-turn rule"
-                + (", foot-on-food starts eating" if self.config.get("leg_taste") else ""),
+                "Hand-made: smell coding, walking speed, neurons-to-turn rule",
+                *(
+                    ["Hand-made: a foot on food starts eating (no nerve cord in the data)"]
+                    if self.config.get("leg_taste")
+                    else []
+                ),
             ]
             labels, values = self.brain_food_panel(t, k, row)
             charts = [self.distance_chart(t, k), self.steer_chart(t, k)]  # bottom first
@@ -1540,6 +1544,13 @@ def main(argv=None) -> int:
         help="food-brain: brian2 (reference) or fast (compiled twin, src/fly_reembodiment/brain/fast.py)",
     )
     parser.add_argument(
+        "--orn-spontaneous",
+        type=float,
+        metavar="HZ",
+        help="food-brain: every olfactory receptor neuron fires at this resting rate "
+        "(measured mean 8 Hz, runs/al-depression)",
+    )
+    parser.add_argument(
         "--leg-taste",
         action="store_true",
         help="food-brain: feet on food drive the leg taste neurons (LgAG1-9) and start "
@@ -1797,6 +1808,8 @@ def main(argv=None) -> int:
             config["eye_encoder"] = "lamina"
         if args.leg_taste:
             config["leg_taste"] = "configs/circuits/leg_taste_v783.json"
+        if args.orn_spontaneous:
+            config["orn_spontaneous_hz"] = args.orn_spontaneous
         if args.relay_scale is not None:
             config["relay_junction_scale"] = args.relay_scale
         if args.encoder_hill:
@@ -1900,6 +1913,8 @@ def main(argv=None) -> int:
             label += "-allsenses" if "vision" in config["senses"] else "-taste"
         if config.get("leg_taste"):
             label += "-legtaste"
+        if config.get("orn_spontaneous_hz"):
+            label += f"-spont{config['orn_spontaneous_hz']:g}"
         if config.get("eye_encoder") == "lamina":
             label += "-lamina"
         elif config.get("eye_map"):
