@@ -1,0 +1,126 @@
+"""Feeding parts on synthetic brains and bodies (no real neuron IDs, no whole brain)."""
+
+import numpy as np
+import pytest
+
+from fly_reembodiment.feeding import (
+    FeedingReadout,
+    LabellumTasteSense,
+    SpeedReadout,
+    StopReadout,
+    StopStandIn,
+    load_manifest,
+)
+from fly_reembodiment.foraging import FoodPatch
+from fly_reembodiment.pipeline import StepContext, merge_stimuli
+
+
+class _Body:
+    """Only what labellum_mm needs: a fixed labellum position."""
+
+    def __init__(self, x, y):
+        self._haustellum_index = 0
+        self.fly = type("F", (), {"name": "fly"})()
+        self.sim = type("S", (), {"get_body_positions": lambda s, name: np.array([[x, y, 0.9]])})()
+
+
+def _ctx(body=None, food=None, **kw):
+    return StepContext(**({"t": 0.0, "dt": 0.02, "obs": None, "body": body, "food": food} | kw))
+
+
+def test_manifest_has_the_groups_and_candidates_follow_the_rule():
+    m = load_manifest()
+    assert len(m["sugar_ids"]) == 57 and len(m["bitter_ids"]) == 42
+    assert len(m["mn9_ids"]) == 2 and m["walk_off_candidates"]
+    assert set(m["walking_dn_ids"]) >= {"DNa01", "DNa02", "DNp09", "DNg97"}
+    assert all(c["synapses_to_P9_oDN1"] >= 100 for c in m["walk_off_candidates"].values())
+
+
+def test_taste_needs_contact_and_picks_sugar_bitter_or_both():
+    sense = LabellumTasteSense(["s1", "s2"], ["b1"])
+    food = FoodPatch(0.0, 0.0, 0.8)
+    assert sense.stimulus(_ctx(_Body(2.0, 0.0), food)) == {}
+    assert sense.row()["labellum_on_food"] is False
+    ctx = _ctx(_Body(0.5, 0.0), food)
+    assert sense.stimulus(ctx) == {"s1": 50.0, "s2": 50.0} and ctx.extra["labellum_on_food"]
+    sense.tastant = "bitter"
+    assert sense.stimulus(ctx) == {"b1": 40.0}
+    sense.tastant = "both"
+    assert set(sense.stimulus(ctx)) == {"s1", "s2", "b1"}
+    sense.tastant = "none"
+    assert sense.stimulus(ctx) == {}
+    sense.tastant = "salt"
+    with pytest.raises(ValueError):
+        sense.stimulus(ctx)
+    assert sense.provenance.kind == "hand-made"
+
+
+def test_taste_ids_do_not_clash_with_smell_when_merged():
+    rates = LabellumTasteSense(["s"], ["b"]).stimulus(_ctx(_Body(0, 0), FoodPatch(0, 0)))
+    with pytest.raises(ValueError):
+        merge_stimuli([("smell", {"s": 1.0}), ("taste", rates)], exclusive=("smell",))
+
+
+def test_feeding_fires_at_threshold_holds_then_releases_and_resets():
+    readout = FeedingReadout(["m1", "m2"], threshold=3, window_s=0.1, hold_s=0.1)
+    dt, t, log = 0.02, 0.0, []
+    counts = [0, 0, 1, 1, 1] + [0] * 12  # 3 spikes inside 5 steps = 0.1 s
+    for c in counts:
+        ctx = _ctx(t=t, dt=dt, extra={"spike_counts": {"m1": c, "m2": 0, "other": 9}})
+        log.append(readout.read({}, ctx)["eat"])
+        t += dt
+    assert log[:4] == [False, False, False, False]
+    assert log[4] is True and log[5] is True and log[-1] is False
+    assert readout.row()["feeding_window_spikes"] == 0
+    readout.reset()
+    assert readout.eating is False and readout.spikes == 0
+
+
+def test_feeding_ignores_spikes_of_other_neurons_and_validates():
+    readout = FeedingReadout(["m"], threshold=1)
+    ctx = _ctx(extra={"spike_counts": {"x": 50}})
+    assert readout.read({}, ctx) == {"eat": False}
+    for bad in ({"ids": [], "threshold": 1}, {"ids": ["m"], "threshold": 0}):
+        with pytest.raises(ValueError):
+            FeedingReadout(**bad)
+
+
+def test_stop_stand_in_follows_eating_and_is_labelled():
+    stop = StopStandIn()
+    assert stop.read({}, _ctx(eating=True)) == {"stop": True}
+    assert stop.read({}, _ctx(eating=False)) == {"stop": False}
+    assert stop.provenance.kind == "stand-in"
+
+
+def test_stop_readout_needs_a_sustained_walk_off_rate():
+    stop = StopReadout(["a", "b"], threshold_hz=10.0, tau_s=0.05)
+    assert stop.read({"a": 0.0, "b": 0.0}, _ctx())["stop"] is False
+    for _ in range(30):
+        out = stop.read({"a": 40.0, "b": 20.0}, _ctx())
+    assert out["stop"] is True
+    stop.reset()
+    assert stop.filtered == 0.0 and stop.provenance.kind == "brain"
+
+
+def test_speed_follows_walking_neuron_rate_within_limits():
+    speed = SpeedReadout(["d"], rest_hz=20.0, floor=0.3, ceiling=1.5, tau_s=0.05)
+    for _ in range(40):
+        low = speed.read({"d": 2.0}, _ctx())["forward"]
+    assert low == pytest.approx(0.3)
+    for _ in range(40):
+        high = speed.read({"d": 60.0}, _ctx())["forward"]
+    assert high == pytest.approx(1.5)
+    for _ in range(80):
+        mid = speed.read({"d": 20.0}, _ctx())["forward"]
+    assert mid == pytest.approx(1.0, abs=0.02)
+    with pytest.raises(ValueError):
+        SpeedReadout(["d"], rest_hz=0.0)
+
+
+def test_make_feeding_parts_uses_the_calibrated_threshold_and_no_speed_part():
+    from fly_reembodiment.feeding import PROBOSCIS_THRESHOLD, make_feeding_parts
+
+    parts = make_feeding_parts()
+    assert set(parts) == {"sense", "eat", "stop"}
+    assert parts["eat"].threshold == PROBOSCIS_THRESHOLD == 3 and len(parts["eat"].ids) == 24
+    assert parts["stop"].provenance.kind == "stand-in"
