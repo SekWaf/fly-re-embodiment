@@ -83,15 +83,17 @@ class Readout(Protocol):
     def reset(self) -> None: ...
 
 
-def merge_stimuli(parts: list[tuple[str, dict]]) -> dict[str, float]:
-    """Add the senses' rates; two senses driving the same neuron is a wiring error."""
+def merge_stimuli(parts: list[tuple[str, dict]], exclusive=()) -> dict[str, float]:
+    """Combine the senses' rates; a neuron driven by several senses gets the highest rate
+    (for example wind and dust both on Johnston's organ). A sense named in ``exclusive``
+    must be the only one driving its neurons (smell sets receptor rates exactly)."""
     merged, owner = {}, {}
     for name, rates in parts:
         for neuron, hz in rates.items():
-            if neuron in owner:
-                raise ValueError(f"senses {owner[neuron]} and {name} both drive {neuron}")
-            owner[neuron] = name
-            merged[neuron] = float(hz)
+            if neuron in owner and (name in exclusive or owner[neuron] in exclusive):
+                raise ValueError(f"Extra sensory input overlaps the {owner[neuron]} neurons")
+            owner.setdefault(neuron, name)
+            merged[neuron] = max(float(hz), merged.get(neuron, 0.0))
     return merged
 
 
