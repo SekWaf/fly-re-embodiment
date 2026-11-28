@@ -164,3 +164,20 @@ def test_camera_turns_to_next_food_while_eating():
         abs(camera.wrap_deg(path["azimuth"][i] - 90.0))
         < abs(camera.wrap_deg(plain["azimuth"][i] - 90.0)) - 20.0
     )
+
+
+def test_video_or_stills_never_open_a_live_window():
+    import importlib.util
+    from argparse import Namespace
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "watch_fly", Path(__file__).resolve().parents[1] / "scripts" / "watch_fly.py"
+    )
+    watch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(watch)
+    look = {"preview": None, "video": None, "after": False}
+    assert watch.wants_live_window(Namespace(**look))
+    assert not watch.wants_live_window(Namespace(**(look | {"video": Path("a.mp4")})))
+    assert not watch.wants_live_window(Namespace(**(look | {"preview": Path("stills")})))
+    assert not watch.wants_live_window(Namespace(**(look | {"after": True})))

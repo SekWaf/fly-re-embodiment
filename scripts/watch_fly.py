@@ -2011,7 +2011,15 @@ def main(argv=None) -> int:
         help="food scenes: continue this finished runs/watch-... folder from where it "
         "stopped up to --duration, computing only the new seconds (same settings)",
     )
+    parser.add_argument(
+        "--config-from",
+        type=Path,
+        help="food-brain: run exactly this JSON configuration (e.g. a test script's run "
+        "settings), replacing every other setting; the run is the same as the test's",
+    )
     args = parser.parse_args(argv)
+    if args.config_from is not None and (args.scene != "food-brain" or args.continue_run):
+        raise SystemExit("--config-from needs --scene food-brain and no --continue")
     os.chdir(ROOT)
     if args.replay:
         return replay_saved(
@@ -2133,7 +2141,7 @@ def main(argv=None) -> int:
         if "foods_mm" not in config:
             raise SystemExit("--mirror-food applies to the food scenes only")
         config["foods_mm"] = [[x, -y] for x, y in config["foods_mm"]]
-    live = args.preview is None and not args.after
+    live = wants_live_window(args)
     SESSION = Session(args.scene, config, window=live)
     if previous is not None:
         SESSION.preload(previous)
@@ -2157,6 +2165,9 @@ def main(argv=None) -> int:
     experiment.RunRecorder = WatchedRecorder
     cli.RunRecorder = WatchedRecorder
     foraging.RunRecorder = WatchedRecorder
+    if args.config_from is not None:
+        config = json.loads(args.config_from.read_text(encoding="utf-8"))
+        config["video"] = False
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     label = SESSION.mode
     if args.scene == "food" and label != "brain" and config.get("navigation") == "wind":
@@ -2207,6 +2218,8 @@ def main(argv=None) -> int:
             label += "-lean"
         if args.mirror_food:
             label += "-mirrored"
+    if args.config_from is not None:
+        label = f"{SESSION.mode}-{args.config_from.stem}"
     if previous is not None:
         label += f"-continued{args.duration:g}s"
     output = ROOT / "runs" / f"watch-{args.scene}-{label}-{stamp}"
@@ -2242,6 +2255,17 @@ def main(argv=None) -> int:
         paths = SESSION.render_stills(args.preview)
         print(json.dumps({"event": "stills", "paths": [str(p) for p in paths]}), flush=True)
         return 0
+    if args.video:  # render the finished run hidden, exactly as --replay RUN --video does
+        return replay_saved(
+            output.resolve(),
+            None,
+            args.speed,
+            args.video,
+            args.follow,
+            args.clean,
+            eye_view=not args.no_eye_view,
+            look=args,
+        )
     if args.after:
         stills = SESSION.render_stills(output / "stills")
         print(json.dumps({"event": "stills", "paths": [str(p) for p in stills]}), flush=True)
@@ -2249,6 +2273,12 @@ def main(argv=None) -> int:
     print(json.dumps({"event": "replaying"}), flush=True)
     SESSION.replay()
     return 0
+
+
+def wants_live_window(args) -> bool:
+    """A live 3D window only when nothing was asked to be written instead: --preview,
+    --video and --after all compute hidden (the owner's desktop must stay untouched)."""
+    return args.preview is None and args.video is None and not args.after
 
 
 def set_look(session: "Session", args) -> None:
