@@ -2141,6 +2141,9 @@ def main(argv=None) -> int:
         if "foods_mm" not in config:
             raise SystemExit("--mirror-food applies to the food scenes only")
         config["foods_mm"] = [[x, -y] for x, y in config["foods_mm"]]
+    if args.config_from is not None:  # before the session: it draws foods from the config
+        config = json.loads(args.config_from.read_text(encoding="utf-8"))
+        config["video"] = False
     live = wants_live_window(args)
     SESSION = Session(args.scene, config, window=live)
     if previous is not None:
@@ -2165,9 +2168,6 @@ def main(argv=None) -> int:
     experiment.RunRecorder = WatchedRecorder
     cli.RunRecorder = WatchedRecorder
     foraging.RunRecorder = WatchedRecorder
-    if args.config_from is not None:
-        config = json.loads(args.config_from.read_text(encoding="utf-8"))
-        config["video"] = False
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     label = SESSION.mode
     if args.scene == "food" and label != "brain" and config.get("navigation") == "wind":

@@ -181,3 +181,17 @@ def test_video_or_stills_never_open_a_live_window():
     assert not watch.wants_live_window(Namespace(**(look | {"video": Path("a.mp4")})))
     assert not watch.wants_live_window(Namespace(**(look | {"preview": Path("stills")})))
     assert not watch.wants_live_window(Namespace(**(look | {"after": True})))
+
+
+def test_settle_flags_keeps_the_length_of_runs_shorter_than_its_window():
+    import numpy as np
+
+    from fly_reembodiment.camera import settle_flags
+
+    short = np.zeros(38, bool)
+    short[18:38] = True
+    assert settle_flags(short, 0.02).shape == (38,)
+    long = np.zeros(400, bool)
+    long[100:140] = True
+    old = np.convolve(long.astype(float), np.ones(60) / 60, mode="same") >= 0.2
+    assert np.array_equal(settle_flags(long, 0.02), old)

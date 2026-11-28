@@ -254,5 +254,8 @@ def settle_flags(flags: np.ndarray, dt: float, window_s: float = 1.2, level: flo
     """Calm a flickering eating/grooming signal (grooming switches on and off every few
     20 ms windows): True wherever at least ``level`` of the surrounding ``window_s`` is True."""
     n = max(1, round(window_s / dt))
-    share = np.convolve(np.asarray(flags, dtype=float), np.ones(n) / n, mode="same")
+    a = np.asarray(flags, dtype=float)
+    # Zero-pad so a run shorter than the window keeps its length (np.convolve "same"
+    # returns the longer of the two inputs); for longer runs the result is unchanged.
+    share = np.convolve(np.pad(a, n), np.ones(n) / n, mode="same")[n : n + a.size]
     return share >= level
