@@ -51,7 +51,7 @@ from .pipeline import (
     ledger,
     merge_stimuli,
 )
-from .plume import PuffPlume, WindNavigator
+from .plume import PuffPlume, WindNavigator, WindTunnel
 from .recording import RunRecorder, plot_trace, write_json
 from .senses import WindSense, jo_wind_ids, validate_senses
 
@@ -373,9 +373,17 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     if not foods or not all(math.isfinite(v) for f in foods for v in (f.x_mm, f.y_mm)):
         raise ValueError("foods_mm must list at least one finite [x, y] position")
     keys = ["coupling_s", "max_duration_s", "odor_length_mm", "reach_mm", "eat_s"]
-    if config.get("navigation", "odor") not in ("odor", "wind", "plume"):
-        raise ValueError("navigation must be odor, wind or plume")
-    if config.get("navigation") == "wind":
+    if config.get("navigation", "odor") not in ("odor", "wind", "plume", "tunnel"):
+        raise ValueError("navigation must be odor, wind, plume or tunnel")
+    walker = config.get("tunnel_walker", "brain")
+    if config.get("navigation") == "tunnel":
+        if walker not in ("model", "random", "brain"):
+            raise ValueError("tunnel_walker must be model, random or brain")
+        if (walker == "brain") != (config.get("steering", "handmade") == "brain"):
+            raise ValueError("tunnel_walker = brain goes with steering = brain, and only then")
+    if config.get("navigation") == "wind" or (
+        config.get("navigation") == "tunnel" and walker != "brain"
+    ):
         keys += ["wind_base_drive"]
         samples = config["coupling_s"] / 0.02
         if abs(samples - round(samples)) > 1e-9 or round(samples) < 1:
@@ -432,7 +440,20 @@ def wind_to_rad(foods: list[FoodPatch]) -> float:
     return math.atan2(-first.y_mm, -first.x_mm)
 
 
-def make_plume(config: dict, food: FoodPatch, wind_to: float, index: int) -> PuffPlume:
+def tunnel_navigator(config: dict) -> bool:
+    """The tunnel's walker is the published model (or its odor-blind random walk)."""
+    return config.get("navigation") == "tunnel" and config.get("tunnel_walker") in (
+        "model",
+        "random",
+    )
+
+
+def make_plume(config: dict, food: FoodPatch, wind_to: float, index: int):
+    if config.get("navigation") == "tunnel":
+        keys = ("on_s", "pulse_s", "level", "wind_mm_s", "rise_s", "fall_s")
+        return WindTunnel(
+            wind_to, **{k: float(config[f"tunnel_{k}"]) for k in keys if f"tunnel_{k}" in config}
+        )
     settings = {k: float(config[f"plume_{k}"]) for k in PLUME_KEYS if f"plume_{k}" in config}
     plume = PuffPlume(
         (food.x_mm, food.y_mm), wind_to, seed=config["seed"] * 100 + index, **settings
@@ -785,8 +806,16 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
 
 def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Provenance]:
     """Provenance of the world and of the non-brain parts of the loop."""
+    tunnel = config.get("navigation") == "tunnel"
     rows = [
         Provenance(
+            "measured",
+            "wind tunnel: steady wind 11.9 cm/s and one 10 s odor pulse with ~180/220 ms "
+            "rise/fall (measured); no walls, odor everywhere at once, pulse level hand-set",
+            "Alvarez-Salvado et al. 2018",
+        )
+        if tunnel
+        else Provenance(
             "hand-made",
             "odor: puff plume carried by wind (hand-set parameters)"
             if plume_mode
@@ -814,8 +843,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
 
     foods = validate_food_config(config)
     brain_mode = config.get("steering", "handmade") == "brain"
-    wind_mode = config.get("navigation", "odor") == "wind"
-    plume_mode = config.get("navigation", "odor") in ("wind", "plume")
+    wind_mode = config.get("navigation", "odor") == "wind" or tunnel_navigator(config)
+    plume_mode = config.get("navigation", "odor") in ("wind", "plume", "tunnel")
+    # The tunnel's random walker: the published model with its odor input set to 0.
+    model_odor = 0.0 if config.get("tunnel_walker") == "random" else 1.0
     if brain_mode:
         labels = {
             "mode": "food_brain_steering",
@@ -868,7 +899,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         config,
         **labels,
         odor_model=(
-            "puff plume carried by wind from the first food toward the start (hand-set "
+            "wind tunnel after Alvarez-Salvado et al. 2018: steady wind, one odor pulse "
+            "everywhere (plume.WindTunnel)"
+            if config.get("navigation") == "tunnel"
+            else "puff plume carried by wind from the first food toward the start (hand-set "
             "parameters, Farrell/PomPy-style); only the current food releases odor"
             if plume_mode
             else "static 1/(1+(d/L)^2) field per food patch; no plume physics"
@@ -1036,7 +1070,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 if eating:
                     decided, contrast = (0.0, 0.0), 0.0
                 elif navigator is not None:
-                    decided, _ = navigator.drive((left + right) / 2, obs.yaw_rad, dt)
+                    decided, _ = navigator.drive(model_odor * (left + right) / 2, obs.yaw_rad, dt)
                     contrast = odor_contrast(left, right)
                 elif brain_mode:
                     decided = chooser.walk(signals)

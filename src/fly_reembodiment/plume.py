@@ -114,6 +114,63 @@ class PuffPlume:
 
 
 @dataclass
+class WindTunnel:
+    """The walking-fly wind tunnel of Álvarez-Salvado et al. 2018 (eLife 7:e37815): steady
+    laminar wind (11.9 cm/s, measured) and one odor pulse (10 s, measured) that fills the
+    arena, rising and falling with time constants from the reported ~180 ms rise and
+    ~220 ms fall (read as 10-90 % times: UNVERIFIED). Hand-made here: no walls (their chamber
+    is 14 x 4 cm), the odor arrives everywhere at once (theirs reaches the far end up to
+    ~1 s later), and the pulse ``level`` in the simulation's odor units.
+
+    Same interface as ``PuffPlume`` (``concentration``, ``step``, ``upwind_rad``,
+    ``wind_from_rad``, ``puffs``), so the loop and its wind sense use it unchanged."""
+
+    wind_to_rad: float
+    on_s: float = 10.0
+    pulse_s: float = 10.0
+    level: float = 1.0
+    wind_mm_s: float = 119.0
+    rise_s: float = 0.18
+    fall_s: float = 0.22
+    t: float = 0.0
+    value: float = 0.0
+    puffs: np.ndarray = field(default_factory=lambda: np.zeros((0, 3)))
+
+    def __post_init__(self):
+        for v in (self.wind_to_rad, self.on_s, self.pulse_s, self.level, self.wind_mm_s):
+            if not math.isfinite(v):
+                raise ValueError("wind tunnel settings must be finite")
+        if self.pulse_s < 0 or self.level < 0 or self.rise_s <= 0 or self.fall_s <= 0:
+            raise ValueError("pulse, level and rise/fall times must be positive")
+
+    @property
+    def upwind_rad(self) -> float:
+        return math.atan2(-math.sin(self.wind_to_rad), -math.cos(self.wind_to_rad))
+
+    @property
+    def wind_from_rad(self) -> float:
+        return self.upwind_rad
+
+    @property
+    def odor_on(self) -> bool:
+        return self.on_s <= self.t < self.on_s + self.pulse_s
+
+    def step(self, dt: float) -> None:
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError("dt must be finite and positive")
+        tau = (self.rise_s if self.odor_on else self.fall_s) / math.log(9.0)  # 10-90 % time
+        goal = self.level if self.odor_on else 0.0
+        self.value = goal + (self.value - goal) * math.exp(-dt / tau)
+        self.t += dt
+
+    def warm_up(self, seconds: float, dt: float) -> None:
+        pass
+
+    def concentration(self, point_mm) -> float:
+        return float(self.value)
+
+
+@dataclass
 class WindNavigator:
     """Álvarez-Salvado et al. 2018 walking model; turns become a target heading that a
     hand-made proportional rule turns into FlyGym's left/right drive."""
