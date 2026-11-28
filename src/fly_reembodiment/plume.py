@@ -173,13 +173,24 @@ class WindTunnel:
 @dataclass
 class WindNavigator:
     """Álvarez-Salvado et al. 2018 walking model; turns become a target heading that a
-    hand-made proportional rule turns into FlyGym's left/right drive."""
+    hand-made rule turns into FlyGym's left/right drive.
+
+    translator "proportional" (the first rule): turning strength = heading error / 30 deg,
+    scaled with the model's forward speed, error clipped to a quarter turn. "saccade": turn like
+    a real walking fly, about 15 deg within about 90 ms (Geurten et al. 2014), using the drive
+    pair that makes this body do so (outer 1.0 / inner 0, between the measured 0.8 and 1.2
+    settings in runs/tunnel/turn_sweep.json); turning strength does not depend on speed and the
+    error is kept up to a half turn."""
 
     upwind_rad: float
     seed: int = 0
     base_drive: float = 1.0
     max_reverse: float = 0.4
     full_turn_deg: float = 30.0
+    translator: str = "proportional"
+    saccade_deg: float = 15.0
+    saccade_outer: float = 1.0
+    saccade_inner: float = 0.0
     # fitted parameters, per 50 Hz sample unless stated (authors' file)
     beta: float = 0.01
     tau_a_on: float = 490.0
@@ -205,12 +216,17 @@ class WindNavigator:
     speed_mm_s: float = 6.0
     target: float | None = None
     turned: bool = False
+    error_deg: float = 0.0
 
     def __post_init__(self):
         if not all(math.isfinite(v) for v in (self.upwind_rad, self.base_drive)):
             raise ValueError("upwind_rad and base_drive must be finite")
         if not 0 < self.base_drive <= 1.5 or not 0 <= self.max_reverse <= 1.5:
             raise ValueError("Drive parameters out of range")
+        if self.translator not in ("proportional", "saccade"):
+            raise ValueError("translator must be proportional or saccade")
+        if not self.saccade_deg > 0 or not 0 <= self.saccade_inner < self.saccade_outer <= 1.2:
+            raise ValueError("Saccade parameters out of range")
         self.rng = np.random.default_rng(self.seed)
 
     def reset(self):
@@ -257,6 +273,18 @@ class WindNavigator:
         for _ in range(samples):
             self.target += math.radians(self.sample(odor, heading_rad))
         error = math.atan2(math.sin(self.target - heading_rad), math.cos(self.target - heading_rad))
+        self.error_deg = math.degrees(error)
+        if self.translator == "saccade":
+            self.target = heading_rad + error  # up to a half turn; nothing dropped
+            mag = min(1.0, abs(self.error_deg) / self.saccade_deg)
+            forward = min(
+                self.saccade_outer, self.base_drive * self.speed_mm_s / self.v_base_mm_s
+            )
+            outer = forward + (self.saccade_outer - forward) * mag
+            inner = forward + (self.saccade_inner - forward) * mag
+            if error > 0:  # target to the left (counter-clockwise): slow the left legs
+                return (inner, outer), mag
+            return (outer, inner), -mag
         error = max(-math.pi / 2, min(math.pi / 2, error))
         self.target = heading_rad + error  # no wind-up beyond a quarter turn
         turn = max(-1.0, min(1.0, math.degrees(error) / self.full_turn_deg))

@@ -385,6 +385,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         config.get("navigation") == "tunnel" and walker != "brain"
     ):
         keys += ["wind_base_drive"]
+        if config.get("wind_translator", "proportional") not in ("proportional", "saccade"):
+            raise ValueError("wind_translator must be proportional or saccade")
         samples = config["coupling_s"] / 0.02
         if abs(samples - round(samples)) > 1e-9 or round(samples) < 1:
             raise ValueError("wind navigation needs coupling_s in whole 20 ms samples")
@@ -892,7 +894,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         labels |= {
             "steering_rule": "Alvarez-Salvado et al. 2018 walking model (authors code and "
             "fitted parameters) on the mean odor of both antennae; hand-made heading-to-drive "
-            "rule" + ("; the brain receives the senses but does not steer" if brain_mode else ""),
+            "rule ("
+            + str(config.get("wind_translator", "proportional"))
+            + ")"
+            + ("; the brain receives the senses but does not steer" if brain_mode else ""),
             "forward_drive": "model ground speed / 6 mm/s x wind_base_drive",
         }
     config = dict(
@@ -967,6 +972,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     seed=config["seed"] + 1000,
                     base_drive=float(config["wind_base_drive"]),
                     max_reverse=config["max_reverse"],
+                    translator=config.get("wind_translator", "proportional"),
                 )
                 if wind_mode
                 else None
@@ -1119,6 +1125,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         "model_off": navigator.off,
                         "model_speed_mm_s": navigator.speed_mm_s,
                         "model_turned": navigator.turned,
+                        "model_error_deg": navigator.error_deg,
                     }
                 recorder.append(row)
                 rows.append(row)

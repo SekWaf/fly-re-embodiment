@@ -40,6 +40,36 @@ def test_navigator_drive_turns_toward_its_target_and_needs_whole_samples():
         nav.drive(1.0, 0.0, 0.03)
 
 
+def test_saccade_translator_turns_hard_keeps_big_errors_and_ignores_speed():
+    def nav(**kw):
+        n = WindNavigator(upwind_rad=0.0, seed=0, turn_base=0.0, k_down_deg=0.0, **kw)
+        n.on = 0.0
+        return n
+
+    # A 120 deg error: the first rule clips it to 90 deg; the saccade rule keeps it and
+    # turns with the full saccade drive pair (outer 1.0, inner 0).
+    s = nav(translator="saccade", base_drive=0.43)
+    s.target = math.radians(120.0)
+    (left, right), turn = s.drive(0.0, 0.0, 0.02)
+    assert (left, right) == pytest.approx((0.0, 1.0)) and turn == pytest.approx(1.0)
+    assert math.degrees(s.target) == pytest.approx(120.0, abs=1.0)
+    p = nav(base_drive=0.43)
+    p.target = math.radians(120.0)
+    p.drive(0.0, 0.0, 0.02)
+    assert math.degrees(p.target) == pytest.approx(90.0, abs=1.0)
+    # Turning to the right mirrors it; a weaker forward drive does not weaken a full saccade.
+    s = nav(translator="saccade", base_drive=0.2)
+    s.target = math.radians(-40.0)
+    (left, right), turn = s.drive(0.0, 0.0, 0.02)
+    assert (left, right) == pytest.approx((1.0, 0.0)) and turn == pytest.approx(-1.0)
+    # No error: straight at the model's forward drive.
+    s = nav(translator="saccade", base_drive=0.43, turn_sigma_deg=0.0)
+    (left, right), turn = s.drive(0.0, 0.0, 0.02)
+    assert left == pytest.approx(right) and turn == pytest.approx(0.0, abs=1e-9)
+    with pytest.raises(ValueError, match="translator"):
+        WindNavigator(upwind_rad=0.0, translator="wobble")
+
+
 def test_new_puffs_start_at_the_source_and_wind_needs_20_ms_steps():
     plume = PuffPlume((0.0, 0.0), wind_to_rad=math.pi, seed=1, release_hz=500.0)
     plume.step(0.02)

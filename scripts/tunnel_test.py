@@ -14,6 +14,7 @@ upwind velocity, and turn probability (curvature = angular speed / ground speed 
     uv run --frozen python scripts/tunnel_test.py jobs > runs/tunnel/jobs.txt
     uv run --frozen python scripts/tunnel_test.py run --walker model --seed 900
     uv run --frozen python scripts/tunnel_test.py summary
+    uv run --frozen python scripts/tunnel_test.py --study saccade jobs   # second study
 """
 
 import argparse
@@ -29,11 +30,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/tunnel")
+POINT = Path("runs/tunnel/point.json")
 DT = 0.02
 ON_S, PULSE_S, DURATION_S = 10.0, 10.0, 35.0
 WINDOWS = {"before": (-10.0, 0.0), "during": (2.0, 3.0), "after": (11.0, 13.0)}
 WALKERS = ("model", "random", "brain")
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
+TRANSLATOR = "proportional"
+# First study: the first hand-made turn rule. Second (runs/tunnel-saccade/PLAN.md): the
+# saccade rule, on new seeds; the brain does not use this rule, so no brain runs.
+STUDIES = {
+    "tunnel": ("runs/tunnel", "proportional", SEEDS),
+    "saccade": (
+        "runs/tunnel-saccade",
+        "saccade",
+        {"model": range(916, 932), "random": range(916, 932)},
+    ),
+}
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
 FAR_MM = 5000.0  # a food this far upwind is never reached: it only sets the wind direction
 
@@ -53,7 +66,7 @@ def config(walker: str, seed: int) -> dict:
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
     else:
         c = tomllib.loads(Path("configs/food.toml").read_text(encoding="utf-8"))
-        c.update(wind_base_drive=BASE_DRIVE, seed=seed)
+        c.update(wind_base_drive=BASE_DRIVE, seed=seed, wind_translator=TRANSLATOR)
     a = wind_angle(seed)
     c.update(
         seed=seed,
@@ -115,7 +128,7 @@ def point(n: int = 500) -> dict:
             trials.append(measures(ts, xy, hs, tunnel.upwind_rad))
         res[walker] = pooled(trials)
     ROOT.mkdir(parents=True, exist_ok=True)
-    (ROOT / "point.json").write_text(json.dumps(res, indent=1), "utf-8")
+    POINT.write_text(json.dumps(res, indent=1), "utf-8")
     print(json.dumps(res, indent=1))
     return res
 
@@ -150,14 +163,15 @@ def trial_measures(folder: Path) -> dict:
 
 
 def summary() -> dict:
-    out = {"point": json.loads((ROOT / "point.json").read_text("utf-8"))}
+    out = {"point": json.loads(POINT.read_text("utf-8")), "translator": TRANSLATOR}
     per = {}
-    for walker in WALKERS:
+    walkers = [w for w in WALKERS if w in SEEDS]
+    for walker in walkers:
         trials = [trial_measures(ROOT / f"{walker}{s}") for s in SEEDS[walker]]
         per[walker] = trials
         out[walker] = pooled(trials)
     rules = {}
-    for walker in WALKERS:
+    for walker in walkers:
         p, tr = out[walker], per[walker]
         rules[walker] = {
             "upwind_up_in_odor": p["during"]["upwind"] > p["before"]["upwind"],
@@ -178,8 +192,8 @@ def summary() -> dict:
         and out["model"]["during"]["upwind"] > out["random"]["during"]["upwind"]
         and r["upwind_up_trials"] < 12
     )
-    b = rules["brain"]
-    out["brain_like_model"] = bool(
+    b = rules.get("brain")
+    out["brain_like_model"] = b is not None and bool(
         b["upwind_up_in_odor"]
         and b["faster_in_odor"]
         and b["more_turns_after"]
@@ -192,15 +206,19 @@ def summary() -> dict:
 
 
 def jobs() -> None:
+    study = next(k for k, v in STUDIES.items() if v[0] == str(ROOT).replace("\\", "/"))
     for walker in ("brain", "model", "random"):
-        for s in SEEDS[walker]:
+        for s in SEEDS.get(walker, ()):
             print(
-                f"{walker}{s}|uv run --frozen python scripts/tunnel_test.py run --walker {walker} --seed {s}"
+                f"{walker}{s}|uv run --frozen python scripts/tunnel_test.py --study {study} "
+                f"run --walker {walker} --seed {s}"
             )
 
 
 def main() -> int:
+    global ROOT, TRANSLATOR, SEEDS
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--study", choices=STUDIES, default="tunnel")
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--walker", choices=WALKERS, required=True)
@@ -209,6 +227,8 @@ def main() -> int:
     sub.add_parser("jobs")
     sub.add_parser("summary")
     args = parser.parse_args()
+    root, TRANSLATOR, SEEDS = STUDIES[args.study]
+    ROOT = Path(root)
     {"run": lambda: run(args.walker, args.seed), "point": point, "jobs": jobs, "summary": summary}[
         args.cmd
     ]()
