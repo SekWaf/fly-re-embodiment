@@ -1,0 +1,311 @@
+"""Mouth taste, eating, stopping and speed parts for the closed loop (track ``feed``).
+
+* ``LabellumTasteSense``: the labellum (FlyGym body ``c_haustellum``) touching food drives the
+  labellar sugar and bitter receptor neurons at measured-order rates.
+* ``FeedingReadout``: eat decision from MN9 (and, optionally, other proboscis motor neurons):
+  eat when at least ``threshold`` spikes fall in a sliding window. The threshold comes from
+  the open-loop calibration (runs/feed-calibration, rule R4), never from closed-loop success.
+* ``StopStandIn``: the stop is a stand-in tied to the eating decision (no brain stop signal
+  carried in the calibration; see docs/tracks/feed.md). ``StopReadout`` reads GABAergic
+  walk-OFF candidates and is only for use if the calibration's rule R2 carries.
+* ``SpeedReadout``: forward drive from walking descending neurons' rate relative to a rest rate.
+  Use only if rule R3 carries; otherwise the loop keeps its fixed forward drive.
+
+Neuron groups come from configs/circuits/feeding_v783.json (scripts/build_feeding_manifest.py).
+"""
+
+import json
+import math
+from collections import deque
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from .pipeline import Provenance, StepContext
+
+MANIFEST = Path(__file__).resolve().parents[2] / "configs/circuits/feeding_v783.json"
+
+# Labellar receptor rates while the labellum touches the tastant.
+SUGAR_RATE_HZ = 50.0  # labellar sugar cells fire >= 30-50 spikes/s to 100 mM sucrose
+# (Charlu et al. 2013 Nat Commun 4:2042, as a sensillum inclusion criterion; UNVERIFIED rate)
+BITTER_RATE_HZ = 40.0  # UNVERIFIED: no labellar bitter spike rate was found
+
+
+# Eat-decision thresholds from calibration rule R4 (runs/feed-calibration/summary.json): spikes in
+# a 0.2 s window = 1 + the most seen in any window without sugar (192 windows, 0 false alarms).
+# MN9 alone (2 neurons): 2 spikes, but it detects sugar in only 31 % of smell-on windows, below the
+# plan's 50 % bar, so it is NOT used. All 24 proboscis motor neurons: 3 spikes, 100 % hits with
+# smell on or off.
+MN9_THRESHOLD = 2
+PROBOSCIS_THRESHOLD = 3
+
+
+def load_manifest(path: Path = MANIFEST) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def labellum_mm(body) -> np.ndarray:
+    """Position (mm) of the FlyGym ``c_haustellum`` segment (the labellum, at the tip of the
+    proboscis). The proboscis is not extended in the body model, so this is its resting spot,
+    about 0.4 mm behind and 0.3 mm below the antennae."""
+    index = getattr(body, "_haustellum_index", None)
+    if index is None:
+        from flygym.anatomy import BodySegment
+
+        index = body.fly.get_bodysegs_order().index(BodySegment("c_haustellum"))
+        body._haustellum_index = index
+    return np.asarray(body.sim.get_body_positions(body.fly.name)[index], float)
+
+
+def tastant(food, default: str = "sugar") -> str:
+    """What the food contains: sugar (default), bitter, both or none (controls)."""
+    value = getattr(food, "tastant", default)
+    if value not in ("sugar", "bitter", "both", "none"):
+        raise ValueError("food.tastant must be sugar, bitter, both or none")
+    return value
+
+
+@dataclass
+class LabellumTasteSense:
+    """Food under the labellum -> labellar sugar (and bitter) receptor neurons.
+
+    Contact (hand-made geometry): the labellum's ground position lies inside the food patch
+    (``food.radius_mm`` + ``margin_mm``). Rates: ``sugar_hz`` / ``bitter_hz`` while in contact.
+    Water neurons are not driven (water and sugar share a path, so water is a poor control).
+    ``on`` is also written to ``ctx.extra['labellum_on_food']`` for other parts.
+    """
+
+    sugar_ids: list
+    bitter_ids: list
+    sugar_hz: float = SUGAR_RATE_HZ
+    bitter_hz: float = BITTER_RATE_HZ
+    margin_mm: float = 0.0
+    tastant: str = "sugar"  # what every food contains unless the food has its own ``tastant``
+    on: bool = False
+    distance_mm: float = math.inf
+    name: str = "labellum_taste"
+    provenance: Provenance = field(
+        default=Provenance(
+            "hand-made",
+            "labellum (FlyGym c_haustellum) inside the food patch -> labellar sugar/bitter "
+            "receptor neurons at 50/40 Hz (bitter rate UNVERIFIED)",
+            "Charlu et al. 2013 (sugar rate order)",
+        ),
+        init=False,
+    )
+
+    def __post_init__(self):
+        for value in (self.sugar_hz, self.bitter_hz, self.margin_mm):
+            if not (math.isfinite(value) and value >= 0):
+                raise ValueError("taste rates and margin must be finite and nonnegative")
+
+    def contact(self, ctx: StepContext) -> bool:
+        tip = labellum_mm(ctx.body)
+        self.distance_mm = float(math.hypot(tip[0] - ctx.food.x_mm, tip[1] - ctx.food.y_mm))
+        return self.distance_mm <= ctx.food.radius_mm + self.margin_mm
+
+    def stimulus(self, ctx: StepContext) -> dict:
+        self.on = self.contact(ctx)
+        ctx.extra["labellum_on_food"] = self.on
+        if not self.on:
+            return {}
+        what = tastant(ctx.food, self.tastant)
+        rates = {}
+        if what in ("sugar", "both"):
+            rates.update(dict.fromkeys(self.sugar_ids, self.sugar_hz))
+        if what in ("bitter", "both"):
+            rates.update(dict.fromkeys(self.bitter_ids, self.bitter_hz))
+        return rates
+
+    def row(self) -> dict:
+        return {"labellum_on_food": self.on, "labellum_distance_mm": round(self.distance_mm, 3)}
+
+    def reset(self) -> None:
+        self.on = False
+
+
+@dataclass
+class FeedingReadout:
+    """Eat decision: at least ``threshold`` spikes of the feeding neurons within ``window_s``.
+
+    The decision is held for ``hold_s`` after the last time it was met (hand-made, the loop's
+    ``eat_s``). ``threshold`` is fixed by calibration rule R4 (one more than the most spikes
+    in any such window without sugar), not tuned on closed-loop success. Needs the ids in the
+    brain's readout list and ``ctx.extra['spike_counts']``.
+    """
+
+    ids: list
+    threshold: int
+    window_s: float = 0.2
+    hold_s: float = 0.4
+    spikes: int = 0
+    eating: bool = False
+    name: str = "feeding"
+    _recent: deque = field(default_factory=deque, repr=False)
+    _until: float = field(default=-math.inf, repr=False)
+
+    def __post_init__(self):
+        if self.threshold < 1 or not self.ids:
+            raise ValueError("feeding readout needs neuron IDs and a threshold of at least 1")
+        if not (self.window_s > 0 and self.hold_s >= 0):
+            raise ValueError("window_s must be positive and hold_s nonnegative")
+
+    @property
+    def readout_ids(self) -> list:
+        return list(self.ids)
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain",
+            f"eat when MN9-group fires >= {self.threshold} spikes in {self.window_s:g} s "
+            f"(threshold from open-loop calibration), held {self.hold_s:g} s (hand-made)",
+        )
+
+    def read(self, rates, ctx: StepContext) -> dict:
+        counts = ctx.extra.get("spike_counts", {})
+        self._recent.append(sum(counts.get(i, 0) for i in self.ids))
+        size = max(1, round(self.window_s / ctx.dt))
+        while len(self._recent) > size:
+            self._recent.popleft()
+        self.spikes = sum(self._recent)
+        if self.spikes >= self.threshold:
+            self._until = ctx.t + self.hold_s
+        self.eating = ctx.t < self._until + 1e-9 and self._until > -math.inf
+        return {"eat": self.eating}
+
+    def row(self) -> dict:
+        return {"feeding_window_spikes": self.spikes, "eat_signal": self.eating}
+
+    def reset(self) -> None:
+        self._recent.clear()
+        self._until = -math.inf
+        self.spikes, self.eating = 0, False
+
+
+@dataclass
+class StopStandIn:
+    """Stop walking exactly while the eating decision is on. A stand-in: the brain data hold
+    no stop signal that the calibration confirmed (nerve-cord brake neurons are absent)."""
+
+    name: str = "stop"
+    stop: bool = False
+    provenance: Provenance = field(
+        default=Provenance(
+            "stand-in",
+            "walking stops while the brain's eating decision is on (nerve-cord halting "
+            "neurons are absent from the brain data)",
+            "Sapkal et al. 2024 Nature 634:191",
+        ),
+        init=False,
+    )
+    readout_ids: list = field(default_factory=list)
+
+    def read(self, rates, ctx: StepContext) -> dict:
+        self.stop = bool(ctx.eating)
+        return {"stop": self.stop}
+
+    def row(self) -> dict:
+        return {"stop": self.stop}
+
+    def reset(self) -> None:
+        self.stop = False
+
+
+@dataclass
+class StopReadout:
+    """Stop when the GABAergic walk-OFF candidates' mean rate exceeds ``threshold_hz`` (low-pass
+    filtered over ``tau_s``). Use only if calibration rule R2 carries."""
+
+    ids: list
+    threshold_hz: float
+    tau_s: float = 0.1
+    filtered: float = 0.0
+    stop: bool = False
+    name: str = "stop"
+
+    def __post_init__(self):
+        if not self.ids or not (math.isfinite(self.threshold_hz) and self.threshold_hz > 0):
+            raise ValueError("stop readout needs IDs and a positive threshold")
+
+    @property
+    def readout_ids(self) -> list:
+        return list(self.ids)
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain", f"stop when walk-OFF candidate rate > {self.threshold_hz:g} Hz (calibrated)"
+        )
+
+    def read(self, rates, ctx: StepContext) -> dict:
+        mean = sum(rates[i] for i in self.ids) / len(self.ids)
+        self.filtered += -math.expm1(-ctx.dt / self.tau_s) * (mean - self.filtered)
+        self.stop = self.filtered > self.threshold_hz
+        return {"stop": self.stop}
+
+    def row(self) -> dict:
+        return {"walk_off_hz": round(self.filtered, 2), "stop": self.stop}
+
+    def reset(self) -> None:
+        self.filtered, self.stop = 0.0, False
+
+
+@dataclass
+class SpeedReadout:
+    """Forward drive = ``clip(mean_rate / rest_hz, floor, ceiling)`` of walking descending
+    neurons. ``rest_hz`` is their rate under the walking-state drive with no smell (calibration
+    rule R3). Use only if R3 carries; otherwise keep the fixed forward drive."""
+
+    ids: list
+    rest_hz: float
+    floor: float = 0.3
+    ceiling: float = 1.5
+    tau_s: float = 0.1
+    filtered: float = 0.0
+    forward: float = 1.0
+    name: str = "speed"
+
+    def __post_init__(self):
+        if not self.ids or not (math.isfinite(self.rest_hz) and self.rest_hz > 0):
+            raise ValueError("speed readout needs IDs and a positive rest rate")
+        if not 0 <= self.floor <= self.ceiling:
+            raise ValueError("floor must lie between 0 and ceiling")
+
+    @property
+    def readout_ids(self) -> list:
+        return list(self.ids)
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain",
+            f"forward drive = walking neurons' rate / {self.rest_hz:g} Hz (rest, calibrated), "
+            "clipped",
+            "Alvarez-Salvado et al. 2018 (speed rises in odor, direction only)",
+        )
+
+    def read(self, rates, ctx: StepContext) -> dict:
+        mean = sum(rates[i] for i in self.ids) / len(self.ids)
+        self.filtered += -math.expm1(-ctx.dt / self.tau_s) * (mean - self.filtered)
+        self.forward = min(self.ceiling, max(self.floor, self.filtered / self.rest_hz))
+        return {"forward": self.forward}
+
+    def row(self) -> dict:
+        return {"forward_drive": round(self.forward, 3)}
+
+    def reset(self) -> None:
+        self.filtered, self.forward = 0.0, 1.0
+
+
+def make_feeding_parts(manifest: dict | None = None) -> dict:
+    """The parts the calibration supports, ready for the loop: the labellum taste sense, the
+    eat readout on all proboscis motor neurons (threshold from rule R4) and the stop stand-in.
+    There is no speed readout: rule R3 failed, so the loop keeps its fixed forward drive."""
+    m = manifest or load_manifest()
+    return {
+        "sense": LabellumTasteSense(m["sugar_ids"], m["bitter_ids"]),
+        "eat": FeedingReadout(m["proboscis_motor_ids"], PROBOSCIS_THRESHOLD),
+        "stop": StopStandIn(),
+    }
