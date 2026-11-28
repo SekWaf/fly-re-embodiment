@@ -1,19 +1,23 @@
 """The closed loop's parts (``pipeline.Sense`` and ``pipeline.Readout``), one class each.
 
-Senses: smell (vinegar receptor neurons, optional measured resting firing), the hand-set
+Senses: smell (vinegar receptor neurons, optional resting firing), the hand-set
 walking-state drive on the steering neurons, sight, mouth taste, foot taste (stand-in),
 wind on the antennae, and dust on the antennae. Readouts: steering from DNa01/DNa02,
 grooming from aDN1, and a record of the feeding neurons' spikes.
 
-Each part keeps the exact arithmetic it had inside foraging.py before 2026-11-28, so runs
-are unchanged (scripts/loop_parity.py checks this).
+Parts are built from the configuration alone; ``attach(brain, body)`` finishes those that
+need the brain or the body. Each part keeps the exact arithmetic it had inside
+foraging.py before 2026-11-28, so runs are unchanged (scripts/loop_parity.py checks this).
 """
 
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
-from .pipeline import Provenance, StepContext
-from .senses import ExtraSenses, WindSense
+from .pipeline import Provenance, ReadoutContext, StepContext
+from .senses import ExtraSenses, WindSense, ommatidium_bands
+
+MEASURED_ORN_REST_HZ = 8.0  # mean spontaneous ORN rate, Wilson 2013 review (runs/al-depression)
 
 
 def turn_to_drive(turn: float, forward: float, max_reverse: float) -> tuple[float, float]:
@@ -25,14 +29,28 @@ def turn_to_drive(turn: float, forward: float, max_reverse: float) -> tuple[floa
     return (forward, inner)
 
 
+def orn_resting_rates(dataset: Path, brain, hz: float) -> dict:
+    """Every olfactory receptor neuron (ORN_* types) in the simulated brain at ``hz``."""
+    if not math.isfinite(hz) or hz < 0:
+        raise ValueError("orn_spontaneous_hz must be finite and nonnegative")
+    if hz == 0:
+        return {}
+    from .brain import antennal_lobe
+
+    table = antennal_lobe.load_annotations(dataset)
+    ids = table.index[table.cell_type.fillna("").str.startswith("ORN_")]
+    simulated = set(brain.neuron_ids)
+    return {i: hz for i in ids if i in simulated}
+
+
 @dataclass
 class SmellSense:
     """Odor intensity at each antenna -> that antenna's vinegar receptor neurons.
 
     Encoder (hand-made): ``rate_max_hz * clip(1 + log10(I) / 3, 0, 1)`` (log), or a Hill
     function ``rate_max_hz * I^n / (I^n + ec50^n)``. ``spontaneous``: resting rate of every
-    olfactory receptor neuron by ID (measured mean 8 Hz, Wilson 2013 review); the odor rate
-    of the smelled neurons is added on top.
+    olfactory receptor neuron by ID (filled on attach from ``spontaneous_hz``); the odor
+    rate of the smelled neurons is added on top.
     """
 
     input_ids: dict
@@ -42,6 +60,8 @@ class SmellSense:
     hill: float = 1.0
     spontaneous: dict = field(default_factory=dict)
     stimulus_hz: list = field(default_factory=lambda: [0.0, 0.0])
+    spontaneous_hz: float = 0.0
+    dataset: Path | None = None
     name: str = "smell"
 
     def __post_init__(self):
@@ -55,17 +75,24 @@ class SmellSense:
         if not all(math.isfinite(v) and v > 0 for v in (self.ec50, self.hill)):
             raise ValueError("ec50 and hill must be finite and positive")
 
+    def attach(self, brain, body) -> None:
+        if self.spontaneous_hz and not self.spontaneous:
+            self.spontaneous = orn_resting_rates(self.dataset, brain, self.spontaneous_hz)
+
     @property
     def provenance(self) -> Provenance:
         what = "odor -> receptor rate: " + (
             "Hill function" if self.encoder == "hill" else "log compression"
         )
+        source = ""
         if self.spontaneous:
             hz = next(iter(self.spontaneous.values()))
-            what += f"; every receptor neuron also fires {hz:g} Hz at rest (measured)"
-        return Provenance(
-            "hand-made", what, "Wilson 2013 (resting rate)" if self.spontaneous else ""
-        )
+            if hz == MEASURED_ORN_REST_HZ:
+                what += f"; every receptor neuron also fires {hz:g} Hz at rest (measured mean)"
+                source = "Wilson 2013 review (runs/al-depression/PLAN.md)"
+            else:
+                what += f"; every receptor neuron also fires {hz:g} Hz at rest (hand-set)"
+        return Provenance("hand-made", what, source)
 
     @property
     def ids(self) -> set:
@@ -100,7 +127,7 @@ class SmellSense:
 class WalkingStateDrive:
     """Hand-set background on the steering neurons while the fly walks: the model has no
     walking-state input, while real DNa02 is active whenever the fly walks. The brain's
-    input weight onto these neurons is set once by ``install``."""
+    input weight onto these neurons is set once on attach."""
 
     ids: list
     rate_hz: float
@@ -119,7 +146,7 @@ class WalkingStateDrive:
             "(walking-state input missing from the brain data)",
         )
 
-    def install(self, brain) -> None:
+    def attach(self, brain, body) -> None:
         brain.set_drive_weight(self.ids, self.weight_mv, label="DN background drive")
 
     def stimulus(self, ctx: StepContext) -> dict:
@@ -134,18 +161,39 @@ class WalkingStateDrive:
 
 @dataclass
 class VisionSense:
-    """Compound-eye brightness -> photoreceptors or lamina cells (senses.ExtraSenses)."""
+    """Compound-eye brightness -> photoreceptors or lamina cells (senses.ExtraSenses).
+    The encoder is built on attach, from the body's ommatidia layout."""
 
-    encoder: ExtraSenses
+    manifest: dict
+    vision_rate_max_hz: float = 50.0
+    eye_map: dict | None = None
+    lamina: dict | None = None
+    lamina_rest_hz: float = 30.0
+    lamina_gain: float = 1.0
+    encoder: ExtraSenses | None = None
     name: str = "vision"
+    needs_eyes = True
+
+    def attach(self, brain, body) -> None:
+        bands = ommatidium_bands(body.sim.retina.ommatidia_id_map, self.manifest["vision"]["bands"])
+        self.encoder = ExtraSenses(
+            self.manifest,
+            ("smell", "vision"),
+            bands,
+            self.vision_rate_max_hz,
+            eye_map=self.eye_map,
+            lamina=self.lamina,
+            lamina_rest_hz=self.lamina_rest_hz,
+            lamina_gain=self.lamina_gain,
+        )
 
     @property
     def provenance(self) -> Provenance:
         what = (
             "sign-corrected: photoreceptors silent, L1-L3 rise as their lenses darken"
-            if self.encoder.lamina is not None
+            if self.lamina is not None
             else "each photoreceptor at its own lens's brightness"
-            if self.encoder.eye_map is not None
+            if self.eye_map is not None
             else "eye band brightness to photoreceptors"
         )
         return Provenance("hand-made", what)
@@ -174,7 +222,7 @@ class MouthTasteSense:
         return Provenance(
             "hand-made",
             f"sugar and water taste neurons at {self.rate_hz:g} Hz while eating "
-            "(eating itself starts by the reach rule)",
+            "(eating itself is started by the behaviour chooser)",
         )
 
     def stimulus(self, ctx: StepContext) -> dict:
@@ -200,7 +248,7 @@ class LegTasteSense:
 
     @property
     def provenance(self) -> Provenance:
-        return Provenance("stand-in", "foot on food -> LgAG1-9 of that side; also starts eating")
+        return Provenance("stand-in", "foot on food -> LgAG1-9 of that side")
 
     def stimulus(self, ctx: StepContext) -> dict:
         feet = ctx.extra.get("feet_on_food", [])
@@ -242,7 +290,7 @@ class WindOnAntennae:
 @dataclass
 class DustSense:
     """Dust on the antennae drives the grooming circuit's Johnston's organ neurons
-    (foraging.Dust holds the level; GroomReadout clears it)."""
+    (foraging.Dust holds the level; the loop clears it while the fly grooms)."""
 
     dust: object  # foraging.Dust
     name: str = "dust"
@@ -255,7 +303,7 @@ class DustSense:
         return self.dust.stimulus(ctx.t, ctx.dt)
 
     def row(self) -> dict:
-        return {}
+        return {"dust": self.dust.level, "groom_strength": self.dust.strength}
 
     def reset(self) -> None:
         pass
@@ -263,25 +311,25 @@ class DustSense:
 
 @dataclass
 class GroomReadout:
-    """aDN1 grooming neurons -> groom strength (control.GroomingDecoder); grooming clears
-    the dust. The foreleg motion itself is hand-made."""
+    """aDN1 grooming neurons -> groom strength (control.GroomingDecoder: hand-set
+    threshold, scale and smoothing). The foreleg motion itself is hand-made."""
 
-    dust: object  # foraging.Dust
+    decoder: object  # control.GroomingDecoder
     name: str = "groom"
 
     @property
     def readout_ids(self) -> list:
-        return list(self.dust.decoder.ids)
+        return list(self.decoder.readout_ids)
 
     @property
     def provenance(self) -> Provenance:
-        return Provenance("brain", "aDN1 firing -> groom; foreleg motion hand-made")
+        return Provenance("hand-made", "aDN1 firing above a hand-set threshold -> groom")
 
-    def read(self, rates, ctx: StepContext) -> dict:
-        return {"groom": self.dust.update(rates, ctx.dt)}
+    def read(self, rates, ctx: ReadoutContext) -> dict:
+        return {"groom": self.decoder.decode(rates, ctx.dt).groom_strength}
 
     def row(self) -> dict:
-        return {"dust": self.dust.level, "groom_strength": self.dust.strength}
+        return {}
 
     def reset(self) -> None:
         pass
@@ -305,7 +353,7 @@ class SteeringReadout:
     name: str = "steering"
 
     def __post_init__(self):
-        if not all(math.isfinite(v) and v > 0 for v in (self.scale_hz,)) or not (
+        if not (math.isfinite(self.scale_hz) and self.scale_hz > 0) or not (
             math.isfinite(self.tau_s) and self.tau_s >= 0
         ):
             raise ValueError("Brain steering parameters must be finite and positive")
@@ -327,7 +375,7 @@ class SteeringReadout:
             + (f" minus {self.lean:g} x their sum" if self.lean else ""),
         )
 
-    def read(self, rates, ctx: StepContext) -> dict:
+    def read(self, rates, ctx: ReadoutContext) -> dict:
         self.steer_hz = [sum(rates[i] for i in self.steering_ids[s]) for s in ("left", "right")]
         difference = self.steer_hz[0] - self.steer_hz[1] - self.lean * sum(self.steer_hz)
         self.filtered += -math.expm1(-ctx.dt / self.tau_s) * (difference - self.filtered)
@@ -342,7 +390,7 @@ class SteeringReadout:
 
 @dataclass
 class FeedingMonitor:
-    """Counts the feeding neurons' spikes (MN9 and partners); it does not act yet."""
+    """Counts the feeding neurons' spikes (MN9 and partners); records only, does not act."""
 
     ids: list
     spikes: int = 0
@@ -354,11 +402,10 @@ class FeedingMonitor:
 
     @property
     def provenance(self) -> Provenance:
-        return Provenance("brain", "feeding motor neuron spikes recorded, not used")
+        return Provenance("hand-made", "records feeding motor neuron spikes; does not act")
 
-    def read(self, rates, ctx: StepContext) -> dict:
-        counts = ctx.extra.get("spike_counts", {})
-        self.spikes = sum(counts.get(i, 0) for i in self.ids)
+    def read(self, rates, ctx: ReadoutContext) -> dict:
+        self.spikes = sum(ctx.spike_counts.get(i, 0) for i in self.ids)
         return {}
 
     def row(self) -> dict:

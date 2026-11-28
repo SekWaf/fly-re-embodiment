@@ -37,18 +37,23 @@ from .parts import (
     VisionSense,
     WalkingStateDrive,
     WindOnAntennae,
+    orn_resting_rates,
     turn_to_drive,
 )
-from .pipeline import Provenance, StepContext, ledger, merge_stimuli
+from .pipeline import (
+    Provenance,
+    ReadoutContext,
+    StepContext,
+    attach,
+    check_readouts,
+    close,
+    collect_signals,
+    ledger,
+    merge_stimuli,
+)
 from .plume import PuffPlume, WindNavigator
 from .recording import RunRecorder, plot_trace, write_json
-from .senses import (
-    ExtraSenses,
-    WindSense,
-    jo_wind_ids,
-    ommatidium_bands,
-    validate_senses,
-)
+from .senses import WindSense, jo_wind_ids, validate_senses
 
 DEFAULT_DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 CHECKPOINT_VERSION = 2  # 2026-11-28: parts-based loop; version 1 runs continue on commit 13c9c6c
@@ -208,7 +213,7 @@ class BrainOdorSteering:
             self.walking = WalkingStateDrive(
                 self.readout.readout_ids, self.dn_drive_hz, self.dn_drive_mv
             )
-            self.walking.install(self.brain)
+            self.walking.attach(self.brain, None)
         self.rates = {}
 
     @property
@@ -238,23 +243,13 @@ class BrainOdorSteering:
         if self.walking is not None:
             parts.append(("walking", self.walking.stimulus(ctx)))
         self.rates = self.brain.step(dt, merge_stimuli(parts, exclusive=("smell",)))
-        turn = self.readout.read(self.rates, ctx)["turn"]
+        turn = self.readout.read(self.rates, ReadoutContext(0.0, dt, False, {}))["turn"]
         return turn_to_drive(turn, self.base_drive, self.max_reverse), odor_contrast(left, right)
 
 
 def orn_spontaneous(config: dict, dataset: Path, brain) -> dict:
     """Every olfactory receptor neuron (ORN_* types) at ``orn_spontaneous_hz`` (0: none)."""
-    hz = float(config.get("orn_spontaneous_hz", 0.0))
-    if not math.isfinite(hz) or hz < 0:
-        raise ValueError("orn_spontaneous_hz must be finite and nonnegative")
-    if hz == 0:
-        return {}
-    from .brain import antennal_lobe
-
-    table = antennal_lobe.load_annotations(dataset)
-    ids = table.index[table.cell_type.fillna("").str.startswith("ORN_")]
-    simulated = set(brain.neuron_ids)
-    return {i: hz for i in ids if i in simulated}
+    return orn_resting_rates(dataset, brain, float(config.get("orn_spontaneous_hz", 0.0)))
 
 
 def make_brain(config: dict, dataset: Path, extra_readouts=()):
@@ -471,10 +466,15 @@ class Dust:
         rate = self.rate_hz if self.encoding == "constant" else self.level * self.rate_hz
         return dict.fromkeys(self.input_ids, rate)
 
+    def clear(self, strength: float, dt: float) -> None:
+        """Grooming at ``strength`` (0..1) for ``dt`` wipes dust off."""
+        self.strength = strength
+        if strength > 0:
+            self.level = max(0.0, self.level - strength * dt / self.clear_s)
+
     def update(self, rates: dict, dt: float) -> float:
-        self.strength = self.decoder.decode(rates, dt).groom_strength
-        if self.strength > 0:
-            self.level = max(0.0, self.level - self.strength * dt / self.clear_s)
+        """Decode grooming from ``rates`` and clear; for scripts and tests."""
+        self.clear(self.decoder.decode(rates, dt).groom_strength, dt)
         return self.strength
 
 
@@ -508,6 +508,83 @@ def make_dust(config: dict) -> Dust | None:
 
 
 @dataclass
+class ReachEating:
+    """Eating starts when the head is within ``reach_mm`` of the food, or (with foot
+    taste, a stand-in for the nerve cord) when a foot stands on it, and lasts ``eat_s``."""
+
+    reach_mm: float
+    eat_s: float
+    by_foot: bool = False
+    name = "eating_rule"
+
+    @property
+    def provenance(self) -> Provenance:
+        what = f"eating starts when the head is within {self.reach_mm:g} mm of the food"
+        if self.by_foot:
+            what += " or a foot stands on it (stand-in for the nerve cord)"
+        return Provenance("hand-made", what + f"; lasts {self.eat_s:g} s")
+
+    def starts(self, distance_mm: float, feet_on: list, signals: dict) -> bool:
+        return distance_mm <= self.reach_mm or bool(feet_on)
+
+    def ends(self, t: float, dt: float, until: float, signals: dict) -> bool:
+        return t + dt >= until - 1e-9
+
+    def reset(self) -> None:
+        pass
+
+
+@dataclass
+class BehaviourChooser:
+    """The loop's one place that turns signals into a body command (hand-made).
+
+    Priority: eat > groom > walk. Eating starts and ends by ``eat_rule`` (world contact
+    or, for a brain rule, last step's signals). Walking: a readout's "stop" signal halts
+    it; forward drive is the "forward" signal if a readout emits one, else ``base_drive``;
+    the "turn" signal becomes left/right leg drives (``turn_to_drive``).
+    """
+
+    eat_rule: object
+    base_drive: float
+    max_reverse: float
+    eating_until: float | None = None
+    name = "behaviour_chooser"
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "hand-made",
+            "priority eat > groom > walk; forward = 'forward' signal or a fixed "
+            f"{self.base_drive:g}; turn -> left/right leg drive",
+        )
+
+    @property
+    def eating(self) -> bool:
+        return self.eating_until is not None
+
+    def start_eating(self, t, distance_mm, feet_on, signals) -> bool:
+        if self.eating_until is None and self.eat_rule.starts(distance_mm, feet_on, signals):
+            self.eating_until = t + self.eat_rule.eat_s
+            return True
+        return False
+
+    def finish_eating(self, t, dt, signals) -> bool:
+        if self.eating and self.eat_rule.ends(t, dt, self.eating_until, signals):
+            self.eating_until = None
+            return True
+        return False
+
+    def walk(self, signals: dict) -> tuple[float, float]:
+        if signals.get("stop"):
+            return (0.0, 0.0)
+        forward = signals.get("forward", self.base_drive)
+        return turn_to_drive(signals["turn"], forward, self.max_reverse)
+
+    def reset(self) -> None:
+        pass
+
+
+@dataclass
 class Parts:
     """The closed loop's senses and readouts (brain mode) or its non-brain steering."""
 
@@ -515,17 +592,37 @@ class Parts:
     readouts: list = field(default_factory=list)
     handmade: BilateralOdorSteering | None = None
     steering: SteeringReadout | None = None
+    dust: Dust | None = None
     feeding_ids: list = field(default_factory=list)
 
     def all(self) -> list:
         return [*self.senses, *self.readouts, *([self.handmade] if self.handmade else [])]
 
+    @property
+    def needs_eyes(self) -> bool:
+        return any(getattr(p, "needs_eyes", False) for p in self.senses)
 
-def make_parts(config: dict, dataset: Path, brain, circuit, body, plume_mode: bool) -> Parts:
-    """Build every part the configuration asks for, in a fixed order."""
-    parts = Parts(handmade=make_handmade(config) if brain is None else None)
-    if brain is None:
-        return parts
+
+def extra_parts(config: dict, dataset: Path, circuit: dict) -> list:
+    """Parts named in ``config["extra_parts"]`` as "fly_reembodiment.module:factory"; each
+    factory(config, dataset, circuit) returns a list of senses and readouts."""
+    import importlib
+
+    found = []
+    for spec in config.get("extra_parts", []):
+        module, _, factory = spec.partition(":")
+        if not module.startswith("fly_reembodiment.") or not factory:
+            raise ValueError(f"extra part {spec!r} must be fly_reembodiment.module:factory")
+        found += list(getattr(importlib.import_module(module), factory)(config, dataset, circuit))
+    return found
+
+
+def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
+    """Build every part the configuration asks for, in a fixed order, from the
+    configuration alone; ``attach`` finishes them once the brain and body exist."""
+    if circuit is None:
+        return Parts(handmade=make_handmade(config))
+    parts = Parts()
     senses = validate_senses(config.get("senses", ("smell",)))
     parts.senses.append(
         SmellSense(
@@ -534,7 +631,8 @@ def make_parts(config: dict, dataset: Path, brain, circuit, body, plume_mode: bo
             config.get("encoder", "log"),
             float(config.get("encoder_ec50", 0.05)),
             float(config.get("encoder_hill", 1.0)),
-            orn_spontaneous(config, dataset, brain),
+            spontaneous_hz=float(config.get("orn_spontaneous_hz", 0.0)),
+            dataset=dataset,
         )
     )
     parts.steering = SteeringReadout(
@@ -545,33 +643,30 @@ def make_parts(config: dict, dataset: Path, brain, circuit, body, plume_mode: bo
     )
     dn_hz = float(config.get("dn_drive_hz", 0.0))
     if dn_hz > 0:
-        walking = WalkingStateDrive(
-            parts.steering.readout_ids, dn_hz, float(config.get("dn_drive_mv", 2.0))
+        parts.senses.append(
+            WalkingStateDrive(
+                parts.steering.readout_ids, dn_hz, float(config.get("dn_drive_mv", 2.0))
+            )
         )
-        walking.install(brain)
-        parts.senses.append(walking)
     manifest = None
     if senses != ("smell",):
         manifest = json.loads(Path(config["senses_manifest"]).read_text(encoding="utf-8"))
     if "vision" in senses:
         maps = (
-            json.loads(Path(config["eye_map"]).read_text("utf-8")) if config.get("eye_map") else {}
+            json.loads(Path(config["eye_map"]).read_text(encoding="utf-8"))
+            if config.get("eye_map")
+            else {}
         )
         parts.senses.append(
             VisionSense(
-                ExtraSenses(
-                    manifest,
-                    ("smell", "vision"),
-                    ommatidium_bands(body.sim.retina.ommatidia_id_map, manifest["vision"]["bands"]),
-                    config.get("vision_rate_max_hz", 50.0),
-                    config.get("taste_rate_hz", 100.0),
-                    eye_map=maps.get("photoreceptor_to_ommatidium"),
-                    lamina=maps.get("lamina_to_ommatidia")
-                    if config.get("eye_encoder") == "lamina"
-                    else None,
-                    lamina_rest_hz=config.get("lamina_rest_hz", 30.0),
-                    lamina_gain=config.get("lamina_gain", 1.0),
-                )
+                manifest,
+                config.get("vision_rate_max_hz", 50.0),
+                eye_map=maps.get("photoreceptor_to_ommatidium"),
+                lamina=maps.get("lamina_to_ommatidia")
+                if config.get("eye_encoder") == "lamina"
+                else None,
+                lamina_rest_hz=config.get("lamina_rest_hz", 30.0),
+                lamina_gain=config.get("lamina_gain", 1.0),
             )
         )
     if "taste" in senses:
@@ -585,28 +680,45 @@ def make_parts(config: dict, dataset: Path, brain, circuit, body, plume_mode: bo
     wind = make_wind_sense(config, dataset) if plume_mode else None
     if wind is not None:
         parts.senses.append(WindOnAntennae(wind))
-    dust = make_dust(config)
-    if dust is not None:
-        parts.senses.append(DustSense(dust))
+    parts.dust = make_dust(config)
+    if parts.dust is not None:
+        parts.senses.append(DustSense(parts.dust))
     if config.get("leg_taste"):
         leg = json.loads(Path(config["leg_taste"]).read_text(encoding="utf-8"))
         parts.senses.append(LegTasteSense(leg["ids"], float(config.get("taste_rate_hz", 100.0))))
     parts.readouts.append(parts.steering)
-    if dust is not None:
-        parts.readouts.append(GroomReadout(dust))
+    if parts.dust is not None:
+        parts.readouts.append(GroomReadout(parts.dust.decoder))
     if parts.feeding_ids:
         parts.readouts.append(FeedingMonitor(parts.feeding_ids))
+    for part in extra_parts(config, dataset, circuit):
+        (parts.readouts if hasattr(part, "read") else parts.senses).append(part)
     return parts
 
 
-# Hand-made rules of the loop itself (listed in the run's parts ledger).
-LOOP_RULES = (
-    Provenance("hand-made", "eating starts when the head is within reach_mm of the food"),
-    Provenance("hand-made", "forward walking drive is the fixed base_drive"),
-    Provenance("hand-made", "turn -> left/right leg drive (inner side slows or reverses)"),
-    Provenance("hand-made", "behaviour priority: eat > groom > walk"),
-    Provenance("stand-in", "walking itself: FlyGym's six-leg pattern generator (no nerve cord)"),
-)
+def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Provenance]:
+    """Provenance of the world and of the non-brain parts of the loop."""
+    rows = [
+        Provenance(
+            "hand-made",
+            "odor: puff plume carried by wind (hand-set parameters)"
+            if plume_mode
+            else "odor: static 1/(1+(d/L)^2) field per food",
+        ),
+        Provenance(
+            "stand-in", "walking itself: FlyGym's six-leg pattern generator (no nerve cord)"
+        ),
+    ]
+    if wind_mode:
+        rows.append(
+            Provenance(
+                "measured",
+                "steering and speed: published walking-fly model on mean odor and wind "
+                "(fitted parameters; heading-to-drive rule hand-made)",
+                "Alvarez-Salvado et al. 2018",
+            )
+        )
+    return rows
 
 
 def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET):
@@ -687,25 +799,39 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
     rows, found = [], []
     start = time.perf_counter()
     try:
-        brain, circuit = make_brain(config, dataset) if brain_mode else (None, None)
-        if circuit is not None:
+        circuit = (
+            json.loads(Path(config["circuit"]).read_text(encoding="utf-8")) if brain_mode else None
+        )
+        parts = make_parts(config, dataset, circuit, plume_mode)
+        brain = None
+        if brain_mode:
+            needed = [i for r in parts.readouts for i in r.readout_ids]
+            brain, circuit = make_brain(config, dataset, extra_readouts=needed)
+            check_readouts(parts.readouts, brain.readout_ids)
             write_json(output / "circuit.json", circuit)
-        senses = validate_senses(config.get("senses", ("smell",)))
-        marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if "vision" in senses else None
+        chooser = BehaviourChooser(
+            ReachEating(config["reach_mm"], config["eat_s"], bool(config.get("leg_taste"))),
+            config["base_drive"],
+            config["max_reverse"],
+        )
+        ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser]) + [
+            {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
+            for p in world_ledger(config, plume_mode, wind_mode)
+        ]
+        write_json(output / "parts.json", ledger_rows)
+        eyes = parts.needs_eyes
+        marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if eyes else None
         with FlyGymBody(
             seed=config["seed"],
             render=config["video"],
-            vision="vision" in senses,
+            vision=eyes,
             food_marks=marks,
         ) as body:
-            parts = make_parts(config, dataset, brain, circuit, body, plume_mode)
-            ledger_rows = ledger(parts.all()) + [
-                {"part": "loop", "kind": p.kind, "what": p.what, "source": p.source}
-                for p in LOOP_RULES
-            ]
-            write_json(output / "parts.json", ledger_rows)
+            for part in parts.all():
+                attach(part, brain, body)
             primary = parts.steering if brain_mode else parts.handmade
             groom_pending = 0.0
+            last_signals = {}
             wind_to = wind_to_rad(foods)
             leg_taste = bool(config.get("leg_taste")) and brain_mode
             plume = make_plume(config, foods[0], wind_to, 0) if plume_mode else None
@@ -721,7 +847,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             )
             setup_s = time.perf_counter() - start
             initial = body.observe()
-            target, eating_until, pending = 0, None, (0.0, 0.0)
+            target, pending = 0, (0.0, 0.0)
             first, prior_loop_wall_s = 0, 0.0
             if config.get("resume_from"):
                 # Continue a saved run exactly: same settings, every changing state restored.
@@ -731,8 +857,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 first, rows, found = saved["next_index"], saved["rows"], saved["found"]
                 for row in rows:
                     recorder.append(row)
-                target, eating_until = saved["target"], saved["eating_until"]
+                target, chooser = saved["target"], saved["chooser"]
                 pending, groom_pending = saved["pending"], saved["groom_pending"]
+                last_signals = saved["last_signals"]
                 initial, prior_loop_wall_s = saved["initial"], saved["loop_wall_s"]
                 plume, navigator, parts = saved["plume"], saved["navigator"], saved["parts"]
                 primary = parts.steering if brain_mode else parts.handmade
@@ -775,11 +902,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     on = (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
                     feet_on = [FEET[i] for i in np.flatnonzero(on)]
                 by_foot = bool(feet_on) and distance > config["reach_mm"]
-                if eating_until is None and (distance <= config["reach_mm"] or feet_on):
+                if chooser.start_eating(t, distance, feet_on, last_signals):
                     # Foot contact starting the meal is a stand-in: in the fly, leg sugar
                     # neurons stop walking and start feeding through the nerve cord, which
                     # the brain-only data lacks (runs/leg-taste-screen: LgAG -> MN9 = 0 Hz).
-                    eating_until = t + config["eat_s"]
                     found.append(
                         {
                             "food": target,
@@ -789,7 +915,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                             "feet_on_food": feet_on,
                         }
                     )
-                eating = eating_until is not None
+                eating = chooser.eating
                 ctx = StepContext(
                     t,
                     dt,
@@ -807,19 +933,18 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         [(s.name, s.stimulus(ctx)) for s in parts.senses], exclusive=("smell",)
                     )
                     rates = brain.step(dt, stimulus)
-                    ctx.extra["spike_counts"] = brain.last_spike_counts
-                    for readout in parts.readouts:
-                        signals.update(readout.read(rates, ctx))
-                # Behaviour chooser (hand-made priority): eat > model/brain/rule steering.
+                    seen = ReadoutContext(t, dt, eating, brain.last_spike_counts)
+                    signals = collect_signals(parts.readouts, rates, seen)
+                    if parts.dust is not None:  # grooming wipes the dust off
+                        parts.dust.clear(signals["groom"], dt)
+                # Behaviour chooser (hand-made priority): eat > groom > walk.
                 if eating:
                     decided, contrast = (0.0, 0.0), 0.0
                 elif navigator is not None:
                     decided, _ = navigator.drive((left + right) / 2, obs.yaw_rad, dt)
                     contrast = odor_contrast(left, right)
                 elif brain_mode:
-                    decided = turn_to_drive(
-                        signals["turn"], config["base_drive"], config["max_reverse"]
-                    )
+                    decided = chooser.walk(signals)
                     contrast = odor_contrast(left, right)
                 else:
                     decided, contrast = parts.handmade.drive(left, right, dt)
@@ -867,9 +992,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 recorder.append(row)
                 rows.append(row)
                 pending = decided
-                if eating and t + dt >= eating_until - 1e-9:
-                    target, eating_until = target + 1, None
-                    for part in parts.all():
+                last_signals = signals
+                if eating and chooser.finish_eating(t, dt, signals):
+                    target += 1
+                    for part in [*parts.all(), chooser.eat_rule]:
                         part.reset()
                     if target == len(foods):
                         break
@@ -889,9 +1015,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         "rows": rows,
                         "found": found,
                         "target": target,
-                        "eating_until": eating_until,
+                        "chooser": chooser,
                         "pending": pending,
                         "groom_pending": groom_pending,
+                        "last_signals": last_signals,
                         "initial": initial,
                         "loop_wall_s": loop_wall_s,
                         "plume": plume,
@@ -947,4 +1074,6 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         recorder.finish(metrics, brain=brain.metadata if brain_mode else None, parts=ledger_rows)
         return metrics
     finally:
+        for part in parts.all() if "parts" in locals() else []:
+            close(part)
         recorder.close()

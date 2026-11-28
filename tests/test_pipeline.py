@@ -10,7 +10,15 @@ from fly_reembodiment.parts import (
     WalkingStateDrive,
     turn_to_drive,
 )
-from fly_reembodiment.pipeline import Provenance, StepContext, ledger, merge_stimuli
+from fly_reembodiment.pipeline import (
+    Provenance,
+    ReadoutContext,
+    StepContext,
+    check_readouts,
+    collect_signals,
+    ledger,
+    merge_stimuli,
+)
 
 
 def _ctx(**kw):
@@ -46,7 +54,7 @@ def test_smell_adds_odor_on_top_of_resting_firing_on_its_own_side():
 def test_steering_readout_turns_toward_the_busier_side_and_resets():
     readout = SteeringReadout({"left": ["a"], "right": ["b"]}, scale_hz=20.0, tau_s=0.1)
     for _ in range(30):
-        turn = readout.read({"a": 40.0, "b": 0.0}, _ctx())["turn"]
+        turn = readout.read({"a": 40.0, "b": 0.0}, ReadoutContext(0.0, 0.02, False, {}))["turn"]
     assert turn > 0.5 and readout.steer_hz == [40.0, 0.0]
     readout.reset()
     assert readout.filtered == 0.0
@@ -61,7 +69,7 @@ def test_walking_drive_installs_its_weight_once_and_drives_only_its_neurons():
             self.weight = (list(ids), weight_mV, label)
 
     brain, drive = Brain(), WalkingStateDrive(["a", "b"], 400.0, 2.0)
-    drive.install(brain)
+    drive.attach(brain, None)
     assert brain.weight == (["a", "b"], 2.0, "DN background drive")
     assert drive.stimulus(_ctx()) == {"a": 400.0, "b": 400.0}
     assert drive.provenance.kind == "stand-in"
@@ -78,3 +86,62 @@ def test_taste_parts_follow_eating_and_feet():
     assert legs.stimulus(_ctx()) == {}
     rows = ledger([mouth, legs])
     assert [r["kind"] for r in rows] == ["hand-made", "stand-in"]
+
+
+class _Emit:
+    def __init__(self, name, signals, ids=()):
+        self.name, self.signals, self.readout_ids = name, signals, list(ids)
+
+    def read(self, rates, ctx):
+        return dict(self.signals)
+
+
+def test_signals_must_come_from_one_readout_and_neurons_must_be_recorded():
+    ctx = ReadoutContext(0.0, 0.02, False, {})
+    assert collect_signals([_Emit("a", {"turn": 0.1}), _Emit("b", {"eat": True})], {}, ctx) == {
+        "turn": 0.1,
+        "eat": True,
+    }
+    with pytest.raises(ValueError, match="both emit"):
+        collect_signals([_Emit("a", {"turn": 0.1}), _Emit("b", {"turn": 0.2})], {}, ctx)
+    check_readouts([_Emit("a", {}, ["1"])], ["1", "2"])
+    with pytest.raises(ValueError, match="unrecorded"):
+        check_readouts([_Emit("a", {}, ["3"])], ["1", "2"])
+
+
+def test_chooser_eats_by_its_rule_and_walks_by_signals():
+    from fly_reembodiment.foraging import BehaviourChooser, ReachEating
+
+    chooser = BehaviourChooser(ReachEating(1.3, 0.4), base_drive=1.0, max_reverse=0.4)
+    assert not chooser.start_eating(0.0, 2.0, [], {})
+    assert chooser.start_eating(0.1, 1.0, [], {}) and chooser.eating
+    assert not chooser.finish_eating(0.2, 0.02, {})
+    assert chooser.finish_eating(0.48, 0.02, {}) and not chooser.eating
+    assert chooser.walk({"turn": 0.0}) == (1.0, 1.0)
+    assert chooser.walk({"turn": 0.0, "forward": 0.5}) == (0.5, 0.5)
+    assert chooser.walk({"turn": 0.0, "stop": True}) == (0.0, 0.0)
+
+
+def test_extra_parts_must_live_in_the_package():
+    from fly_reembodiment.foraging import extra_parts
+
+    assert extra_parts({}, None, {}) == []
+    with pytest.raises(ValueError, match="fly_reembodiment"):
+        extra_parts({"extra_parts": ["os:system"]}, None, {})
+
+
+def test_groom_readout_reads_the_decoders_neurons_and_dust_clears_by_strength():
+    from fly_reembodiment.control import GroomingDecoder
+    from fly_reembodiment.foraging import Dust
+    from fly_reembodiment.parts import GroomReadout
+
+    decoder = GroomingDecoder(["22"], 5.0, 20.0, 0.05)
+    readout = GroomReadout(decoder)
+    assert readout.readout_ids == ["22"]
+    dust = Dust(["11"], decoder, [0.0], 200.0, 0.4)
+    dust.stimulus(0.0, 0.02)
+    strength = 0.0
+    for _ in range(10):
+        strength = readout.read({"22": 100.0}, ReadoutContext(0.0, 0.02, False, {}))["groom"]
+        dust.clear(strength, 0.02)
+    assert strength > 0 and dust.level < 1.0

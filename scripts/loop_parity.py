@@ -114,9 +114,35 @@ def write(folder: Path, names) -> None:
         print(name, metrics["foods_found"], "foods", flush=True)
 
 
+def resume_check(folder: Path) -> int:
+    """Run brain_full in two halves through a save point; the trace must equal the
+    uninterrupted run in ``folder/brain_full``."""
+    from fly_reembodiment import foraging
+
+    groom = tomllib.loads(Path("configs/grooming.toml").read_text(encoding="utf-8"))
+    config = brain_full() | {
+        "groom_decoder_ids": groom["decoder_ids"],
+        "groom_rate_hz": groom["rate_hz"],
+        "groom_threshold_hz": groom["decoder_threshold_hz"],
+        "groom_scale_hz": groom["decoder_scale_hz"],
+        "groom_tau_s": groom["decoder_tau_s"],
+    }
+    half = folder / "resume-first-half"
+    save = folder / "resume.pkl"
+    foraging.run_food_seeking(
+        config | {"max_duration_s": 0.5, "checkpoint_path": str(save)}, half, DATASET
+    )
+    foraging.run_food_seeking(config | {"resume_from": str(save)}, folder / "resumed", DATASET)
+    whole = [json.loads(x) for x in (folder / "brain_full" / "trace.jsonl").open()]
+    parts = [json.loads(x) for x in (folder / "resumed" / "trace.jsonl").open()]
+    same = len(whole) == len(parts) and all(a == b for a, b in zip(whole, parts, strict=True))
+    print("resume", "SAME" if same else "DIFFERENT", len(whole), len(parts))
+    return 0 if same else 1
+
+
 def compare(a: Path, b: Path) -> int:
     bad = 0
-    for scene in sorted(p.name for p in a.iterdir() if p.is_dir()):
+    for scene in sorted(p.name for p in a.iterdir() if p.is_dir() and p.name in SCENES):
         ra = (a / scene / "trace.jsonl").read_text("utf-8").splitlines()
         rb = (b / scene / "trace.jsonl").read_text("utf-8").splitlines()
         rows_a = [json.loads(x) for x in ra]
@@ -150,9 +176,12 @@ def main() -> int:
     parser.add_argument("--write", type=Path)
     parser.add_argument("--scenes", nargs="+", default=list(SCENES))
     parser.add_argument("--compare", type=Path, nargs=2)
+    parser.add_argument("--resume", type=Path, help="folder with brain_full: check a save point")
     args = parser.parse_args()
     if args.write:
         write(args.write, args.scenes)
+    if args.resume:
+        return resume_check(args.resume)
     if args.compare:
         return 1 if compare(*args.compare) else 0
     return 0

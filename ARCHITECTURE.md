@@ -41,17 +41,27 @@ The food scene's brain loop (`foraging.run_food_seeking`) is built from parts wi
 contracts (`pipeline.py`), so each hand-made piece can be replaced by the brain or by a
 measured one without touching the loop:
 
+- **Lifecycle**: parts are built from the configuration alone, so the brain is built
+  recording every readout's neurons (checked at startup); `attach(brain, body)` finishes
+  them; `reset()` on each new food; `close()` at the end, also on errors. Parts are pickled
+  into save points (a part holding a process drops it in `__getstate__`). Extra parts plug
+  in without editing the loop: `extra_parts = ["fly_reembodiment.module:factory"]`.
 - **Sense** (`parts.py`): `stimulus(StepContext) -> {neuron ID: Hz}` from what the body
   senses (odor at each antenna, eyes, feet on food, wind, dust). Senses never move the body.
   Their rates are merged (highest rate wins; smell must be the only input to its neurons).
 - **Brain**: one `step(dt, rates)` per 20 ms with the merged rates, also while eating.
-- **Readout**: `read(rates, ctx) -> signal` (turn, groom, ...) from firing only; a readout
-  that used the world would bypass the brain.
-- **Behaviour chooser** (in the loop, hand-made): eat > groom > walk; turn and forward drive
-  become left/right leg drives (`turn_to_drive`), held for the next interval.
+- **Readout**: `read(rates, ReadoutContext) -> signals` ("turn", "forward", "eat", "stop",
+  "groom", ...) from rates, spike counts, time and the eating state only; two readouts may
+  not emit the same signal.
+- **Behaviour chooser** (`foraging.BehaviourChooser`, hand-made): eat > groom > walk.
+  Eating starts and ends by an eating rule (now `ReachEating`: head within reach, or a foot
+  on food as a stand-in; a brain rule can use last step's "eat" signal). Walking: "stop"
+  halts it, "forward" sets the drive (else the fixed `base_drive`), "turn" becomes
+  left/right leg drives (`turn_to_drive`), held for the next interval.
 - **Provenance**: every part declares brain / measured / hand-made / stand-in; each run
   writes the list to `parts.json` and its manifest, so the hand-made share is visible.
-- `scripts/loop_parity.py` checks that a change to the loop leaves runs identical.
+- `scripts/loop_parity.py` checks that a change to the loop leaves runs identical
+  (`--resume` also checks that a run continued from a save point equals one run straight).
 - `slots.py`: at most four whole-brain processes on this PC at once, shared by every
   script and git worktree (file locks in `~/.cache/fly-reembodiment/brain-slots`).
 

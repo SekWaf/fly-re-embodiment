@@ -4,7 +4,10 @@ A process that builds a whole brain first takes one of ``MAX_SLOTS`` slot files 
 lock, released automatically when the process ends, even on a crash). It also waits while
 fewer than ``MIN_FREE_GB`` of memory are free, while other large Python processes already
 fill the slots (runs started without a slot, such as an older job queue), and while the hold
-file exists (set by hand to keep a batch's machine to itself).
+file exists (set by hand to keep a batch's machine to itself). Children of slot holders
+(such as a vision-model worker) never count as extra runs. A new slot is given out at most
+every ``STAGGER_S`` seconds, because loading a brain briefly needs much more memory than the
+memory check can see in advance. Messages go to stderr.
 
 Slots live outside the project so every git worktree shares them. ``FLY_BRAIN_SLOTS=0``
 turns this off (unit tests use tiny synthetic brains).
@@ -20,10 +23,12 @@ HOLD_FILE = SLOT_DIR / "HOLD"
 MAX_SLOTS = 4
 MIN_FREE_GB = 16.0
 HEAVY_GB = 1.5  # a Python process this large is a whole-brain run
+STAGGER_S = 60.0  # minimum time between two slots being taken
 _held = []  # open, locked slot files; kept for the life of the process
 
 
-def _heavy_pids() -> set:
+def _heavy_pids(holders: set = frozenset()) -> set:
+    """Large Python processes that are not this one and not a slot holder's child."""
     import psutil
 
     me = os.getpid()
@@ -32,8 +37,13 @@ def _heavy_pids() -> set:
         try:
             name = (p.info["name"] or "").lower()
             mem = p.info["memory_info"]
-            if p.info["pid"] != me and name.startswith("python") and mem.rss > HEAVY_GB * 2**30:
-                pids.add(p.info["pid"])
+            if p.info["pid"] == me or not name.startswith("python"):
+                continue
+            if mem.rss <= HEAVY_GB * 2**30:
+                continue
+            if any(a.pid in holders or a.pid == me for a in p.parents()):
+                continue
+            pids.add(p.info["pid"])
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
     return pids
@@ -64,9 +74,10 @@ def _lock(handle) -> bool:
     return True
 
 
-def _slots() -> tuple[list, set]:
-    """Free slot files (locked by us now) and the PIDs holding the others."""
-    free, holders = [], set()
+def _slots() -> tuple[list, set, float]:
+    """Free slot files (locked by us now), the PIDs holding the others, and when the most
+    recent of those was taken (seconds since the epoch, 0 if unknown)."""
+    free, holders, newest = [], set(), 0.0
     for index in range(MAX_SLOTS):
         handle = (SLOT_DIR / f"slot{index}.lock").open("a+b")
         if _lock(handle):
@@ -79,10 +90,20 @@ def _slots() -> tuple[list, set]:
             holders.add(int(text[0]))
         else:
             holders.add(-index - 1)  # held, PID not written yet
-    return free, holders
+            newest = time.time()
+        if len(text) > 1:
+            try:
+                newest = max(newest, float(text[1]))
+            except ValueError:
+                pass
+    return free, holders, newest
 
 
-def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=print) -> None:
+def _stderr(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
+def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=_stderr) -> None:
     """Block until this process may run a whole brain; idempotent within a process."""
     if _held or os.environ.get("FLY_BRAIN_SLOTS") == "0":
         return
@@ -90,17 +111,18 @@ def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=print) -> None
     said = False
     while True:
         if not HOLD_FILE.exists() and _free_gb() >= MIN_FREE_GB:
-            free, holders = _slots()
-            unslotted = _heavy_pids() - holders
+            free, holders, newest = _slots()
+            unslotted = _heavy_pids(holders) - holders
             mine = None
-            if free and len(holders) + len(unslotted) < MAX_SLOTS:
+            settled = time.time() - newest >= STAGGER_S
+            if free and settled and len(holders) + len(unslotted) < MAX_SLOTS:
                 mine = free.pop(0)
             for handle in free:
                 handle.close()
             if mine is not None:
                 mine.seek(0)
                 mine.truncate()
-                note = f"{os.getpid()} {label} {' '.join(sys.argv)[:300]}\n"
+                note = f"{os.getpid()} {time.time():.0f} {label} {' '.join(sys.argv)[:300]}\n"
                 mine.write(note.encode())
                 mine.flush()
                 _held.append(mine)
