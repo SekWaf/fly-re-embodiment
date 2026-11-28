@@ -774,6 +774,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         parts.readouts.append(GroomReadout(parts.dust.decoder))
     if parts.feeding_ids:
         parts.readouts.append(FeedingMonitor(parts.feeding_ids))
+    if config.get("navigation_cx"):  # central-complex steering (docs/tracks/nav.md)
+        from .navigation import add_cx_parts
+
+        add_cx_parts(parts, config, dataset)
     for part in extra_parts(config, dataset, circuit):
         (parts.readouts if hasattr(part, "read") else parts.senses).append(part)
     return parts

@@ -182,3 +182,56 @@ def test_upwind_goal_sits_at_the_upwind_phase_and_needs_wind_and_gate():
     assert sense.provenance.kind == "stand-in" and sense.row() == {"upwind_goal_on": True}
     with pytest.raises(ValueError):
         UpwindGoalSense({}, heading)
+
+
+def test_rate_gate_opens_on_the_brains_smell_rate_and_resets():
+    from fly_reembodiment.navigation import GateOpen, RateGate
+
+    gate = RateGate(["a", "b"], threshold_hz=5.0, tau_s=0.0)
+    open_when = GateOpen(gate)
+    assert gate.read({"a": 2.0, "b": 2.0}, _ctx()) == {} and not open_when(_ctx())
+    gate.read({"a": 20.0, "b": 0.0}, _ctx())
+    assert open_when(_ctx()) and gate.row()["smell_gate_open"] is True
+    gate.reset()
+    assert not open_when(_ctx()) and not GateOpen(None)(_ctx())
+    with pytest.raises(ValueError):
+        RateGate([])
+    import pickle
+
+    pickle.dumps(open_when)  # checkpoints pickle the parts
+
+
+def test_silence_neurons_silences_at_attach():
+    from fly_reembodiment.navigation import SilenceNeurons
+
+    class Brain:
+        silenced = None
+
+        def silence(self, ids):
+            self.silenced = list(ids)
+
+    brain = Brain()
+    SilenceNeurons(["x", "y"]).attach(brain, None)
+    assert brain.silenced == ["x", "y"]
+
+
+def test_cx_steering_replaces_the_old_steering_readout(monkeypatch):
+    import fly_reembodiment.navigation as nav
+    from fly_reembodiment.foraging import Parts
+
+    old = CxSteeringReadout({"left": ["l"], "right": ["r"]})
+    new = CxSteeringReadout({"left": ["L"], "right": ["R"]}, name="cx_steering_new")
+    other = object()
+    parts = Parts(readouts=[old, other], steering=old)
+    gate = nav.RateGate(["g"])
+    monkeypatch.setattr(
+        nav,
+        "build_cx_parts",
+        lambda spec, dataset: {"senses": ["s"], "readout": new, "readouts": [gate]},
+    )
+    nav.add_cx_parts(parts, {"navigation_cx": {}}, "unused")
+    assert parts.readouts == [other, new, gate] and parts.steering is new
+    assert parts.senses == ["s"]
+    monkeypatch.undo()
+    with pytest.raises(ValueError, match="unknown keys"):
+        nav.build_cx_parts({"bogus": 1}, "unused")

@@ -198,3 +198,170 @@ class CxSteeringReadout:
     def reset(self) -> None:
         self.filtered = 0.0
         self.last_turn = 0.0
+
+
+@dataclass
+class RateGate:
+    """Brain readout: smoothed mean rate of ``ids`` (default FB5AB, the smell-driven fan-shaped
+    tangential neurons); ``is_open`` once it passes ``threshold_hz``. Emits no signal; the
+    gate of ``UpwindGoalSense`` reads it, using the previous step's rate."""
+
+    ids: list
+    threshold_hz: float = 5.0
+    tau_s: float = 0.1
+    name: str = "smell_gate"
+    level_hz: float = 0.0
+    provenance: Provenance = field(
+        default_factory=lambda: Provenance(
+            "brain",
+            "smoothed FB5AB rate (brain) against a hand-set threshold opens the upwind goal",
+        )
+    )
+
+    def __post_init__(self):
+        if not self.ids:
+            raise ValueError("gate needs neuron IDs")
+        self.readout_ids = list(self.ids)
+
+    @property
+    def is_open(self) -> bool:
+        return self.level_hz >= self.threshold_hz
+
+    def read(self, rates: Mapping[str, float], ctx) -> dict:
+        rate = sum(rates[i] for i in self.ids) / len(self.ids)
+        alpha = 1.0 if self.tau_s == 0 else -math.expm1(-ctx.dt / self.tau_s)
+        self.level_hz += alpha * (rate - self.level_hz)
+        return {}
+
+    def row(self) -> dict:
+        return {"smell_gate_hz": round(self.level_hz, 3), "smell_gate_open": self.is_open}
+
+    def reset(self) -> None:
+        self.level_hz = 0.0
+
+
+@dataclass
+class GateOpen:
+    """Picklable gate for ``UpwindGoalSense``: the RateGate's state, or never open."""
+
+    source: object = None
+
+    def __call__(self, ctx) -> bool:
+        return self.source is not None and self.source.is_open
+
+
+@dataclass
+class SilenceNeurons:
+    """Control: silence ``ids`` in the brain when the loop starts (as brain.silence)."""
+
+    ids: list
+    name: str = "silence"
+    provenance: Provenance = field(
+        default_factory=lambda: Provenance("hand-made", "control: these neurons are silenced")
+    )
+
+    def attach(self, brain, body) -> None:
+        brain.silence(self.ids)
+
+    def stimulus(self, ctx) -> dict:
+        return {}
+
+    def row(self) -> dict:
+        return {}
+
+    def reset(self) -> None:
+        pass
+
+
+CX_KEYS = {
+    "goal_set",
+    "goal_rate_hz",
+    "heading_peak_hz",
+    "sign",
+    "offset_deg",
+    "gate",
+    "gate_threshold_hz",
+    "gate_tau_s",
+    "scale_hz",
+    "tau_s",
+    "lean",
+    "silence_pfl3",
+    "silence_goal",
+    "steering",
+}
+GOAL_SETS = {"FC2": ["FC2A", "FC2B", "FC2C"], "hDeltaAIM": ["hDeltaA", "hDeltaI", "hDeltaM"]}
+
+
+def build_cx_parts(spec: dict, dataset) -> dict:
+    """Parts for ``config["navigation_cx"]`` (a dict, keys in ``CX_KEYS``).
+
+    Returns {"senses": [...], "readout": CxSteeringReadout, "readouts": [gate...]}.
+    ``gate`` is "fb5ab" (brain smell signal, default), "always" or "never". ``steering``
+    names the descending type read (default DNa02). ``silence_pfl3`` is the control.
+    """
+    from .brain import antennal_lobe as al
+    from .brain import compass
+
+    unknown = set(spec) - CX_KEYS
+    if unknown:
+        raise ValueError(f"navigation_cx: unknown keys {sorted(unknown)}")
+    goal_set = spec.get("goal_set", "FC2")
+    if goal_set not in GOAL_SETS:
+        raise ValueError(f"navigation_cx goal_set must be one of {sorted(GOAL_SETS)}")
+    gate_kind = spec.get("gate", "fb5ab")
+    if gate_kind not in ("fb5ab", "always", "never"):
+        raise ValueError("navigation_cx gate must be fb5ab, always or never")
+    table = al.load_annotations(dataset)
+    ct = table.cell_type.fillna("")
+    rows = al.load_rows(dataset)
+    cx = set(table.index[table.cell_class == "CX"])
+    rows = rows[rows.pre.isin(cx) & rows.post.isin(cx)]
+    cmap = compass.build_compass_map(table, rows)
+    column, _, _ = compass.pfl3_columns(cmap, table, rows)
+    goal_ids = sorted(table.index[ct.isin(GOAL_SETS[goal_set])])
+    phases = compass.goal_phases(rows, goal_ids, column)
+    heading = HeadingSense(
+        cmap,
+        float(spec.get("heading_peak_hz", 100.0)),
+        int(spec.get("sign", -1)),
+        math.radians(float(spec.get("offset_deg", 0.0))),
+    )
+    senses = [heading]
+    gate = None
+    readouts = []
+    if gate_kind == "fb5ab":
+        fb = RateGate(
+            sorted(table.index[ct == "FB5AB"]),
+            float(spec.get("gate_threshold_hz", 5.0)),
+            float(spec.get("gate_tau_s", 0.1)),
+        )
+        readouts.append(fb)
+        gate = GateOpen(fb)
+    elif gate_kind == "never":
+        gate = GateOpen(None)
+    senses.append(UpwindGoalSense(phases, heading, float(spec.get("goal_rate_hz", 100.0)), gate))
+    if spec.get("silence_pfl3"):
+        senses.append(SilenceNeurons(sorted(table.index[ct == "PFL3"]), "silence_pfl3"))
+    if spec.get("silence_goal"):  # control: PFL3 unaffected but the goal neurons are silenced
+        senses.append(SilenceNeurons(goal_ids, "silence_goal"))
+    dn = spec.get("steering", "DNa02")
+    ids = {s: sorted(table.index[(ct == dn) & (table.side == s)]) for s in ("left", "right")}
+    readout = CxSteeringReadout(
+        ids,
+        float(spec.get("scale_hz", 50.0)),
+        float(spec.get("tau_s", 0.1)),
+        float(spec.get("lean", 0.0)),
+    )
+    return {"senses": senses, "readout": readout, "readouts": readouts}
+
+
+def add_cx_parts(parts, config: dict, dataset) -> None:
+    """Switch the loop's steering to the central complex: the CX readout replaces
+    ``SteeringReadout`` as the one that emits "turn" (the old one is dropped from the
+    readouts; ``parts.steering`` becomes the CX readout)."""
+    built = build_cx_parts(config["navigation_cx"], dataset)
+    parts.readouts = [r for r in parts.readouts if r is not parts.steering]
+    parts.readouts.append(built["readout"])
+    parts.readouts.extend(built["readouts"])
+    parts.senses.extend(built["senses"])
+    parts.steering = built["readout"]
