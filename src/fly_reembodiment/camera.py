@@ -90,6 +90,7 @@ class CameraStyle:
     intro_elevation: float = -72.0
     intro_distance: float = 30.0
     pan_elevation: float = -62.0  # looks down from this high while panning to a new food
+    lookahead_s: float = 1.5  # while eating, already turn toward the food that comes next
     pan_time: float = 0.7  # a new target food is followed by a pan this fast
     hold_radius: float = 3.0  # nearer than this to the food, the bearing is held
 
@@ -136,6 +137,12 @@ def camera_path(
     fly_xy = np.asarray(fly_xy, dtype=float)
     food_xy = np.asarray(food_xy, dtype=float)
     n = len(times)
+    if n > 1 and style.lookahead_s > 0:
+        # The path is computed for the whole run, so while the fly eats the camera can
+        # already look at the next food and be turned toward it when the fly walks on.
+        ahead = min(n - 1, round(style.lookahead_s / float(times[1] - times[0])))
+        shifted = food_xy[np.minimum(np.arange(n) + ahead, n - 1)]
+        food_xy = np.where(np.asarray(settled)[:, None], shifted, food_xy)
     lookat = np.zeros((n, 3))
     distance, azimuth, elevation = np.zeros(n), np.zeros(n), np.zeros(n)
     first = food_xy[0] - fly_xy[0]

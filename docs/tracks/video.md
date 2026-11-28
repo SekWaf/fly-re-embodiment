@@ -5,7 +5,7 @@
 **Question.** The old video put about ten text lines, two charts, the eye pictures and a big brain picture over the fly, from a fixed angle. Which calmer look do you want as the default?
 
 All three below use the same 14 s of the same run (seed 134, 30 s run, fly eats food 1 at about 5 s, then heads for food 2). Contact sheet (old video on top, then A, B, C, six moments each, 0.3 / 2.0 / 4.8 / 6.0 / 9.0 / 13.5 s):
-`runs/video-variants/contact-sheet.png`
+`runs/video-variants/contact-sheet-v2.png` (now with 5.6 s, just after the meal)
 
 Clips (14 s each): `runs/video-variants/A-minimal-chase.mp4`, `B-brain-chase-intro.mp4`, `C-minimal-side.mp4`. Single stills: `runs/video-variants/<variant>-stills/`.
 
@@ -20,9 +20,11 @@ Clips (14 s each): `runs/video-variants/A-minimal-chase.mp4`, `B-brain-chase-int
 **Why not the others.** A has no brain at all (add it back with `--layout minimal`). C is the most "cinematic" but shows the horizon strip and loses sight of the food more often.
 
 **Honest gaps.**
-- Right after the fly finishes eating one food the camera needs about 0.5 s to pull back and turn toward the next food; for that moment the new food is not in frame yet (A, B, C all). Tightening this would need the camera to start moving before the food switches.
-- Checked with the run's numbers: the fly and the current food are inside the picture in all but about 2 % of 20 ms windows for chase, 3 % for side. Camera turn is limited to 50 degrees per second, zoom to about 40 mm per second when pulling back.
-- Checked only on this one run (no sight, so the eye pictures in the corner were not exercised). Not tried in the live window; only offscreen stills and MP4.
+- Fixed (v2): while the fly eats, the camera now looks ahead and turns toward the next food, so the next food is in frame at 5.6 s. Stepping the whole 30 s at 1 frame per second (`runs/video-variants/final-grid-1fps.png`), nothing was cut off or overlapping.
+- Fly and current food are inside the picture in nearly all windows; turn limited to 50 degrees per second.
+- Eye corner checked on the sight run (`runs/video-variants/sight-stills/`): two small eye pictures bottom left, brain bottom right.
+- Title is neutral ("Simulated fly searching for food, steered by its brain"); change with `--title`.
+- Not tried in the live window; only offscreen stills and MP4.
 
 ## How to use
 
@@ -30,8 +32,7 @@ Clips (14 s each): `runs/video-variants/A-minimal-chase.mp4`, `B-brain-chase-int
 uv run --frozen python scripts/watch_fly.py --replay RUN --layout brain --camera chase-intro --fps 60 --video OUT.mp4
 ```
 
-- `--layout detail` (default, the old full-detail look), `minimal`, `brain`.
-- `--camera classic` (default, old fixed views), `chase`, `chase-intro`, `side`.
+- `--layout detail`, `minimal`, `brain`; `--camera classic`, `chase`, `chase-intro`, `side`. For `--video` of a food run the default is B (`brain` + `chase-intro`, 60 fps); everything else keeps the old look (`detail` + `classic`). `--title TEXT` sets the title line.
 - `--clip FROM TO` (only part of the run), `--fps`, `--size W H`, `--stills-at S ...` with `--preview`.
 - Friendly looks run in real time (speed 1) unless `--speed` is given.
 - Camera math (pure, tested): `src/fly_reembodiment/camera.py`, `tests/test_camera.py`.

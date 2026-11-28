@@ -149,3 +149,18 @@ def test_settle_flags_bridges_flicker_and_ignores_blips():
     calm = camera.settle_flags(flags, 0.02)
     assert calm[120:180].all()
     assert not calm[300] and not calm[:60].any() and not calm[250:].any()
+
+
+def test_camera_turns_to_next_food_while_eating():
+    times = np.arange(0.0, 10.0, 0.02)
+    fly = np.zeros((len(times), 2))
+    foods = np.tile(np.array([0.5, 0.0]), (len(times), 1))
+    foods[times >= 5.0] = (0.0, 20.0)  # next food, 90 degrees away
+    settled = (times >= 4.0) & (times < 5.0)  # eating just before the switch
+    path = camera.camera_path(times, fly, foods, settled, camera.CHASE)
+    plain = camera.camera_path(times, fly, foods, np.zeros_like(settled), camera.CHASE)
+    i = int(5.0 / 0.02)
+    assert (
+        abs(camera.wrap_deg(path["azimuth"][i] - 90.0))
+        < abs(camera.wrap_deg(plain["azimuth"][i] - 90.0)) - 20.0
+    )

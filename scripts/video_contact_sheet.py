@@ -47,7 +47,7 @@ def main() -> int:
         "RGB", (left + columns * (cell_w + gap), head + len(rows) * (cell_h + gap)), (24, 26, 32)
     )
     draw = ImageDraw.Draw(sheet)
-    for c, f in enumerate(rows[0][1]):
+    for c, f in enumerate(max(rows, key=lambda r: len(r[1]))[1]):
         draw.text(
             (left + c * (cell_w + gap) + 8, 10),
             f"{moment(f):.1f} s",

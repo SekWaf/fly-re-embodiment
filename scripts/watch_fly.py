@@ -158,6 +158,7 @@ class Session:
         self.layout = "detail"
         self.camera_style: cam_math.CameraStyle | None = None
         self.cam_path = None
+        self.title: str | None = None
         self.cam_times = None
         self._hud_boxes: list[tuple[int, int, int, int]] = []
         # Whole-brain activity: neuron IDs, then per coupling window the indices of the
@@ -1341,7 +1342,9 @@ class Session:
         f_mid, _ = self.fonts(mid)
         _, f_big = self.fonts(big)
         brain = self.mode == "brain"
-        title = "Simulated fly finds food" + (" with a brain" if brain else "")
+        title = self.title or (
+            "Simulated fly searching for food" + (", steered by its brain" if brain else "")
+        )
         w = round(
             max(
                 f_small_bold.getlength(title),
@@ -1424,7 +1427,10 @@ class Session:
             draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
             self._hud_boxes.append((left, top, left + w, top + h))
             draw.text(
-                (left + pad, top + pad * 0.7), "What the eyes see", font=bold, fill=(255,) * 3
+                (left + pad, top + pad * 0.7),
+                "What the eyes see (L | R)",
+                font=bold,
+                fill=(255,) * 3,
             )
             for slot, e in enumerate((0, 1)):
                 gray = lenses[e][np.maximum(self.eye_ids, 0)]
@@ -1957,24 +1963,25 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--layout",
         choices=("detail", "minimal", "brain"),
-        default="detail",
-        help="what is drawn over the scene: detail = every text, chart and picture (for "
-        "analysis, the default); minimal = a title, what the fly is doing now, which food, "
+        help="what is drawn over the scene (default: brain for --video of a food run, "
+        "else detail): detail = every text, chart and picture (for analysis); minimal = a title, what the fly is doing now, which food, "
         "how far, and the time, in big readable cards; brain = minimal plus a small live "
         "brain picture (and the eyes when sight is on)",
     )
     parser.add_argument(
         "--camera",
         choices=("classic", *cam_math.STYLES),
-        default="classic",
-        help="classic = the fixed overview / --follow views; chase = smooth chase camera "
+        help="(default: chase-intro for --video of a food run, else classic) classic = the fixed overview / --follow views; chase = smooth chase camera "
         "behind and above the fly looking toward the food; chase-intro = chase after a slow "
         "overhead opening shot; side = lower camera beside the line to the food",
     )
     parser.add_argument(
         "--size", type=int, nargs=2, metavar=("W", "H"), help="--video / --preview picture size"
     )
-    parser.add_argument("--fps", type=int, default=30, help="--video frames per second")
+    parser.add_argument(
+        "--fps", type=int, help="--video frames per second (default 60 friendly, 30 detail)"
+    )
+    parser.add_argument("--title", help="friendly layouts: the title line on the first card")
     parser.add_argument(
         "--clip",
         type=float,
@@ -2246,8 +2253,11 @@ def main(argv=None) -> int:
 
 def set_look(session: "Session", args) -> None:
     """Layout and camera from the command line (friendly looks need a food scene)."""
-    session.layout = args.layout
-    session.camera_style = None if args.camera == "classic" else cam_math.STYLES[args.camera]
+    friendly_default = bool(args.video) and session.scene == "food"
+    session.layout = args.layout or ("brain" if friendly_default else "detail")
+    camera = args.camera or ("chase-intro" if friendly_default else "classic")
+    session.camera_style = None if camera == "classic" else cam_math.STYLES[camera]
+    session.title = args.title
     if (session.friendly or session.camera_style) and session.scene != "food":
         raise SystemExit("--layout minimal/brain and --camera chase/side are for food scenes")
     if session.friendly and not args.speed:
@@ -2300,7 +2310,7 @@ def replay_saved(
                 clean=clean,
                 width=size[0],
                 height=size[1],
-                fps=look.fps if look is not None else 30,
+                fps=(look.fps if look is not None and look.fps else 60 if SESSION.friendly else 30),
                 start=clip[0],
                 stop=clip[1],
             )
