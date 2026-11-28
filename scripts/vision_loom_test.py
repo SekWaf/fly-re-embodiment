@@ -13,14 +13,16 @@ FlyWire optic-lobe neurons it covers, and the spiking brain carries the rest.
 """
 
 import argparse
+import sys
 import json
 import time
 from pathlib import Path
 
 import numpy as np
 
-DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 FLYVIS_ROOT = Path("C:/My Projects (AW)/fly-re-embodiment/data/raw/flyvis")
 PRE, STIM, POST = 15, 25, 5
 DEFAULT_SEEDS = list(range(700, 708))
@@ -32,6 +34,7 @@ def main() -> int:
     parser.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_SEEDS)
     parser.add_argument("--stimuli", nargs="+", default=["loom", "static", "recede"])
     parser.add_argument("--types", nargs="+", default=None, help="limit driven FlyVis cell types")
+    parser.add_argument("--tonic", type=float, default=None, help="exploratory: override tonic Hz")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -65,6 +68,8 @@ def main() -> int:
             groups[f"{ty}_{s}"] = list(table.index[(ct == ty) & (table.side == side)])
     columns = ColumnMap.load(ROOT / "configs/circuits/flyvis_columns_v783.json")
     rates = RateMap.load(ROOT / "configs/circuits/flyvis_gains_v783.json")
+    if args.tonic is not None:
+        rates.tonic_hz = args.tonic
     for ty, c in columns.cells.items():
         groups[f"fv_{ty}"] = list(c["ids"])
 
