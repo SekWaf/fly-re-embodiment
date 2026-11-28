@@ -51,6 +51,10 @@ class FlyWireBrain:
     ):
         import brian2 as b2
 
+        if not allow_synthetic:  # a real whole brain: at most four at once on this PC
+            from ..slots import acquire_brain_slot
+
+            acquire_brain_slot("FlyWireBrain")
         if codegen_target not in {"numpy", "cython"}:
             raise ValueError("codegen_target must be numpy or cython (CPU runtime)")
         self._b2 = b2
