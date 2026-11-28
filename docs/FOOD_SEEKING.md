@@ -915,6 +915,30 @@ research doc "果蝇的感官、大脑与行为").** All pre-registered, fast en
 So in this model the escape, steering-output, feeding and grooming pathways work; the central
 complex's middle stage, which real flies use to turn smelled wind into upwind runs, does not.
 
+**18. Foot taste, synapse fatigue and resting receptor firing (2026-11-27, owner: "find the
+difference from the real fly and fix it the real way").** All pre-registered unless marked.
+- Foot taste (`runs/leg-taste-screen/`): no leg taste type (LgAG1–9) reaches the feeding motor
+  neuron MN9 (0 Hz each; labellar sugar +22 to +40 Hz). Real leg sugar neurons mostly end in
+  the nerve cord (Thoma et al. 2016; Kohatsu et al. 2022), which FlyWire's brain lacks. So
+  `--leg-taste` (a foot on the food patch drives that side's LgAG neurons and starts eating) is
+  a labelled stand-in. Seed 134, 30 s (single run): it ate food 1 at 4.9 s by a foot, then
+  found no more food ([video](results/2026-11-27-fly-foot-taste-30s.mp4), not in git).
+- Synapse fatigue (`runs/al-depression/`, `scripts/al_depression_test.py`): measured
+  receptor-to-relay short-term depression (Kazama & Wilson 2009: 72% release, 2.4 s recovery)
+  plus measured 8 Hz resting receptor firing does NOT stop the source antennal lobe from
+  igniting: relay neurons rest at 177–231 Hz with no odor (measured 1–5 Hz). The walking runs'
+  cut lobe (×0.16) with the same 8 Hz resting firing passes all four relay checks: rests at
+  0–1 Hz, graded like the measured DM1 curve, no spread to VA2, and one antenna's relay
+  neurons rise 2.1× the other side's; in open loop DNa02 leans 8 Hz toward the smelled side.
+- Resting receptor firing in the walking fly (`runs/spont-closed/`, `--orn-spontaneous 8`,
+  10 s, seeds 500–507): primary rule not met. The smell-side-to-steering link rose in 6 of 8
+  seeds, but its mean (r = 0.076, before 0.004) stayed under the 0.10 bar. Secondary: food 1
+  eaten 5/8 with resting firing, 1/8 without (Fisher p = 0.12; not a planned test). After
+  judging (exploratory): the runs that ate stayed in the smell 98–100% of the time and pointed
+  13–36° off the food; the rest lost the smell. Distance walked was the same.
+  [Paths](results/2026-11-27-resting-smell-paths.png). Confirmation on 16 fresh seeds with
+  eating as the primary rule: `runs/spont-confirm/`.
+
 Where this leaves the brain path: the brain does carry the smell side to the steering
 neurons, even for a 4% difference, and fast. What keeps it from steering in the closed
 loop is a real left lean larger than that signal, which comes mostly from one-sided
