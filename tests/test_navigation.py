@@ -6,7 +6,12 @@ import pandas as pd
 import pytest
 
 from fly_reembodiment.brain import compass
-from fly_reembodiment.navigation import CxSteeringReadout, GoalSense, HeadingSense
+from fly_reembodiment.navigation import (
+    CxSteeringReadout,
+    GoalSense,
+    HeadingSense,
+    UpwindGoalSense,
+)
 from fly_reembodiment.pipeline import StepContext
 
 
@@ -66,11 +71,11 @@ def test_bump_peaks_at_the_heading_and_is_zero_outside():
 def test_heading_sense_follows_yaw_with_sign_and_offset():
     table, rows = _synthetic_ring()
     cmap = compass.build_compass_map(table, rows)
-    sense = HeadingSense(cmap)
+    sense = HeadingSense(cmap, sign=1)
     a = sense.stimulus(_ctx(0.0))
     b = sense.stimulus(_ctx(math.pi / 2))
     assert a != b and sense.row()["compass_phase_deg"] == pytest.approx(90.0)
-    flipped = HeadingSense(cmap, sign=-1)
+    flipped = HeadingSense(cmap)  # default sign -1
     flipped.stimulus(_ctx(math.pi / 2))
     assert flipped.row()["compass_phase_deg"] == pytest.approx(-90.0)
     assert sense.provenance.kind == "stand-in"
@@ -158,3 +163,22 @@ def test_phase_bump_selects_neurons_near_the_centre():
     assert rates["a"] == pytest.approx(100.0)
     assert 0 < rates["b"] < 100 and "c" not in rates and "d" not in rates
     assert compass.phase_bump(phases, math.pi, 50.0) == {"c": pytest.approx(50.0)}
+
+
+def test_upwind_goal_sits_at_the_upwind_phase_and_needs_wind_and_gate():
+    table, rows = _synthetic_ring()
+    cmap = compass.build_compass_map(table, rows)
+    heading = HeadingSense(cmap, sign=1)
+    phases = {f"g{k}": float(cmap.phase_rad[k]) for k in range(16)}
+    ctx = _ctx(0.3)
+    ctx.extra["smell"] = 0.0
+    sense = UpwindGoalSense(phases, heading, 80.0, gate=lambda c: c.extra["smell"] > 0)
+    assert sense.stimulus(ctx) == {}  # no wind known
+    ctx.wind_from_rad = math.pi
+    assert sense.stimulus(ctx) == {}  # gate closed
+    ctx.extra["smell"] = 1.0
+    rates = sense.stimulus(ctx)
+    assert max(rates, key=rates.get) == "g8" and rates["g8"] == pytest.approx(80.0)
+    assert sense.provenance.kind == "stand-in" and sense.row() == {"upwind_goal_on": True}
+    with pytest.raises(ValueError):
+        UpwindGoalSense({}, heading)
