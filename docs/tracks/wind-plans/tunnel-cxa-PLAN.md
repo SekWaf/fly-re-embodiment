@@ -17,3 +17,17 @@ mapping and this stand-in (walker braincxa, scripts/tunnel_test.py --study cxacc
 Judged once, same rule as runs/tunnel-cxs: MET if, pooled over 8 trials, turn probability after >
 during, ground speed after < during, upwind velocity during > before, and upwind velocity rises
 in >= 6 of 8 trials. Reported: faster in odor, body turning speed after odor loss.
+
+## Result (judged once, 2026-11-29 05:50)
+NOT MET. Pooled (before / during / after): upwind 0.32 / 1.30 / 1.43 mm/s, up in 7 of 8 (met);
+speed 4.68 / 4.64 / 3.40 (slower after: met; not faster in odor); turn probability 0.358 /
+0.356 / 0.314 (more turns after: NOT met).
+Exploratory, after judging: the change worked in the brain. PFL3 left-right difference after
+odor loss is now 2.8-7.0 Hz (first version 0.7-2.6), and the yaw rate the brain's DNa02/DNa01
+ask for (measured mapping) after odor loss is 87-198 deg/s against 49-92 during odor. But the
+body turned at only 32-39 deg/s after (45-60 during). The stand-in's slowing halves the leg
+drive (mean 0.11-0.15 after, 0.23-0.31 during), and in the measured mapping a turn only slows
+the legs on the turning side (DNa02, Rayshubskiy); at that low drive there is little left to
+slow. Real flies also speed the outer legs when they turn (DNg13, Yang et al. 2024), which the
+mapping has but switches off because no measured gain was found (dng13_gain 0). Missing real
+mechanism, not a search-rule problem.
