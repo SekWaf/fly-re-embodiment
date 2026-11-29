@@ -367,6 +367,10 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
         ids = list(table.index[table.cell_type.fillna("").str.startswith("ORN_")])
         ids += [i for v in jo_wind_ids(table).values() for i in v]
         brain.clamp_inputs(ids, label="receptor spikes set by the stimulus")
+    if config.get("hunger_hours") is not None:  # measured starvation gains (hunger.py)
+        from .hunger import apply_hunger
+
+        apply_hunger(brain, dataset, float(config["hunger_hours"]))
     return brain, circuit
 
 

@@ -34,7 +34,16 @@ POINT = Path("runs/tunnel/point.json")
 DT = 0.02
 ON_S, PULSE_S, DURATION_S = 10.0, 10.0, 35.0
 WINDOWS = {"before": (-10.0, 0.0), "during": (2.0, 3.0), "after": (11.0, 13.0)}
-WALKERS = ("model", "random", "brain", "braincx", "brainmeas", "braincxs")
+WALKERS = (
+    "model",
+    "random",
+    "brain",
+    "braincx",
+    "brainmeas",
+    "braincxs",
+    "brainfed",
+    "brainhungry",
+)
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
 # First study: the first hand-made turn rule. Second (runs/tunnel-saccade/PLAN.md): the
@@ -56,7 +65,15 @@ STUDIES = {
     # Fourth (runs/tunnel-cxs/PLAN.md): as braincx plus the owner-approved lost-smell search
     # stand-in (cx_model.search_standin); same seeds as runs/tunnel-cx.
     "cxsearch": ("runs/tunnel-cxs", "proportional", {"braincxs": range(960, 968)}),
+    # Fifth (runs/tunnel-hunger/PLAN.md): weak odor; brain fly with the compass model, fed or
+    # 12 h without food (hunger.py measured release gains).
+    "hunger": (
+        "runs/tunnel-hunger",
+        "proportional",
+        {"brainfed": range(970, 978), "brainhungry": range(970, 978)},
+    ),
 }
+LOW_LEVEL = 0.05  # weak odor for the hunger study (hand-set; ORNs about 30 Hz instead of 125)
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
 FAR_MM = 5000.0  # a food this far upwind is never reached: it only sets the wind direction
 
@@ -74,8 +91,16 @@ def config(walker: str, seed: int) -> dict:
         for key in ("eating_rule", "tastant"):
             c.pop(key, None)
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
-        if walker in ("braincx", "brainmeas", "braincxs"):  # measured steering mapping (step 3)
-            c.update(motor_mapping="measured")
+        if walker in ("braincx", "brainmeas", "braincxs", "brainfed", "brainhungry"):
+            c.update(motor_mapping="measured")  # measured steering mapping (step 3)
+        if walker in ("brainfed", "brainhungry"):
+            c.update(
+                extra_parts=["fly_reembodiment.cx_model:factory"],
+                cx_model={},
+                tunnel_level=LOW_LEVEL,
+            )
+        if walker == "brainhungry":
+            c.update(hunger_hours=12.0)
         if walker == "braincx":
             c.update(extra_parts=["fly_reembodiment.cx_model:factory"], cx_model={})
         if walker == "braincxs":
@@ -201,6 +226,18 @@ def summary() -> dict:
             "n": len(tr),
         }
     out["rules"] = rules
+    if "brainhungry" in rules:
+        h, f = out["brainhungry"], out["brainfed"]
+        rise_h = h["during"]["upwind"] - h["before"]["upwind"]
+        rise_f = f["during"]["upwind"] - f["before"]["upwind"]
+        out["upwind_rise"] = {"hungry": round(rise_h, 3), "fed": round(rise_f, 3)}
+        out["hunger_met"] = bool(
+            rise_h > rise_f
+            and rules["brainhungry"]["upwind_up_trials"] > rules["brainfed"]["upwind_up_trials"]
+        )
+        (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+        print(json.dumps(out, indent=1))
+        return out
     if "braincxs" in rules:
         a = rules["braincxs"]
         out["search_met"] = bool(
