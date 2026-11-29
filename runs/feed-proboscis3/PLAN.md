@@ -39,6 +39,11 @@ fired no spike and the proboscis stayed at 0.00. The 8 that ate had 11-52 spikes
 0.26-0.72 s after first contact, and reached extension 0.57-0.94.
 R3 met (bitter eaten 0 of 11), R4 met (plain eaten 0 of 11), R5 met (extension >= 0.5 in all 8
 meals), R6 met (extension 0.00 in all 32 bitter and plain runs).
+Control `sugar_frozen` (reported only, finished 2026-11-29 after the verdict; no rule changed): contact
+in 11 of 16 runs, eaten in 8 of 11, extension 0.00 in every run. The 5 runs without contact are
+the same seeds as in `sugar` (783, 787, 789, 792, 795), and the same 8 runs ate. So the proboscis
+extension changed nothing about which runs reached the food: contact comes from the walk and the
+real tip position, not from the movable proboscis. All 64 jobs ran, none failed.
 Reading: the same as runs/feed-proboscis. The brain tells sugar from bitter and plain food and
 drives the proboscis only for sugar, but the proboscis extends only after the first taste, so it
 does not add reach for the first touch (misses stay at 5 of 16, as in brake2 before the
