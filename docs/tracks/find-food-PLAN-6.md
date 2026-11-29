@@ -1,4 +1,4 @@
-# Whole food test, sixth and seventh full arms: the stop at real numbers, and the mouth reach (written before running, 2026-11-29 15:20)
+# Whole food test, sixth and seventh full arms: the stop at real numbers, and the mouth reach (written before running, 2026-11-29 15:05)
 
 Why: runs/find-food PLAN-5 (NOT MET, 0 of 8). The owner asked why the fly stopped without eating
 and to fix it (2026-11-29). Cause: the foot-on-sugar stop scaled the walking drive to x0.15, a
@@ -38,7 +38,7 @@ Reported, not judged: foods found; first meal time; foot-on-sugar time; mouth-on
 on-sugar vs off-sugar ratio of the fly's ground speed and of its absolute turning speed
 (real: 0.30 and about 0.7).
 
-## Stopped before judging (2026-11-29 15:30)
+## Stopped before judging (2026-11-29 15:26)
 
 Stopped on the owner's direction (2026-11-29: first a short foot-contact-to-feeding test, then
 fresh seeds for confirmation). Not judged: full6 990-992 had finished (none ate; the
