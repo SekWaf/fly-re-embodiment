@@ -42,6 +42,13 @@ def use_leg_study() -> None:
     CONDITIONS = {k: v for k, v in CONDITIONS.items() if k != "sugar_frozen"}
 
 
+def use_hinge_study() -> None:
+    """Study "hinge" (runs/feed-proboscis3/PLAN.md): the base test again, with the fixed haustellum
+    hinge, new seeds, same four conditions and same rules."""
+    global STUDY, ROOT, SEEDS
+    STUDY, ROOT, SEEDS = "hinge", Path("runs/feed-proboscis3"), range(780, 796)
+
+
 def config(condition: str, seed: int) -> dict:
     from feed_closed_test import config as closed_config
 
@@ -126,7 +133,7 @@ def jobs() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--study", choices=("base", "leg"), default="base")
+    parser.add_argument("--study", choices=("base", "leg", "hinge"), default="base")
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--condition", required=True)
@@ -137,6 +144,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.study == "leg":
         use_leg_study()
+    elif args.study == "hinge":
+        use_hinge_study()
     if args.cmd == "run":
         if args.condition not in CONDITIONS:
             raise SystemExit(f"condition must be one of {sorted(CONDITIONS)}")
