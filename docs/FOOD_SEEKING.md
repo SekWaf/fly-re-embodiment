@@ -1017,7 +1017,9 @@ to 0.46 mm above the ground. (Hinge fix, 2026-11-28: the haustellum hinge was at
 two meshes only touch, so at high extension the labellum looked detached; it was moved 0.125 model
 units into the overlap of the two meshes, where they stay joined over the whole swing. This
 shortened the reach from 0.44 mm drop and 0.20 mm forward; the two pre-registered tests below were
-run with the earlier hinge and were not rerun.) The 24 proboscis motor neurons drive one extension channel (spike
+run with the earlier hinge. The first was rerun with the fixed hinge on new seeds
+(`runs/feed-proboscis3/PLAN.md`, seeds 780-795): primary NOT MET again, 5 of 16 sugar runs without
+contact and sugar eaten in 8 of 11 contact runs; bitter and plain never eaten, proboscis out only for sugar.) The 24 proboscis motor neurons drive one extension channel (spike
 rate, full at 40 spikes/s, lag 0.15 s up and 0.20 s down: hand-set, no measured timing found);
 retraction is the spring. The muscle each of the 24 neurons drives is not known (McKellar et al.
 2020 eLife name mn9 as rostrum protractor, mn4 haustellum extensor, mn1 retractor, mn2, mn3, mn6,

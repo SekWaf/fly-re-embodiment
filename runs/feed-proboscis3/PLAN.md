@@ -25,3 +25,23 @@ R6 bitter and plain runs: extension stays below 0.2 in all runs.
 Reported, not judged: frozen control's misses and meals; contact times; closest distances; whether
 sugar misses are the same seeds as the frozen control's.
 The rules are not changed after the result.
+
+## Result (judged once, 2026-11-29, rules R1-R6 on the sugar, bitter_any and none_any runs, seeds 780-795): primary NOT MET (R1 and R2 failed)
+The sugar_frozen control is reported, not judged, and was still queued for a brain slot behind other
+helpers' runs when the rules were judged; the judging does not use it (its numbers are added below
+when they exist). The judging used `scripts/feed_proboscis_test.py` `summary()` with the control
+left out, nothing else changed.
+Contact runs (labellum tip in the food) out of 16: sugar 11, bitter 11, plain 11 (before, seeds 740-755: 10, 10, 10).
+R1 FAILED: 5 of 16 sugar runs without contact (seeds 783, 787, 789, 792, 795); needed at most 4.
+R2 FAILED: sugar eaten in 8 of 11 contact runs (73 %); needed 75 %. The 3 contact runs that did not
+eat (788, 793, 794) touched the food for only 0.10, 0.02 and 0.02 s; the 24 proboscis motor neurons
+fired no spike and the proboscis stayed at 0.00. The 8 that ate had 11-52 spikes per 0.2 s, ate
+0.26-0.72 s after first contact, and reached extension 0.57-0.94.
+R3 met (bitter eaten 0 of 11), R4 met (plain eaten 0 of 11), R5 met (extension >= 0.5 in all 8
+meals), R6 met (extension 0.00 in all 32 bitter and plain runs).
+Reading: the same as runs/feed-proboscis. The brain tells sugar from bitter and plain food and
+drives the proboscis only for sugar, but the proboscis extends only after the first taste, so it
+does not add reach for the first touch (misses stay at 5 of 16, as in brake2 before the
+proboscis). The shorter reach of the fixed hinge did not change that. Misses and short touches
+are the part still to explain: the fix that works is a real mechanism (what makes a real fly
+extend the proboscis toward sugar it has felt with its legs), not a stand-in.
