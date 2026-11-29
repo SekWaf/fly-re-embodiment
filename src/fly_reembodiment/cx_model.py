@@ -180,6 +180,12 @@ class CxModel:
     # walking slows. Each turn becomes a short goal to that side, carried by PFL3 like any goal.
     search_standin: bool = False
     search_hold_s: float = 0.3  # how long one search turn's goal is held; hand-set
+    # "hold" (first version, runs/tunnel-cxs): each turn is a goal psi + turn held search_hold_s.
+    # "accumulate" (runs/tunnel-cxa): as in the published model, turns add up to one target
+    # heading that the fly steers to (plume.WindNavigator.drive); the target rests on the
+    # current heading while the OFF response is below search_off_floor (hand-set).
+    search_mode: str = "hold"
+    search_off_floor: float = 0.01
     base_drive: float = 0.43  # the loop's forward drive, scaled by the stand-in's slowing
     ring: RingAttractor = field(init=False, repr=False)
 
@@ -196,6 +202,9 @@ class CxModel:
         self.last = {}
         self.forward = self.base_drive
         self.search_goal, self.search_left_s = 0.0, 0.0
+        self.search_target = None
+        if self.search_mode not in ("hold", "accumulate"):
+            raise ValueError("search_mode must be hold or accumulate")
         self.search = None
         if self.search_standin:
             from .plume import WindNavigator
@@ -252,12 +261,21 @@ class CxModel:
                 if self.search.turned:
                     search_turn = turn
             self.forward = self.base_drive * self.search.speed_mm_s / self.search.v_base_mm_s
-            if search_turn:
-                self.search_goal = psi + math.radians(search_turn)
-                self.search_left_s = self.search_hold_s
-            if self.search_left_s > 0:
-                goal = goal + self.goal_gain * np.cos(th - self.search_goal)
-                self.search_left_s -= dt
+            if self.search_mode == "accumulate":
+                if self.search_target is None or self.search.off < self.search_off_floor:
+                    self.search_target = psi
+                self.search_target = float(
+                    np.angle(np.exp(1j * (self.search_target + math.radians(search_turn))))
+                )
+                if self.search.off >= self.search_off_floor:
+                    goal = goal + self.goal_gain * np.cos(th - self.search_target)
+            else:
+                if search_turn:
+                    self.search_goal = psi + math.radians(search_turn)
+                    self.search_left_s = self.search_hold_s
+                if self.search_left_s > 0:
+                    goal = goal + self.goal_gain * np.cos(th - self.search_goal)
+                    self.search_left_s -= dt
 
         def pfl3(shift: float) -> float:
             x = np.cos(th - (psi + shift)) + goal
@@ -284,6 +302,8 @@ class CxModel:
                 "cx_search_turn_deg": round(search_turn, 1),
                 "cx_forward": round(self.forward, 3),
             }
+            if self.search_target is not None:
+                self.last["cx_search_target_deg"] = round(math.degrees(self.search_target), 1)
         return left, right
 
 

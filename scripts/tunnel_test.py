@@ -43,6 +43,7 @@ WALKERS = (
     "braincxs",
     "brainfed",
     "brainhungry",
+    "braincxa",
 )
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
@@ -72,6 +73,9 @@ STUDIES = {
         "proportional",
         {"brainfed": range(970, 978), "brainhungry": range(970, 978)},
     ),
+    # Sixth (runs/tunnel-cxa/PLAN.md): the search stand-in with its turns adding up to one
+    # target heading, as in the published model (cx_model search_mode "accumulate"); new seeds.
+    "cxacc": ("runs/tunnel-cxa", "proportional", {"braincxa": range(1010, 1018)}),
 }
 LOW_LEVEL = 0.05  # weak odor for the hunger study (hand-set; ORNs about 30 Hz instead of 125)
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
@@ -91,7 +95,7 @@ def config(walker: str, seed: int) -> dict:
         for key in ("eating_rule", "tastant"):
             c.pop(key, None)
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
-        if walker in ("braincx", "brainmeas", "braincxs", "brainfed", "brainhungry"):
+        if walker in ("braincx", "brainmeas", "braincxs", "brainfed", "brainhungry", "braincxa"):
             c.update(motor_mapping="measured")  # measured steering mapping (step 3)
         if walker in ("brainfed", "brainhungry"):
             c.update(
@@ -107,6 +111,11 @@ def config(walker: str, seed: int) -> dict:
             c.update(
                 extra_parts=["fly_reembodiment.cx_model:factory"],
                 cx_model={"search_standin": True},
+            )
+        if walker == "braincxa":
+            c.update(
+                extra_parts=["fly_reembodiment.cx_model:factory"],
+                cx_model={"search_standin": True, "search_mode": "accumulate"},
             )
     else:
         c = tomllib.loads(Path("configs/food.toml").read_text(encoding="utf-8"))
@@ -238,8 +247,9 @@ def summary() -> dict:
         (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
         print(json.dumps(out, indent=1))
         return out
-    if "braincxs" in rules:
-        a = rules["braincxs"]
+    search = next((w for w in ("braincxs", "braincxa") if w in rules), None)
+    if search:
+        a = rules[search]
         out["search_met"] = bool(
             a["more_turns_after"]
             and a["slower_after"]

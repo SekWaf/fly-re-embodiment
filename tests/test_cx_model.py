@@ -1,5 +1,6 @@
 import math
 
+import numpy as np
 import pytest
 
 from fly_reembodiment.cx_model import CxModel, RingAttractor, antenna_displacement
@@ -82,3 +83,25 @@ def test_search_standin_turns_more_and_slows_after_the_smell_is_lost():
     assert turns >= 5 and m.forward < during
     plain = CxModel(seed=5)
     assert plain.search is None and plain.forward == plain.base_drive
+
+
+def test_search_accumulate_builds_a_lasting_target_and_a_bigger_pfl3_signal():
+    """Turns add up to one target (published model); quick alternating 0.3 s goals cancel."""
+    diffs = {}
+    for mode in ("hold", "accumulate"):
+        m = CxModel(seed=5, search_standin=True, search_mode=mode)
+        d = wind(0)
+        for _ in range(500):
+            m.step(0.02, 0.0, *d, 12.0)
+        diff, apart = [], []
+        for _ in range(150):
+            left, right = m.step(0.02, 0.0, *d, 0.0)
+            diff.append(abs(left - right))
+            if mode == "accumulate":
+                e = math.radians(m.last["cx_search_target_deg"] - m.last["cx_phase_deg"])
+                apart.append(abs(math.degrees(math.atan2(math.sin(e), math.cos(e)))))
+        diffs[mode] = float(np.mean(diff))
+    assert diffs["accumulate"] > 1.5 * diffs["hold"]
+    assert max(apart) > 30  # the body did not turn, so the target drifted away from it
+    with pytest.raises(ValueError):
+        CxModel(search_mode="other")
