@@ -1,0 +1,30 @@
+[
+ {
+  "drive": 0.13,
+  "net_speed_mm_s": 1.26
+ },
+ {
+  "drive": 0.16,
+  "net_speed_mm_s": 1.74
+ },
+ {
+  "drive": 0.19,
+  "net_speed_mm_s": 2.26
+ },
+ {
+  "drive": 0.22,
+  "net_speed_mm_s": 2.75
+ },
+ {
+  "drive": 0.25,
+  "net_speed_mm_s": 3.21
+ },
+ {
+  "drive": 0.3,
+  "net_speed_mm_s": 4.02
+ },
+ {
+  "drive": 0.43,
+  "net_speed_mm_s": 6.02
+ }
+]
