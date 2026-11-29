@@ -25,3 +25,23 @@ Precondition: no-wind rates within 25% of targets. If MET: pre-register the clos
 and upwind test (option C). If NOT MET: report the stage where tuning stops, then stop extending
 (the next step would be a separate navigation-centre model, which is the owner's call).
 Reported, not judged: A and B tuning, ER3a, EPG, PFL3, DNa02, LNO, PFNa.
+
+## Result (judged once, 2026-11-28 21:05, seeds 420-423)
+
+**NOT MET.** Resting rates were right (no wind: WL-L 36.9, ER1 4.6, ER3a 4.5, relays A 8.4,
+relays B 29.0 spikes/s), but wind direction still did not reach WL-L or R1:
+
+| odor off, mean of 4 seeds | rate change over 8 winds | preferred direction by seed |
+|---|---|---|
+| relays B (2nd order) left / right | 6.3 / 4.6 Hz | 313, 307, 310, 314 / 39, 32, 43, 36 (consistent) |
+| relays A (wedge) left / right | 0.5 / 0.6 Hz | scattered |
+| WL-L (LAL138) left / right | 2.9 / 1.7 Hz | 125, 219, 40, 251 / 144, 302, 173, 61 (scattered) |
+| ER1 left / right | 0.45 / 0.65 Hz | scattered |
+| EPG, PFNa, PFL3, DNa02 | 0 | silent |
+
+Where it stops: the second-order relays carry wind direction clearly once they fire at rest;
+the wedge relays (A) and WL-L do not (group means; opposite preferences inside group A could
+cancel, but the single WL-L cells are the judged measure). WL-L's largest inputs (LAL047 11-13%,
+WED181 6-7%) lie 3 connections from the antenna and were outside the pre-registered set.
+Per the plan, the extension stops here; the next step (a separate navigation-centre model, or
+whole-brain resting activity) is the owner's call.
