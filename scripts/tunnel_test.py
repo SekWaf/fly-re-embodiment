@@ -34,7 +34,7 @@ POINT = Path("runs/tunnel/point.json")
 DT = 0.02
 ON_S, PULSE_S, DURATION_S = 10.0, 10.0, 35.0
 WINDOWS = {"before": (-10.0, 0.0), "during": (2.0, 3.0), "after": (11.0, 13.0)}
-WALKERS = ("model", "random", "brain")
+WALKERS = ("model", "random", "brain", "braincx", "brainmeas")
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
 # First study: the first hand-made turn rule. Second (runs/tunnel-saccade/PLAN.md): the
@@ -45,6 +45,13 @@ STUDIES = {
         "runs/tunnel-saccade",
         "saccade",
         {"model": range(916, 932), "random": range(916, 932)},
+    ),
+    # Third (runs/tunnel-cx/PLAN.md): the brain fly with the separate compass model (cx_model)
+    # and the measured steering mapping, against the same brain fly without the compass model.
+    "cx": (
+        "runs/tunnel-cx",
+        "proportional",
+        {"braincx": range(960, 968), "brainmeas": range(960, 968)},
     ),
 }
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
@@ -57,13 +64,17 @@ def wind_angle(seed: int) -> float:
 
 
 def config(walker: str, seed: int) -> dict:
-    if walker == "brain":
+    if walker.startswith("brain"):
         from feed_closed_test import config as brain_config
 
         c = brain_config("none", seed)
         for key in ("eating_rule", "tastant"):
             c.pop(key, None)
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
+        if walker in ("braincx", "brainmeas"):  # measured steering mapping (step 3)
+            c.update(motor_mapping="measured")
+        if walker == "braincx":
+            c.update(extra_parts=["fly_reembodiment.cx_model:factory"], cx_model={})
     else:
         c = tomllib.loads(Path("configs/food.toml").read_text(encoding="utf-8"))
         c.update(wind_base_drive=BASE_DRIVE, seed=seed, wind_translator=TRANSLATOR)
@@ -72,7 +83,7 @@ def config(walker: str, seed: int) -> dict:
         seed=seed,
         video=False,
         navigation="tunnel",
-        tunnel_walker=walker,
+        tunnel_walker="brain" if walker.startswith("brain") else walker,
         tunnel_on_s=ON_S,
         tunnel_pulse_s=PULSE_S,
         max_duration_s=DURATION_S,
@@ -181,8 +192,26 @@ def summary() -> dict:
             "slower_after": p["after"]["speed"] < p["during"]["speed"],
             "n": len(tr),
         }
-    m, r = rules["model"], rules["random"]
     out["rules"] = rules
+    if "braincx" in rules:
+        a, b = rules["braincx"], rules["brainmeas"]
+        out["cx_met"] = bool(
+            a["upwind_up_in_odor"]
+            and a["upwind_up_trials"] >= 6
+            and out["braincx"]["during"]["upwind"] > out["brainmeas"]["during"]["upwind"]
+        )
+        out["cx_brain_like_model"] = bool(
+            a["upwind_up_in_odor"]
+            and a["faster_in_odor"]
+            and a["more_turns_after"]
+            and a["slower_after"]
+            and a["upwind_up_trials"] >= 6
+        )
+        out["control_upwind_up_trials"] = b["upwind_up_trials"]
+        (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+        print(json.dumps(out, indent=1))
+        return out
+    m, r = rules["model"], rules["random"]
     out["yardstick_met"] = bool(
         m["upwind_up_in_odor"]
         and m["faster_in_odor"]
@@ -207,7 +236,7 @@ def summary() -> dict:
 
 def jobs() -> None:
     study = next(k for k, v in STUDIES.items() if v[0] == str(ROOT).replace("\\", "/"))
-    for walker in ("brain", "model", "random"):
+    for walker in WALKERS:
         for s in SEEDS.get(walker, ()):
             print(
                 f"{walker}{s}|uv run --frozen python scripts/tunnel_test.py --study {study} "

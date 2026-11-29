@@ -168,7 +168,8 @@ class CxModel:
     r1_rest_hz: float = 4.5  # Okubo et al. 2020
     r1_mod_hz: float = 3.0  # hand-set (Okubo give the sign, not the size, in the text)
     goal_gain: float = 1.0  # hDeltaC goal amplitude relative to the heading input; hand-set
-    odor_half_hz: float = 20.0  # FB5AB rate giving half the goal; hand-set
+    odor_floor_hz: float = 2.0  # odor-neuron rate below which the goal stays off; hand-set
+    odor_half_hz: float = 5.0  # rate above the floor giving half the goal; hand-set
     odor_tau_s: float = 0.3  # hand-set
     pfl3_max_hz: float = 40.0  # hand-set
     pfl3_slope: float = 3.0  # hand-set
@@ -201,7 +202,7 @@ class CxModel:
         return max(0.0, left), max(0.0, right)
 
     def step(
-        self, dt: float, yaw_rate: float, d_left: float, d_right: float, fb5ab_hz: float
+        self, dt: float, yaw_rate: float, d_left: float, d_right: float, odor_hz: float
     ) -> tuple[float, float]:
         """Advance; returns the PFL3 rates (Hz) of the populations that turn the fly left
         and right."""
@@ -214,7 +215,8 @@ class CxModel:
         v = max(-2.0, min(2.0, yaw_rate / self.v_gain))
         self.ring.step(dt, v, ext)
         k = 1 - math.exp(-dt / self.odor_tau_s)
-        gate = fb5ab_hz / (fb5ab_hz + self.odor_half_hz) if fb5ab_hz > 0 else 0.0
+        x = max(0.0, odor_hz - self.odor_floor_hz)
+        gate = x / (x + self.odor_half_hz)
         self.odor_gate += k * (gate - self.odor_gate)
         psi = self.ring.phase
         goal_phase = psi + bearing  # PFN-like: compass phase plus egocentric upwind
@@ -254,35 +256,37 @@ PROVENANCE = Provenance(
 
 @dataclass
 class CxInputs:
-    """Readout half: the brain's antenna wind neurons (Johnston's organ zone C/E) and odor
-    neurons on the navigation-centre entry (FB5AB), read after each brain step."""
+    """Readout half: the brain's antenna wind neurons (Johnston's organ zone C/E) and its odor
+    neurons, read after each brain step. Odor: the vinegar projection neurons (default) or
+    FB5AB (the real odor entry to the fan-shaped body, Matheson et al. 2022, which the
+    connectome model does not drive with measured smell input: docs/tracks/smell.md)."""
 
     model: CxModel
     jo_ids: dict
-    fb5ab_ids: list
+    odor_ids: list
     name: str = "cx_inputs"
     provenance: Provenance = field(default_factory=lambda: PROVENANCE)
 
     def __post_init__(self):
         self.readout_ids = sorted({x for ids in self.jo_ids.values() for x in ids}) + sorted(
-            self.fb5ab_ids
+            self.odor_ids
         )
         self.jo = {}
-        self.fb5ab_hz = 0.0
+        self.odor_hz = 0.0
 
     def read(self, rates, ctx) -> dict:
         self.jo = {
             key: float(np.mean([rates.get(x, 0.0) for x in ids]))
             for key, ids in self.jo_ids.items()
         }
-        self.fb5ab_hz = float(np.mean([rates.get(x, 0.0) for x in self.fb5ab_ids]))
+        self.odor_hz = float(np.mean([rates.get(x, 0.0) for x in self.odor_ids]))
         return {}
 
     def row(self) -> dict:
-        return {"cx_fb5ab_hz": round(self.fb5ab_hz, 2)}
+        return {"cx_odor_hz": round(self.odor_hz, 2)}
 
     def reset(self) -> None:
-        self.jo, self.fb5ab_hz = {}, 0.0
+        self.jo, self.odor_hz = {}, 0.0
 
 
 @dataclass
@@ -311,7 +315,7 @@ class CxOutput:
             )
         self._last_yaw = yaw
         d_left, d_right = antenna_displacement(self.inputs.jo, self.wind_full_hz)
-        left, right = self.model.step(ctx.dt, rate, d_left, d_right, self.inputs.fb5ab_hz)
+        left, right = self.model.step(ctx.dt, rate, d_left, d_right, self.inputs.odor_hz)
         out = dict.fromkeys(self.pfl3_turn_left_ids, left)
         out.update(dict.fromkeys(self.pfl3_turn_right_ids, right))
         return out
@@ -333,14 +337,25 @@ def factory(config: dict, dataset, circuit) -> list:
     from .brain import antennal_lobe as al
     from .senses import jo_wind_ids
 
+    spec = dict(spec)
+    source = spec.pop("odor_source", "pn")
     allowed = set(CxModel.__dataclass_fields__) - {"ring"}
     unknown = set(spec) - allowed
     if unknown:
         raise ValueError(f"cx_model: unknown keys {sorted(unknown)}")
     table = al.load_annotations(dataset)
     ct = table.cell_type.fillna("")
-    model = CxModel(**({"seed": int(config.get("seed", 0))} | dict(spec)))
-    inputs = CxInputs(model, jo_wind_ids(table), sorted(table.index[ct == "FB5AB"]))
+    if source == "pn":  # the circuit's vinegar projection neurons (DM1, VA2)
+        labels = circuit.get("readout_labels", {})
+        odor_ids = sorted(k for k, v in labels.items() if "PN" in v)
+    elif source == "fb5ab":
+        odor_ids = sorted(table.index[ct == "FB5AB"])
+    else:
+        raise ValueError("cx_model.odor_source must be pn or fb5ab")
+    if not odor_ids:
+        raise ValueError("cx_model: no odor neurons found")
+    model = CxModel(**({"seed": int(config.get("seed", 0))} | spec))
+    inputs = CxInputs(model, jo_wind_ids(table), odor_ids)
     pfl3 = table[ct == "PFL3"]
     output = CxOutput(
         model,

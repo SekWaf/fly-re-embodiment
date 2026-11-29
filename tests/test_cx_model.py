@@ -50,8 +50,8 @@ def test_odor_gated_goal_turns_toward_the_wind_source(model):
     model.reset()
     d = wind(60)  # source to the left
     for _ in range(100):
-        model.step(0.02, 0.0, *d, 60.0)
-    left, right = model.step(0.02, 0.0, *d, 60.0)
+        model.step(0.02, 0.0, *d, 12.0)
+    left, right = model.step(0.02, 0.0, *d, 12.0)
     assert left > right + 3.0
     for _ in range(100):
         model.step(0.02, 0.0, *d, 0.0)
