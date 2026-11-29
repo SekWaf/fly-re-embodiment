@@ -22,3 +22,25 @@ velocity during odor > brainmeas's.
 Reported: the full brain yardstick for braincx (also faster in odor, more turns after, slower
 after; scored against runs/tunnel-saccade's MET yardstick), the control's numbers, the
 compass phase / goal / PFL3 traces, turning speed.
+
+## Result (judged once, 2026-11-28 23:45)
+
+**MET by the rule, but the effect is small.**
+
+| pooled, 8 trials each | before | during odor | after |
+|---|---|---|---|
+| with compass model: upwind velocity, mm/s | 0.58 | 1.15 | 2.60 |
+| without (control): upwind velocity, mm/s | 1.08 | 0.94 | 0.51 |
+| with compass model: ground speed, mm/s | 4.65 | 4.92 | 4.75 |
+| with compass model: turn probability | 0.35 | 0.36 | 0.33 |
+
+Upwind velocity rose in 6 of 8 trials with the compass model (5 of 8 without). The rise
+(+0.6 mm/s) is about a twelfth of the published model's (+7.5 mm/s, runs/tunnel-saccade).
+Full brain yardstick with the compass model: upwind up yes, faster in odor yes (4.65 -> 4.92),
+slower after yes, more turns after NO; not brain-like overall.
+
+Diagnosis (exploratory, traces): the model's wind estimate is right (3 deg mean error), the
+odor gate opens (vinegar relay neurons 61 Hz, gate 0.92), but the PFL3 left-right difference
+it sends is only 3-6.5 Hz, and with odor on the brain's own odor drive onto DNa02 shrinks
+the PFL3 effect (runs/cx-link: +10-21 Hz with odor vs +57-106 without). Heading error to
+upwind fell in some trials (e.g. 169 -> 16 deg) but not steadily.

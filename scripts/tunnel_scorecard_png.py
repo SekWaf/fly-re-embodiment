@@ -52,9 +52,20 @@ def place_labels(ax, labels) -> None:
 def main(out: str, study: str = "tunnel") -> None:
     point = json.loads((tt.ROOT / "point.json").read_text("utf-8"))["model"]
     folder, _, seeds = tt.STUDIES[study]
-    roots = {w: Path(folder) if w in seeds else tt.ROOT for w in SERIES}
-    seeds = {w: seeds.get(w, tt.SEEDS[w]) for w in SERIES}
-    data = {w: [tt.trial_measures(roots[w] / f"{w}{s}") for s in seeds[w]] for w in SERIES}
+    series = SERIES
+    if study == "cx":  # the brain fly with/without the compass model, vs the saccade-rule model
+        series = {
+            "model": SERIES["model"],
+            "braincx": ("#eb6834", "Brain fly with compass model"),
+            "brainmeas": ("#8a63d2", "Brain fly without compass model"),
+        }
+        sac = tt.STUDIES["saccade"]
+        roots = {"model": Path(sac[0]), "braincx": Path(folder), "brainmeas": Path(folder)}
+        seeds = {"model": sac[2]["model"]} | seeds
+    else:
+        roots = {w: Path(folder) if w in seeds else tt.ROOT for w in series}
+        seeds = {w: seeds.get(w, tt.SEEDS[w]) for w in series}
+    data = {w: [tt.trial_measures(roots[w] / f"{w}{s}") for s in seeds[w]] for w in series}
     fig, axes = plt.subplots(1, 3, figsize=(15, 5.6), dpi=110, facecolor=BG)
     x = np.arange(3)
     for ax, (key, title) in zip(axes, MEASURES, strict=True):
@@ -68,7 +79,7 @@ def main(out: str, study: str = "tunnel") -> None:
             zorder=1,
         )
         labels = [(point["after"][key], "model, no body", MUTED, "normal", 9)]
-        for walker, (color, _) in SERIES.items():
+        for walker, (color, _) in series.items():
             vals = np.array([[t[w][key] for w in tt.WINDOWS] for t in data[walker]])
             mean = vals.mean(0)
             sem = vals.std(0, ddof=1) / np.sqrt(len(vals))
@@ -85,7 +96,8 @@ def main(out: str, study: str = "tunnel") -> None:
                 mew=2,
                 zorder=3,
             )
-            labels.append((mean[2], walker, INK, "bold", 10))
+            short = {"braincx": "with compass", "brainmeas": "without"}.get(walker, walker)
+            labels.append((mean[2], short, INK, "bold", 10))
         place_labels(ax, labels)
         ax.set_title(title, fontsize=13, color=INK, loc="left", weight="bold")
         ax.set_xticks(x, WINDOW_LABELS, fontsize=10, color=MUTED)
@@ -99,7 +111,7 @@ def main(out: str, study: str = "tunnel") -> None:
             ax.axhline(0, color="#afb8c1", lw=1)
     handles = [
         plt.Line2D([], [], color=c, lw=2, marker="o", ms=8, mec=BG, mew=2, label=lab)
-        for c, lab in SERIES.values()
+        for c, lab in series.values()
     ] + [
         plt.Line2D(
             [],
@@ -119,19 +131,30 @@ def main(out: str, study: str = "tunnel") -> None:
         bbox_to_anchor=(0.01, 0.995),
         labelcolor=INK,
     )
-    n = {w: len(data[w]) for w in SERIES}
+    n = {w: len(data[w]) for w in series}
+    if study == "cx":
+        note = (
+            "Wind tunnel after Alvarez-Salvado et al. 2018: wind 11.9 cm/s, one 10 s odor pulse. "
+            f"Means of {n['model']} published-model runs (saccade turn rule) and "
+            f"{n['braincx']} brain-fly runs with and without the compass model (same seeds).\n"
+            "Bars = standard error. Both brain-fly arms use the measured steering mapping."
+        )
+    else:
+        note = (
+            f"Wind tunnel after Alvarez-Salvado et al. 2018: wind 11.9 cm/s, one 10 s "
+            f"odor pulse. Means of {n['model']} model, {n['brain']} brain and {n['random']} "
+            "random runs; bars = standard error.\n"
+            "Model and random walker are the same before the odor (same seeds)."
+            + (
+                " Model and random walker turn with the real-fly saccade rule."
+                if study == "saccade"
+                else ""
+            )
+        )
     fig.text(
         0.01,
         0.015,
-        f"Wind tunnel after Alvarez-Salvado et al. 2018: wind 11.9 cm/s, one 10 s "
-        f"odor pulse. Means of {n['model']} model, {n['brain']} brain and {n['random']} random "
-        "runs; bars = standard error.\n"
-        "Model and random walker are the same before the odor (same seeds)."
-        + (
-            " Model and random walker turn with the real-fly saccade rule."
-            if study == "saccade"
-            else ""
-        ),
+        note,
         fontsize=9.5,
         color=MUTED,
     )
