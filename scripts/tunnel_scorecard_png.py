@@ -2,6 +2,8 @@
 """Scorecard picture for runs/tunnel: three measures before / during / after the odor pulse.
 
 uv run --frozen python scripts/tunnel_scorecard_png.py docs/results/2026-11-28-tunnel-scorecard.png
+uv run --frozen python scripts/tunnel_scorecard_png.py out.png saccade   # model and random with
+    the saccade rule (runs/tunnel-saccade); the brain fly from runs/tunnel (it has no such rule)
 """
 
 import json
@@ -47,9 +49,12 @@ def place_labels(ax, labels) -> None:
         ax.text(2.08, y, text, color=color, fontsize=size, va="center", weight=weight)
 
 
-def main(out: str) -> None:
+def main(out: str, study: str = "tunnel") -> None:
     point = json.loads((tt.ROOT / "point.json").read_text("utf-8"))["model"]
-    data = {w: [tt.trial_measures(tt.ROOT / f"{w}{s}") for s in tt.SEEDS[w]] for w in SERIES}
+    folder, _, seeds = tt.STUDIES[study]
+    roots = {w: Path(folder) if w in seeds else tt.ROOT for w in SERIES}
+    seeds = {w: seeds.get(w, tt.SEEDS[w]) for w in SERIES}
+    data = {w: [tt.trial_measures(roots[w] / f"{w}{s}") for s in seeds[w]] for w in SERIES}
     fig, axes = plt.subplots(1, 3, figsize=(15, 5.6), dpi=110, facecolor=BG)
     x = np.arange(3)
     for ax, (key, title) in zip(axes, MEASURES, strict=True):
@@ -121,7 +126,12 @@ def main(out: str) -> None:
         f"Wind tunnel after Alvarez-Salvado et al. 2018: wind 11.9 cm/s, one 10 s "
         f"odor pulse. Means of {n['model']} model, {n['brain']} brain and {n['random']} random "
         "runs; bars = standard error.\n"
-        "Model and random walker are the same before the odor (same seeds).",
+        "Model and random walker are the same before the odor (same seeds)."
+        + (
+            " Model and random walker turn with the real-fly saccade rule."
+            if study == "saccade"
+            else ""
+        ),
         fontsize=9.5,
         color=MUTED,
     )
@@ -131,4 +141,4 @@ def main(out: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
