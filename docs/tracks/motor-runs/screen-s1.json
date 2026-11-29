@@ -1,0 +1,691 @@
+{
+ "seed": 1,
+ "trials": {
+  "walk": {
+   "DNa01": {
+    "left": 60.0,
+    "right": 58.0
+   },
+   "DNa02": {
+    "left": 83.0,
+    "right": 88.0
+   },
+   "P9": {
+    "left": 61.0,
+    "right": 62.0
+   },
+   "oDN1": {
+    "left": 80.0,
+    "right": 79.0
+   },
+   "DNg13": {
+    "left": 24.0,
+    "right": 23.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "walk+smell": {
+   "DNa01": {
+    "left": 73.0,
+    "right": 71.0
+   },
+   "DNa02": {
+    "left": 43.0,
+    "right": 40.0
+   },
+   "P9": {
+    "left": 45.0,
+    "right": 41.0
+   },
+   "oDN1": {
+    "left": 71.0,
+    "right": 71.0
+   },
+   "DNg13": {
+    "left": 38.0,
+    "right": 39.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "walk+RRN50": {
+   "DNa01": {
+    "left": 67.0,
+    "right": 66.0
+   },
+   "DNa02": {
+    "left": 76.0,
+    "right": 84.0
+   },
+   "P9": {
+    "left": 58.5,
+    "right": 65.5
+   },
+   "oDN1": {
+    "left": 78.0,
+    "right": 75.0
+   },
+   "DNg13": {
+    "left": 26.0,
+    "right": 25.0
+   },
+   "RRN": {
+    "left": 44.0,
+    "right": 48.0
+   }
+  },
+  "walk+RRN100": {
+   "DNa01": {
+    "left": 66.0,
+    "right": 69.0
+   },
+   "DNa02": {
+    "left": 77.0,
+    "right": 67.0
+   },
+   "P9": {
+    "left": 61.5,
+    "right": 58.5
+   },
+   "oDN1": {
+    "left": 78.0,
+    "right": 72.0
+   },
+   "DNg13": {
+    "left": 34.0,
+    "right": 38.0
+   },
+   "RRN": {
+    "left": 98.0,
+    "right": 95.0
+   }
+  },
+  "walk+RRN150": {
+   "DNa01": {
+    "left": 61.0,
+    "right": 63.0
+   },
+   "DNa02": {
+    "left": 71.0,
+    "right": 71.0
+   },
+   "P9": {
+    "left": 62.0,
+    "right": 63.0
+   },
+   "oDN1": {
+    "left": 71.0,
+    "right": 75.0
+   },
+   "DNg13": {
+    "left": 44.0,
+    "right": 41.0
+   },
+   "RRN": {
+    "left": 157.0,
+    "right": 137.0
+   }
+  }
+ },
+ "top_descending_walk+RRN50": [
+  {
+   "id": "720575940644438551",
+   "type": "DNa01",
+   "side": "right",
+   "delta_hz": 8.0,
+   "base_hz": 58.0
+  },
+  {
+   "id": "720575940627652358",
+   "type": "DNp09",
+   "side": "right",
+   "delta_hz": 8.0,
+   "base_hz": 62.0
+  },
+  {
+   "id": "720575940627787609",
+   "type": "DNa01",
+   "side": "left",
+   "delta_hz": 7.0,
+   "base_hz": 60.0
+  },
+  {
+   "id": "720575940640325429",
+   "type": "DNa06",
+   "side": "right",
+   "delta_hz": 5.0,
+   "base_hz": 28.0
+  },
+  {
+   "id": "720575940612603289",
+   "type": "DNg75",
+   "side": "right",
+   "delta_hz": 5.0,
+   "base_hz": 33.0
+  },
+  {
+   "id": "720575940633178508",
+   "type": "DNge006",
+   "side": "right",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940641480949",
+   "type": "DNg16",
+   "side": "right",
+   "delta_hz": 4.0,
+   "base_hz": 7.0
+  },
+  {
+   "id": "720575940640978048",
+   "type": "DNg100",
+   "side": "left",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940631283267",
+   "type": "DNge018",
+   "side": "right",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940625641402",
+   "type": "DNge018",
+   "side": "left",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940624986919",
+   "type": "DNa06",
+   "side": "left",
+   "delta_hz": 4.0,
+   "base_hz": 27.0
+  },
+  {
+   "id": "720575940621068464",
+   "type": "DNb08",
+   "side": "right",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940630291767",
+   "type": "DNge046",
+   "side": "left",
+   "delta_hz": 4.0,
+   "base_hz": 5.0
+  },
+  {
+   "id": "720575940620298772",
+   "type": "DNge035",
+   "side": "left",
+   "delta_hz": 4.0,
+   "base_hz": 2.0
+  },
+  {
+   "id": "720575940647228468",
+   "type": "DNg100",
+   "side": "right",
+   "delta_hz": 4.0,
+   "base_hz": 0.0
+  }
+ ],
+ "top_descending_walk+RRN100": [
+  {
+   "id": "720575940640978048",
+   "type": "DNg100",
+   "side": "left",
+   "delta_hz": 19.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940647228468",
+   "type": "DNg100",
+   "side": "right",
+   "delta_hz": 18.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940624986919",
+   "type": "DNa06",
+   "side": "left",
+   "delta_hz": 17.0,
+   "base_hz": 27.0
+  },
+  {
+   "id": "720575940631283267",
+   "type": "DNge018",
+   "side": "right",
+   "delta_hz": 16.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940614730914",
+   "type": "DNg75",
+   "side": "left",
+   "delta_hz": 15.0,
+   "base_hz": 31.0
+  },
+  {
+   "id": "720575940606112940",
+   "type": "DNg13",
+   "side": "right",
+   "delta_hz": 15.0,
+   "base_hz": 23.0
+  },
+  {
+   "id": "720575940625641402",
+   "type": "DNge018",
+   "side": "left",
+   "delta_hz": 14.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940628881576",
+   "type": "DNg52",
+   "side": "right",
+   "delta_hz": 13.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940647586948",
+   "type": "DNge050",
+   "side": "right",
+   "delta_hz": 13.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940611813842",
+   "type": "DNge050",
+   "side": "left",
+   "delta_hz": 13.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940612036837",
+   "type": "DNg96",
+   "side": "left",
+   "delta_hz": 13.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940645047831",
+   "type": "DNg16",
+   "side": "left",
+   "delta_hz": 13.0,
+   "base_hz": 7.0
+  },
+  {
+   "id": "720575940624816115",
+   "type": "DNge033",
+   "side": "left",
+   "delta_hz": 12.0,
+   "base_hz": 20.0
+  },
+  {
+   "id": "720575940611981029",
+   "type": "DNg111",
+   "side": "right",
+   "delta_hz": 12.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940631299855",
+   "type": "DNg49",
+   "side": "right",
+   "delta_hz": 12.0,
+   "base_hz": 0.0
+  }
+ ],
+ "top_descending_walk+RRN150": [
+  {
+   "id": "720575940647228468",
+   "type": "DNg100",
+   "side": "right",
+   "delta_hz": 30.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940640978048",
+   "type": "DNg100",
+   "side": "left",
+   "delta_hz": 30.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940647586948",
+   "type": "DNge050",
+   "side": "right",
+   "delta_hz": 23.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940611813842",
+   "type": "DNge050",
+   "side": "left",
+   "delta_hz": 23.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940620298772",
+   "type": "DNge035",
+   "side": "left",
+   "delta_hz": 22.0,
+   "base_hz": 2.0
+  },
+  {
+   "id": "720575940639425112",
+   "type": "DNge007",
+   "side": "right",
+   "delta_hz": 21.0,
+   "base_hz": 11.0
+  },
+  {
+   "id": "720575940616471052",
+   "type": "DNg13",
+   "side": "left",
+   "delta_hz": 20.0,
+   "base_hz": 24.0
+  },
+  {
+   "id": "720575940631283267",
+   "type": "DNge018",
+   "side": "right",
+   "delta_hz": 20.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940639726141",
+   "type": "DNge035",
+   "side": "right",
+   "delta_hz": 20.0,
+   "base_hz": 4.0
+  },
+  {
+   "id": "720575940631705130",
+   "type": "DNg111",
+   "side": "left",
+   "delta_hz": 19.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940624986919",
+   "type": "DNa06",
+   "side": "left",
+   "delta_hz": 19.0,
+   "base_hz": 27.0
+  },
+  {
+   "id": "720575940625641402",
+   "type": "DNge018",
+   "side": "left",
+   "delta_hz": 18.0,
+   "base_hz": 0.0
+  },
+  {
+   "id": "720575940606112940",
+   "type": "DNg13",
+   "side": "right",
+   "delta_hz": 18.0,
+   "base_hz": 23.0
+  },
+  {
+   "id": "720575940642549467",
+   "type": "DNb08",
+   "side": "left",
+   "delta_hz": 18.0,
+   "base_hz": 4.0
+  },
+  {
+   "id": "720575940626993694",
+   "type": "DNge007",
+   "side": "left",
+   "delta_hz": 18.0,
+   "base_hz": 13.0
+  }
+ ],
+ "smell_suppression_inputs": [
+  {
+   "id": "720575940618165393",
+   "contribution": -9045.0,
+   "synapses": 603.0,
+   "delta": 15.0,
+   "type": "CB0580",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940624434323",
+   "contribution": 3738.0,
+   "synapses": 178.0,
+   "delta": 21.0,
+   "type": "VES005",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940632804435",
+   "contribution": 3565.0,
+   "synapses": 155.0,
+   "delta": 23.0,
+   "type": "VES005",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940622998627",
+   "contribution": -3355.0,
+   "synapses": 305.0,
+   "delta": 11.0,
+   "type": "CB0580",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940631705130",
+   "contribution": -2244.0,
+   "synapses": 132.0,
+   "delta": 17.0,
+   "type": "DNg111",
+   "nt": "glutamate",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940623478115",
+   "contribution": -2044.0,
+   "synapses": 73.0,
+   "delta": 28.0,
+   "type": "CB0009",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940633556644",
+   "contribution": -2025.0,
+   "synapses": 25.0,
+   "delta": 81.0,
+   "type": "AOTU019",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940631517251",
+   "contribution": -1850.0,
+   "synapses": 25.0,
+   "delta": 74.0,
+   "type": "AOTU019",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940622552675",
+   "contribution": -1736.0,
+   "synapses": 62.0,
+   "delta": 28.0,
+   "type": "CB0009",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940606726834",
+   "contribution": 1682.0,
+   "synapses": 58.0,
+   "delta": 29.0,
+   "type": "LAL081",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940637210334",
+   "contribution": 1530.0,
+   "synapses": 51.0,
+   "delta": 30.0,
+   "type": "LAL081",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940611981029",
+   "contribution": -1504.0,
+   "synapses": 94.0,
+   "delta": 16.0,
+   "type": "DNg111",
+   "nt": "glutamate",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940630539535",
+   "contribution": 1365.0,
+   "synapses": 39.0,
+   "delta": 35.0,
+   "type": "LAL182",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940620541099",
+   "contribution": -1358.0,
+   "synapses": 97.0,
+   "delta": 14.0,
+   "type": "DNge054",
+   "nt": "gaba",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940622161366",
+   "contribution": -1314.0,
+   "synapses": 146.0,
+   "delta": 9.0,
+   "type": "DNge054",
+   "nt": "gaba",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940635872101",
+   "contribution": -1152.0,
+   "synapses": 64.0,
+   "delta": -18.0,
+   "type": "DNp09",
+   "nt": "acetylcholine",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940627652358",
+   "contribution": -1120.0,
+   "synapses": 56.0,
+   "delta": -20.0,
+   "type": "DNp09",
+   "nt": "acetylcholine",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940619403942",
+   "contribution": 960.0,
+   "synapses": 64.0,
+   "delta": 15.0,
+   "type": "CB0244",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940612990321",
+   "contribution": -942.0,
+   "synapses": 471.0,
+   "delta": 2.0,
+   "type": "CB0283",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940628891396",
+   "contribution": 928.0,
+   "synapses": 58.0,
+   "delta": 16.0,
+   "type": "CB0244",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940618263365",
+   "contribution": 837.0,
+   "synapses": 31.0,
+   "delta": 27.0,
+   "type": "LAL182",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940643919908",
+   "contribution": -720.0,
+   "synapses": 30.0,
+   "delta": 24.0,
+   "type": "LAL099",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940614441834",
+   "contribution": -690.0,
+   "synapses": 30.0,
+   "delta": 23.0,
+   "type": "LAL099",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940612603289",
+   "contribution": -672.0,
+   "synapses": 32.0,
+   "delta": -21.0,
+   "type": "DNg75",
+   "nt": "acetylcholine",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940633631396",
+   "contribution": 456.0,
+   "synapses": 24.0,
+   "delta": 19.0,
+   "type": "OA-VUMa1",
+   "nt": "octopamine",
+   "flow": "intrinsic"
+  }
+ ],
+ "smell_net_contribution_by_nt": {
+  "acetylcholine": 14700.0,
+  "dopamine": 17.0,
+  "gaba": -27947.0,
+  "glutamate": -4183.0,
+  "octopamine": 735.0,
+  "serotonin": 0.0
+ }
+}
