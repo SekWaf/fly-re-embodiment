@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
-ARMS = ("default", "full")
+ARMS = ("default", "full", "full2")
 SEEDS = range(990, 998)
 DURATION_S = 30.0
 
@@ -33,12 +33,17 @@ def config(arm: str, seed: int) -> dict:
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
     c.update(max_duration_s=DURATION_S, foods_mm=foods, wind_sense_hz=80.0)
-    if arm == "full":
+    if arm in ("full", "full2"):
         c.update(
             motor_mapping="measured",
             extra_parts=["fly_reembodiment.cx_model:factory"],
             cx_model={"search_standin": True},
         )
+    if arm == "full2":  # runs/find-food/PLAN-2.md: accumulating search turns, measured smell
+        from odor_dn_trace import MEASURED
+
+        c.update(MEASURED)
+        c["cx_model"] = {"search_standin": True, "search_mode": "accumulate"}
     return c
 
 
@@ -74,6 +79,11 @@ def summary() -> dict:
     out["met"] = bool(
         a and b and a["trials_that_ate"] >= 4 and a["trials_that_ate"] > b["trials_that_ate"]
     )
+    a2 = out.get("full2", {})
+    if a2.get("trials") == len(SEEDS):
+        out["met2"] = bool(
+            a2["trials_that_ate"] >= 4 and a2["trials_that_ate"] > b["trials_that_ate"]
+        )
     (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))
     return out
@@ -86,10 +96,11 @@ def main() -> int:
     r.add_argument("--arm", choices=ARMS, required=True)
     r.add_argument("--seed", type=int, required=True)
     sub.add_parser("summary")
-    sub.add_parser("jobs")
+    jb = sub.add_parser("jobs")
+    jb.add_argument("--arms", nargs="+", choices=ARMS)
     a = p.parse_args()
     if a.cmd == "jobs":
-        for arm in ARMS:
+        for arm in a.arms or ARMS:
             for s in SEEDS:
                 print(
                     f"{arm}{s}|uv run --frozen python scripts/find_food_test.py run "
