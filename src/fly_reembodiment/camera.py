@@ -93,6 +93,10 @@ class CameraStyle:
     lookahead_s: float = 1.5  # while eating, already turn toward the food that comes next
     pan_time: float = 0.7  # a new target food is followed by a pan this fast
     hold_radius: float = 3.0  # nearer than this to the food, the bearing is held
+    # The look-at point leads the fly toward the food by at most this share of the ground
+    # between the look-at point and the picture's bottom edge, so a fly far from its food (beyond what the widest view frames) stays in
+    # the picture instead of the food.
+    lead_frac: float = 0.6
 
 
 CHASE = CameraStyle("chase")
@@ -183,6 +187,13 @@ def camera_path(
         want += (wide - want) * intro
         weight = style.look_weight * min(1.0, real_gap / 10.0)
         weight += (0.5 - weight) * intro  # the establishing shot centres fly and food
+        # Ground distance from the look-at point to the picture's bottom edge (the fly is
+        # between the camera and the look-at point, so it drifts toward that edge).
+        e = math.radians(abs(elevation_target))
+        low = min(math.radians(89.0), e + math.radians(fovy_deg) / 2.0)
+        near_span = want * (math.cos(e) - math.sin(e) / math.tan(low))
+        if weight * real_gap > style.lead_frac * near_span:
+            weight = style.lead_frac * near_span / real_gap
         target_xy = fly_xy[i] + weight * (food_xy[i] - fly_xy[i])  # centred on the real food
         if i == 0:  # start settled on the first targets: no swoop in from nowhere
             x[0], y[0] = target_xy

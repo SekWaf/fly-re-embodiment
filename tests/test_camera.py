@@ -195,3 +195,25 @@ def test_settle_flags_keeps_the_length_of_runs_shorter_than_its_window():
     long[100:140] = True
     old = np.convolve(long.astype(float), np.ones(60) / 60, mode="same") >= 0.2
     assert np.array_equal(settle_flags(long, 0.02), old)
+
+
+def test_fly_stays_in_frame_when_its_food_is_far_away():
+    """Walking away from a food 60-120 mm off: the widest view cannot hold both, so the
+    camera keeps the fly (runs/find-food videos lost it under the title card)."""
+    times = np.arange(0.0, 10.0, 0.02)
+    fly = np.stack([-6.0 * times, 0.5 * np.sin(times)], axis=1)
+    foods = np.tile([60.0, 0.0], (len(times), 1))
+    settled = np.zeros(len(times), bool)
+    for style in camera.STYLES.values():
+        path = camera.camera_path(times, fly, foods, settled, style)
+        for i in range(250, len(times), 25):  # after the intro and the zoom-out
+            cam = (
+                path["lookat"][i],
+                path["distance"][i],
+                path["azimuth"][i],
+                path["elevation"][i],
+                45.0,
+                1.6,
+            )
+            x, y, depth = camera.project(np.array((*fly[i], 0.4)), *cam)
+            assert depth > 0 and abs(x) < 0.7 and abs(y) < 0.7, (style.name, times[i], x, y)
