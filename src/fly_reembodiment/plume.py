@@ -277,9 +277,7 @@ class WindNavigator:
         if self.translator == "saccade":
             self.target = heading_rad + error  # up to a half turn; nothing dropped
             mag = min(1.0, abs(self.error_deg) / self.saccade_deg)
-            forward = min(
-                self.saccade_outer, self.base_drive * self.speed_mm_s / self.v_base_mm_s
-            )
+            forward = min(self.saccade_outer, self.base_drive * self.speed_mm_s / self.v_base_mm_s)
             outer = forward + (self.saccade_outer - forward) * mag
             inner = forward + (self.saccade_inner - forward) * mag
             if error > 0:  # target to the left (counter-clockwise): slow the left legs

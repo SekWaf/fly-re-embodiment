@@ -177,15 +177,19 @@ bounded incremental receiver that discards oversized records through newline.
 
 ```python
 from fly_reembodiment.hardware import (
-    Command, SimulatedHardware, encode_command, load_hardware_config,
+    Command,
+    SimulatedHardware,
+    encode_command,
+    load_hardware_config,
 )
 
 config = load_hardware_config("configs/hardware.toml")
 mcu = SimulatedHardware(config)  # always starts disarmed
 try:
     mcu.receive(encode_command(Command(sequence=1, kind="arm"), config))
-    status = mcu.receive(encode_command(
-        Command(sequence=2, kind="position", positions=config.neutral), config))
+    status = mcu.receive(
+        encode_command(Command(sequence=2, kind="position", positions=config.neutral), config)
+    )
     assert status.physical_actuation is False
 finally:
     mcu.shutdown()

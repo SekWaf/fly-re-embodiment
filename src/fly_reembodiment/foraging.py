@@ -272,7 +272,8 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
             dataset,
             readouts,
             seed=config["seed"],
-            shuffled_seed=config.get("shuffled_seed"),  # control: scrambled connectome
+            # control: scrambled connectome (step 3 named it shuffled_seed, step 4 brain_shuffle_seed)
+            shuffled_seed=config.get("shuffled_seed", config.get("brain_shuffle_seed")),
         )
     else:
         brain = FlyWireBrain(
@@ -314,6 +315,39 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
         if feedback != 1.0:
             label += f", remaining feedback x{feedback:g}"
         brain.scale_all_weights(factors, label=label)
+    gap = float(config.get("al_gap_total", 0.0))
+    if not math.isfinite(gap) or gap < 0:
+        raise ValueError("al_gap_total must be finite and nonnegative")
+    if gap > 0:
+        # Electrical coupling of excitatory local neurons to relay neurons (measured to be
+        # electrical, Yaksi & Wilson 2010). The pattern is the connectome's eLN-PN contacts
+        # (synapse counts as relative sizes); each neuron's total coupling is ``gap`` leak
+        # conductances at most (the value is hand-set).
+        if config.get("engine", "brian2") != "fast":
+            raise ValueError("al_gap_total needs engine = 'fast'")
+        from .brain import antennal_lobe
+
+        table = antennal_lobe.load_annotations(dataset)
+        rows = antennal_lobe.load_rows(dataset)
+        pairs, strengths = antennal_lobe.gap_junction_strengths(rows, table, gap)
+        brain.add_gap_junctions(pairs, strengths, label=f"eLN-PN gap junctions, total {gap:g}")
+    depression = config.get("orn_depression")
+    if depression:
+        # Measured receptor-to-relay short-term depression (Kazama & Wilson 2009).
+        if config.get("engine", "brian2") != "fast":
+            raise ValueError("orn_depression needs engine = 'fast'")
+        from .brain import antennal_lobe
+
+        table = antennal_lobe.load_annotations(dataset)
+        simulated = set(brain.neuron_ids)
+        orns = [
+            i
+            for i in table.index[table.cell_type.fillna("").str.startswith("ORN_")]
+            if i in simulated
+        ]
+        brain.set_depression(
+            orns, float(depression[0]), float(depression[1]), label="ORN output depression"
+        )
     relay = float(config.get("relay_junction_scale", 1.0))
     if not math.isfinite(relay) or relay < 0:
         raise ValueError("relay_junction_scale must be finite and nonnegative")
@@ -726,17 +760,38 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         return Parts(handmade=make_handmade(config))
     parts = Parts()
     senses = validate_senses(config.get("senses", ("smell",)))
-    parts.senses.append(
-        SmellSense(
-            circuit["input_ids"],
-            config["rate_max_hz"],
-            config.get("encoder", "log"),
-            float(config.get("encoder_ec50", 0.05)),
-            float(config.get("encoder_hill", 1.0)),
-            spontaneous_hz=float(config.get("orn_spontaneous_hz", 0.0)),
-            dataset=dataset,
+    if config.get("orn_model") == "measured":
+        from .orn import OrnSense
+
+        keys = {
+            "orn_k": "k",
+            "orn_hill": "hill",
+            "orn_lp_tau_s": "lp_tau_s",
+            "orn_adapt_tau_s": "adapt_tau_s",
+            "orn_adapt_ka": "adapt_ka",
+            "orn_sub_gain": "sub_gain",
+            "orn_sub_tau_s": "sub_tau_s",
+        }
+        parts.senses.append(
+            OrnSense(
+                Path(config.get("orn_table", "configs/circuits/orn_responses_acv_v783.json")),
+                float(config.get("orn_spontaneous_hz", 8.0)),
+                dataset,
+                {name: float(config[key]) for key, name in keys.items() if key in config},
+            )
         )
-    )
+    else:
+        parts.senses.append(
+            SmellSense(
+                circuit["input_ids"],
+                config["rate_max_hz"],
+                config.get("encoder", "log"),
+                float(config.get("encoder_ec50", 0.05)),
+                float(config.get("encoder_hill", 1.0)),
+                spontaneous_hz=float(config.get("orn_spontaneous_hz", 0.0)),
+                dataset=dataset,
+            )
+        )
     motor = config.get("motor_mapping", "hand-made")
     if motor not in ("hand-made", "measured"):
         raise ValueError("motor_mapping must be hand-made or measured")
@@ -893,6 +948,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         from .navigation import add_cx_parts
 
         add_cx_parts(parts, config, dataset)
+    if config.get("activity_monitor"):
+        from .orn import BrainActivityMonitor
+
+        parts.senses.append(BrainActivityMonitor(dataset))
     for part in extra_parts(config, dataset, circuit):
         (parts.readouts if hasattr(part, "read") else parts.senses).append(part)
     return parts

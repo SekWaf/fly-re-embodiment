@@ -162,3 +162,33 @@ def resign_local(rows: pd.DataFrame, table: pd.DataFrame) -> np.ndarray:
     target = rows.pre.map(wanted).to_numpy(dtype=float)
     source = np.where(rows.excitatory.to_numpy(), 1.0, -1.0)
     return ~np.isnan(target) & (target != source)
+
+
+def gap_junction_pairs(rows: pd.DataFrame, table: pd.DataFrame):
+    """Electrical coupling between excitatory local neurons and relay neurons.
+
+    Measured: excitatory local neurons (eLNs) excite relay neurons (PNs) through gap junctions,
+    not chemical release (Yaksi & Wilson 2010). Where the connectome has chemical excitation
+    from an eLN onto a PN it marks a contact between the two, so the junction pattern is those
+    pairs, with the synapse count as the relative size of the contact. The absolute strength
+    (per synapse) is not measured and is set by the caller. Returns ``(pairs, synapses)``,
+    one entry per eLN-PN pair, the eLN first.
+    """
+    mask = measured_exclusions(rows, table)["local_to_relay"]
+    sub = rows[mask].groupby(["pre", "post"], as_index=False).synapses.sum()
+    pairs = list(zip(sub.pre, sub.post, strict=True))
+    return pairs, sub.synapses.to_numpy(dtype=float)
+
+
+def gap_junction_strengths(rows: pd.DataFrame, table: pd.DataFrame, total: float):
+    """``gap_junction_pairs`` with strengths (in leak conductances) set so that no neuron's
+    summed coupling exceeds ``total``: pair strength = total x synapses / the larger of its
+    two ends' synapse sums. Coupling a neuron to hundreds of silent partners would otherwise
+    shunt it, which no real cell does at this size (the absolute strength is hand-set)."""
+    pairs, synapses = gap_junction_pairs(rows, table)
+    pre = pd.Series([p[0] for p in pairs])
+    post = pd.Series([p[1] for p in pairs])
+    s = pd.Series(synapses)
+    by_pre = s.groupby(pre).transform("sum").to_numpy()
+    by_post = s.groupby(post).transform("sum").to_numpy()
+    return pairs, total * synapses / np.maximum(by_pre, by_post)
