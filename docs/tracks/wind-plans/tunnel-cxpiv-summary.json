@@ -1,0 +1,89 @@
+{
+ "point": {
+  "model": {
+   "before": {
+    "speed": 6.0,
+    "upwind": -1.301,
+    "turn_p": 0.087
+   },
+   "during": {
+    "speed": 8.226,
+    "upwind": 6.622,
+    "turn_p": 0.128
+   },
+   "after": {
+    "speed": 4.414,
+    "upwind": 0.083,
+    "turn_p": 0.303
+   },
+   "n": 500
+  },
+  "random": {
+   "before": {
+    "speed": 6.0,
+    "upwind": -1.301,
+    "turn_p": 0.087
+   },
+   "during": {
+    "speed": 6.0,
+    "upwind": -1.721,
+    "turn_p": 0.09
+   },
+   "after": {
+    "speed": 6.0,
+    "upwind": -1.512,
+    "turn_p": 0.089
+   },
+   "n": 500
+  }
+ },
+ "translator": "proportional",
+ "braincxpiv": {
+  "before": {
+   "speed": 4.717,
+   "upwind": -0.191,
+   "turn_p": 0.341
+  },
+  "during": {
+   "speed": 4.789,
+   "upwind": 2.964,
+   "turn_p": 0.374
+  },
+  "after": {
+   "speed": 3.703,
+   "upwind": 1.755,
+   "turn_p": 0.385
+  },
+  "n": 8
+ },
+ "rules": {
+  "braincxpiv": {
+   "upwind_up_in_odor": true,
+   "upwind_up_trials": 7,
+   "faster_in_odor": true,
+   "more_turns_after": true,
+   "slower_after": true,
+   "n": 8
+  }
+ },
+ "search_met": true,
+ "search_brain_like_model": true,
+ "braincx_reference": {
+  "before": {
+   "speed": 4.648,
+   "upwind": 0.579,
+   "turn_p": 0.35
+  },
+  "during": {
+   "speed": 4.922,
+   "upwind": 1.146,
+   "turn_p": 0.364
+  },
+  "after": {
+   "speed": 4.752,
+   "upwind": 2.599,
+   "turn_p": 0.332
+  },
+  "n": 8
+ }
+}

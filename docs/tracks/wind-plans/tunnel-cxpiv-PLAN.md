@@ -20,3 +20,16 @@ Judged once, same rule as runs/tunnel-cxs / -cxa / -cxsac (tunnel_test.py --stud
 summary, field search_met): MET if, pooled over 8 trials, turn probability after > during,
 ground speed after < during, upwind velocity during > before, and upwind velocity rises in >= 6
 of 8 trials. Reported: faster in odor; body turning speed and mean leg drive after odor loss.
+
+## Result (judged once, 2026-11-29 09:30, tunnel_test.py --study cxpivot summary): MET
+
+Pooled before / during / after (8 trials): upwind -0.19 / 2.96 / 1.76 mm/s, up in 7 of 8 (met);
+ground speed 4.72 / 4.79 / 3.70 mm/s (slower after: met; faster in odor: yes); turn probability
+0.341 / 0.374 / 0.385 (more turns after: met, by a small margin). search_met and
+search_brain_like_model both true: the brain fly with this stand-in now shows all four parts of
+the real-fly pattern (Alvarez-Salvado et al. 2018) in the wind tunnel.
+Reported: body turning speed after odor loss 58-66 deg/s per trial (in odor 51-64; accumulate
+version 32-40; saccade version 88-158); mean leg drive after 0.21-0.22 (in odor 0.23-0.29).
+Per-trial upwind rise (mm/s): 0.28, 2.99, -0.12, 6.35, 5.87, 3.65, 5.12, 1.10.
+Limits: the turning probability rise is small (0.374 -> 0.385); 8 trials; the 6-glomerulus smell
+input (measured input not tested with this rule).
