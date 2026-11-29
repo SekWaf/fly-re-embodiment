@@ -44,6 +44,7 @@ WALKERS = (
     "brainfed",
     "brainhungry",
     "braincxa",
+    "braincxm",
 )
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
@@ -76,6 +77,9 @@ STUDIES = {
     # Sixth (runs/tunnel-cxa/PLAN.md): the search stand-in with its turns adding up to one
     # target heading, as in the published model (cx_model search_mode "accumulate"); new seeds.
     "cxacc": ("runs/tunnel-cxa", "proportional", {"braincxa": range(1010, 1018)}),
+    # Seventh (runs/tunnel-cxm/PLAN.md): as braincxa with the measured smell input of step 4
+    # (scripts/odor_dn_trace.py MEASURED), which gave the real one-antenna DNa02 see-saw.
+    "cxmeasured": ("runs/tunnel-cxm", "proportional", {"braincxm": range(1020, 1028)}),
 }
 LOW_LEVEL = 0.05  # weak odor for the hunger study (hand-set; ORNs about 30 Hz instead of 125)
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
@@ -95,7 +99,15 @@ def config(walker: str, seed: int) -> dict:
         for key in ("eating_rule", "tastant"):
             c.pop(key, None)
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
-        if walker in ("braincx", "brainmeas", "braincxs", "brainfed", "brainhungry", "braincxa"):
+        if walker in (
+            "braincx",
+            "brainmeas",
+            "braincxs",
+            "brainfed",
+            "brainhungry",
+            "braincxa",
+            "braincxm",
+        ):
             c.update(motor_mapping="measured")  # measured steering mapping (step 3)
         if walker in ("brainfed", "brainhungry"):
             c.update(
@@ -112,7 +124,11 @@ def config(walker: str, seed: int) -> dict:
                 extra_parts=["fly_reembodiment.cx_model:factory"],
                 cx_model={"search_standin": True},
             )
-        if walker == "braincxa":
+        if walker == "braincxm":
+            from odor_dn_trace import MEASURED
+
+            c.update(MEASURED)
+        if walker in ("braincxa", "braincxm"):
             c.update(
                 extra_parts=["fly_reembodiment.cx_model:factory"],
                 cx_model={"search_standin": True, "search_mode": "accumulate"},
@@ -243,6 +259,18 @@ def summary() -> dict:
         out["hunger_met"] = bool(
             rise_h > rise_f
             and rules["brainhungry"]["upwind_up_trials"] > rules["brainfed"]["upwind_up_trials"]
+        )
+        (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+        print(json.dumps(out, indent=1))
+        return out
+    if "braincxm" in rules:
+        a = rules["braincxm"]
+        out["yardstick_met"] = bool(
+            a["upwind_up_in_odor"]
+            and a["upwind_up_trials"] >= 6
+            and a["faster_in_odor"]
+            and a["more_turns_after"]
+            and a["slower_after"]
         )
         (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
         print(json.dumps(out, indent=1))
