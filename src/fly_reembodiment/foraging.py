@@ -398,6 +398,12 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("eating_rule must be reach or brain")
     if config.get("eating_rule") == "brain" and config.get("steering", "handmade") != "brain":
         raise ValueError("eating_rule = brain needs steering = brain")
+    if config.get("proboscis") and config.get("eating_rule") != "brain":
+        raise ValueError("proboscis needs eating_rule = brain (the brain drives it)")
+    if config.get("proboscis"):
+        height = config.get("proboscis_touch_height_mm", 0.7)
+        if not (math.isfinite(height) and height > 0):
+            raise ValueError("proboscis_touch_height_mm must be finite and positive")
     if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
         raise ValueError("leg_sugar_brake needs steering = brain")
     if config.get("leg_sugar_brake") and config.get("navigation", "odor") == "wind":
@@ -764,16 +770,28 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         # Track B: the labellum touching food drives taste; the brain decides to eat.
         from .feeding import PROBOSCIS_THRESHOLD, FeedingReadout, LabellumTasteSense
         from .feeding import load_manifest as feeding_manifest
+        from .proboscis import ProboscisReadout
 
         fm = feeding_manifest(
             Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
         )
         parts.senses.append(
             LabellumTasteSense(
-                fm["sugar_ids"], fm["bitter_ids"], tastant=config.get("tastant", "sugar")
+                fm["sugar_ids"],
+                fm["bitter_ids"],
+                tastant=config.get("tastant", "sugar"),
+                touch_height_mm=float(config.get("proboscis_touch_height_mm", 0.7))
+                if config.get("proboscis")
+                else None,
             )
         )
         parts.readouts.append(FeedingReadout(fm["proboscis_motor_ids"], PROBOSCIS_THRESHOLD))
+        if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
+            parts.readouts.append(
+                ProboscisReadout(
+                    fm["proboscis_motor_ids"], frozen=bool(config.get("proboscis_frozen"))
+                )
+            )
     elif "taste" in senses:
         taste = manifest["taste"]
         parts.senses.append(
@@ -957,6 +975,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             render=config["video"],
             vision=eyes,
             food_marks=marks,
+            proboscis=bool(config.get("proboscis")),
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)
@@ -1072,6 +1091,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     signals = collect_signals(parts.readouts, rates, seen)
                     if parts.dust is not None:  # grooming wipes the dust off
                         parts.dust.clear(signals["groom"], dt)
+                if getattr(
+                    body, "proboscis", False
+                ):  # the brain's motor neurons move the mouthpart
+                    body.set_proboscis(signals.get("proboscis", 0.0))
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
                 if eating:
                     decided, contrast = (0.0, 0.0), 0.0

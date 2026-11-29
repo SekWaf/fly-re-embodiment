@@ -2314,7 +2314,11 @@ def replay_saved(
     eyes = eye_view and SESSION.scene == "food" and SESSION.layout != "minimal"
     marks = SESSION.eye_marks() if eyes else None
     with PLAIN_BODY(
-        seed=SESSION.config["seed"], render=False, vision=eyes, food_marks=marks
+        seed=SESSION.config["seed"],
+        render=False,
+        vision=eyes,
+        food_marks=marks,
+        proboscis=bool(SESSION.config.get("proboscis")),  # saved poses include its joints
     ) as body:
         SESSION.bind(body)
         if eyes:
