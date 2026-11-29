@@ -1,97 +1,162 @@
 {
  "default": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 0,
+  "trials_mouth_on_sugar": 0,
+  "trials_foot_on_sugar": 0,
   "foods_found_total": 0,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": null,
+   "994": null,
+   "995": null,
+   "996": null,
+   "997": null
+  }
  },
  "full": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 1,
+  "trials_mouth_on_sugar": 1,
+  "trials_foot_on_sugar": 0,
   "foods_found_total": 1,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   1.26,
-   null,
-   null,
-   null,
-   null
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": 1.26,
+   "994": null,
+   "995": null,
+   "996": null,
+   "997": null
+  }
  },
  "full2": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 0,
+  "trials_mouth_on_sugar": 1,
+  "trials_foot_on_sugar": 0,
   "foods_found_total": 0,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": null,
+   "994": null,
+   "995": null,
+   "996": null,
+   "997": null
+  }
  },
  "full3": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 1,
+  "trials_mouth_on_sugar": 1,
+  "trials_foot_on_sugar": 0,
   "foods_found_total": 1,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   1.26,
-   null,
-   null,
-   null,
-   null
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": 1.26,
+   "994": null,
+   "995": null,
+   "996": null,
+   "997": null
+  }
  },
  "full4": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 2,
+  "trials_mouth_on_sugar": 3,
+  "trials_foot_on_sugar": 0,
   "foods_found_total": 5,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   null,
-   10.42,
-   null,
-   null,
-   4.18
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": null,
+   "994": 10.42,
+   "995": null,
+   "996": null,
+   "997": 4.18
+  }
  },
  "full5": {
+  "complete": true,
   "trials": 8,
+  "problems": {},
   "trials_that_ate": 0,
+  "trials_mouth_on_sugar": 0,
+  "trials_foot_on_sugar": 4,
   "foods_found_total": 0,
-  "first_meal_s": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ]
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null,
+   "993": null,
+   "994": null,
+   "995": null,
+   "996": null,
+   "997": null
+  }
+ },
+ "full6": {
+  "complete": false,
+  "trials": 3,
+  "problems": {
+   "993": "missing",
+   "994": "missing",
+   "995": "missing",
+   "996": "missing",
+   "997": "missing"
+  },
+  "trials_that_ate": 0,
+  "trials_mouth_on_sugar": 0,
+  "trials_foot_on_sugar": 2,
+  "foods_found_total": 0,
+  "first_meal_s": {
+   "990": null,
+   "991": null,
+   "992": null
+  }
+ },
+ "full7": {
+  "complete": false,
+  "trials": 0,
+  "problems": {
+   "990": "missing",
+   "991": "missing",
+   "992": "missing",
+   "993": "missing",
+   "994": "missing",
+   "995": "missing",
+   "996": "missing",
+   "997": "missing"
+  },
+  "trials_that_ate": 0,
+  "trials_mouth_on_sugar": 0,
+  "trials_foot_on_sugar": 0,
+  "foods_found_total": 0,
+  "first_meal_s": {}
  },
  "met": false,
  "met2": false,
  "met3": false,
  "met4": false,
- "met5": false
+ "met5": false,
+ "met6": "incomplete",
+ "met7": "incomplete"
 }

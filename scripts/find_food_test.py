@@ -84,57 +84,82 @@ def run(arm: str, seed: int) -> None:
     print(arm, seed, "found", metrics.get("foods_found"), flush=True)
 
 
-def summary() -> dict:
-    out = {}
-    for arm in ARMS:
-        found, first, eaten = [], [], []
-        for s in SEEDS:
-            f = ROOT / f"{arm}{s}"
-            if not (f / "metrics.json").exists():
-                continue
-            m = json.loads((f / "metrics.json").read_text("utf-8"))
-            found.append(int(m.get("foods_found", 0)))
-            rows = [json.loads(x) for x in (f / "trace.jsonl").open()]
-            t_eat = next((r["input_time_s"] for r in rows if r.get("eating")), None)
-            first.append(t_eat)
-            eaten.append(t_eat is not None)
-        out[arm] = {
-            "trials": len(found),
-            "trials_that_ate": int(sum(eaten)),
-            "foods_found_total": int(sum(found)),
-            "first_meal_s": first,
-        }
-    a, b = out.get("full", {}), out.get("default", {})
-    out["met"] = bool(
-        a and b and a["trials_that_ate"] >= 4 and a["trials_that_ate"] > b["trials_that_ate"]
+def check_run(folder: Path, arm: str, seed: int) -> str | None:
+    """What is wrong with one trial's folder, or None if it is a complete run of this arm and
+    seed (finished manifest, metrics and trace present, every setting of ``config(arm, seed)``
+    as recorded in the manifest)."""
+    if not folder.is_dir():
+        return "missing"
+    if not (folder / "manifest.json").exists():
+        return "no manifest"
+    manifest = json.loads((folder / "manifest.json").read_text("utf-8"))
+    if manifest.get("status") != "complete":
+        return f"manifest status {manifest.get('status')!r}"
+    for name in ("metrics.json", "trace.jsonl"):
+        if not (folder / name).exists():
+            return f"no {name}"
+    want = json.loads(json.dumps(config(arm, seed)))
+    got = manifest.get("config") or {}
+    differ = sorted(k for k in want if got.get(k) != want[k])
+    return f"settings differ: {', '.join(differ)}" if differ else None
+
+
+def arm_summary(root: Path, arm: str, seeds) -> dict:
+    problems, found, first, mouth, feet = {}, [], {}, [], []
+    for s in seeds:
+        f = root / f"{arm}{s}"
+        problem = check_run(f, arm, s)
+        if problem:
+            problems[s] = problem
+            continue
+        m = json.loads((f / "metrics.json").read_text("utf-8"))
+        found.append(int(m.get("foods_found", 0)))
+        rows = [json.loads(x) for x in (f / "trace.jsonl").open()]
+        first[s] = next((r["input_time_s"] for r in rows if r.get("eating")), None)
+        mouth.append(any(r.get("labellum_on_food") for r in rows))
+        feet.append(any(r.get("feet_on_food") for r in rows))
+    return {
+        "complete": not problems,
+        "trials": len(first),
+        "problems": problems,
+        "trials_that_ate": sum(t is not None for t in first.values()),
+        "trials_mouth_on_sugar": int(sum(mouth)),
+        "trials_foot_on_sugar": int(sum(feet)),
+        "foods_found_total": int(sum(found)),
+        "first_meal_s": first,
+    }
+
+
+def judge(treatment: dict, control: dict, need: int = 4):
+    """MET if the treatment ate in >= ``need`` trials and in more trials than the control, both
+    arms complete; ``"incomplete"`` when either arm is not."""
+    if not (treatment.get("complete") and control.get("complete")):
+        return "incomplete"
+    return bool(
+        treatment["trials_that_ate"] >= need
+        and treatment["trials_that_ate"] > control["trials_that_ate"]
     )
-    a2 = out.get("full2", {})
-    if a2.get("trials") == len(SEEDS):
-        out["met2"] = bool(
-            a2["trials_that_ate"] >= 4 and a2["trials_that_ate"] > b["trials_that_ate"]
-        )
-    a3 = out.get("full3", {})
-    if a3.get("trials") == len(SEEDS):
-        out["met3"] = bool(
-            a3["trials_that_ate"] >= 4 and a3["trials_that_ate"] > b["trials_that_ate"]
-        )
-    a4 = out.get("full4", {})
-    if a4.get("trials") == len(SEEDS):
-        out["met4"] = bool(
-            a4["trials_that_ate"] >= 4 and a4["trials_that_ate"] > b["trials_that_ate"]
-        )
-    a5 = out.get("full5", {})
-    if a5.get("trials") == len(SEEDS):
-        out["met5"] = bool(
-            a5["trials_that_ate"] >= 4 and a5["trials_that_ate"] > b["trials_that_ate"]
-        )
-    for arm in ("full6", "full7"):
-        a = out.get(arm, {})
-        if a.get("trials") == len(SEEDS):
-            out[f"met{arm[-1]}"] = bool(
-                a["trials_that_ate"] >= 4 and a["trials_that_ate"] > b["trials_that_ate"]
-            )
-    (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+
+
+# summary field -> treatment arm (each judged against the default arm on the same seeds)
+VERDICTS = {
+    "met": "full",
+    "met2": "full2",
+    "met3": "full3",
+    "met4": "full4",
+    "met5": "full5",
+    "met6": "full6",
+    "met7": "full7",
+}
+
+
+def summary(root: Path = ROOT, seeds=SEEDS, arms=ARMS, write: bool = True) -> dict:
+    out = {arm: arm_summary(root, arm, seeds) for arm in arms}
+    for field, arm in VERDICTS.items():
+        if arm in out and "default" in out:
+            out[field] = judge(out[arm], out["default"])
+    if write:
+        (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))
     return out
 

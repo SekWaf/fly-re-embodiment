@@ -37,3 +37,11 @@ trials and in more trials than the default arm (0 of 8).
 Reported, not judged: foods found; first meal time; foot-on-sugar time; mouth-on-food steps;
 on-sugar vs off-sugar ratio of the fly's ground speed and of its absolute turning speed
 (real: 0.30 and about 0.7).
+
+## Stopped before judging (2026-11-29 15:30)
+
+Stopped on the owner's direction (2026-11-29: first a short foot-contact-to-feeding test, then
+fresh seeds for confirmation). Not judged: full6 990-992 had finished (none ate; the
+middle-foot trials 991 and 992 slowed for 2.1 s and 1.4 s and walked on instead of freezing),
+full6 993-996 were cut off unfinished (moved to runs/find-food/stopped-2026-11-29), full7 never
+started. The scorer now reports this arm as incomplete (met6 = met7 = "incomplete").

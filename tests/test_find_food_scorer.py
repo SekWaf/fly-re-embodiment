@@ -1,0 +1,64 @@
+"""The whole food test's scorer (scripts/find_food_test.py summary) must not pass incomplete
+batches: four eating treatment runs and no control runs once gave ``met = true``."""
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def fft(monkeypatch):
+    monkeypatch.chdir(REPO)  # config() reads configs/ relative to the repository
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    sys.modules.pop("find_food_test", None)
+    import find_food_test
+
+    return find_food_test
+
+
+def fake_run(fft, root: Path, arm: str, seed: int, ate: bool, **change) -> None:
+    folder = root / f"{arm}{seed}"
+    folder.mkdir(parents=True)
+    cfg = json.loads(json.dumps(fft.config(arm, seed))) | change | {"mode": "extra key"}
+    (folder / "manifest.json").write_text(json.dumps({"status": "complete", "config": cfg}))
+    (folder / "metrics.json").write_text(json.dumps({"foods_found": int(ate)}))
+    rows = [{"input_time_s": 0.0, "eating": False}, {"input_time_s": 0.02, "eating": ate}]
+    (folder / "trace.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+
+
+def test_four_eating_runs_and_no_controls_is_incomplete_not_met(fft, tmp_path):
+    for s in list(fft.SEEDS)[:4]:
+        fake_run(fft, tmp_path, "full", s, ate=True)
+    out = fft.summary(tmp_path, arms=("default", "full"), write=False)
+    assert out["met"] == "incomplete"
+    assert out["default"]["problems"] and not out["full"]["complete"]
+
+
+def test_complete_matched_batch_is_judged(fft, tmp_path):
+    for i, s in enumerate(fft.SEEDS):
+        fake_run(fft, tmp_path, "full", s, ate=i < 4)
+        fake_run(fft, tmp_path, "default", s, ate=False)
+    out = fft.summary(tmp_path, arms=("default", "full"), write=False)
+    assert out["met"] is True and out["full"]["trials_that_ate"] == 4
+    assert out["full"]["complete"] and out["default"]["complete"]
+
+
+def test_unfinished_or_mismatched_runs_make_the_batch_incomplete(fft, tmp_path):
+    for s in fft.SEEDS:
+        fake_run(fft, tmp_path, "full", s, ate=True)
+        fake_run(fft, tmp_path, "default", s, ate=False)
+    seeds = list(fft.SEEDS)
+    (tmp_path / f"full{seeds[0]}" / "metrics.json").unlink()  # crashed before the end
+    manifest = tmp_path / f"default{seeds[1]}" / "manifest.json"
+    m = json.loads(manifest.read_text())
+    m["config"]["base_drive"] = 0.99  # a different setting from the planned arm
+    manifest.write_text(json.dumps(m))
+    out = fft.summary(tmp_path, arms=("default", "full"), write=False)
+    assert out["met"] == "incomplete"
+    assert out["full"]["problems"] == {seeds[0]: "no metrics.json"}
+    assert "base_drive" in out["default"]["problems"][seeds[1]]
+    assert fft.check_run(tmp_path / "nowhere", "full", seeds[0]) == "missing"
