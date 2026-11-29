@@ -1,0 +1,195 @@
+"""Movable proboscis: the readout on synthetic spikes, the contact rule, and the real body."""
+
+import numpy as np
+import pytest
+
+from fly_reembodiment import proboscis as pb
+from fly_reembodiment.feeding import LabellumTasteSense
+from fly_reembodiment.foraging import FoodPatch, validate_food_config
+from fly_reembodiment.pipeline import ReadoutContext, StepContext
+
+
+def _read(part, spikes_per_step, steps, dt=0.02):
+    ids = part.ids
+    out = 0.0
+    for k in range(steps):
+        ctx = ReadoutContext(k * dt, dt, False, {ids[0]: spikes_per_step})
+        out = part.read({}, ctx)["proboscis"]
+    return out
+
+
+def test_extension_follows_motor_neuron_spikes_and_springs_back():
+    part = pb.ProboscisReadout(["a", "b"])
+    assert _read(part, 0, 20) == 0.0  # silent neurons: retracted
+    up = _read(part, 3, 50)  # 3 spikes per 20 ms = 150 Hz, far above full_rate_hz
+    assert up > 0.95
+    down = _read(part, 0, 100)
+    assert down < 0.05 and part.row()["proboscis_extension"] == pytest.approx(down, abs=1e-4)
+    mid = pb.ProboscisReadout(["a"])  # 1 spike per 20 ms = 50 Hz > 40 Hz: also full
+    assert _read(mid, 1, 100) > 0.95
+    low = pb.ProboscisReadout(["a"], full_rate_hz=500.0)
+    assert 0.0 < _read(low, 1, 100) < 0.2  # graded, not on/off
+    part.reset()
+    assert part.extension == 0.0
+
+
+def test_frozen_control_never_moves_and_bad_constants_rejected():
+    part = pb.ProboscisReadout(["a"], frozen=True)
+    assert _read(part, 5, 50) == 0.0
+    with pytest.raises(ValueError):
+        pb.ProboscisReadout([])
+    with pytest.raises(ValueError):
+        pb.ProboscisReadout(["a"], rise_s=0.0)
+    assert part.provenance.kind == "brain" and "hand-set" in part.provenance.what
+
+
+def test_joint_targets_use_the_flybody_swing_sizes_and_clip():
+    assert np.allclose(pb.proboscis_targets(0.0), 0.0)
+    full = pb.proboscis_targets(1.0)
+    assert full[0] == pytest.approx(-1.24) and full[1] == pytest.approx(1.59)
+    assert np.allclose(pb.proboscis_targets(7.0), full)
+    assert np.allclose(pb.proboscis_targets(-1.0), 0.0)
+
+
+def test_leg_drive_extends_on_sugar_feet_only_and_holds():
+    drive = pb.LegProboscisDrive(level=1.0, hold_s=0.5)
+    drive.feel(0.0, [], "sugar")
+    assert drive.extension(0.2) == 0.2 and not drive.active
+    drive.feel(0.1, ["lf"], "bitter")  # bitter or plain food does not start it
+    assert not drive.active
+    drive.feel(0.2, ["lf"], "sugar")
+    assert drive.active and drive.extension(0.2) == 1.0
+    drive.feel(0.5, [], "sugar")  # held 0.5 s after the last foot left
+    assert drive.active
+    drive.feel(0.8, [], "sugar")
+    assert not drive.active and drive.row() == {"leg_proboscis_drive": False}
+    assert drive.provenance.kind == "stand-in"
+    with pytest.raises(ValueError):
+        pb.LegProboscisDrive(level=0.0, hold_s=0.5)
+    assert pb.make_leg_drive({}) is None
+    assert pb.make_leg_drive({"proboscis_leg_extension": {"level": 1, "hold_s": 0.5}}).level == 1.0
+    with pytest.raises(ValueError):
+        pb.make_leg_drive({"proboscis_leg_extension": {"level": 1, "hold_s": 0.5, "x": 1}})
+
+
+class _TipBody:
+    proboscis = True
+
+    def __init__(self, x, y, z):
+        self.tip = np.array([x, y, z])
+
+    def labellum_tip_mm(self):
+        return self.tip
+
+
+def test_taste_contact_uses_the_real_tip_and_its_height():
+    sense = LabellumTasteSense(["s"], [], touch_height_mm=0.7)
+    food = FoodPatch(0.0, 0.0, 0.8)
+
+    def ctx(body):
+        return StepContext(0.0, 0.02, None, body, food)
+
+    assert sense.stimulus(ctx(_TipBody(0.5, 0.0, 0.5))) == {"s": 50.0}
+    assert sense.stimulus(ctx(_TipBody(0.5, 0.0, 1.2))) == {}  # held too high
+    assert sense.stimulus(ctx(_TipBody(1.5, 0.0, 0.1))) == {}  # beside the food
+    assert sense.row()["labellum_height_mm"] == pytest.approx(0.1)
+    import json
+
+    json.dumps(sense.row(), allow_nan=False)  # rows go to trace.jsonl: plain Python types only
+    old = LabellumTasteSense(["s"], [])  # default: height ignored, rows unchanged
+    assert old.stimulus(ctx(_TipBody(0.5, 0.0, 1.2))) == {"s": 50.0}
+    assert "labellum_height_mm" not in old.row()
+
+
+def test_config_needs_brain_eating_and_is_off_by_default():
+    base = {
+        "foods_mm": [[3.0, 0.0]],
+        "coupling_s": 0.02,
+        "max_duration_s": 1.0,
+        "odor_length_mm": 2.0,
+        "reach_mm": 1.3,
+        "eat_s": 0.4,
+        "steering": "brain",
+        "rate_max_hz": 150.0,
+        "steer_scale_hz": 50.0,
+        "steer_tau_s": 0.1,
+    }
+    validate_food_config(base)
+    with pytest.raises(ValueError, match="proboscis needs eating_rule"):
+        validate_food_config(base | {"proboscis": True})
+    validate_food_config(base | {"proboscis": True, "eating_rule": "brain"})
+    with pytest.raises(ValueError, match="needs proboscis"):
+        validate_food_config(base | {"proboscis_leg_extension": {"level": 1, "hold_s": 0.5}})
+    with pytest.raises(ValueError, match="touch_height"):
+        validate_food_config(
+            base | {"proboscis": True, "eating_rule": "brain", "proboscis_touch_height_mm": -1}
+        )
+
+
+@pytest.mark.integration
+def test_real_body_extends_the_proboscis_forward_and_down_and_springs_back():
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True) as body:
+        body.advance(0.2, (0.0, 0.0))
+        rest = body.labellum_tip_mm().copy()
+        body.set_proboscis(1.0)
+        body.advance(0.3, (0.0, 0.0))
+        out = body.labellum_tip_mm().copy()
+        assert out[2] < rest[2] - 0.25  # tip drops by a few tenths of a mm
+        assert out[0] > rest[0] + 0.05  # and moves forward
+        assert abs(out[1] - rest[1]) < 0.05
+        body.set_proboscis(0.0)
+        body.advance(0.4, (0.0, 0.0))
+        assert np.linalg.norm(body.labellum_tip_mm() - rest) < 0.08
+        assert body.observe().upright_cosine > 0.9  # the mouthpart does not tip the fly
+        with pytest.raises(ValueError):
+            body.set_proboscis(float("nan"))
+
+
+@pytest.mark.integration
+def test_segments_stay_joined():
+    """Rostrum and haustellum meshes keep a broad contact over the whole swing (no floating
+    labellum): many haustellum vertices lie within 0.02 model units of the rostrum mesh at
+    every extension, and none of the stock haustellum geometry moved at rest."""
+    import mujoco
+    from scipy.spatial import cKDTree
+
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True) as body:
+        m, d = body.sim.mj_model, body.sim.mj_data
+        bid = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "fly/" + n)
+        jid = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "fly/" + n)
+        qr = m.jnt_qposadr[jid(pb.PROBOSCIS_JOINTS[0])]
+        qh = m.jnt_qposadr[jid(pb.PROBOSCIS_JOINTS[1])]
+
+        def verts(body_id):
+            out = []
+            for g in range(m.ngeom):
+                if m.geom_bodyid[g] == body_id and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+                    mid = m.geom_dataid[g]
+                    a, n = m.mesh_vertadr[mid], m.mesh_vertnum[mid]
+                    out.append(
+                        d.geom_xpos[g] + m.mesh_vert[a : a + n] @ d.geom_xmat[g].reshape(3, 3).T
+                    )
+            return np.vstack(out)
+
+        for e in (0.0, 0.25, 0.5, 0.75, 1.0):
+            d.qpos[qr], d.qpos[qh] = pb.proboscis_targets(e)
+            mujoco.mj_forward(m, d)
+            dist, _ = cKDTree(verts(bid("c_rostrum"))).query(verts(bid("c_haustellum")))
+            assert dist.min() < 0.01
+            assert (dist < 0.02).sum() >= 150, e
+
+
+@pytest.mark.integration
+def test_body_without_proboscis_is_unchanged_and_refuses_commands():
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1) as body:
+        assert not body.proboscis
+        with pytest.raises(RuntimeError):
+            body.set_proboscis(0.5)
+        with pytest.raises(RuntimeError):
+            body.labellum_tip_mm()

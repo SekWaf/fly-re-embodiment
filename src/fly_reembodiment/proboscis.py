@@ -1,0 +1,282 @@
+"""A movable proboscis for the FlyGym body, driven by the brain's proboscis motor neurons.
+
+Opt-in (config ``proboscis = true``); off by default so earlier runs replay identically.
+
+Body (``make_proboscis_fly``): the stock legs-only FlyGym fly plus two hinge joints, head ->
+rostrum and rostrum -> haustellum (pitch), with position actuators. The body segments already
+exist in FlyGym's NeuroMechFly model (``c_rostrum``, ``c_haustellum``); only the joints are new.
+
+Measured anatomy used (flybody model, ``flygym/assets/model/flybody/{fruitfly.xml,joints.yaml}``,
+read verbatim; flybody = Vaxenburg et al., Nature (year and micro-CT basis UNVERIFIED, from memory)):
+  * ``rostrum`` hinge: range -1.24 .. 0.183 rad; ``haustellum`` hinge: range -1.59 .. 0.7 rad;
+    both with a spring pulling to the retracted pose (``springref`` 0.8, outside the range, so
+    the rest pose is the retracted end) -- the spring return is why no retraction motor neuron
+    is needed in the model.
+  * Extension swing used here: the rostrum swings 1.24 rad and the haustellum 1.59 rad from the
+    retracted pose (the sizes of the extension sides of those ranges). The flybody hinge axes are
+    in flybody's own frames, so only the sizes carry over; the SIGNS were found in the FlyGym
+    model by sweeping the joints and checking that the labellum tip swings forward and down to
+    the ground (rostrum -, haustellum +; see tests). Result with the hinge fix below: the tip
+    drops about 0.28 mm and moves about 0.13 mm forward (before the hinge was moved into the
+    mesh overlap: 0.44 mm and 0.20 mm).
+  * FlyGym's neuromechfly joints have no ranges, so the ranges below are enforced by clipping the
+    command (the position servo cannot reach outside them).
+
+Motor neurons: McKellar et al. 2020 eLife 9:e54978 (read from a summary only: UNVERIFIED in
+detail) name mn9 (muscle 9, rostrum protractor; haustellum extension on activation), mn4 (muscle
+4, haustellum extensor), mn1 (muscle 1, rostrum retractor), mn2D/V (accessory retractors), mn3
+(haustellum flexor), mn6 (labellar extensor), mn7 (labellar abductor). The FlyWire annotation of
+v783 lists 24 ``proboscis_motor_neuron`` cells by cell type (CB0720, CB0762, ...) and does not
+say which muscle each one drives, and no CB-type -> mn-name table was found, so the model cannot
+tell protractors from retractors: all 24 together drive ONE extension channel (UNVERIFIED
+simplification), and retraction is the spring.
+
+Hand-set (no measurement found): the muscle low-pass time constants and the spike rate that
+gives full extension. See ``ProboscisReadout``.
+"""
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .pipeline import Provenance
+
+# Extension swing sizes (rad), from the flybody joint ranges (see module docstring).
+ROSTRUM_SWING_RAD = 1.24  # flybody rostrum range lower limit, -1.24
+HAUSTELLUM_SWING_RAD = 1.59  # flybody haustellum range lower limit, -1.59
+# Direction of extension in FlyGym's neuromechfly frames (found by geometry, not from flybody).
+ROSTRUM_SIGN = -1.0
+HAUSTELLUM_SIGN = +1.0
+
+PROBOSCIS_JOINTS = ("c_head-c_rostrum-pitch", "c_rostrum-c_haustellum-pitch")
+
+
+# The haustellum hinge. The stock body origin of the haustellum sits at the far corner of the
+# rostrum mesh, where the two meshes only touch at a point; swinging the haustellum 1.6 rad about
+# that point opens a visible gap (the labellum looked detached). The hinge is moved this far
+# (model units, along the rostrum/haustellum shared +x, towards the head) to a point inside the
+# overlap of the two meshes, where they stay in contact over the whole swing (found by sweeping
+# candidate pivots; see tests/test_proboscis.py::test_segments_stay_joined). The meshes do not
+# move at rest: only the pivot does.
+HAUSTELLUM_HINGE_SHIFT = (0.125, 0.0, 0.0)
+
+
+def _move_haustellum_hinge(fly) -> None:
+    """Move the haustellum body origin (the hinge) by HAUSTELLUM_HINGE_SHIFT and shift its
+    geoms and child bodies back, so the rest pose is unchanged."""
+    spec = fly.mjcf_root
+    body = spec.body("c_haustellum")
+    shift = np.asarray(HAUSTELLUM_HINGE_SHIFT, dtype=float)
+    body.pos = np.asarray(body.pos, dtype=float) + shift
+    for geom in body.geoms:
+        geom.pos = np.asarray(geom.pos, dtype=float) - shift
+    for child in body.bodies:
+        child.pos = np.asarray(child.pos, dtype=float) - shift
+    for site in body.sites:
+        site.pos = np.asarray(site.pos, dtype=float) - shift
+    for cam in body.cameras:
+        cam.pos = np.asarray(cam.pos, dtype=float) - shift
+
+
+def make_proboscis_fly(name: str = "fly", colorize: bool = True):
+    """FlyGym's legs-only locomotion fly plus the two proboscis joints and their actuators."""
+    from flygym.anatomy import (
+        PASSIVE_TARSAL_LINKS,
+        ActuatedDOFPreset,
+        AnatomicalJoint,
+        AxesSet,
+        AxisOrder,
+        JointPreset,
+        Skeleton,
+    )
+    from flygym.compose import ActuatorType, KinematicPosePreset, NeuroMechFly
+
+    neutral = KinematicPosePreset.NEUTRAL.get_pose_by_axis_order(AxisOrder.YAW_PITCH_ROLL)
+    legs = Skeleton(axis_order=AxisOrder.YAW_PITCH_ROLL, joint_preset=JointPreset.LEGS_ONLY)
+    joints = [
+        *legs.anatomical_joints,
+        AnatomicalJoint("c_thorax", "c_head", AxesSet([])),  # head stays rigid on the thorax
+        AnatomicalJoint("c_head", "c_rostrum", AxesSet(["pitch"])),
+        AnatomicalJoint("c_rostrum", "c_haustellum", AxesSet(["pitch"])),
+    ]
+    skeleton = Skeleton(axis_order=AxisOrder.YAW_PITCH_ROLL, anatomical_joints=joints)
+    fly = NeuroMechFly(name=name)
+    made = fly.add_joints(skeleton, neutral_pose=neutral, stiffness=0.05, damping=0.06)
+    for dof, joint in made.items():
+        if dof.child.link in PASSIVE_TARSAL_LINKS:
+            joint.stiffness[0] = 7.5
+            joint.damping[0] = 1e-2
+    fly.add_actuators(
+        skeleton.get_actuated_dofs_from_preset(ActuatedDOFPreset.LEGS_ACTIVE_ONLY),
+        ActuatorType.POSITION,
+        neutral_input=neutral,
+        kp=45.0,
+        forcerange=(-65.0, 65.0),
+    )
+    _move_haustellum_hinge(fly)
+    proboscis = [d for d in made if d.name in PROBOSCIS_JOINTS]
+    # Hand-set servo strength: gentle (the proboscis is tiny and light); not measured.
+    fly.add_actuators(proboscis, ActuatorType.POSITION, kp=0.5, forcerange=(-5.0, 5.0))
+    fly.add_leg_adhesion(gain=40.0)
+    if colorize:
+        fly.colorize()
+    return fly
+
+
+def proboscis_targets(extension: float) -> np.ndarray:
+    """Joint targets (rostrum, haustellum), rad, for extension 0 (retracted) .. 1 (full)."""
+    e = min(1.0, max(0.0, float(extension)))
+    return np.array(
+        [ROSTRUM_SIGN * ROSTRUM_SWING_RAD * e, HAUSTELLUM_SIGN * HAUSTELLUM_SWING_RAD * e]
+    )
+
+
+def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
+    """The labellum tip in the haustellum body's frame: the mean of the haustellum mesh vertices
+    farthest along the body's +x (the proboscis' long axis at rest)."""
+    import mujoco
+
+    pts = []
+    for g in range(mj_model.ngeom):
+        if mj_model.geom_bodyid[g] != haustellum_body_id:
+            continue
+        if mj_model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
+            continue
+        mid = mj_model.geom_dataid[g]
+        a, n = mj_model.mesh_vertadr[mid], mj_model.mesh_vertnum[mid]
+        rot = np.zeros(9)
+        mujoco.mju_quat2Mat(rot, mj_model.geom_quat[g])
+        pts.append(mj_model.geom_pos[g] + mj_model.mesh_vert[a : a + n] @ rot.reshape(3, 3).T)
+    if not pts:
+        raise RuntimeError("haustellum mesh not found")
+    v = np.vstack(pts)
+    return v[v[:, 0] > v[:, 0].max() - 0.03].mean(axis=0)
+
+
+@dataclass
+class ProboscisReadout:
+    """Extension of the proboscis from the brain's proboscis motor neurons.
+
+    Total spikes of the motor neurons per second (``rate``) set a target extension
+    ``clip(rate / full_rate_hz, 0, 1)``; the extension follows it with a first-order lag
+    (``rise_s`` while rising, ``fall_s`` while falling: muscle activation and the spring return).
+    Emits ``proboscis`` (0 = retracted, 1 = fully extended) for the body.
+
+    ``full_rate_hz``, ``rise_s`` and ``fall_s`` are HAND-SET: no measured extension timing or
+    motor-neuron rate-to-angle curve was found (McKellar et al. 2020 give the angles only in
+    figures; UNVERIFIED). Which muscle each of the motor neurons drives is not known to the
+    model (see module docstring), so all of them drive one extension channel.
+    """
+
+    ids: list
+    full_rate_hz: float = 40.0  # = 8 spikes per 0.2 s from all 24 neurons; hand-set
+    rise_s: float = 0.15  # hand-set
+    fall_s: float = 0.20  # hand-set
+    extension: float = 0.0
+    rate_hz: float = 0.0
+    name: str = "proboscis"
+    _smooth: float = field(default=0.0, repr=False)
+    smooth_s: float = 0.1  # window over which spike counts become a rate; hand-set
+    frozen: bool = False  # control only: the proboscis never moves (tip geometry stays real)
+
+    def __post_init__(self):
+        if not self.ids:
+            raise ValueError("proboscis readout needs motor neuron IDs")
+        for v in (self.full_rate_hz, self.rise_s, self.fall_s, self.smooth_s):
+            if not (math.isfinite(v) and v > 0):
+                raise ValueError("proboscis constants must be finite and positive")
+
+    @property
+    def readout_ids(self) -> list:
+        return list(self.ids)
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain",
+            f"proboscis extension from the {len(self.ids)} proboscis motor neurons' spike rate "
+            f"(full at {self.full_rate_hz:g} Hz; lag {self.rise_s:g}/{self.fall_s:g} s: "
+            "hand-set); joint ranges from the flybody model, spring return; muscle identity "
+            "of each neuron unknown (one channel, UNVERIFIED)",
+            "flybody joints.yaml; McKellar et al. 2020 eLife 9:e54978 (motor neuron names)",
+        )
+
+    def read(self, rates, ctx) -> dict:
+        counts = getattr(ctx, "spike_counts", None)
+        if counts is None:
+            counts = ctx.extra.get("spike_counts", {})
+        inst = sum(counts.get(i, 0) for i in self.ids) / ctx.dt
+        self._smooth += -math.expm1(-ctx.dt / self.smooth_s) * (inst - self._smooth)
+        self.rate_hz = self._smooth
+        target = 0.0 if self.frozen else min(1.0, self.rate_hz / self.full_rate_hz)
+        tau = self.rise_s if target > self.extension else self.fall_s
+        self.extension += -math.expm1(-ctx.dt / tau) * (target - self.extension)
+        return {"proboscis": self.extension}
+
+    def row(self) -> dict:
+        return {"proboscis_extension": round(self.extension, 4)}
+
+    def reset(self) -> None:
+        self.extension, self.rate_hz, self._smooth = 0.0, 0.0, 0.0
+
+
+@dataclass
+class LegProboscisDrive:
+    """Stand-in: a foot standing on sugar extends the proboscis (proboscis extension response,
+    PER, to sugar on the legs), until ``hold_s`` after the last foot leaves the sugar.
+
+    In the fly, leg sweet neurons drive proboscis extension (Thoma et al. 2016 Nat Commun
+    7:10678, from a search summary: UNVERIFIED in detail) through the nerve cord and the
+    subesophageal zone. The brain data hold no leg sweet neurons that reach the proboscis motor
+    neurons (open-loop screen runs/leg-taste-screen: LgAG -> MN9 = 0 Hz), so the brain cannot do
+    this and this stand-in does. ``level`` and ``hold_s`` are hand-made. Only sugar counts
+    (bitter and plain food do not start it). The larger of this and the brain's own
+    motor-neuron extension is used. Opt-in: ``proboscis_leg_extension = {level, hold_s}``.
+    """
+
+    level: float
+    hold_s: float
+    until: float = -math.inf
+    active: bool = False
+    name: str = "leg_proboscis_drive"
+
+    def __post_init__(self):
+        if not (0.0 < self.level <= 1.0 and math.isfinite(self.hold_s) and self.hold_s >= 0):
+            raise ValueError("leg drive level must be in (0, 1] and hold_s finite, nonnegative")
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "stand-in",
+            f"a foot on sugar extends the proboscis to {self.level:g} until {self.hold_s:g} s "
+            "after the last foot leaves (leg sweet neurons -> proboscis, absent from the brain "
+            "data; level and hold hand-made)",
+            "Thoma et al. 2016 Nat Commun 7:10678",
+        )
+
+    def feel(self, t: float, feet_on: list, what: str) -> None:
+        on = bool(feet_on) and what in ("sugar", "both")
+        if on:
+            self.until = t + self.hold_s
+        self.active = on or t < self.until - 1e-9
+
+    def extension(self, brain_extension: float) -> float:
+        return max(brain_extension, self.level) if self.active else brain_extension
+
+    def row(self) -> dict:
+        return {"leg_proboscis_drive": self.active}
+
+    def reset(self) -> None:
+        self.until, self.active = -math.inf, False
+
+
+def make_leg_drive(config: dict):
+    """``proboscis_leg_extension = {level, hold_s}`` -> LegProboscisDrive, else None."""
+    spec = config.get("proboscis_leg_extension")
+    if not spec:
+        return None
+    unknown = set(spec) - {"level", "hold_s"}
+    if unknown:
+        raise ValueError(f"proboscis_leg_extension: unknown keys {sorted(unknown)}")
+    return LegProboscisDrive(float(spec["level"]), float(spec["hold_s"]))

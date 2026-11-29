@@ -442,6 +442,14 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("eating_rule must be reach or brain")
     if config.get("eating_rule") == "brain" and config.get("steering", "handmade") != "brain":
         raise ValueError("eating_rule = brain needs steering = brain")
+    if config.get("proboscis") and config.get("eating_rule") != "brain":
+        raise ValueError("proboscis needs eating_rule = brain (the brain drives it)")
+    if config.get("proboscis"):
+        height = config.get("proboscis_touch_height_mm", 0.7)
+        if not (math.isfinite(height) and height > 0):
+            raise ValueError("proboscis_touch_height_mm must be finite and positive")
+    if config.get("proboscis_leg_extension") and not config.get("proboscis"):
+        raise ValueError("proboscis_leg_extension needs proboscis = true")
     if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
         raise ValueError("leg_sugar_brake needs steering = brain")
     if config.get("leg_sugar_brake") and config.get("navigation", "odor") == "wind":
@@ -933,16 +941,28 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         # Track B: the labellum touching food drives taste; the brain decides to eat.
         from .feeding import PROBOSCIS_THRESHOLD, FeedingReadout, LabellumTasteSense
         from .feeding import load_manifest as feeding_manifest
+        from .proboscis import ProboscisReadout
 
         fm = feeding_manifest(
             Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
         )
         parts.senses.append(
             LabellumTasteSense(
-                fm["sugar_ids"], fm["bitter_ids"], tastant=config.get("tastant", "sugar")
+                fm["sugar_ids"],
+                fm["bitter_ids"],
+                tastant=config.get("tastant", "sugar"),
+                touch_height_mm=float(config.get("proboscis_touch_height_mm", 0.7))
+                if config.get("proboscis")
+                else None,
             )
         )
         parts.readouts.append(FeedingReadout(fm["proboscis_motor_ids"], PROBOSCIS_THRESHOLD))
+        if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
+            parts.readouts.append(
+                ProboscisReadout(
+                    fm["proboscis_motor_ids"], frozen=bool(config.get("proboscis_frozen"))
+                )
+            )
     elif "taste" in senses:
         taste = manifest["taste"]
         parts.senses.append(
@@ -1129,6 +1149,11 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             brake=make_brake(config),
         )
         extra = [chooser.brake] if chooser.brake is not None else []
+        from .proboscis import make_leg_drive
+
+        leg_drive = make_leg_drive(config)
+        if leg_drive is not None:
+            extra.append(leg_drive)
         ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser, *extra]) + [
             {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
             for p in world_ledger(config, plume_mode, wind_mode)
@@ -1141,6 +1166,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             render=config["video"],
             vision=eyes,
             food_marks=marks,
+            proboscis=bool(config.get("proboscis")),
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)
@@ -1211,7 +1237,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 head = np.mean([obs.antenna_left_mm, obs.antenna_right_mm], axis=0)
                 distance = math.dist(head[:2], (food.x_mm, food.y_mm))
                 feet_on = []
-                if leg_taste or chooser.brake is not None:
+                if leg_taste or chooser.brake is not None or leg_drive is not None:
                     # Feet standing inside the food patch (the fly tastes with its feet).
                     from .physics import FEET
 
@@ -1235,6 +1261,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     )
                 eating = chooser.eating
                 chooser.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
+                if leg_drive is not None:
+                    leg_drive.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
                 ctx = StepContext(
                     t,
                     dt,
@@ -1256,6 +1284,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     signals = collect_signals(parts.readouts, rates, seen)
                     if parts.dust is not None:  # grooming wipes the dust off
                         parts.dust.clear(signals["groom"], dt)
+                if getattr(
+                    body, "proboscis", False
+                ):  # the brain's motor neurons move the mouthpart
+                    brain_ext = signals.get("proboscis", 0.0)
+                    body.set_proboscis(
+                        leg_drive.extension(brain_ext) if leg_drive is not None else brain_ext
+                    )
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
                 if eating:
                     decided, contrast = (0.0, 0.0), 0.0
@@ -1301,6 +1336,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     row |= part.row()
                 if chooser.brake is not None:
                     row |= chooser.brake.row()
+                if leg_drive is not None:
+                    row |= leg_drive.row()
                 if plume is not None:
                     row |= {"wind_to_rad": wind_to, "puffs": np.round(plume.puffs, 3).tolist()}
                 if navigator is not None:
@@ -1322,6 +1359,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         part.reset()
                     if chooser.brake is not None:
                         chooser.brake.reset()
+                    if leg_drive is not None:
+                        leg_drive.reset()
                     if target == len(foods):
                         break
                     if plume is not None:

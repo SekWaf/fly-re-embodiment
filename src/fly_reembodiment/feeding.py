@@ -48,7 +48,10 @@ def load_manifest(path: Path = MANIFEST) -> dict:
 def labellum_mm(body) -> np.ndarray:
     """Position (mm) of the FlyGym ``c_haustellum`` segment (the labellum, at the tip of the
     proboscis). The proboscis is not extended in the body model, so this is its resting spot,
-    about 0.4 mm behind and 0.3 mm below the antennae."""
+    about 0.4 mm behind and 0.3 mm below the antennae. With a movable proboscis
+    (``body.proboscis``) it is the real labellum tip, which moves as the proboscis extends."""
+    if getattr(body, "proboscis", False):
+        return body.labellum_tip_mm()
     index = getattr(body, "_haustellum_index", None)
     if index is None:
         from flygym.anatomy import BodySegment
@@ -81,9 +84,11 @@ class LabellumTasteSense:
     sugar_hz: float = SUGAR_RATE_HZ
     bitter_hz: float = BITTER_RATE_HZ
     margin_mm: float = 0.0
+    touch_height_mm: float | None = None  # movable proboscis only: tip must be this near the ground
     tastant: str = "sugar"  # what every food contains unless the food has its own ``tastant``
     on: bool = False
     distance_mm: float = math.inf
+    tip_height_mm: float = math.nan
     name: str = "labellum_taste"
     provenance: Provenance = field(
         default=Provenance(
@@ -103,7 +108,11 @@ class LabellumTasteSense:
     def contact(self, ctx: StepContext) -> bool:
         tip = labellum_mm(ctx.body)
         self.distance_mm = float(math.hypot(tip[0] - ctx.food.x_mm, tip[1] - ctx.food.y_mm))
-        return self.distance_mm <= ctx.food.radius_mm + self.margin_mm
+        inside = self.distance_mm <= ctx.food.radius_mm + self.margin_mm
+        self.tip_height_mm = float(tip[2])
+        if self.touch_height_mm is not None and getattr(ctx.body, "proboscis", False):
+            inside = inside and bool(tip[2] <= self.touch_height_mm)
+        return inside
 
     def stimulus(self, ctx: StepContext) -> dict:
         self.on = self.contact(ctx)
@@ -119,7 +128,10 @@ class LabellumTasteSense:
         return rates
 
     def row(self) -> dict:
-        return {"labellum_on_food": self.on, "labellum_distance_mm": round(self.distance_mm, 3)}
+        row = {"labellum_on_food": self.on, "labellum_distance_mm": round(self.distance_mm, 3)}
+        if self.touch_height_mm is not None:  # movable proboscis: keep old rows unchanged
+            row["labellum_height_mm"] = round(self.tip_height_mm, 3)
+        return row
 
     def reset(self) -> None:
         self.on = False

@@ -20,9 +20,11 @@ class FlyGymBody:
         render: bool = False,
         vision: bool = False,
         food_marks: list[tuple[float, float, float]] | None = None,
+        proboscis: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
-        yellow food blobs that only the eyes render (geom group 3, no collisions)."""
+        yellow food blobs that only the eyes render (geom group 3, no collisions).
+        ``proboscis`` adds the two movable proboscis joints (see proboscis.py)."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -31,11 +33,17 @@ class FlyGymBody:
             HybridTurningController,
             LocomotionAction,
             PreprogrammedSteps,
-            apply_locomotion_action,
             make_locomotion_fly,
         )
 
-        self.fly = make_locomotion_fly(name="fly", add_adhesion=True, colorize=True)
+        self.proboscis = proboscis
+        self._proboscis_extension = 0.0
+        if proboscis:
+            from .proboscis import make_proboscis_fly
+
+            self.fly = make_proboscis_fly(name="fly")
+        else:
+            self.fly = make_locomotion_fly(name="fly", add_adhesion=True, colorize=True)
         self._vision = vision
         if vision:
             self.fly.add_vision()
@@ -113,6 +121,10 @@ class FlyGymBody:
         self.camera_name = cam.name
         steps = PreprogrammedSteps()
         order = self.fly.get_actuated_jointdofs_order("position")
+        if proboscis:  # the leg controller drives the legs only; the proboscis is added below
+            from .proboscis import PROBOSCIS_JOINTS
+
+            order = [d for d in order if d.name not in PROBOSCIS_JOINTS]
         self._dof_order = order
         self._neutral = steps.default_pose_by_dof_order(order)
         self._foreleg_indices = [
@@ -125,13 +137,11 @@ class FlyGymBody:
         )
         self.sim.reset()
         self.controller.reset(seed=seed)
-        apply_locomotion_action(
-            self.sim,
-            self.fly.name,
+        self._apply(
             LocomotionAction(
                 joint_angles=steps.default_pose_by_dof_order(order),
                 adhesion_onoff=np.ones(6, dtype=bool),
-            ),
+            )
         )
         self.sim.warmup()
         self._thorax_idx = self.fly.get_bodysegs_order().index(BodySegment("c_thorax"))
@@ -143,6 +153,45 @@ class FlyGymBody:
         self._foot_indices = [  # last tarsal segment of each leg: where the fly touches
             order.index(BodySegment(f"{leg}_tarsus5")) for leg in FEET
         ]
+        self._tip_local = None
+        if proboscis:
+            import mujoco
+
+            from .proboscis import labellum_tip_local
+
+            self._haustellum_body = mujoco.mj_name2id(
+                self.sim.mj_model, mujoco.mjtObj.mjOBJ_BODY, "fly/c_haustellum"
+            )
+            self._tip_local = labellum_tip_local(self.sim.mj_model, self._haustellum_body)
+
+    def _apply(self, action) -> None:
+        """Write leg commands (and the proboscis targets, if the body has them) and adhesion."""
+        from flygym_demo.complex_terrain import LocomotionAction, apply_locomotion_action
+
+        if self.proboscis:
+            from .proboscis import proboscis_targets
+
+            action = LocomotionAction(
+                np.concatenate([action.joint_angles, proboscis_targets(self._proboscis_extension)]),
+                action.adhesion_onoff,
+            )
+        apply_locomotion_action(self.sim, self.fly.name, action)
+
+    def set_proboscis(self, extension: float) -> None:
+        """Command the proboscis: 0 retracted .. 1 fully extended (applied from the next step)."""
+        if not self.proboscis:
+            raise RuntimeError("Body constructed without a proboscis")
+        if not math.isfinite(extension):
+            raise ValueError("proboscis extension must be finite")
+        self._proboscis_extension = min(1.0, max(0.0, float(extension)))
+
+    def labellum_tip_mm(self) -> np.ndarray:
+        """World position (mm) of the labellum tip (needs ``proboscis=True``)."""
+        if self._tip_local is None:
+            raise RuntimeError("Body constructed without a proboscis")
+        d = self.sim.mj_data
+        b = self._haustellum_body
+        return d.xpos[b] + d.xmat[b].reshape(3, 3) @ self._tip_local
 
     def observe(self) -> Observation:
         pos = self.sim.get_body_positions(self.fly.name)[self._thorax_idx]
@@ -196,7 +245,7 @@ class FlyGymBody:
         steps = round(duration_s / self.timestep)
         if not math.isclose(steps * self.timestep, duration_s, rel_tol=0, abs_tol=1e-10):
             raise ValueError("duration_s must be an integer multiple of the physics timestep")
-        from flygym_demo.complex_terrain import LocomotionAction, apply_locomotion_action
+        from flygym_demo.complex_terrain import LocomotionAction
 
         strength = command.groom_strength if command.behavior == "groom" else 0.0
         for _ in range(steps):
@@ -215,7 +264,7 @@ class FlyGymBody:
             adhesion = np.ones(6, dtype=bool)
             if strength > 0:
                 adhesion[[0, 3]] = False
-            apply_locomotion_action(self.sim, self.fly.name, LocomotionAction(angles, adhesion))
+            self._apply(LocomotionAction(angles, adhesion))
             self.sim.step()
             self._steps += 1
             if self._render and self.sim.render_as_needed():
@@ -224,10 +273,7 @@ class FlyGymBody:
             raise RuntimeError("MuJoCo returned nonfinite joint positions")
 
     def advance(self, duration_s: float, drive: tuple[float, float]) -> None:
-        from flygym_demo.complex_terrain import (
-            HybridControllerObservation,
-            apply_locomotion_action,
-        )
+        from flygym_demo.complex_terrain import HybridControllerObservation
 
         drive_array = np.asarray(drive, dtype=float)
         if (
@@ -244,7 +290,7 @@ class FlyGymBody:
         for _ in range(steps):
             obs = HybridControllerObservation.from_sim(self.sim, self.fly.name)
             action = self.controller.step(drive_array, obs)
-            apply_locomotion_action(self.sim, self.fly.name, action)
+            self._apply(action)
             self.sim.step()
             self._steps += 1
             if self._render and self.sim.render_as_needed():

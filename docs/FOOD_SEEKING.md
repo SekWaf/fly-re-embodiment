@@ -1006,6 +1006,46 @@ connections, and random steering noise several times larger than the signal. Rem
 one-sided connections removes most of the lean in short trials, but in the closed loop the
 brain still does not pass the pre-set test of steering toward the food (step 15).
 
+**20. A movable proboscis driven by the brain (2026-11-28; research document gap 11).** The body
+had no mouthparts that could move. `proboscis = true` (opt-in, needs `eating_rule = "brain"`) adds
+two hinge joints to the FlyGym body, head to rostrum and rostrum to haustellum
+(`src/fly_reembodiment/proboscis.py`). Sizes of the extension swing come from the flybody model's
+joint ranges (read from `fruitfly.xml` and `joints.yaml`: rostrum 1.24 rad, haustellum 1.59 rad;
+the retracted pose is the spring rest). The signs were found in the FlyGym model by sweeping the
+joints: full extension drops the labellum tip by about 0.28 mm and moves it about 0.13 mm forward,
+to 0.46 mm above the ground. (Hinge fix, 2026-11-28: the haustellum hinge was at a corner where the
+two meshes only touch, so at high extension the labellum looked detached; it was moved 0.125 model
+units into the overlap of the two meshes, where they stay joined over the whole swing. This
+shortened the reach from 0.44 mm drop and 0.20 mm forward; the two pre-registered tests below were
+run with the earlier hinge. The first was rerun with the fixed hinge on new seeds
+(`runs/feed-proboscis3/PLAN.md`, seeds 780-795): primary NOT MET again, 5 of 16 sugar runs without
+contact and sugar eaten in 8 of 11 contact runs; bitter and plain never eaten, proboscis out only for sugar.) The 24 proboscis motor neurons drive one extension channel (spike
+rate, full at 40 spikes/s, lag 0.15 s up and 0.20 s down: hand-set, no measured timing found);
+retraction is the spring. The muscle each of the 24 neurons drives is not known (McKellar et al.
+2020 eLife name mn9 as rostrum protractor, mn4 haustellum extensor, mn1 retractor, mn2, mn3, mn6,
+mn7; no table from FlyWire cell types to these names was found), so protractors and retractors
+cannot be told apart: UNVERIFIED simplification. Taste contact now uses the real labellum tip (the
+haustellum mesh's far end, 0.34 mm in front of the hinge point used before) and requires the tip to
+be within 0.7 mm of the ground (hand-set).
+- Pre-registered test `runs/feed-proboscis/` (seeds 740-755, scene and brake of feed-brake2): NOT
+  met, one rule of six. Sugar contact in 10 of 16 runs (6 missed; before 5), sugar eaten in 10 of
+  10 contacts, bitter 0 of 10, plain 0 of 10, extension 0.65-0.94 in all meals and 0.00 in every
+  bitter and plain run. A control with a frozen proboscis gave the same 10 contacts: the proboscis
+  extends only after the brain tasted sugar, so it cannot lengthen the reach for the first touch.
+  Afterwards: in all 6 misses the feet stood on the sugar for about 2.7 s while the tip stayed
+  0.16-0.42 mm outside the patch edge.
+- Pre-registered follow-up `runs/feed-proboscis2/` (new seeds 760-775): a foot on sugar extends the
+  proboscis (stand-in: leg sweet neurons reach the proboscis through the nerve cord, which the brain
+  data lack; Thoma et al. 2016, from a search summary, UNVERIFIED; level 1.0 and hold 0.5 s
+  hand-made, `proboscis_leg_extension`). MET (six rules of six): sugar contact in 14 of 16 (2
+  missed), eaten in 12 of 14 (the two others touched for 0.08 and 0.12 s), bitter 0 of 14, plain 0
+  of 14, the brain's extension 0.78-0.94 in all meals, 0.00 in bitter and plain runs. In 10 of the
+  14 contacts the stand-in was already on at the first touch, so most of the gain over the first
+  test is the stand-in's. Different seeds, so not a paired comparison.
+- Video: `runs/feed-proboscis/sugar740_closeup.mp4` (close-up of the tip, quarter speed) and
+  `sugar740_overview.mp4` (the standard watch_fly video), same run as the first test's sugar seed
+  740 (brain-driven extension 0.82, no stand-in). Not in git.
+
 ## Limitations
 
 - One fly, one odor pair. Three seeds per condition, except the sight test (13 runs
