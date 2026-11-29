@@ -28,6 +28,9 @@ CHUNK_S = 0.02
 SETTLE_S, STIM_S, GAP_S, PRE_S = 1.0, 0.5, 2.0, 0.5
 TRIALS = 3  # per side, alternating left, right
 BLOCKS = (("orco", 125.0), ("orco", 40.0), ("vinegar", 125.0))  # first block is judged
+# --smell measured (runs/fictive-odor/PLAN-measured.md): measured receptor responses to apple
+# cider vinegar (DoOR, step 4 settings) on one antenna; level = odor strength (1 = loop full)
+BLOCKS_MEASURED = (("acv", 1.0), ("acv", 0.2))  # first block is judged
 READ = ("DNa02", "DNa01")
 
 
@@ -40,14 +43,24 @@ def orco_glomeruli() -> list:
     )
 
 
-def run(seed: int) -> None:
+def run(seed: int, smell: str = "legacy") -> None:
     from feed_closed_test import config as loop_config
+    from odor_dn_trace import MEASURED
 
     from fly_reembodiment import foraging
     from fly_reembodiment.brain import antennal_lobe as al
+    from fly_reembodiment.pipeline import StepContext
 
     c = loop_config("none", seed)
+    if smell == "measured":
+        c.update(MEASURED)
     brain, circuit = foraging.make_brain(c, DATASET)
+    sense = None
+    if smell == "measured":
+        from fly_reembodiment.orn import OrnSense
+
+        sense = OrnSense(Path("configs/circuits/orn_responses_acv_v783.json"), 8.0, DATASET, {})
+        sense.attach(brain, None)
     table = al.load_annotations(DATASET)
     ct = table.cell_type.fillna("")
     sim = set(brain.neuron_ids)
@@ -68,7 +81,8 @@ def run(seed: int) -> None:
         for s in ("left", "right")
     }
     out = {"seed": seed, "n_stim": {k: len(v["left"]) for k, v in stim_sets.items()}, "blocks": []}
-    for kind, hz in BLOCKS:
+    now = 0.0
+    for kind, hz in BLOCKS if sense is None else BLOCKS_MEASURED:
         schedule = [(SETTLE_S, None)]
         for _ in range(TRIALS):
             for side in ("left", "right"):
@@ -76,10 +90,15 @@ def run(seed: int) -> None:
         rows = []  # per chunk: stim side or None, then rates of each read group
         for dur, side in schedule:
             stim = dict(base)
-            if side is not None:
+            if sense is None and side is not None:
                 stim |= dict.fromkeys(stim_sets[kind][side], hz)
+            odor = (hz if side == "left" else 0.0, hz if side == "right" else 0.0)
             for _ in range(round(dur / CHUNK_S)):
+                if sense is not None:
+                    ctx = StepContext(now, CHUNK_S, None, None, None, odor=odor)
+                    stim = dict(base) | sense.stimulus(ctx)
                 brain.step(CHUNK_S, stim)
+                now += CHUNK_S
                 counts = brain.last_all_counts
                 rows.append(
                     [side] + [float(np.mean(counts[idx])) / CHUNK_S for idx in read.values()]
@@ -122,21 +141,22 @@ def run(seed: int) -> None:
                 )
         out["blocks"].append(block)
         print(json.dumps({k: v for k, v in block.items() if k != "trials"}), flush=True)
-    d = ROOT / f"seed{seed}"
+    d = ROOT / (f"seed{seed}" if smell == "legacy" else f"{smell}{seed}")
     d.mkdir(parents=True, exist_ok=True)
     (d / "result.json").write_text(json.dumps(out, indent=1), "utf-8")
 
 
-def summary() -> dict:
+def summary(prefix: str = "seed") -> dict:
     res = {"seeds": {}, "blocks": {}}
-    files = sorted(ROOT.glob("seed*/result.json"))
+    files = sorted(ROOT.glob(f"{prefix}*/result.json"))
     for f in files:
         r = json.loads(f.read_text("utf-8"))
         res["seeds"][r["seed"]] = {
             f"{b['kind']}{b['hz']:g}": {k: b[k] for k in b if k.endswith("_change")}
             for b in r["blocks"]
         }
-    for kind, hz in BLOCKS:
+    blocks = BLOCKS if prefix == "seed" else BLOCKS_MEASURED
+    for kind, hz in blocks:
         key = f"{kind}{hz:g}"
         vals = [s[key] for s in res["seeds"].values()]
         res["blocks"][key] = {
@@ -146,9 +166,11 @@ def summary() -> dict:
                 v["DNa02_ipsi_change"] > 2 and v["DNa02_contra_change"] < -2 for v in vals
             )
         }
-    first = f"{BLOCKS[0][0]}{BLOCKS[0][1]:g}"
+    first = f"{blocks[0][0]}{blocks[0][1]:g}"
     res["met"] = len(files) == len(SEEDS) and res["blocks"][first]["seeds_seesaw"] >= 3
-    (ROOT / "summary.json").write_text(json.dumps(res, indent=1), "utf-8")
+    (ROOT / ("summary.json" if prefix == "seed" else f"summary-{prefix}.json")).write_text(
+        json.dumps(res, indent=1), "utf-8"
+    )
     print(json.dumps(res, indent=1))
     return res
 
@@ -158,16 +180,22 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--seed", type=int, required=True)
-    sub.add_parser("summary")
-    sub.add_parser("jobs")
+    r.add_argument("--smell", choices=("legacy", "measured"), default="legacy")
+    sm = sub.add_parser("summary")
+    sm.add_argument("--prefix", default="seed")
+    jb = sub.add_parser("jobs")
+    jb.add_argument("--smell", choices=("legacy", "measured"), default="legacy")
     a = p.parse_args()
     if a.cmd == "run":
-        run(a.seed)
+        run(a.seed, a.smell)
     elif a.cmd == "jobs":
         for s in SEEDS:
-            print(f"fo{s}|uv run --frozen python scripts/fictive_odor_test.py run --seed {s}")
+            print(
+                f"fo{a.smell[0]}{s}|uv run --frozen python scripts/fictive_odor_test.py run "
+                f"--seed {s} --smell {a.smell}"
+            )
     else:
-        summary()
+        summary(a.prefix)
     return 0
 
 
