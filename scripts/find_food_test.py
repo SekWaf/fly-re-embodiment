@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
-ARMS = ("default", "full", "full2", "full3")
+ARMS = ("default", "full", "full2", "full3", "full4")
 SEEDS = range(990, 998)
 DURATION_S = 30.0
 
@@ -33,7 +33,7 @@ def config(arm: str, seed: int) -> dict:
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
     c.update(max_duration_s=DURATION_S, foods_mm=foods, wind_sense_hz=80.0)
-    if arm in ("full", "full2", "full3"):
+    if arm in ("full", "full2", "full3", "full4"):
         c.update(
             motor_mapping="measured",
             extra_parts=["fly_reembodiment.cx_model:factory"],
@@ -44,8 +44,10 @@ def config(arm: str, seed: int) -> dict:
 
         c.update(MEASURED)
         c["cx_model"] = {"search_standin": True, "search_mode": "accumulate"}
-    if arm == "full3":  # runs/find-food/PLAN-3.md: search turns as pivots (runs/tunnel-cxpiv)
+    if arm in ("full3", "full4"):  # PLAN-3.md: search turns as pivots (runs/tunnel-cxpiv)
         c["cx_model"] = {"search_standin": True, "search_mode": "pivot"}
+    if arm == "full4":  # PLAN-4.md: real walking speed, as in the wind tunnel (6 mm/s baseline)
+        c["base_drive"] = 0.43
     return c
 
 
@@ -90,6 +92,11 @@ def summary() -> dict:
     if a3.get("trials") == len(SEEDS):
         out["met3"] = bool(
             a3["trials_that_ate"] >= 4 and a3["trials_that_ate"] > b["trials_that_ate"]
+        )
+    a4 = out.get("full4", {})
+    if a4.get("trials") == len(SEEDS):
+        out["met4"] = bool(
+            a4["trials_that_ate"] >= 4 and a4["trials_that_ate"] > b["trials_that_ate"]
         )
     (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))

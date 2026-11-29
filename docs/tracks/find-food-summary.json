@@ -44,6 +44,22 @@
    null
   ]
  },
+ "full3": {
+  "trials": 8,
+  "trials_that_ate": 1,
+  "foods_found_total": 1,
+  "first_meal_s": [
+   null,
+   null,
+   null,
+   1.26,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
  "met": false,
- "met2": false
+ "met2": false,
+ "met3": false
 }
