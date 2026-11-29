@@ -184,6 +184,10 @@ class CxModel:
     # "accumulate" (runs/tunnel-cxa): as in the published model, turns add up to one target
     # heading that the fly steers to (plume.WindNavigator.drive); the target rests on the
     # current heading while the OFF response is below search_off_floor (hand-set).
+    # "saccade" (runs/tunnel-cxsac): the same adding-up target, but the turn toward it is made
+    # by the published model's own body rule (the saccade rule the published-model walker uses,
+    # plume.WindNavigator): the outer legs speed up, the inner legs slow, by the target error;
+    # blended with the brain's steering by that error (foraging.BehaviourChooser). Not via PFL3.
     search_mode: str = "hold"
     search_off_floor: float = 0.01
     base_drive: float = 0.43  # the loop's forward drive, scaled by the stand-in's slowing
@@ -203,8 +207,9 @@ class CxModel:
         self.forward = self.base_drive
         self.search_goal, self.search_left_s = 0.0, 0.0
         self.search_target = None
-        if self.search_mode not in ("hold", "accumulate"):
-            raise ValueError("search_mode must be hold or accumulate")
+        if self.search_mode not in ("hold", "accumulate", "saccade"):
+            raise ValueError("search_mode must be hold, accumulate or saccade")
+        self.search_error_deg = 0.0
         self.search = None
         if self.search_standin:
             from .plume import WindNavigator
@@ -261,14 +266,19 @@ class CxModel:
                 if self.search.turned:
                     search_turn = turn
             self.forward = self.base_drive * self.search.speed_mm_s / self.search.v_base_mm_s
-            if self.search_mode == "accumulate":
+            if self.search_mode in ("accumulate", "saccade"):
                 if self.search_target is None or self.search.off < self.search_off_floor:
                     self.search_target = psi
                 self.search_target = float(
                     np.angle(np.exp(1j * (self.search_target + math.radians(search_turn))))
                 )
-                if self.search.off >= self.search_off_floor:
+                searching = self.search.off >= self.search_off_floor
+                if searching and self.search_mode == "accumulate":
                     goal = goal + self.goal_gain * np.cos(th - self.search_target)
+                e = self.search_target - psi
+                self.search_error_deg = (
+                    math.degrees(math.atan2(math.sin(e), math.cos(e))) if searching else 0.0
+                )
             else:
                 if search_turn:
                     self.search_goal = psi + math.radians(search_turn)
@@ -343,7 +353,16 @@ class CxInputs:
         }
         self.odor_hz = float(np.mean([rates.get(x, 0.0) for x in self.odor_ids]))
         if self.model.search is not None:  # the stand-in's slowing after odor loss
-            return {"forward": self.model.forward}
+            out = {"forward": self.model.forward}
+            if self.model.search_mode == "saccade":
+                nav = self.model.search
+                out["search_turn"] = (
+                    self.model.search_error_deg,
+                    nav.saccade_deg,
+                    nav.saccade_outer,
+                    nav.saccade_inner,
+                )
+            return out
         return {}
 
     def row(self) -> dict:

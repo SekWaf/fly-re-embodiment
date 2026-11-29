@@ -105,3 +105,23 @@ def test_search_accumulate_builds_a_lasting_target_and_a_bigger_pfl3_signal():
     assert max(apart) > 30  # the body did not turn, so the target drifted away from it
     with pytest.raises(ValueError):
         CxModel(search_mode="other")
+
+
+def test_search_saccade_reports_the_target_error_and_blends_the_saccade_rule():
+    from fly_reembodiment.foraging import blend_search_saccade
+
+    m = CxModel(seed=5, search_standin=True, search_mode="saccade")
+    plain = CxModel(seed=5, search_standin=True, search_mode="accumulate")
+    d = wind(0)
+    for _ in range(500):
+        m.step(0.02, 0.0, *d, 12.0)
+    errors = []
+    for _ in range(150):
+        m.step(0.02, 0.0, *d, 0.0)
+        errors.append(abs(m.search_error_deg))
+    assert max(errors) > 15
+    # full error: outer legs at the rule's outer drive, inner at its inner drive
+    assert blend_search_saccade((0.1, 0.1), 0.1, 40.0, 15.0, 1.0, 0.0) == (0.0, 1.0)
+    assert blend_search_saccade((0.1, 0.1), 0.1, -40.0, 15.0, 1.0, 0.0) == (1.0, 0.0)
+    assert blend_search_saccade((0.2, 0.3), 0.1, 0.0, 15.0, 1.0, 0.0) == (0.2, 0.3)
+    assert plain.search_error_deg == 0.0

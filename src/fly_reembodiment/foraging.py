@@ -695,11 +695,31 @@ class BehaviourChooser:
         if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
             from .motor import apply_turn_delta
 
-            return apply_turn_delta(forward, signals["turn_delta"], self.max_reverse)
-        return turn_to_drive(signals["turn"], forward, self.max_reverse)
+            drive = apply_turn_delta(forward, signals["turn_delta"], self.max_reverse)
+        else:
+            drive = turn_to_drive(signals["turn"], forward, self.max_reverse)
+        if "search_turn" in signals:  # cx_model search stand-in, search_mode "saccade"
+            drive = blend_search_saccade(drive, forward, *signals["search_turn"])
+        return drive
 
     def reset(self) -> None:
         pass
+
+
+def blend_search_saccade(
+    drive: tuple, forward: float, error_deg: float, saccade_deg: float, outer: float, inner: float
+) -> tuple[float, float]:
+    """The search stand-in's turn toward its target heading, made by the published-model
+    walker's saccade rule (plume.WindNavigator): with m = min(1, |error| / saccade_deg), the
+    outer legs go from ``forward`` toward ``outer`` and the inner toward ``inner``; the brain's
+    own drive keeps weight 1 - m (hand-made blend). Positive error = target to the left."""
+    m = min(1.0, abs(error_deg) / saccade_deg)
+    if m == 0.0:
+        return drive
+    base = min(outer, forward)
+    hi, lo = base + (outer - base) * m, base + (inner - base) * m
+    sac = (lo, hi) if error_deg > 0 else (hi, lo)
+    return tuple((1 - m) * d + m * s for d, s in zip(drive, sac, strict=True))
 
 
 @dataclass
