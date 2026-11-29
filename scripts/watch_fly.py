@@ -1307,6 +1307,8 @@ class Session:
             return "EATING", number, (120, 220, 140)
         if row.get("behavior") == "groom":
             return "GROOMING", "cleaning dust off the antennae", (150, 190, 255)
+        if row.get("leg_brake"):  # foot-on-sugar stop (feeding.LegSugarBrake)
+            return "STOPPED: FOOT ON SUGAR", f"{number}  -  mouth not on it", (255, 170, 90)
         return (
             "SEEKING FOOD",
             f"{number}  -  {row['distance_to_food_mm']:.0f} mm away",
