@@ -89,8 +89,15 @@ def _run(
     stp_decay,
     stp_x,
     stp_last,
+    gj_indptr,
+    gj_nbr,
+    gj_c,
 ):
     n = v.shape[0]
+    has_gj = gj_nbr.shape[0] > 0
+    gdv = np.zeros(n if has_gj else 1)
+    gtouched = np.empty(n if has_gj else 1, dtype=np.int32)
+    gflag = np.zeros(n if has_gj else 1, dtype=np.bool_)
     slots = ring_n.shape[0]
     spiking = np.empty(n, dtype=np.int32)
     n_active = n_active_box[0]
@@ -122,6 +129,40 @@ def _run(
             active[keep] = i
             keep += 1
         n_active = keep
+        if has_gj:
+            # Electrical synapses: each coupled pair equalizes a fraction c of its voltage
+            # difference per step (a neuron that just spiked is still above threshold here, so
+            # its partners receive a spikelet). Pairs with an active end are visited once.
+            nt = 0
+            for q in range(n_active):
+                a_ = active[q]
+                for j in range(gj_indptr[a_], gj_indptr[a_ + 1]):
+                    b_ = gj_nbr[j]
+                    if is_active[b_] and b_ < a_:
+                        continue
+                    d = gj_c[j] * (v[a_] - v[b_])
+                    gdv[a_] -= d
+                    gdv[b_] += d
+                    if not gflag[a_]:
+                        gflag[a_] = True
+                        gtouched[nt] = a_
+                        nt += 1
+                    if not gflag[b_]:
+                        gflag[b_] = True
+                        gtouched[nt] = b_
+                        nt += 1
+            for q in range(nt):
+                i = gtouched[q]
+                if (
+                    not silenced[i]
+                    and last_spike[i] != step
+                    and step - last_spike[i] >= rfc[i]
+                    and gdv[i] != 0.0
+                ):
+                    v[i] += gdv[i]
+                    n_active = _activate(i, active, is_active, n_active)
+                gdv[i] = 0.0
+                gflag[i] = False
         ring_n[slot] = k
         ring_ids[slot, :k] = spiking[:k]
         # synapses: undelayed Poisson drive onto v
@@ -265,6 +306,9 @@ class FastBrain:
         self._stp_decay = np.ones(n)
         self._stp_x = np.ones(n)
         self._stp_last = np.full(n, -(10**9), dtype=np.int64)
+        self._gj_indptr = np.zeros(n + 1, dtype=np.int64)
+        self._gj_nbr = np.zeros(0, dtype=np.int32)
+        self._gj_c = np.zeros(0)
         self._t = 0
         self._w = self._w0.copy()
         self._sync_weights()
@@ -275,6 +319,7 @@ class FastBrain:
         self.metadata["drive_weights"] = []
         self.metadata["clamped_inputs"] = []
         self.metadata["short_term_depression"] = []
+        self.metadata["gap_junctions"] = []
         self.last_spike_counts = dict.fromkeys(self.readout_ids, 0)
         self.last_all_counts = np.zeros(n, dtype=np.int64)
 
@@ -371,6 +416,9 @@ class FastBrain:
             self._stp_decay,
             self._stp_x,
             self._stp_last,
+            self._gj_indptr,
+            self._gj_nbr,
+            self._gj_c,
         )
         self._t += round(ticks)
         counts = self._counts - before
@@ -443,6 +491,60 @@ class FastBrain:
         self.metadata["short_term_depression"].append(
             {"label": label, "neurons": len(idx), "u": u, "tau_s": tau_s}
         )
+
+    def add_gap_junctions(self, pairs, strengths, *, label):
+        """Electrical synapses between neuron pairs (cumulative until ``reset``).
+
+        ``strengths[k]`` is the coupling conductance of pair k in units of the neurons' leak
+        conductance, so each step the pair equalizes ``strength * dt / 20 ms`` of its voltage
+        difference. Gap junctions are symmetric."""
+        pairs = list(pairs)
+        strengths = np.asarray(strengths, dtype=float)
+        if strengths.shape != (len(pairs),) or not np.isfinite(strengths).all():
+            raise ValueError("strengths must be finite, one per pair")
+        if np.any(strengths < 0):
+            raise ValueError("strengths must be nonnegative")
+        self._validate_ids([p for pair in pairs for p in pair], self._index)
+        n = len(self.neuron_ids)
+        a = np.array([self._index[x] for x, _ in pairs], dtype=np.int64)
+        b = np.array([self._index[y] for _, y in pairs], dtype=np.int64)
+        if np.any(a == b):
+            raise ValueError("a neuron cannot be coupled to itself")
+        c = strengths * self.dt_s / T_MBR
+        # merge with any earlier junctions
+        old_src = np.repeat(np.arange(n), np.diff(self._gj_indptr))
+        src = np.concatenate([old_src, a, b])
+        dst = np.concatenate([self._gj_nbr.astype(np.int64), b, a])
+        cc = np.concatenate([self._gj_c, c, c])
+        key = src * n + dst
+        order = np.argsort(key, kind="stable")
+        key, cc = key[order], cc[order]
+        unique, first = np.unique(key, return_index=True)
+        cc = np.add.reduceat(cc, first)
+        src_u, dst_u = unique // n, unique % n
+        row_sum = np.bincount(src_u, weights=cc, minlength=n)
+        # Explicit stepping is stable only while a neuron gives away under 90% of its voltage
+        # difference per step; couplings of an overloaded neuron are scaled down together
+        # (symmetrically), which caps the total coupling of the most connected neurons.
+        node_scale = 1.0 / np.maximum(1.0, row_sum / 0.9)
+        pair_scale = np.minimum(node_scale[src_u], node_scale[dst_u])
+        clipped = int((pair_scale < 1.0).sum()) // 2
+        cc = cc * pair_scale
+        row_sum = np.bincount(src_u, weights=cc, minlength=n)
+        self._gj_indptr = np.zeros(n + 1, dtype=np.int64)
+        np.cumsum(np.bincount(src_u, minlength=n), out=self._gj_indptr[1:])
+        self._gj_nbr = dst_u.astype(np.int32)
+        self._gj_c = cc
+        self.metadata["gap_junctions"].append(
+            {
+                "label": label,
+                "pairs": len(pairs),
+                "strength_mean": float(strengths.mean()) if len(pairs) else 0.0,
+                "max_row_sum": float(row_sum.max()),
+                "pairs_scaled_down": clipped,
+            }
+        )
+        return len(pairs)
 
     def scale_all_weights(self, factors, *, label):
         factors = np.asarray(factors, dtype=float)

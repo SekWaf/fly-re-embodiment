@@ -1,0 +1,992 @@
+{
+ "source": "DoOR 2.0 (Muench & Galizia 2016), merged receptor recordings",
+ "components": {
+  "ethyl acetate": "XEKOWRVHYACXOJ-UHFFFAOYSA-N",
+  "acetoin": "ROWKJAVDOGWPAT-UHFFFAOYSA-N",
+  "acetic acid": "QTBSBXVTEAMEQO-UHFFFAOYSA-N"
+ },
+ "glomeruli": {
+  "DM1": [
+   {
+    "receptor": "Or42b",
+    "rmax_hz": 266.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.661571864063255,
+      "response_hz": 175.9781158408258
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0330799471732554,
+      "response_hz": 8.799265948085937
+     }
+    }
+   }
+  ],
+  "VA2": [
+   {
+    "receptor": "Or92a",
+    "rmax_hz": 222.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.159550066357334,
+      "response_hz": 35.42011473132815
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": 100.0,
+      "hand_set": true
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0082288157840851,
+      "response_hz": 1.826797104066892
+     }
+    }
+   }
+  ],
+  "V": [
+   {
+    "receptor": "Gr21a.Gr63a",
+    "rmax_hz": 234.667,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.178665178502898,
+      "response_hz": 41.92682144373957
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.142120307979525,
+      "response_hz": 33.350946312631194
+     }
+    }
+   }
+  ],
+  "DL1": [
+   {
+    "receptor": "Or10a",
+    "rmax_hz": 282.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0776698066096916,
+      "response_hz": 21.902885463933032
+     },
+     "acetoin": {
+      "merged_0_1": 0.0332361918129281,
+      "response_hz": 9.372606091245723
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0175375451244834,
+      "response_hz": 4.945587725104319
+     }
+    }
+   }
+  ],
+  "DM6": [
+   {
+    "receptor": "Or67a",
+    "rmax_hz": 247.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0837959022306697,
+      "response_hz": 20.697587850975417
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0059698253994423,
+      "response_hz": 1.4745468736622482
+     }
+    }
+   }
+  ],
+  "DL4": [
+   {
+    "receptor": "Or85f",
+    "rmax_hz": 91.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.075694813971512,
+      "response_hz": 6.888228071407592
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0698414112785959,
+      "response_hz": 6.355568426352227
+     }
+    }
+   }
+  ],
+  "DM4": [
+   {
+    "receptor": "Or59b",
+    "rmax_hz": 271.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.604681103096436,
+      "response_hz": 163.86857893913415
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0717210204921607,
+      "response_hz": 19.43639655337555
+     }
+    }
+   }
+  ],
+  "DM5": [
+   {
+    "receptor": "ab2B",
+    "rmax_hz": 150.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.030194434464864,
+      "response_hz": 4.5291651697296
+     },
+     "acetoin": {
+      "merged_0_1": 0.005344769846206,
+      "response_hz": 0.8017154769309001
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DM2": [
+   {
+    "receptor": "Or22a",
+    "rmax_hz": 260.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.265744759561735,
+      "response_hz": 69.0936374860511
+     },
+     "acetoin": {
+      "merged_0_1": 0.196038382156735,
+      "response_hz": 50.9699793607511
+     },
+     "acetic acid": {
+      "merged_0_1": 0.1407523632563,
+      "response_hz": 36.595614446638
+     }
+    }
+   }
+  ],
+  "VM5d": [
+   {
+    "receptor": "Or85b",
+    "rmax_hz": 270.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.127666513892621,
+      "response_hz": 34.46995875100767
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0945356323420958,
+      "response_hz": 25.524620732365868
+     }
+    }
+   }
+  ],
+  "DL5": [
+   {
+    "receptor": "Or7a",
+    "rmax_hz": 238.167,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0799120847329617,
+      "response_hz": 19.03242148459529
+     },
+     "acetoin": {
+      "merged_0_1": 0.120302993123003,
+      "response_hz": 28.652202963126253
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0611838650292284,
+      "response_hz": 14.57197758241624
+     }
+    }
+   }
+  ],
+  "DA2": [
+   {
+    "receptor": "ab4B",
+    "rmax_hz": 146.4,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.075692408732472,
+      "response_hz": 11.0813686384339
+     },
+     "acetoin": {
+      "merged_0_1": 0.305931663917148,
+      "response_hz": 44.78839559747047
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0067541060460419,
+      "response_hz": 0.9888011251405342
+     }
+    }
+   }
+  ],
+  "VA6": [
+   {
+    "receptor": "Or82a",
+    "rmax_hz": 257.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0485551241779946,
+      "response_hz": 12.478666913744613
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0408633953741835,
+      "response_hz": 10.50189261116516
+     }
+    }
+   }
+  ],
+  "DM3": [
+   {
+    "receptor": "ab5B",
+    "rmax_hz": 257.833,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.123551662548045,
+      "response_hz": 31.85569580975009
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DC2": [
+   {
+    "receptor": "Or13a",
+    "rmax_hz": 207.6,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.156112919346397,
+      "response_hz": 32.40904205631202
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0394095080520441,
+      "response_hz": 8.181413871604356
+     }
+    }
+   }
+  ],
+  "VA5": [
+   {
+    "receptor": "Or49b",
+    "rmax_hz": 258.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.059488896887914,
+      "response_hz": 15.348135397081812
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.06405148917545,
+      "response_hz": 16.5252842072661
+     }
+    }
+   }
+  ],
+  "VM5v": [
+   {
+    "receptor": "Or98a",
+    "rmax_hz": 285.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0507153637242878,
+      "response_hz": 14.453878661422024
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0726080008843418,
+      "response_hz": 20.693280252037415
+     }
+    }
+   }
+  ],
+  "VC4": [
+   {
+    "receptor": "Or67c",
+    "rmax_hz": 294.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0800006468347536,
+      "response_hz": 23.520190169417557
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0245324699453187,
+      "response_hz": 7.212546163923697
+     }
+    }
+   }
+  ],
+  "VM2": [
+   {
+    "receptor": "Or43b",
+    "rmax_hz": 210.667,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.492335798899494,
+      "response_hz": 103.7189057467597
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0332973645862552,
+      "response_hz": 7.014655905292624
+     }
+    }
+   }
+  ],
+  "VM3": [
+   {
+    "receptor": "Or9a",
+    "rmax_hz": 250.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.227398612262775,
+      "response_hz": 56.84965306569375
+     },
+     "acetoin": {
+      "merged_0_1": 0.651536414292776,
+      "response_hz": 162.88410357319398
+     },
+     "acetic acid": {
+      "merged_0_1": 0.103746891075084,
+      "response_hz": 25.936722768771002
+     }
+    }
+   }
+  ],
+  "VA3": [
+   {
+    "receptor": "Or67b",
+    "rmax_hz": 297.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.12891840774228,
+      "response_hz": 38.28876709945716
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.185502704707308,
+      "response_hz": 55.09430329807048
+     }
+    }
+   }
+  ],
+  "D": [
+   {
+    "receptor": "Or69a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.270577395577396,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VL2p": [
+   {
+    "receptor": "Ir31a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.112320210099621,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.045645874121453,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VM1": [
+   {
+    "receptor": "Ir92a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0568866555222237,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0085205897025531,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VL1": [
+   {
+    "receptor": "Ir75d",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0084739971297751,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0828606574181644,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VC5": [
+   {
+    "receptor": "Ir41a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.128784556811916,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.294425065901394,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DP1l": [
+   {
+    "receptor": "Ir75a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0456629195536864,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.644234722765712,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DL2d": [
+   {
+    "receptor": "ac3A",
+    "rmax_hz": 208.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0494364127352381,
+      "response_hz": 10.282773848929525
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.465392008125088,
+      "response_hz": 96.8015376900183
+     }
+    }
+   }
+  ],
+  "DL2v": [
+   {
+    "receptor": "ac3A",
+    "rmax_hz": 208.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0494364127352381,
+      "response_hz": 10.282773848929525
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.465392008125088,
+      "response_hz": 96.8015376900183
+     }
+    }
+   }
+  ],
+  "VC3": [
+   {
+    "receptor": "ac3B",
+    "rmax_hz": 314.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0261004615024665,
+      "response_hz": 8.195544911774482
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0110764472437579,
+      "response_hz": 3.4780044345399808
+     }
+    }
+   }
+  ],
+  "VM4": [
+   {
+    "receptor": "Ir76a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.02961938082878,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VL2a": [
+   {
+    "receptor": "Ir84a",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.149136649788334,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.169906351691273,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DA1": [
+   {
+    "receptor": "Or67d",
+    "rmax_hz": 111.796,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DC3": [
+   {
+    "receptor": "Or83c",
+    "rmax_hz": 200.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.308755760368664,
+      "response_hz": 61.7511520737328
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.115207373271889,
+      "response_hz": 23.0414746543778
+     }
+    }
+   }
+  ],
+  "DA3": [
+   {
+    "receptor": "Or23a",
+    "rmax_hz": 82.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0293439050628321,
+      "response_hz": 2.406200215152232
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0171703234150286,
+      "response_hz": 1.4079665200323452
+     }
+    }
+   }
+  ],
+  "DC1": [
+   {
+    "receptor": "Or19a",
+    "rmax_hz": 192.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0996164714425622,
+      "response_hz": 19.12636251697194
+     },
+     "acetoin": {
+      "merged_0_1": 0.456896360162507,
+      "response_hz": 87.72410115120135
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0999537428852865,
+      "response_hz": 19.19111863397501
+     }
+    }
+   }
+  ],
+  "DA4m": [
+   {
+    "receptor": "Or2a",
+    "rmax_hz": 73.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0466543062784206,
+      "response_hz": 3.4057643583247037
+     },
+     "acetoin": {
+      "merged_0_1": 0.237540978955884,
+      "response_hz": 17.340491463779532
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0613929806984551,
+      "response_hz": 4.481687590987222
+     }
+    }
+   }
+  ],
+  "DA4l": [
+   {
+    "receptor": "Or43a",
+    "rmax_hz": 154.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0869659697730664,
+      "response_hz": 13.392759345052227
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0952840397914614,
+      "response_hz": 14.673742127885054
+     }
+    }
+   }
+  ],
+  "VA1v": [
+   {
+    "receptor": "Or47b",
+    "rmax_hz": 126.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.192071520286958,
+      "response_hz": 24.201011556156708
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.124782317540054,
+      "response_hz": 15.722572010046804
+     }
+    }
+   }
+  ],
+  "DL3": [
+   {
+    "receptor": "Or65a",
+    "rmax_hz": 67.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0550550206732261,
+      "response_hz": 3.688686385106149
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0724828524154027,
+      "response_hz": 4.856351111831981
+     }
+    }
+   }
+  ],
+  "VA1d": [
+   {
+    "receptor": "Or88a",
+    "rmax_hz": 202.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0671185936904978,
+      "response_hz": 13.557955925480556
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 0.0458922733655048,
+      "response_hz": 9.27023921983197
+     }
+    }
+   }
+  ],
+  "VM7d": [
+   {
+    "receptor": "Or42a",
+    "rmax_hz": 301.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.804901215096545,
+      "response_hz": 242.27526574406005
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VC2": [
+   {
+    "receptor": "Or71a",
+    "rmax_hz": 212.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0383439052231074,
+      "response_hz": 8.128907907298768
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VC1": [
+   {
+    "receptor": "pb2A",
+    "rmax_hz": 259.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VA7l": [
+   {
+    "receptor": "Or46a",
+    "rmax_hz": 205.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0260743867127031,
+      "response_hz": 5.345249276104135
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VM7v": [
+   {
+    "receptor": "Or59c",
+    "rmax_hz": 110.5,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.108164996439775,
+      "response_hz": 11.952232106595137
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "VA4": [
+   {
+    "receptor": "Or85d",
+    "rmax_hz": 189.0,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.137068252111765,
+      "response_hz": 25.905899649123583
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DC4": [
+   {
+    "receptor": "Ir64a.DC4",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.27799822124923,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": 1.0,
+      "response_hz": null
+     }
+    }
+   }
+  ],
+  "DP1m": [
+   {
+    "receptor": "Ir64a.DP1m",
+    "rmax_hz": NaN,
+    "components": {
+     "ethyl acetate": {
+      "merged_0_1": 0.0489698763718156,
+      "response_hz": null
+     },
+     "acetoin": {
+      "merged_0_1": null,
+      "response_hz": null
+     },
+     "acetic acid": {
+      "merged_0_1": null,
+      "response_hz": 100.0,
+      "hand_set": true
+     }
+    }
+   }
+  ]
+ }
+}
