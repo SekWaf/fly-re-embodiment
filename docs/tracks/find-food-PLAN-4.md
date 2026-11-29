@@ -18,3 +18,26 @@ Judged once (find_food_test.py summary, field met4): MET if full4 eats in >= 4 o
 in more trials than the default arm (0 of 8).
 Reported: foods found; first meal time; mouth-on-food steps; closest approach to food 0 before
 and after 3 s; share of time in odor; path length.
+
+## Result (judged 2026-11-29 10:50): NOT MET, but the clearest improvement so far
+
+full4 ate in 2 of 8 trials (needed 4): seed 994 found all three sugars (meals at 10.4, 16.3 and
+16.7 s), seed 997 found two (4.2, 4.6 s). Foods found 5 in total (full3 1, full2 0, default 0).
+met4 = false.
+
+| seed | closest to food 0, first 3 s (mm) | after 3 s (mm) | time in odor | mouth-on-food steps | path (mm) |
+|---|---|---|---|---|---|
+| 990 | 4.4 | 2.8 | 9% | 0 | 125 |
+| 991 | 2.7 | 1.9 | 11% | 0 | 124 |
+| 992 | 3.0 | 0.7 | 17% | 1 | 122 |
+| 993 | 4.3 | 3.7 | 5% | 0 | 124 |
+| 994 | 6.2 | 0.1 | 37% | 61 | 69 |
+| 995 | 4.9 | 3.6 | 6% | 0 | 125 |
+| 996 | 5.6 | 2.4 | 30% | 0 | 125 |
+| 997 | 3.8 | 0.6 | 15% | 27 | 136 |
+
+At the real walking speed the fly stays near the food: after the first pass it comes back to
+within 0.1-3.7 mm in every trial (full3: 2.9-25.9 mm, only one trial within 5 mm), and it is in
+odor 5-37% of the time (full3 2-5%). In 6 of 8 trials it circles within a few mm without the
+mouth touching the sugar. Not changed and still open: the foot-on-sugar stop (not approved);
+odor masking the steering neurons at strong odor; the 6-glomerulus smell input.
