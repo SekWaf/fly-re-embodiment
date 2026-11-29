@@ -1,0 +1,108 @@
+{
+ "seeds": {
+  "1000": {
+   "orco125": {
+    "DNa02_ipsi_change": 10.67,
+    "DNa02_contra_change": -30.67,
+    "DNa01_ipsi_change": 8.67,
+    "DNa01_contra_change": 3.67
+   },
+   "orco40": {
+    "DNa02_ipsi_change": -4.67,
+    "DNa02_contra_change": -12.33,
+    "DNa01_ipsi_change": -2.33,
+    "DNa01_contra_change": 0.0
+   },
+   "vinegar125": {
+    "DNa02_ipsi_change": 7.0,
+    "DNa02_contra_change": -39.0,
+    "DNa01_ipsi_change": 3.0,
+    "DNa01_contra_change": 5.33
+   }
+  },
+  "1001": {
+   "orco125": {
+    "DNa02_ipsi_change": 17.67,
+    "DNa02_contra_change": -27.67,
+    "DNa01_ipsi_change": 5.67,
+    "DNa01_contra_change": 1.33
+   },
+   "orco40": {
+    "DNa02_ipsi_change": 5.0,
+    "DNa02_contra_change": -9.67,
+    "DNa01_ipsi_change": 3.67,
+    "DNa01_contra_change": 0.67
+   },
+   "vinegar125": {
+    "DNa02_ipsi_change": 6.67,
+    "DNa02_contra_change": -44.33,
+    "DNa01_ipsi_change": 5.33,
+    "DNa01_contra_change": -5.67
+   }
+  },
+  "1002": {
+   "orco125": {
+    "DNa02_ipsi_change": 16.0,
+    "DNa02_contra_change": -26.0,
+    "DNa01_ipsi_change": 5.67,
+    "DNa01_contra_change": -0.33
+   },
+   "orco40": {
+    "DNa02_ipsi_change": -0.33,
+    "DNa02_contra_change": -8.0,
+    "DNa01_ipsi_change": -1.33,
+    "DNa01_contra_change": -3.67
+   },
+   "vinegar125": {
+    "DNa02_ipsi_change": -6.0,
+    "DNa02_contra_change": -45.0,
+    "DNa01_ipsi_change": 6.67,
+    "DNa01_contra_change": 8.33
+   }
+  },
+  "1003": {
+   "orco125": {
+    "DNa02_ipsi_change": 11.33,
+    "DNa02_contra_change": -29.0,
+    "DNa01_ipsi_change": 8.67,
+    "DNa01_contra_change": -0.33
+   },
+   "orco40": {
+    "DNa02_ipsi_change": 1.0,
+    "DNa02_contra_change": -15.33,
+    "DNa01_ipsi_change": 3.67,
+    "DNa01_contra_change": 1.67
+   },
+   "vinegar125": {
+    "DNa02_ipsi_change": -3.0,
+    "DNa02_contra_change": -47.67,
+    "DNa01_ipsi_change": 2.67,
+    "DNa01_contra_change": 7.0
+   }
+  }
+ },
+ "blocks": {
+  "orco125": {
+   "DNa02_ipsi_change": 13.92,
+   "DNa02_contra_change": -28.34,
+   "DNa01_ipsi_change": 7.17,
+   "DNa01_contra_change": 1.08,
+   "seeds_seesaw": 4
+  },
+  "orco40": {
+   "DNa02_ipsi_change": 0.25,
+   "DNa02_contra_change": -11.33,
+   "DNa01_ipsi_change": 0.92,
+   "DNa01_contra_change": -0.33,
+   "seeds_seesaw": 1
+  },
+  "vinegar125": {
+   "DNa02_ipsi_change": 1.17,
+   "DNa02_contra_change": -44.0,
+   "DNa01_ipsi_change": 4.42,
+   "DNa01_contra_change": 3.75,
+   "seeds_seesaw": 2
+  }
+ },
+ "met": true
+}

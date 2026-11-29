@@ -31,3 +31,16 @@ Same at 40 Hz; the loop's own vinegar inputs only (6 glomeruli) at 125 Hz; DNa01
   tunnel is about odor on both antennae (not tested in real flies).
 - NOT MET: a concrete mismatch with a real recording; next, trace which inputs cause it
   (scripts/odor_dn_trace.py report) and look for the missing real mechanism. No tuning to pass.
+
+## Result (judged once, 2026-11-29 03:08)
+MET: 4 of 4 seeds show the real see-saw for the 125 Hz Orco block. Mean over seeds: DNa02 on the
+stimulated side +13.9 Hz (seeds +10.7 to +17.7), on the other side -28.3 Hz (-26.0 to -30.7).
+The fly would turn toward the stimulated antenna, as in Rayshubskiy Fig 5A.
+Not judged: at 40 Hz the other side still drops (-11.3 Hz) but the stimulated side does not rise
+(+0.3 Hz; 1 of 4 seeds see-saw). With only the loop's 6 vinegar glomeruli at 125 Hz, the other
+side drops strongly (-44 Hz) and the stimulated side barely rises (+1.2 Hz; 2 of 4). DNa01:
+stimulated side +7.2 Hz, other side +1.1 Hz.
+Meaning: the brain's wiring carries the real lateral see-saw when many receptor types fire; the
+inhibition of the far side is the stronger, more robust half. The loop's narrow 6-glomerulus
+input mostly gives the inhibition half. Real vinegar activates more receptor types (DoOR), which
+the measured-smell option (step 4) supplies; the food tests still use the 6-glomerulus input.
