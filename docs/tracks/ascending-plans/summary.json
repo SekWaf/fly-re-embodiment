@@ -1,0 +1,329 @@
+{
+ "seeds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907
+ ],
+ "brains": [
+  "loop",
+  "shuffled",
+  "source"
+ ],
+ "walk": {
+  "loop": {
+   "base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest": [
+    32.33,
+    31.0,
+    34.33,
+    36.0,
+    30.17,
+    32.0,
+    30.5,
+    30.83
+   ],
+   "walk": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.0,
+    0.0
+   ],
+   "walk400": [
+    0.0,
+    0.17,
+    0.17,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.17
+   ],
+   "standin": [
+    70.33,
+    71.83,
+    69.5,
+    70.83,
+    71.83,
+    69.33,
+    72.0,
+    70.83
+   ],
+   "walk_minus_rest": [
+    -32.33,
+    -31.0,
+    -34.33,
+    -36.0,
+    -30.17,
+    -31.83,
+    -30.5,
+    -30.83
+   ],
+   "walk_minus_base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.0,
+    0.0
+   ],
+   "standin_minus_base": [
+    70.33,
+    71.83,
+    69.5,
+    70.83,
+    71.83,
+    69.33,
+    72.0,
+    70.83
+   ]
+  },
+  "shuffled": {
+   "base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walk": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walk400": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "standin": [
+    69.67,
+    71.67,
+    69.33,
+    70.67,
+    71.17,
+    69.17,
+    71.33,
+    70.83
+   ],
+   "walk_minus_rest": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walk_minus_base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "standin_minus_base": [
+    69.67,
+    71.67,
+    69.33,
+    70.67,
+    71.17,
+    69.17,
+    71.33,
+    70.83
+   ]
+  },
+  "source": {
+   "base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest": [
+    32.33,
+    31.0,
+    34.33,
+    36.0,
+    30.17,
+    32.0,
+    30.5,
+    30.83
+   ],
+   "walk": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.0,
+    0.0
+   ],
+   "walk400": [
+    0.0,
+    0.17,
+    0.17,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.17
+   ],
+   "standin": [
+    70.33,
+    71.83,
+    69.5,
+    70.83,
+    71.83,
+    69.33,
+    72.0,
+    70.83
+   ],
+   "walk_minus_rest": [
+    -32.33,
+    -31.0,
+    -34.33,
+    -36.0,
+    -30.17,
+    -31.83,
+    -30.5,
+    -30.83
+   ],
+   "walk_minus_base": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.0,
+    0.0
+   ],
+   "standin_minus_base": [
+    70.33,
+    71.83,
+    69.5,
+    70.83,
+    71.83,
+    69.33,
+    72.0,
+    70.83
+   ]
+  }
+ },
+ "compass": {
+  "loop": {
+   "0": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -7.556
+   },
+   "8": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -8.377
+   }
+  },
+  "shuffled": {
+   "0": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -0.004
+   },
+   "8": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -0.008
+   }
+  },
+  "source": {
+   "0": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -7.556
+   },
+   "8": {
+    "seeds_with_signal": 0,
+    "d_deg": [],
+    "positive": 0,
+    "median_d": null,
+    "pen_LminusR_left_turn_minus_right_turn_Hz": -8.377
+   }
+  }
+ },
+ "walk_rules": {
+  "A1": false,
+  "A2": false,
+  "A3": false,
+  "median_walk_minus_rest_loop": -31.415,
+  "median_walk_minus_rest_shuffled": 0.0,
+  "median_standin_minus_base_loop": 70.83,
+  "MET": false
+ },
+ "compass_rules": {
+  "B1": false,
+  "B2": false,
+  "MET": false
+ }
+}

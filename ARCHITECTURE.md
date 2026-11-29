@@ -56,6 +56,8 @@ measured one without touching the loop:
   senses (odor at each antenna, eyes, feet on food, wind, dust). Senses never move the body.
   Their rates are merged (highest rate wins; smell must be the only input to its neurons).
 - **Brain**: one `step(dt, rates)` per 20 ms with the merged rates, also while eating.
+- **Ascending-state sense** (`ascending.py`, opt-in via `extra_parts` plus `ascending_state`, docs/tracks/ascending.md):
+  walking, resting, turning and proboscis state of the body to ascending-neuron groups (matched by neuropil name only).
 - **Readout**: `read(rates, ReadoutContext) -> signals` ("turn", "forward", "eat", "stop",
   "groom", ...) from rates, spike counts, time and the eating state only; two readouts may
   not emit the same signal.

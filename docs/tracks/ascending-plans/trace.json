@@ -1,0 +1,920 @@
+{
+ "loop/walk": {
+  "driven_neurons": 653,
+  "driven_rate_mean_Hz": 99.33511995916282,
+  "stage1_postsynaptic_neurons": 6344,
+  "stage1_with_rate_gt_1Hz_above_ref": 653,
+  "stage1_mean_rate_Hz": 2.58821984026902,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "CB0442",
+    "n": 2,
+    "gain": 135.458,
+    "frac": 0.311
+   },
+   {
+    "type": "CB0862",
+    "n": 2,
+    "gain": 116.042,
+    "frac": 0.07
+   },
+   {
+    "type": "DNg74_b",
+    "n": 2,
+    "gain": 113.875,
+    "frac": 0.163
+   },
+   {
+    "type": "CB3892b",
+    "n": 1,
+    "gain": 112.417,
+    "frac": 0.095
+   },
+   {
+    "type": "DNge096",
+    "n": 2,
+    "gain": 107.25,
+    "frac": 0.461
+   },
+   {
+    "type": "DNge036",
+    "n": 2,
+    "gain": 97.833,
+    "frac": 0.073
+   },
+   {
+    "type": "CB0522",
+    "n": 2,
+    "gain": 87.417,
+    "frac": 0.291
+   },
+   {
+    "type": "AVLP021",
+    "n": 2,
+    "gain": 86.375,
+    "frac": 0.003
+   },
+   {
+    "type": "CB3887",
+    "n": 1,
+    "gain": 86.25,
+    "frac": 0.087
+   },
+   {
+    "type": "CB0341",
+    "n": 2,
+    "gain": 85.042,
+    "frac": 0.264
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.015516721904188008,
+   "DNa02": 0.005091572307926134,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "loop/rest": {
+  "driven_neurons": 189,
+  "driven_rate_mean_Hz": 99.11287477954144,
+  "stage1_postsynaptic_neurons": 4356,
+  "stage1_with_rate_gt_1Hz_above_ref": 1067,
+  "stage1_mean_rate_Hz": 5.134450566268748,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "CB0089",
+    "n": 2,
+    "gain": 159.25,
+    "frac": 0.412
+   },
+   {
+    "type": "AVLP084",
+    "n": 2,
+    "gain": 141.542,
+    "frac": 0.411
+   },
+   {
+    "type": "AVLP085",
+    "n": 2,
+    "gain": 120.333,
+    "frac": 0.222
+   },
+   {
+    "type": "AVLP076",
+    "n": 2,
+    "gain": 114.958,
+    "frac": 0.008
+   },
+   {
+    "type": "CB3885",
+    "n": 1,
+    "gain": 105.25,
+    "frac": 0.1
+   },
+   {
+    "type": "CB2287",
+    "n": 3,
+    "gain": 104.583,
+    "frac": 0.515
+   },
+   {
+    "type": "AVLP542",
+    "n": 2,
+    "gain": 101.917,
+    "frac": 0.186
+   },
+   {
+    "type": "CB3886",
+    "n": 1,
+    "gain": 100.667,
+    "frac": 0.25
+   },
+   {
+    "type": "AVLP548_f",
+    "n": 4,
+    "gain": 97.75,
+    "frac": 0.622
+   },
+   {
+    "type": "AVLP082",
+    "n": 2,
+    "gain": 97.5,
+    "frac": 0.024
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 1
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 0
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0008536793580331228,
+   "DNa02": 0.0,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "loop/turn_left": {
+  "driven_neurons": 24,
+  "driven_rate_mean_Hz": 49.69097222222222,
+  "stage1_postsynaptic_neurons": 1914,
+  "stage1_with_rate_gt_1Hz_above_ref": 245,
+  "stage1_mean_rate_Hz": 5.9941222570532915,
+  "stage1_mean_rate_ref_Hz": 5.112547892720307,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "IB061",
+    "n": 2,
+    "gain": 24.417,
+    "frac": 0.022
+   },
+   {
+    "type": "CB2465",
+    "n": 2,
+    "gain": 23.333,
+    "frac": 0.083
+   },
+   {
+    "type": "SAD036",
+    "n": 2,
+    "gain": 22.958,
+    "frac": 0.069
+   },
+   {
+    "type": "CB1414",
+    "n": 4,
+    "gain": 22.542,
+    "frac": 0.141
+   },
+   {
+    "type": "VES025",
+    "n": 2,
+    "gain": 18.833,
+    "frac": 0.099
+   },
+   {
+    "type": "PS196a",
+    "n": 1,
+    "gain": 18.25,
+    "frac": 0.001
+   },
+   {
+    "type": "CB0021",
+    "n": 2,
+    "gain": 15.75,
+    "frac": 0.024
+   },
+   {
+    "type": "LT51",
+    "n": 2,
+    "gain": 15.583,
+    "frac": 0.026
+   },
+   {
+    "type": "PS099b",
+    "n": 1,
+    "gain": 15.5,
+    "frac": 0.001
+   },
+   {
+    "type": "PS059",
+    "n": 1,
+    "gain": 15.417,
+    "frac": 0.0
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0076830370593552275,
+   "DNa02": 0.000489077274209325,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "shuffled/walk": {
+  "driven_neurons": 653,
+  "driven_rate_mean_Hz": 98.89012251148546,
+  "stage1_postsynaptic_neurons": 6344,
+  "stage1_with_rate_gt_1Hz_above_ref": 66,
+  "stage1_mean_rate_Hz": 0.1091188524590164,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "mALC5",
+    "n": 2,
+    "gain": 31.333,
+    "frac": 0.018
+   },
+   {
+    "type": "CB0853",
+    "n": 2,
+    "gain": 29.917,
+    "frac": 0.035
+   },
+   {
+    "type": "cL22c",
+    "n": 2,
+    "gain": 26.458,
+    "frac": 0.005
+   },
+   {
+    "type": "DNge026",
+    "n": 2,
+    "gain": 19.833,
+    "frac": 0.101
+   },
+   {
+    "type": "DNp62",
+    "n": 2,
+    "gain": 18.042,
+    "frac": 0.009
+   },
+   {
+    "type": "CB3640",
+    "n": 2,
+    "gain": 14.375,
+    "frac": 0.138
+   },
+   {
+    "type": "CB0503",
+    "n": 2,
+    "gain": 12.958,
+    "frac": 0.182
+   },
+   {
+    "type": "CB0038",
+    "n": 2,
+    "gain": 11.5,
+    "frac": 0.009
+   },
+   {
+    "type": "WED107",
+    "n": 2,
+    "gain": 9.792,
+    "frac": 0.007
+   },
+   {
+    "type": "CB2397",
+    "n": 4,
+    "gain": 8.75,
+    "frac": 0.028
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.015516721904188008,
+   "DNa02": 0.005091572307926134,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "shuffled/rest": {
+  "driven_neurons": 189,
+  "driven_rate_mean_Hz": 99.03218694885362,
+  "stage1_postsynaptic_neurons": 4356,
+  "stage1_with_rate_gt_1Hz_above_ref": 194,
+  "stage1_mean_rate_Hz": 0.5557659932659933,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "MeLp1",
+    "n": 1,
+    "gain": 46.083,
+    "frac": 0.0
+   },
+   {
+    "type": "AVLP519a",
+    "n": 2,
+    "gain": 38.25,
+    "frac": 0.002
+   },
+   {
+    "type": "OA-ASM3",
+    "n": 2,
+    "gain": 26.833,
+    "frac": 0.02
+   },
+   {
+    "type": "CB4202",
+    "n": 1,
+    "gain": 25.667,
+    "frac": 0.003
+   },
+   {
+    "type": "AVLP473",
+    "n": 2,
+    "gain": 23.708,
+    "frac": 0.003
+   },
+   {
+    "type": "CB3412",
+    "n": 1,
+    "gain": 22.167,
+    "frac": 0.008
+   },
+   {
+    "type": "CB2130",
+    "n": 2,
+    "gain": 21.0,
+    "frac": 0.112
+   },
+   {
+    "type": "SLP073",
+    "n": 1,
+    "gain": 20.917,
+    "frac": 0.002
+   },
+   {
+    "type": "AVLP267",
+    "n": 2,
+    "gain": 20.833,
+    "frac": 0.013
+   },
+   {
+    "type": "CL092",
+    "n": 2,
+    "gain": 20.583,
+    "frac": 0.005
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 1
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 0
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0008536793580331228,
+   "DNa02": 0.0,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "shuffled/turn_left": {
+  "driven_neurons": 24,
+  "driven_rate_mean_Hz": 50.36805555555556,
+  "stage1_postsynaptic_neurons": 1914,
+  "stage1_with_rate_gt_1Hz_above_ref": 19,
+  "stage1_mean_rate_Hz": 1.719261581330547,
+  "stage1_mean_rate_ref_Hz": 1.6775949146638804,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "VES073",
+    "n": 2,
+    "gain": 19.083,
+    "frac": 0.012
+   },
+   {
+    "type": "DNae007",
+    "n": 2,
+    "gain": 12.75,
+    "frac": 0.001
+   },
+   {
+    "type": "AN_GNG_160",
+    "n": 1,
+    "gain": 8.917,
+    "frac": 0.018
+   },
+   {
+    "type": "AN_GNG_112",
+    "n": 1,
+    "gain": 4.75,
+    "frac": 0.045
+   },
+   {
+    "type": "AN_GNG_115",
+    "n": 1,
+    "gain": 3.917,
+    "frac": 0.069
+   },
+   {
+    "type": "mALB1",
+    "n": 2,
+    "gain": 3.792,
+    "frac": 0.001
+   },
+   {
+    "type": "LAL123",
+    "n": 2,
+    "gain": 3.708,
+    "frac": 0.002
+   },
+   {
+    "type": "AN_GNG_181",
+    "n": 1,
+    "gain": 3.417,
+    "frac": 0.333
+   },
+   {
+    "type": "AN_GNG_81",
+    "n": 1,
+    "gain": 3.0,
+    "frac": 0.015
+   },
+   {
+    "type": "AN_GNG_162",
+    "n": 2,
+    "gain": 2.917,
+    "frac": 0.021
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0076830370593552275,
+   "DNa02": 0.000489077274209325,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "source/walk": {
+  "driven_neurons": 653,
+  "driven_rate_mean_Hz": 99.33511995916282,
+  "stage1_postsynaptic_neurons": 6344,
+  "stage1_with_rate_gt_1Hz_above_ref": 653,
+  "stage1_mean_rate_Hz": 2.58821984026902,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "CB0442",
+    "n": 2,
+    "gain": 135.458,
+    "frac": 0.311
+   },
+   {
+    "type": "CB0862",
+    "n": 2,
+    "gain": 116.042,
+    "frac": 0.07
+   },
+   {
+    "type": "DNg74_b",
+    "n": 2,
+    "gain": 113.875,
+    "frac": 0.163
+   },
+   {
+    "type": "CB3892b",
+    "n": 1,
+    "gain": 112.417,
+    "frac": 0.095
+   },
+   {
+    "type": "DNge096",
+    "n": 2,
+    "gain": 107.25,
+    "frac": 0.461
+   },
+   {
+    "type": "DNge036",
+    "n": 2,
+    "gain": 97.833,
+    "frac": 0.073
+   },
+   {
+    "type": "CB0522",
+    "n": 2,
+    "gain": 87.417,
+    "frac": 0.291
+   },
+   {
+    "type": "AVLP021",
+    "n": 2,
+    "gain": 86.375,
+    "frac": 0.003
+   },
+   {
+    "type": "CB3887",
+    "n": 1,
+    "gain": 86.25,
+    "frac": 0.087
+   },
+   {
+    "type": "CB0341",
+    "n": 2,
+    "gain": 85.042,
+    "frac": 0.264
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.015516721904188008,
+   "DNa02": 0.005091572307926134,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "source/rest": {
+  "driven_neurons": 189,
+  "driven_rate_mean_Hz": 99.11287477954144,
+  "stage1_postsynaptic_neurons": 4356,
+  "stage1_with_rate_gt_1Hz_above_ref": 1067,
+  "stage1_mean_rate_Hz": 5.134450566268748,
+  "stage1_mean_rate_ref_Hz": 0.0,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "CB0089",
+    "n": 2,
+    "gain": 159.25,
+    "frac": 0.412
+   },
+   {
+    "type": "AVLP084",
+    "n": 2,
+    "gain": 141.542,
+    "frac": 0.411
+   },
+   {
+    "type": "AVLP085",
+    "n": 2,
+    "gain": 120.333,
+    "frac": 0.222
+   },
+   {
+    "type": "AVLP076",
+    "n": 2,
+    "gain": 114.958,
+    "frac": 0.008
+   },
+   {
+    "type": "CB3885",
+    "n": 1,
+    "gain": 105.25,
+    "frac": 0.1
+   },
+   {
+    "type": "CB2287",
+    "n": 3,
+    "gain": 104.583,
+    "frac": 0.515
+   },
+   {
+    "type": "AVLP542",
+    "n": 2,
+    "gain": 101.917,
+    "frac": 0.186
+   },
+   {
+    "type": "CB3886",
+    "n": 1,
+    "gain": 100.667,
+    "frac": 0.25
+   },
+   {
+    "type": "AVLP548_f",
+    "n": 4,
+    "gain": 97.75,
+    "frac": 0.622
+   },
+   {
+    "type": "AVLP082",
+    "n": 2,
+    "gain": 97.5,
+    "frac": 0.024
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 1
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 0
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0008536793580331228,
+   "DNa02": 0.0,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ },
+ "source/turn_left": {
+  "driven_neurons": 24,
+  "driven_rate_mean_Hz": 49.69097222222222,
+  "stage1_postsynaptic_neurons": 1914,
+  "stage1_with_rate_gt_1Hz_above_ref": 245,
+  "stage1_mean_rate_Hz": 5.9941222570532915,
+  "stage1_mean_rate_ref_Hz": 5.112547892720307,
+  "stage1_top_types_by_rate_gain": [
+   {
+    "type": "IB061",
+    "n": 2,
+    "gain": 24.417,
+    "frac": 0.022
+   },
+   {
+    "type": "CB2465",
+    "n": 2,
+    "gain": 23.333,
+    "frac": 0.083
+   },
+   {
+    "type": "SAD036",
+    "n": 2,
+    "gain": 22.958,
+    "frac": 0.069
+   },
+   {
+    "type": "CB1414",
+    "n": 4,
+    "gain": 22.542,
+    "frac": 0.141
+   },
+   {
+    "type": "VES025",
+    "n": 2,
+    "gain": 18.833,
+    "frac": 0.099
+   },
+   {
+    "type": "PS196a",
+    "n": 1,
+    "gain": 18.25,
+    "frac": 0.001
+   },
+   {
+    "type": "CB0021",
+    "n": 2,
+    "gain": 15.75,
+    "frac": 0.024
+   },
+   {
+    "type": "LT51",
+    "n": 2,
+    "gain": 15.583,
+    "frac": 0.026
+   },
+   {
+    "type": "PS099b",
+    "n": 1,
+    "gain": 15.5,
+    "frac": 0.001
+   },
+   {
+    "type": "PS059",
+    "n": 1,
+    "gain": 15.417,
+    "frac": 0.0
+   }
+  ],
+  "direct_targets_in_stage1": {
+   "DNa01": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "DNa02": {
+    "neurons": 2,
+    "downstream_neurons_in_stage1": 2
+   },
+   "EPG": {
+    "neurons": 47,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_a(PEN1)": {
+    "neurons": 20,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PEN_b(PEN2)": {
+    "neurons": 22,
+    "downstream_neurons_in_stage1": 0
+   },
+   "PFL3": {
+    "neurons": 24,
+    "downstream_neurons_in_stage1": 0
+   }
+  },
+  "max_input_fraction_to_DNa01_02_EPG_PEN": {
+   "DNa01": 0.0076830370593552275,
+   "DNa02": 0.000489077274209325,
+   "EPG": 0.0,
+   "PEN": 0.0
+  }
+ }
+}
