@@ -14,3 +14,14 @@ seeds 970-977 each: brainfed (no hunger gains), brainhungry (hunger_hours 12).
 Judged once: MET if the hungry arm's pooled rise in upwind velocity (during odor 2-3 s minus
 before) is larger than the fed arm's, and upwind velocity rises in more hungry trials than fed.
 Reported: speeds, turn probability, odor-gate and relay rates.
+
+## Result (judged once, 2026-11-29 04:32)
+NOT MET. Upwind velocity rise (2-3 s into odor minus before): hungry +1.65 mm/s, fed +2.00;
+upwind rose in 7 of 8 hungry trials, 8 of 8 fed.
+Pooled (before / during / after): fed upwind 1.10 / 3.10 / 2.98, speed 4.67 / 4.71 / 4.73;
+hungry upwind 1.10 / 2.75 / 2.78, speed 4.67 / 4.60 / 4.63.
+Exploratory, after judging (12-20 s, odor on): the compass model's odor neurons fired 22.1 Hz
+hungry vs 18.2 Hz fed (gate 0.71 vs 0.63), so hunger raised the smell signal by about a fifth as
+built; |PFL3 left-right| 1.7 vs 1.5 Hz. That change is too small to show in 8 trials.
+Side finding: with this weak odor the fed brain fly's upwind rise (+2.0 mm/s, 8 of 8) is larger
+than with full odor in runs/tunnel-cx (+0.57, 6 of 8), as expected if strong odor masks DNa02.
