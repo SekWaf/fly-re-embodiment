@@ -1,0 +1,33 @@
+{
+ "default": {
+  "trials": 8,
+  "trials_that_ate": 0,
+  "foods_found_total": 0,
+  "first_meal_s": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "full": {
+  "trials": 8,
+  "trials_that_ate": 1,
+  "foods_found_total": 1,
+  "first_meal_s": [
+   null,
+   null,
+   null,
+   1.26,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "met": false
+}
