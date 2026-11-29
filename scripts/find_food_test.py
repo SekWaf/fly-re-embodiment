@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Whole test (research doc step 8): does the brain fly find and eat food in the odor plume?
+(runs/find-food/PLAN.md)
+
+Scene: configs/food_brain.toml foods (sugar patches 8-21 mm away, odor puffs carried by the
+wind), 30 s, the loop brain of scripts/feed_closed_test.py (sugar). Arms:
+- default: the loop as it is (hand-made steering readout);
+- full: plus the measured steering mapping, the separate compass model and the owner-approved
+  lost-smell search stand-in (cx_model), with the antennae's wind sense on.
+
+    uv run --frozen python scripts/find_food_test.py run --arm full --seed 990
+    uv run --frozen python scripts/find_food_test.py summary
+"""
+
+import argparse
+import json
+import sys
+import tomllib
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
+ROOT = Path("runs/find-food")
+ARMS = ("default", "full")
+SEEDS = range(990, 998)
+DURATION_S = 30.0
+
+
+def config(arm: str, seed: int) -> dict:
+    from feed_closed_test import config as loop_config
+
+    c = loop_config("sugar", seed)
+    foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
+    c.update(max_duration_s=DURATION_S, foods_mm=foods, wind_sense_hz=80.0)
+    if arm == "full":
+        c.update(
+            motor_mapping="measured",
+            extra_parts=["fly_reembodiment.cx_model:factory"],
+            cx_model={"search_standin": True},
+        )
+    return c
+
+
+def run(arm: str, seed: int) -> None:
+    from fly_reembodiment import foraging
+
+    out = ROOT / f"{arm}{seed}"
+    metrics = foraging.run_food_seeking(config(arm, seed), out, DATASET)
+    print(arm, seed, "found", metrics.get("foods_found"), flush=True)
+
+
+def summary() -> dict:
+    out = {}
+    for arm in ARMS:
+        found, first, eaten = [], [], []
+        for s in SEEDS:
+            f = ROOT / f"{arm}{s}"
+            if not (f / "metrics.json").exists():
+                continue
+            m = json.loads((f / "metrics.json").read_text("utf-8"))
+            found.append(int(m.get("foods_found", 0)))
+            rows = [json.loads(x) for x in (f / "trace.jsonl").open()]
+            t_eat = next((r["input_time_s"] for r in rows if r.get("eating")), None)
+            first.append(t_eat)
+            eaten.append(t_eat is not None)
+        out[arm] = {
+            "trials": len(found),
+            "trials_that_ate": int(sum(eaten)),
+            "foods_found_total": int(sum(found)),
+            "first_meal_s": first,
+        }
+    a, b = out.get("full", {}), out.get("default", {})
+    out["met"] = bool(
+        a and b and a["trials_that_ate"] >= 4 and a["trials_that_ate"] > b["trials_that_ate"]
+    )
+    (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+    print(json.dumps(out, indent=1))
+    return out
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--arm", choices=ARMS, required=True)
+    r.add_argument("--seed", type=int, required=True)
+    sub.add_parser("summary")
+    sub.add_parser("jobs")
+    a = p.parse_args()
+    if a.cmd == "jobs":
+        for arm in ARMS:
+            for s in SEEDS:
+                print(
+                    f"{arm}{s}|uv run --frozen python scripts/find_food_test.py run "
+                    f"--arm {arm} --seed {s}"
+                )
+    elif a.cmd == "run":
+        run(a.arm, a.seed)
+    else:
+        summary()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
