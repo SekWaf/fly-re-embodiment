@@ -19,3 +19,16 @@ Walker braincxsac, scripts/tunnel_test.py --study cxsaccade, NEW seeds 1040-1047
 Judged once, same rule as runs/tunnel-cxs / -cxa: MET if, pooled over 8 trials, turn probability
 after > during, ground speed after < during, upwind velocity during > before, and upwind velocity
 rises in >= 6 of 8 trials. Reported: faster in odor; body turning speed after odor loss.
+
+## Result (judged once, 2026-11-29 08:05, tunnel_test.py --study cxsaccade summary): NOT MET
+
+Pooled before / during / after (8 trials): upwind -0.28 / 3.11 / 1.81 mm/s, up in 8 of 8 (met);
+turn probability 0.358 / 0.353 / 0.462 (more turns after: met); ground speed 4.70 / 4.98 / 6.89
+mm/s (slower after: NOT met). Faster in odor: yes. Body turning speed after odor loss 88-158 deg/s
+per trial (in odor 49-66); accumulate version (runs/tunnel-cxa) 32-40 after.
+Reading: the body now turns after odor loss, as the brain asks, and the upwind rise in odor is
+the largest so far (3.1 mm/s; compass model alone 1.15). But the saccade rule pushes the outer
+legs to full drive, so mean leg drive after odor loss rises (0.34-0.48, in odor 0.21-0.31) and
+the fly walks faster instead of slower. In the published model speed and turning are separate;
+in the body they share the same legs. A real fly turning on the spot slows or reverses its inner
+legs while slowing overall (to be checked against the literature before any change).
