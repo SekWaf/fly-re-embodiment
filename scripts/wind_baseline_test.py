@@ -8,6 +8,12 @@ open-loop wind test as runs/wind-sub.
     uv run --frozen python scripts/wind_baseline_test.py calibrate
     uv run --frozen python scripts/wind_baseline_test.py run --seed 410
     uv run --frozen python scripts/wind_baseline_test.py judge
+    uv run --frozen python scripts/wind_baseline_test.py --study chain calibrate   # step 2c
+
+Study "chain" (runs/wind-chain/PLAN.md, owner 2026-11-28: "do what reality does"): also gives
+resting firing to the wind relays before WL-L, at rates borrowed from the measured cells of the
+same order on this path (Suver et al. 2019): second-order relays 28.6 Hz (APN3), wedge relays
+8.4 Hz (WPN).
 """
 
 import argparse
@@ -33,6 +39,47 @@ EXPECTED = {
 }
 CAL_SEED = 409
 CAL_S, CAL_SETTLE_S = 2.0, 0.3
+SEEDS = range(410, 414)
+VARIANTS = [("full", 0, None), ("full", 1, None), ("no_wll", 0, ["ER1", "ER3a"])]
+STUDY = "wll"
+
+
+def use_chain() -> None:
+    global ROOT, TARGET_HZ, CAL_SEED, SEEDS, VARIANTS, STUDY
+    STUDY = "chain"
+    ROOT = Path("runs/wind-chain")
+    # borrowed rates (Suver et al. 2019): APN3 28.6 Hz for second-order relays, WPN 8.4 Hz for
+    # wedge relays; measured rates for WL-L, R1, R3a (Okubo et al. 2020)
+    TARGET_HZ = TARGET_HZ | {"chainB": 28.6, "chainA": 8.4}
+    CAL_SEED = 419
+    SEEDS = range(420, 424)
+    VARIANTS = [("full", 0, None), ("full", 1, None)]
+
+
+def chain_members(table) -> dict:
+    """The wind relays before WL-L, from the wiring alone: A = neurons giving >= 1% of a WL-L
+    (LAL138) neuron's input and lying within 2 connections (>= 5 synapses) of Johnston's organ
+    zone C/E; B = neurons giving >= 1% of an A neuron's input and 1 connection from zone C/E."""
+    from fly_reembodiment.brain import antennal_lobe as al
+    from fly_reembodiment.senses import jo_wind_ids
+
+    ct = table.cell_type.fillna("")
+    r = al.load_rows(ws.DATASET)
+    r = r.assign(pre=r.pre.astype(str), post=r.post.astype(str))
+    tot = r.groupby("post").synapses.sum()
+    jo = set().union(*map(set, jo_wind_ids(table).values()))
+    strong = r[r.synapses >= 5]
+    step1 = set(strong[strong.pre.isin(jo)].post) - jo
+    step2 = set(strong[strong.pre.isin(step1)].post) - jo - step1
+
+    def inputs(posts):
+        x = r[r.post.isin(posts)].groupby(["pre", "post"]).synapses.sum().reset_index()
+        return set(x[x.synapses / x.post.map(tot) >= 0.01].pre)
+
+    wll = set(table.index[ct == "LAL138"])
+    a = (inputs(wll) & (step1 | step2)) - wll
+    b = (inputs(a) & step1) - a - wll
+    return {"chainA": sorted(a), "chainB": sorted(b)}
 
 
 def setup():
@@ -42,6 +89,12 @@ def setup():
     table = al.load_annotations(ws.DATASET)
     ct = table.cell_type.fillna("")
     members = {k: sorted(table.index[ct.isin(v)]) for k, v in TYPES.items()}
+    if STUDY == "chain":
+        f = ROOT / "members.json"
+        if not f.exists():
+            ROOT.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(chain_members(table), indent=1), "utf-8")
+        members |= json.loads(f.read_text("utf-8"))
     all_ids = pd.read_csv(ws.DATASET / "2025_Completeness_783.csv", dtype=str).iloc[:, 0].tolist()
     return table, members, all_ids, FastBrain
 
@@ -49,7 +102,7 @@ def setup():
 def background(brain, members, rates, types=None):
     """Apply the drive weight (cleared by every reset) and return the stimulus rates."""
     stim = {}
-    for k in types or TYPES:
+    for k in types or TARGET_HZ:
         brain.set_drive_weight(members[k], WEIGHT_MV, label=f"measured rest firing {k}")
         stim.update(dict.fromkeys(members[k], rates[k]))
     return stim
@@ -59,25 +112,26 @@ def calibrate() -> dict:
     _table, members, all_ids, FastBrain = setup()
     brain = FastBrain(ws.DATASET, all_ids, seed=CAL_SEED)
     idx = {k: np.array([brain._index[x] for x in v]) for k, v in members.items()}
-    rates = dict.fromkeys(TYPES, 650.0)  # 2 mV x 650 Hz x 5 ms = 6.5 mV mean, just under threshold
-    lo, hi = dict.fromkeys(TYPES, 0.0), dict.fromkeys(TYPES, math.inf)
+    names = list(TARGET_HZ)
+    rates = dict.fromkeys(names, 650.0)  # starting guess
+    lo, hi = dict.fromkeys(names, 0.0), dict.fromkeys(names, math.inf)
     history = []
-    for it in range(14):
+    for it in range(18):
         brain.reset(seed=CAL_SEED)
         stim = background(brain, members, rates)
-        counts = dict.fromkeys(TYPES, 0)
+        counts = dict.fromkeys(names, 0)
         steps = round(CAL_S / 0.1)
         for k in range(steps):
             brain.step(0.1, stim)
             if (k + 1) * 0.1 > CAL_SETTLE_S + 1e-9:
                 for name, ix in idx.items():
                     counts[name] += int(brain.last_all_counts[ix].sum())
-        got = {k: counts[k] / len(idx[k]) / (CAL_S - CAL_SETTLE_S) for k in TYPES}
+        got = {k: counts[k] / len(idx[k]) / (CAL_S - CAL_SETTLE_S) for k in names}
         history.append({"iteration": it, "input_hz": dict(rates), "firing_hz": got})
         print(json.dumps(history[-1]), flush=True)
-        if all(abs(got[k] - TARGET_HZ[k]) <= 0.15 * TARGET_HZ[k] for k in TYPES):
+        if all(abs(got[k] - TARGET_HZ[k]) <= 0.15 * TARGET_HZ[k] for k in names):
             break
-        for k in TYPES:
+        for k in names:
             if got[k] < TARGET_HZ[k]:
                 lo[k] = rates[k]
             else:
@@ -95,7 +149,7 @@ def calibrate() -> dict:
         "input_hz": history[-1]["input_hz"],
         "firing_hz": history[-1]["firing_hz"],
         "within_15pct": all(
-            abs(history[-1]["firing_hz"][k] - TARGET_HZ[k]) <= 0.15 * TARGET_HZ[k] for k in TYPES
+            abs(history[-1]["firing_hz"][k] - TARGET_HZ[k]) <= 0.15 * TARGET_HZ[k] for k in names
         ),
         "history": history,
         "neurons": {k: len(v) for k, v in members.items()},
@@ -116,6 +170,11 @@ def run(seed: int) -> None:
     for name, types in GROUPS.items():
         for side in ("left", "right"):
             g[f"{name}_{side}"] = sorted(table.index[ct.isin(types) & (table.side == side)])
+    for name in ("chainA", "chainB"):
+        for side in ("left", "right"):
+            ids = [x for x in members.get(name, []) if table.side.get(x) == side]
+            if ids:
+                g[f"{name}_{side}"] = ids
     circuit = json.loads(Path("configs/circuits/olfactory_vinegar6_v783.json").read_text("utf-8"))
     orn = list(circuit["input_ids"]["left"]) + list(circuit["input_ids"]["right"])
     wind = WindSense(jo_wind_ids(table), ws.WIND_HZ)
@@ -124,8 +183,7 @@ def run(seed: int) -> None:
     out = ROOT / f"seed{seed}"
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    variants = [("full", 0, None), ("full", 1, None), ("no_wll", 0, ["ER1", "ER3a"])]
-    for variant, odor, types in variants:
+    for variant, odor, types in VARIANTS:
         for w in (None, *ws.DIRS):
             brain.reset(seed=seed)
             stim = background(brain, members, rates, types)
@@ -175,7 +233,7 @@ def judge() -> dict:
     seeds = sorted({r["seed"] for r in rows})
     names = sorted({k[: -len("_hz")] for k in rows[0] if k.endswith("_hz")})
     out = {"seeds": seeds, "tuning": {}, "rules": {}, "rest_hz": {}}
-    for variant, odor in (("full", 0), ("full", 1), ("no_wll", 0)):
+    for variant, odor, _ in VARIANTS:
         for name in names:
             per = []
             for s in seeds:
@@ -202,7 +260,7 @@ def judge() -> dict:
         rest = [
             p["hz_none"]
             for side in ("left", "right")
-            for p in out["tuning"][f"full/odor0/{k}_{side}"]
+            for p in out["tuning"].get(f"full/odor0/{k}_{side}", [])
         ]
         out["rest_hz"][k] = {
             "target": target,
@@ -245,10 +303,16 @@ def main() -> int:
     r.add_argument("--seed", type=int, required=True)
     sub.add_parser("judge")
     sub.add_parser("jobs")
+    p.add_argument("--study", choices=("wll", "chain"), default="wll")
     a = p.parse_args()
+    if a.study == "chain":
+        use_chain()
     if a.cmd == "jobs":
-        for s in range(410, 414):
-            print(f"wb{s}|uv run --frozen python scripts/wind_baseline_test.py run --seed {s}")
+        for s in SEEDS:
+            print(
+                f"wb{s}|uv run --frozen python scripts/wind_baseline_test.py --study {a.study} "
+                f"run --seed {s}"
+            )
         return 0
     {"calibrate": calibrate, "run": lambda: run(a.seed), "judge": judge}[a.cmd]()
     return 0
