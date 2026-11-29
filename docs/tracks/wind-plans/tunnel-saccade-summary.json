@@ -1,0 +1,97 @@
+{
+ "point": {
+  "model": {
+   "before": {
+    "speed": 6.0,
+    "upwind": -1.301,
+    "turn_p": 0.087
+   },
+   "during": {
+    "speed": 8.226,
+    "upwind": 6.622,
+    "turn_p": 0.128
+   },
+   "after": {
+    "speed": 4.414,
+    "upwind": 0.083,
+    "turn_p": 0.303
+   },
+   "n": 500
+  },
+  "random": {
+   "before": {
+    "speed": 6.0,
+    "upwind": -1.301,
+    "turn_p": 0.087
+   },
+   "during": {
+    "speed": 6.0,
+    "upwind": -1.721,
+    "turn_p": 0.09
+   },
+   "after": {
+    "speed": 6.0,
+    "upwind": -1.512,
+    "turn_p": 0.089
+   },
+   "n": 500
+  }
+ },
+ "translator": "saccade",
+ "model": {
+  "before": {
+   "speed": 7.85,
+   "upwind": -0.869,
+   "turn_p": 0.403
+  },
+  "during": {
+   "speed": 9.202,
+   "upwind": 6.641,
+   "turn_p": 0.4
+  },
+  "after": {
+   "speed": 8.089,
+   "upwind": 1.48,
+   "turn_p": 0.451
+  },
+  "n": 16
+ },
+ "random": {
+  "before": {
+   "speed": 7.85,
+   "upwind": -0.869,
+   "turn_p": 0.403
+  },
+  "during": {
+   "speed": 7.814,
+   "upwind": -3.514,
+   "turn_p": 0.393
+  },
+  "after": {
+   "speed": 7.912,
+   "upwind": -0.873,
+   "turn_p": 0.396
+  },
+  "n": 16
+ },
+ "rules": {
+  "model": {
+   "upwind_up_in_odor": true,
+   "upwind_up_trials": 16,
+   "faster_in_odor": true,
+   "more_turns_after": true,
+   "slower_after": true,
+   "n": 16
+  },
+  "random": {
+   "upwind_up_in_odor": false,
+   "upwind_up_trials": 3,
+   "faster_in_odor": false,
+   "more_turns_after": true,
+   "slower_after": false,
+   "n": 16
+  }
+ },
+ "yardstick_met": true,
+ "brain_like_model": false
+}

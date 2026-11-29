@@ -1,0 +1,2763 @@
+{
+ "seeds": [
+  400,
+  401,
+  402,
+  403
+ ],
+ "tuning": {
+  "odor0/DNa01_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.102,
+    "dv_pref_deg": 46,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.118,
+    "dv_pref_deg": 58,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.14,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.173,
+    "dv_pref_deg": 63,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/DNa01_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.069,
+    "dv_pref_deg": 46,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.204,
+    "dv_pref_deg": 76,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.084,
+    "dv_pref_deg": 63,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.088,
+    "dv_pref_deg": 4,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/DNa02_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.17,
+    "dv_pref_deg": 42,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.039,
+    "dv_pref_deg": 350,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.295,
+    "dv_pref_deg": 71,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.51,
+    "dv_pref_deg": 92,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/DNa02_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.189,
+    "dv_pref_deg": 224,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.723,
+    "dv_pref_deg": 260,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.196,
+    "dv_pref_deg": 246,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.307,
+    "dv_pref_deg": 261,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/EPG_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.023,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.068,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.031,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.031,
+    "dv_pref_deg": 28,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/EPG_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.026,
+    "dv_pref_deg": 46,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.078,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.035,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.035,
+    "dv_pref_deg": 30,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/ER1_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.006,
+    "dv_pref_deg": 271,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 62,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 297,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/ER1_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 315,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.006,
+    "dv_pref_deg": 89,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 304,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 315,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/ER3a_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 270,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 90,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/ER3a_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 270,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/FB5AB_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/FB5AB_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/JOC_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.474,
+    "dv_pref_deg": 134,
+    "hz_tuning": 39.83,
+    "hz_pref_deg": 135,
+    "hz_max": 79.29
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.448,
+    "dv_pref_deg": 137,
+    "hz_tuning": 39.84,
+    "hz_pref_deg": 135,
+    "hz_max": 79.24
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.541,
+    "dv_pref_deg": 133,
+    "hz_tuning": 40.55,
+    "hz_pref_deg": 135,
+    "hz_max": 79.93
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.513,
+    "dv_pref_deg": 135,
+    "hz_tuning": 40.53,
+    "hz_pref_deg": 135,
+    "hz_max": 80.78
+   }
+  ],
+  "odor0/JOC_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.588,
+    "dv_pref_deg": 222,
+    "hz_tuning": 40.13,
+    "hz_pref_deg": 225,
+    "hz_max": 80.66
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.615,
+    "dv_pref_deg": 223,
+    "hz_tuning": 39.39,
+    "hz_pref_deg": 225,
+    "hz_max": 78.88
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.523,
+    "dv_pref_deg": 224,
+    "hz_tuning": 40.56,
+    "hz_pref_deg": 224,
+    "hz_max": 81.88
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.66,
+    "dv_pref_deg": 223,
+    "hz_tuning": 41.55,
+    "hz_pref_deg": 225,
+    "hz_max": 82.47
+   }
+  ],
+  "odor0/JOE_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.047,
+    "dv_pref_deg": 301,
+    "hz_tuning": 39.67,
+    "hz_pref_deg": 315,
+    "hz_max": 79.77
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.074,
+    "dv_pref_deg": 306,
+    "hz_tuning": 39.81,
+    "hz_pref_deg": 315,
+    "hz_max": 79.47
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.082,
+    "dv_pref_deg": 291,
+    "hz_tuning": 39.98,
+    "hz_pref_deg": 315,
+    "hz_max": 80.12
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.029,
+    "dv_pref_deg": 292,
+    "hz_tuning": 40.35,
+    "hz_pref_deg": 315,
+    "hz_max": 80.61
+   }
+  ],
+  "odor0/JOE_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.085,
+    "dv_pref_deg": 38,
+    "hz_tuning": 39.48,
+    "hz_pref_deg": 45,
+    "hz_max": 79.15
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.038,
+    "dv_pref_deg": 47,
+    "hz_tuning": 39.69,
+    "hz_pref_deg": 45,
+    "hz_max": 79.04
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.011,
+    "dv_pref_deg": 102,
+    "hz_tuning": 39.73,
+    "hz_pref_deg": 45,
+    "hz_max": 78.74
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.023,
+    "dv_pref_deg": 63,
+    "hz_tuning": 40.33,
+    "hz_pref_deg": 45,
+    "hz_max": 80.21
+   }
+  ],
+  "odor0/LNO_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.105,
+    "dv_pref_deg": 106,
+    "hz_tuning": 0.29,
+    "hz_pref_deg": 281,
+    "hz_max": 0.94
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.06,
+    "dv_pref_deg": 149,
+    "hz_tuning": 0.29,
+    "hz_pref_deg": 292,
+    "hz_max": 0.62
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.327,
+    "dv_pref_deg": 102,
+    "hz_tuning": 0.81,
+    "hz_pref_deg": 282,
+    "hz_max": 2.5
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.351,
+    "dv_pref_deg": 110,
+    "hz_tuning": 0.87,
+    "hz_pref_deg": 292,
+    "hz_max": 1.88
+   }
+  ],
+  "odor0/LNO_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.02,
+    "dv_pref_deg": 158,
+    "hz_tuning": 0.16,
+    "hz_pref_deg": 45,
+    "hz_max": 0.62
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.027,
+    "dv_pref_deg": 215,
+    "hz_tuning": 0.51,
+    "hz_pref_deg": 78,
+    "hz_max": 1.56
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.06,
+    "dv_pref_deg": 107,
+    "hz_tuning": 0.22,
+    "hz_pref_deg": 75,
+    "hz_max": 0.62
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.045,
+    "dv_pref_deg": 142,
+    "hz_tuning": 0.29,
+    "hz_pref_deg": 68,
+    "hz_max": 0.62
+   }
+  ],
+  "odor0/PFL2_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.013,
+    "dv_pref_deg": 48,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.037,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.018,
+    "dv_pref_deg": 81,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.018,
+    "dv_pref_deg": 42,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFL2_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.019,
+    "dv_pref_deg": 49,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.056,
+    "dv_pref_deg": 80,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.029,
+    "dv_pref_deg": 82,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.027,
+    "dv_pref_deg": 48,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFL3_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 50,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.009,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.005,
+    "dv_pref_deg": 83,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 44,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFL3_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 51,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.012,
+    "dv_pref_deg": 80,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.007,
+    "dv_pref_deg": 83,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.006,
+    "dv_pref_deg": 47,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNa_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 336,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNa_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 41,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNm_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 39,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNm_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 39,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNp_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 79,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 39,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/PFNp_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 45,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 78,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 39,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/hDeltaC_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/hDeltaC_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/hDeltaK_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 293,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor0/hDeltaK_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 0,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.0,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 293,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/DNa01_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -1.904,
+    "hz_none": 13.75,
+    "dv_tuning_mV": 0.649,
+    "dv_pref_deg": 73,
+    "hz_tuning": 0.7,
+    "hz_pref_deg": 18,
+    "hz_max": 23.75
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -2.485,
+    "hz_none": 18.75,
+    "dv_tuning_mV": 0.674,
+    "dv_pref_deg": 50,
+    "hz_tuning": 1.53,
+    "hz_pref_deg": 16,
+    "hz_max": 26.25
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -1.138,
+    "hz_none": 21.25,
+    "dv_tuning_mV": 0.146,
+    "dv_pref_deg": 269,
+    "hz_tuning": 2.72,
+    "hz_pref_deg": 173,
+    "hz_max": 25.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -2.76,
+    "hz_none": 20.0,
+    "dv_tuning_mV": 0.544,
+    "dv_pref_deg": 35,
+    "hz_tuning": 3.29,
+    "hz_pref_deg": 136,
+    "hz_max": 28.75
+   }
+  ],
+  "odor1/DNa01_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -2.619,
+    "hz_none": 10.0,
+    "dv_tuning_mV": 1.071,
+    "dv_pref_deg": 239,
+    "hz_tuning": 1.82,
+    "hz_pref_deg": 239,
+    "hz_max": 10.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -5.427,
+    "hz_none": 7.5,
+    "dv_tuning_mV": 0.595,
+    "dv_pref_deg": 200,
+    "hz_tuning": 2.1,
+    "hz_pref_deg": 261,
+    "hz_max": 10.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.915,
+    "hz_none": 6.25,
+    "dv_tuning_mV": 0.804,
+    "dv_pref_deg": 270,
+    "hz_tuning": 2.65,
+    "hz_pref_deg": 332,
+    "hz_max": 10.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -3.607,
+    "hz_none": 7.5,
+    "dv_tuning_mV": 0.53,
+    "dv_pref_deg": 230,
+    "hz_tuning": 1.4,
+    "hz_pref_deg": 207,
+    "hz_max": 11.25
+   }
+  ],
+  "odor1/DNa02_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.686,
+    "hz_none": 56.25,
+    "dv_tuning_mV": 0.324,
+    "dv_pref_deg": 112,
+    "hz_tuning": 7.52,
+    "hz_pref_deg": 138,
+    "hz_max": 58.75
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.119,
+    "hz_none": 57.5,
+    "dv_tuning_mV": 0.299,
+    "dv_pref_deg": 221,
+    "hz_tuning": 2.34,
+    "hz_pref_deg": 117,
+    "hz_max": 61.25
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.184,
+    "hz_none": 60.0,
+    "dv_tuning_mV": 0.197,
+    "dv_pref_deg": 318,
+    "hz_tuning": 1.05,
+    "hz_pref_deg": 125,
+    "hz_max": 60.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.348,
+    "hz_none": 45.0,
+    "dv_tuning_mV": 0.263,
+    "dv_pref_deg": 216,
+    "hz_tuning": 1.56,
+    "hz_pref_deg": 160,
+    "hz_max": 58.75
+   }
+  ],
+  "odor1/DNa02_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -18.508,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 2.244,
+    "dv_pref_deg": 92,
+    "hz_tuning": 0.31,
+    "hz_pref_deg": 0,
+    "hz_max": 1.25
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -20.049,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 2.124,
+    "dv_pref_deg": 114,
+    "hz_tuning": 0.75,
+    "hz_pref_deg": 45,
+    "hz_max": 1.25
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -18.443,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 1.624,
+    "dv_pref_deg": 189,
+    "hz_tuning": 0.54,
+    "hz_pref_deg": 235,
+    "hz_max": 1.25
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -20.229,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 1.983,
+    "dv_pref_deg": 63,
+    "hz_tuning": 0.54,
+    "hz_pref_deg": 10,
+    "hz_max": 2.5
+   }
+  ],
+  "odor1/EPG_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.206,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.018,
+    "dv_pref_deg": 72,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.209,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.008,
+    "dv_pref_deg": 42,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.206,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.011,
+    "dv_pref_deg": 56,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.21,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.016,
+    "dv_pref_deg": 60,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/EPG_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.136,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.022,
+    "dv_pref_deg": 61,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.144,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.014,
+    "dv_pref_deg": 36,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.14,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.016,
+    "dv_pref_deg": 48,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.145,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.017,
+    "dv_pref_deg": 53,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/ER1_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.064,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 29,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.063,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 95,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.063,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 271,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.065,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 86,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/ER1_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.425,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 175,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.431,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 158,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.425,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 43,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.435,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 99,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/ER3a_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.079,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 53,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.081,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 141,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.085,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 293,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.083,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 343,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/ER3a_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.069,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 314,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.068,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 269,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.07,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 355,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.072,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 119,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/FB5AB_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 1.59,
+    "hz_none": 71.25,
+    "dv_tuning_mV": 0.076,
+    "dv_pref_deg": 283,
+    "hz_tuning": 1.29,
+    "hz_pref_deg": 221,
+    "hz_max": 72.5
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 1.788,
+    "hz_none": 70.0,
+    "dv_tuning_mV": 0.307,
+    "dv_pref_deg": 41,
+    "hz_tuning": 2.42,
+    "hz_pref_deg": 50,
+    "hz_max": 72.5
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 2.138,
+    "hz_none": 67.5,
+    "dv_tuning_mV": 0.106,
+    "dv_pref_deg": 3,
+    "hz_tuning": 1.95,
+    "hz_pref_deg": 135,
+    "hz_max": 73.75
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 2.713,
+    "hz_none": 68.75,
+    "dv_tuning_mV": 0.145,
+    "dv_pref_deg": 165,
+    "hz_tuning": 1.16,
+    "hz_pref_deg": 130,
+    "hz_max": 72.5
+   }
+  ],
+  "odor1/FB5AB_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 2.405,
+    "hz_none": 77.5,
+    "dv_tuning_mV": 0.259,
+    "dv_pref_deg": 102,
+    "hz_tuning": 2.81,
+    "hz_pref_deg": 106,
+    "hz_max": 80.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 2.243,
+    "hz_none": 78.75,
+    "dv_tuning_mV": 0.092,
+    "dv_pref_deg": 68,
+    "hz_tuning": 0.98,
+    "hz_pref_deg": 275,
+    "hz_max": 80.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 1.858,
+    "hz_none": 76.25,
+    "dv_tuning_mV": 0.282,
+    "dv_pref_deg": 339,
+    "hz_tuning": 0.61,
+    "hz_pref_deg": 196,
+    "hz_max": 82.5
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 1.937,
+    "hz_none": 80.0,
+    "dv_tuning_mV": 0.047,
+    "dv_pref_deg": 6,
+    "hz_tuning": 2.32,
+    "hz_pref_deg": 45,
+    "hz_max": 83.75
+   }
+  ],
+  "odor1/JOC_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.033,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.418,
+    "dv_pref_deg": 142,
+    "hz_tuning": 38.89,
+    "hz_pref_deg": 136,
+    "hz_max": 76.92
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.033,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.543,
+    "dv_pref_deg": 136,
+    "hz_tuning": 39.94,
+    "hz_pref_deg": 135,
+    "hz_max": 80.02
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.035,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.428,
+    "dv_pref_deg": 137,
+    "hz_tuning": 38.99,
+    "hz_pref_deg": 135,
+    "hz_max": 77.95
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.032,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.475,
+    "dv_pref_deg": 138,
+    "hz_tuning": 39.72,
+    "hz_pref_deg": 135,
+    "hz_max": 80.02
+   }
+  ],
+  "odor1/JOC_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.079,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.714,
+    "dv_pref_deg": 223,
+    "hz_tuning": 39.91,
+    "hz_pref_deg": 224,
+    "hz_max": 80.5
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.08,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.661,
+    "dv_pref_deg": 224,
+    "hz_tuning": 39.21,
+    "hz_pref_deg": 225,
+    "hz_max": 78.41
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.079,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.701,
+    "dv_pref_deg": 227,
+    "hz_tuning": 40.41,
+    "hz_pref_deg": 225,
+    "hz_max": 80.09
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.078,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.711,
+    "dv_pref_deg": 219,
+    "hz_tuning": 39.96,
+    "hz_pref_deg": 225,
+    "hz_max": 80.12
+   }
+  ],
+  "odor1/JOE_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.002,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.125,
+    "dv_pref_deg": 307,
+    "hz_tuning": 39.18,
+    "hz_pref_deg": 315,
+    "hz_max": 78.06
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.002,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.105,
+    "dv_pref_deg": 325,
+    "hz_tuning": 40.14,
+    "hz_pref_deg": 315,
+    "hz_max": 80.17
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.002,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.084,
+    "dv_pref_deg": 313,
+    "hz_tuning": 39.12,
+    "hz_pref_deg": 315,
+    "hz_max": 78.11
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.002,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.122,
+    "dv_pref_deg": 313,
+    "hz_tuning": 39.77,
+    "hz_pref_deg": 315,
+    "hz_max": 79.48
+   }
+  ],
+  "odor1/JOE_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.003,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.098,
+    "dv_pref_deg": 46,
+    "hz_tuning": 39.22,
+    "hz_pref_deg": 45,
+    "hz_max": 78.51
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.003,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.1,
+    "dv_pref_deg": 37,
+    "hz_tuning": 39.97,
+    "hz_pref_deg": 45,
+    "hz_max": 80.29
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.003,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.061,
+    "dv_pref_deg": 51,
+    "hz_tuning": 39.37,
+    "hz_pref_deg": 45,
+    "hz_max": 78.55
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.003,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.108,
+    "dv_pref_deg": 41,
+    "hz_tuning": 39.58,
+    "hz_pref_deg": 45,
+    "hz_max": 79.17
+   }
+  ],
+  "odor1/LNO_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -6.032,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.271,
+    "dv_pref_deg": 104,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -6.118,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.068,
+    "dv_pref_deg": 44,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -5.801,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.09,
+    "dv_pref_deg": 112,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -6.307,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.262,
+    "dv_pref_deg": 330,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/LNO_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -6.491,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.152,
+    "dv_pref_deg": 143,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -6.321,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.149,
+    "dv_pref_deg": 48,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -6.534,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.099,
+    "dv_pref_deg": 244,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -6.457,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.166,
+    "dv_pref_deg": 8,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFL2_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -2.37,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.052,
+    "dv_pref_deg": 77,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -2.315,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.057,
+    "dv_pref_deg": 123,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.347,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.013,
+    "dv_pref_deg": 90,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -2.356,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.085,
+    "dv_pref_deg": 103,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFL2_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -2.467,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.055,
+    "dv_pref_deg": 73,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -2.387,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.061,
+    "dv_pref_deg": 120,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.428,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.016,
+    "dv_pref_deg": 65,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -2.444,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.089,
+    "dv_pref_deg": 106,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFL3_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -2.266,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.042,
+    "dv_pref_deg": 70,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -2.204,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.05,
+    "dv_pref_deg": 127,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.231,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.013,
+    "dv_pref_deg": 84,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -2.272,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.08,
+    "dv_pref_deg": 110,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFL3_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": -2.293,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.047,
+    "dv_pref_deg": 69,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -2.243,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.055,
+    "dv_pref_deg": 136,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -2.254,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.011,
+    "dv_pref_deg": 115,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -2.282,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.073,
+    "dv_pref_deg": 107,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNa_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": -0.016,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 93,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": -0.016,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 87,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": -0.018,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 334,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": -0.015,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 81,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNa_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.028,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 95,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.026,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 76,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.025,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 12,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.03,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 65,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNm_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.406,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.011,
+    "dv_pref_deg": 64,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.387,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 209,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.378,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 343,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.402,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.005,
+    "dv_pref_deg": 44,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNm_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.404,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.013,
+    "dv_pref_deg": 61,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.382,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.005,
+    "dv_pref_deg": 215,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.371,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 6,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.399,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.005,
+    "dv_pref_deg": 43,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNp_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.155,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 74,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.151,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.0,
+    "dv_pref_deg": 226,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.147,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 17,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.156,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 57,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/PFNp_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.193,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.004,
+    "dv_pref_deg": 73,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.187,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 233,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.182,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.001,
+    "dv_pref_deg": 40,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.194,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 64,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/hDeltaC_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 3.416,
+    "hz_none": 3.25,
+    "dv_tuning_mV": 0.064,
+    "dv_pref_deg": 278,
+    "hz_tuning": 0.33,
+    "hz_pref_deg": 137,
+    "hz_max": 3.62
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 3.193,
+    "hz_none": 3.75,
+    "dv_tuning_mV": 0.075,
+    "dv_pref_deg": 31,
+    "hz_tuning": 0.09,
+    "hz_pref_deg": 19,
+    "hz_max": 3.5
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 3.208,
+    "hz_none": 3.5,
+    "dv_tuning_mV": 0.048,
+    "dv_pref_deg": 168,
+    "hz_tuning": 0.25,
+    "hz_pref_deg": 151,
+    "hz_max": 4.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 3.401,
+    "hz_none": 3.25,
+    "dv_tuning_mV": 0.068,
+    "dv_pref_deg": 27,
+    "hz_tuning": 0.16,
+    "hz_pref_deg": 90,
+    "hz_max": 3.75
+   }
+  ],
+  "odor1/hDeltaC_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 3.862,
+    "hz_none": 1.82,
+    "dv_tuning_mV": 0.034,
+    "dv_pref_deg": 304,
+    "hz_tuning": 0.37,
+    "hz_pref_deg": 161,
+    "hz_max": 2.61
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 3.712,
+    "hz_none": 2.27,
+    "dv_tuning_mV": 0.103,
+    "dv_pref_deg": 32,
+    "hz_tuning": 0.1,
+    "hz_pref_deg": 45,
+    "hz_max": 2.05
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 3.62,
+    "hz_none": 2.39,
+    "dv_tuning_mV": 0.096,
+    "dv_pref_deg": 164,
+    "hz_tuning": 0.09,
+    "hz_pref_deg": 152,
+    "hz_max": 2.39
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 3.822,
+    "hz_none": 1.93,
+    "dv_tuning_mV": 0.094,
+    "dv_pref_deg": 56,
+    "hz_tuning": 0.02,
+    "hz_pref_deg": 247,
+    "hz_max": 1.93
+   }
+  ],
+  "odor1/hDeltaK_left": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.458,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.011,
+    "dv_pref_deg": 60,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.469,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.013,
+    "dv_pref_deg": 55,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.438,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.008,
+    "dv_pref_deg": 154,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.489,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.003,
+    "dv_pref_deg": 320,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ],
+  "odor1/hDeltaK_right": [
+   {
+    "seed": 400,
+    "dv_none_mV": 0.448,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.012,
+    "dv_pref_deg": 69,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 401,
+    "dv_none_mV": 0.459,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.015,
+    "dv_pref_deg": 61,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 402,
+    "dv_none_mV": 0.426,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.005,
+    "dv_pref_deg": 142,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   },
+   {
+    "seed": 403,
+    "dv_none_mV": 0.48,
+    "hz_none": 0.0,
+    "dv_tuning_mV": 0.002,
+    "dv_pref_deg": 325,
+    "hz_tuning": 0.0,
+    "hz_pref_deg": 0,
+    "hz_max": 0.0
+   }
+  ]
+ },
+ "rules": {
+  "ER1_left": {
+   "expected_pref_deg": 270,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  },
+  "ER1_right": {
+   "expected_pref_deg": 90,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  },
+  "ER3a_left": {
+   "expected_pref_deg": 270,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  },
+  "ER3a_right": {
+   "expected_pref_deg": 90,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  },
+  "PFNa_left": {
+   "expected_pref_deg": 45,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  },
+  "PFNa_right": {
+   "expected_pref_deg": 315,
+   "tuned_right_way_seeds": 0,
+   "silent_but_tuned_seeds": 0,
+   "silence_is_blocker": false,
+   "tuned_and_firing": false
+  }
+ },
+ "silence_is_the_blocker_for": [],
+ "dna02_left_minus_right_hz_odor0": {
+  "0": 0.0,
+  "45": 0.0,
+  "90": 0.0,
+  "135": 0.0,
+  "180": 0.0,
+  "225": 0.0,
+  "270": 0.0,
+  "315": 0.0
+ },
+ "dna02_left_minus_right_hz_odor1": {
+  "0": 49.69,
+  "45": 57.5,
+  "90": 55.62,
+  "135": 54.69,
+  "180": 57.5,
+  "225": 56.56,
+  "270": 50.62,
+  "315": 50.94
+ }
+}

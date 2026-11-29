@@ -1,0 +1,300 @@
+{
+ "file": "runs\\wind-sub\\trace404\\all.npz",
+ "by_step": {
+  "0": {
+   "neurons": 433,
+   "firing_over_1hz": 433,
+   "rate_tuned_over_2hz": 433,
+   "dv_tuned_over_0.5mv": 97
+  },
+  "1": {
+   "neurons": 687,
+   "firing_over_1hz": 286,
+   "rate_tuned_over_2hz": 209,
+   "dv_tuned_over_0.5mv": 561
+  },
+  "2": {
+   "neurons": 5305,
+   "firing_over_1hz": 163,
+   "rate_tuned_over_2hz": 65,
+   "dv_tuned_over_0.5mv": 966
+  },
+  "3": {
+   "neurons": 51640,
+   "firing_over_1hz": 52,
+   "rate_tuned_over_2hz": 13,
+   "dv_tuned_over_0.5mv": 601
+  },
+  "4": {
+   "neurons": 59084,
+   "firing_over_1hz": 0,
+   "rate_tuned_over_2hz": 0,
+   "dv_tuned_over_0.5mv": 2
+  },
+  "5": {
+   "neurons": 6028,
+   "firing_over_1hz": 0,
+   "rate_tuned_over_2hz": 0,
+   "dv_tuned_over_0.5mv": 0
+  }
+ },
+ "targets": {
+  "ER1": {
+   "steps_from_antenna": [
+    3
+   ],
+   "max_rate_tuning_hz": 0.0
+  },
+  "ER3a": {
+   "steps_from_antenna": [
+    3,
+    4,
+    5
+   ],
+   "max_rate_tuning_hz": 0.0
+  },
+  "LNO": {
+   "steps_from_antenna": [
+    2,
+    3
+   ],
+   "max_rate_tuning_hz": 1.692
+  },
+  "PFNa": {
+   "steps_from_antenna": [
+    4
+   ],
+   "max_rate_tuning_hz": 0.0
+  },
+  "EPG": {
+   "steps_from_antenna": [
+    3,
+    4
+   ],
+   "max_rate_tuning_hz": 0.0
+  }
+ },
+ "inputs_to_ER1": [
+  {
+   "type": "ER1",
+   "synapses": 158,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.0
+  },
+  {
+   "type": "ER1",
+   "synapses": 140,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.002
+  },
+  {
+   "type": "ER1",
+   "synapses": 139,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.0
+  },
+  {
+   "type": "LAL138",
+   "synapses": 134,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.063
+  },
+  {
+   "type": "ER1",
+   "synapses": 131,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.006
+  },
+  {
+   "type": "ER1",
+   "synapses": 129,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.0
+  },
+  {
+   "type": "ER1",
+   "synapses": 121,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.005
+  },
+  {
+   "type": "WED016",
+   "synapses": 119,
+   "steps_from_antenna": 2,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.255
+  },
+  {
+   "type": "ER1",
+   "synapses": 118,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.002
+  },
+  {
+   "type": "LHPV6q1",
+   "synapses": 116,
+   "steps_from_antenna": 2,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 1.572
+  },
+  {
+   "type": "ER1",
+   "synapses": 116,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.0
+  },
+  {
+   "type": "ER1",
+   "synapses": 108,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.0
+  }
+ ],
+ "inputs_two_back_from_ER1": [
+  {
+   "type": "ExR6",
+   "synapses": 1484,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.114
+  },
+  {
+   "type": "ExR6",
+   "synapses": 1471,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.007
+  },
+  {
+   "type": "GLNO",
+   "synapses": 993,
+   "steps_from_antenna": 3,
+   "hz_max": 5.0,
+   "hz_tuning": 1.69,
+   "dv_tuning_mV": 0.01
+  },
+  {
+   "type": "GLNO",
+   "synapses": 873,
+   "steps_from_antenna": 3,
+   "hz_max": 5.0,
+   "hz_tuning": 1.69,
+   "dv_tuning_mV": 0.024
+  },
+  {
+   "type": "LPsP",
+   "synapses": 775,
+   "steps_from_antenna": 3,
+   "hz_max": 5.0,
+   "hz_tuning": 1.69,
+   "dv_tuning_mV": 0.035
+  },
+  {
+   "type": "GLNO",
+   "synapses": 764,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.015
+  },
+  {
+   "type": "GLNO",
+   "synapses": 751,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.013
+  },
+  {
+   "type": "LAL138",
+   "synapses": 632,
+   "steps_from_antenna": 2,
+   "hz_max": 1.25,
+   "hz_tuning": 0.44,
+   "dv_tuning_mV": 0.077
+  },
+  {
+   "type": "ExR4",
+   "synapses": 614,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.065
+  },
+  {
+   "type": "LAL047",
+   "synapses": 580,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.005
+  },
+  {
+   "type": "LAL138",
+   "synapses": 563,
+   "steps_from_antenna": 3,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.063
+  },
+  {
+   "type": "WEDPN12",
+   "synapses": 516,
+   "steps_from_antenna": 2,
+   "hz_max": 0.0,
+   "hz_tuning": 0.0,
+   "dv_tuning_mV": 0.26
+  }
+ ],
+ "tuned_types_beyond_antenna": {
+  "CB1231b": 11,
+  "CB1125": 8,
+  "DNge091": 8,
+  "CB0980": 8,
+  "CB2067": 6,
+  "SAD077": 6,
+  "CB3320": 6,
+  "CB1231a": 5,
+  "CB0958c": 5,
+  "MeMe_e02": 5,
+  "AMMC028": 4,
+  "CB0958a": 4,
+  "CB2440": 4,
+  "CB0978": 4,
+  "PS052": 4,
+  "CB2664": 4,
+  "CB1394_d": 4,
+  "CB3491": 4,
+  "CB2263": 4,
+  "DNpe014": 4,
+  "DNg07": 4,
+  "MeMe_e01": 3,
+  "CB1622": 3,
+  "CB1076": 3,
+  "CB3646": 2
+ }
+}

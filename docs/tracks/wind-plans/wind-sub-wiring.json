@@ -1,0 +1,77 @@
+{
+ "JO C/E -> WED (all WED types)": {
+  "synapses_per_neuron": 1.9,
+  "excitatory_pct": 99.9,
+  "share_of_input_pct": 0.42
+ },
+ "WED -> LAL (all LAL types)": {
+  "synapses_per_neuron": 36.1,
+  "excitatory_pct": 59.9,
+  "share_of_input_pct": 3.07
+ },
+ "WED -> ER1": {
+  "synapses_per_neuron": 30.6,
+  "excitatory_pct": 67.9,
+  "share_of_input_pct": 11.36
+ },
+ "WED -> ER3a": {
+  "synapses_per_neuron": 0.5,
+  "excitatory_pct": 5.0,
+  "share_of_input_pct": 0.22
+ },
+ "LAL -> ER1": {
+  "synapses_per_neuron": 29.8,
+  "excitatory_pct": 47.9,
+  "share_of_input_pct": 10.25
+ },
+ "LAL -> ER3a": {
+  "synapses_per_neuron": 8.4,
+  "excitatory_pct": 46.0,
+  "share_of_input_pct": 3.31
+ },
+ "ER1 -> EPG": {
+  "synapses_per_neuron": 98.2,
+  "excitatory_pct": 0.5,
+  "share_of_input_pct": 6.79
+ },
+ "ER3a -> EPG": {
+  "synapses_per_neuron": 4.1,
+  "excitatory_pct": 0.0,
+  "share_of_input_pct": 0.27
+ },
+ "LAL -> LNO": {
+  "synapses_per_neuron": 801.6,
+  "excitatory_pct": 49.3,
+  "share_of_input_pct": 40.21
+ },
+ "LNO -> PFNa": {
+  "synapses_per_neuron": 138.1,
+  "excitatory_pct": 0.1,
+  "share_of_input_pct": 32.08
+ },
+ "PFNa -> hDeltaC": {
+  "synapses_per_neuron": 28.6,
+  "excitatory_pct": 100.0,
+  "share_of_input_pct": 3.33
+ },
+ "FB5AB -> hDeltaC": {
+  "synapses_per_neuron": 60.0,
+  "excitatory_pct": 100.0,
+  "share_of_input_pct": 7.03
+ },
+ "hDeltaC -> PFL3": {
+  "synapses_per_neuron": 0.3,
+  "excitatory_pct": 100.0,
+  "share_of_input_pct": 0.03
+ },
+ "EPG -> PFL3": {
+  "synapses_per_neuron": 28.0,
+  "excitatory_pct": 100.0,
+  "share_of_input_pct": 2.94
+ },
+ "PFL3 -> DNa02": {
+  "synapses_per_neuron": 248.0,
+  "excitatory_pct": 100.0,
+  "share_of_input_pct": 1.95
+ }
+}
