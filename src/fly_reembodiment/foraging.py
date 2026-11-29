@@ -26,6 +26,7 @@ import numpy as np
 
 from .control import GroomingDecoder
 from .interfaces import MotorCommand
+from .motor import DNA01_GAIN, DNA02_GAIN
 from .parts import (
     DustSense,
     FeedingMonitor,
@@ -267,7 +268,12 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
     if config.get("engine", "brian2") == "fast":
         from .brain.fast import FastBrain
 
-        brain = FastBrain(dataset, readouts, seed=config["seed"])
+        brain = FastBrain(
+            dataset,
+            readouts,
+            seed=config["seed"],
+            shuffled_seed=config.get("shuffled_seed"),  # control: scrambled connectome
+        )
     else:
         brain = FlyWireBrain(
             dataset,
@@ -648,6 +654,10 @@ class BehaviourChooser:
         forward = signals.get("forward", self.base_drive)
         if self.brake is not None and self.brake.active:
             forward *= self.brake.factor
+        if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
+            from .motor import apply_turn_delta
+
+            return apply_turn_delta(forward, signals["turn_delta"], self.max_reverse)
         return turn_to_drive(signals["turn"], forward, self.max_reverse)
 
     def reset(self) -> None:
@@ -661,7 +671,8 @@ class Parts:
     senses: list = field(default_factory=list)
     readouts: list = field(default_factory=list)
     handmade: BilateralOdorSteering | None = None
-    steering: SteeringReadout | None = None
+    steering: object | None = None  # SteeringReadout or motor.MeasuredSteeringReadout
+    speed: object | None = None  # motor.WalkingCommandReadout, if speed_mapping = "measured"
     dust: Dust | None = None
     feeding_ids: list = field(default_factory=list)
 
@@ -726,17 +737,96 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             dataset=dataset,
         )
     )
-    parts.steering = SteeringReadout(
-        circuit["steering_ids"],
-        config["steer_scale_hz"],
-        config["steer_tau_s"],
-        float(config.get("steer_lean", 0.0)),
-    )
+    motor = config.get("motor_mapping", "hand-made")
+    if motor not in ("hand-made", "measured"):
+        raise ValueError("motor_mapping must be hand-made or measured")
+    speed = config.get("speed_mapping", "fixed")
+    if speed not in ("fixed", "measured"):
+        raise ValueError("speed_mapping must be fixed or measured")
+    ids = None
+    if motor == "measured" or speed == "measured" or config.get("direct_stim"):
+        from .brain import antennal_lobe
+        from .motor import motor_ids
+
+        ids = motor_ids(antennal_lobe.load_annotations(dataset))
+    steering_ids = [*circuit["steering_ids"]["left"], *circuit["steering_ids"]["right"]]
+    if motor == "measured":
+        from .motor import MeasuredSteeringReadout
+
+        parts.steering = MeasuredSteeringReadout(
+            circuit["steering_ids"],
+            ids,
+            config["max_reverse"],
+            float(config.get("dna02_gain", DNA02_GAIN)),
+            float(config.get("dna01_gain", DNA01_GAIN)),
+            float(config.get("dng13_gain", 0.0)),
+            float(config.get("p9_turn_gain", 0.0)),
+            float(config.get("steer_lean", 0.0)),
+        )
+    else:
+        parts.steering = SteeringReadout(
+            circuit["steering_ids"],
+            config["steer_scale_hz"],
+            config["steer_tau_s"],
+            float(config.get("steer_lean", 0.0)),
+        )
     dn_hz = float(config.get("dn_drive_hz", 0.0))
     if dn_hz > 0:
         parts.senses.append(
-            WalkingStateDrive(
-                parts.steering.readout_ids, dn_hz, float(config.get("dn_drive_mv", 2.0))
+            WalkingStateDrive(steering_ids, dn_hz, float(config.get("dn_drive_mv", 2.0)))
+        )
+    if speed == "measured":
+        from .brain import antennal_lobe as _al
+        from .motor import WalkingCommandDrive, WalkingCommandReadout, type_ids
+
+        types = config.get("speed_cell_types")
+        if types:  # neurons found in the model, by annotation cell type
+            command = type_ids(_al.load_annotations(dataset), types)
+            what = "+".join(types)
+        else:  # literature neurons
+            command = [
+                i for g in ("RRN", "P9", "oDN1") for s in ("left", "right") for i in ids[g][s]
+            ]
+            what = "RRN, P9, oDN1"
+        if float(config.get("command_drive_hz", 0.0)) > 0:
+            parts.senses.append(
+                WalkingCommandDrive(
+                    command,
+                    float(config["command_drive_hz"]),
+                    float(config.get("command_drive_mv", 2.0)),
+                )
+            )
+        parts.speed = WalkingCommandReadout(
+            command,
+            float(config["command_rest_hz"]),
+            float(config.get("speed_span_hz", 25.0)),
+            config["base_drive"],
+            float(config.get("speed_floor", 0.3)),
+            float(config.get("speed_ceiling", 1.5)),
+            float(config.get("speed_tau_s", 0.2)),
+            what,
+        )
+    if config.get("direct_stim"):
+        from .motor import DirectStimulus
+
+        spec = config["direct_stim"]
+
+        def pick(entries):
+            return [i for g, s in entries for i in ids[g][s]]
+
+        base = spec.get("baseline")
+        parts.senses.append(
+            DirectStimulus(
+                [
+                    {
+                        "ids": pick([(e["group"], e["side"])]),
+                        "rate_hz": float(e["rate_hz"]),
+                        "start_s": float(e["start_s"]),
+                        "stop_s": float(e["stop_s"]),
+                    }
+                    for e in spec["plan"]
+                ],
+                {"ids": pick(base["groups"]), "rate_hz": float(base["rate_hz"])} if base else None,
             )
         )
     manifest = None
@@ -793,6 +883,8 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         leg = json.loads(Path(config["leg_taste"]).read_text(encoding="utf-8"))
         parts.senses.append(LegTasteSense(leg["ids"], float(config.get("taste_rate_hz", 100.0))))
     parts.readouts.append(parts.steering)
+    if parts.speed is not None:
+        parts.readouts.append(parts.speed)
     if parts.dust is not None:
         parts.readouts.append(GroomReadout(parts.dust.decoder))
     if parts.feeding_ids:
@@ -890,6 +982,15 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             "neural_computation": False,
             "steering_rule": "hand-designed bilateral odor contrast; not a recovered circuit",
         }
+    if brain_mode and config.get("motor_mapping") == "measured":
+        labels["steering_rule"] = (
+            "measured DNa02/DNa01 (Rayshubskiy et al.) left-minus-right firing -> yaw rate with "
+            "150 ms lag, converted to leg drives by the body's calibration (motor.py)"
+        )
+    if brain_mode and config.get("speed_mapping") == "measured":
+        labels["forward_drive"] = (
+            "walking-command neurons (RRN, P9, oDN1) rate / rest rate, clipped (motor.py)"
+        )
     if wind_mode:
         labels |= {
             "steering_rule": "Alvarez-Salvado et al. 2018 walking model (authors code and "

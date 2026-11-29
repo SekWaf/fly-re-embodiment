@@ -1,0 +1,344 @@
+{
+ "seed": 2,
+ "trials": {
+  "walk": {
+   "DNa01": {
+    "left": 60.0,
+    "right": 59.0
+   },
+   "DNa02": {
+    "left": 81.0,
+    "right": 84.0
+   },
+   "P9": {
+    "left": 60.5,
+    "right": 60.5
+   },
+   "oDN1": {
+    "left": 80.0,
+    "right": 79.0
+   },
+   "DNg13": {
+    "left": 24.0,
+    "right": 21.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "walk+smell20": {
+   "DNa01": {
+    "left": 55.0,
+    "right": 70.0
+   },
+   "DNa02": {
+    "left": 59.0,
+    "right": 47.0
+   },
+   "P9": {
+    "left": 49.0,
+    "right": 44.5
+   },
+   "oDN1": {
+    "left": 70.0,
+    "right": 73.0
+   },
+   "DNg13": {
+    "left": 32.0,
+    "right": 34.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "walk+smell50": {
+   "DNa01": {
+    "left": 75.0,
+    "right": 70.0
+   },
+   "DNa02": {
+    "left": 62.0,
+    "right": 51.0
+   },
+   "P9": {
+    "left": 39.0,
+    "right": 43.5
+   },
+   "oDN1": {
+    "left": 69.0,
+    "right": 70.0
+   },
+   "DNg13": {
+    "left": 35.0,
+    "right": 33.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "walk+smell": {
+   "DNa01": {
+    "left": 70.0,
+    "right": 67.0
+   },
+   "DNa02": {
+    "left": 54.0,
+    "right": 43.0
+   },
+   "P9": {
+    "left": 40.5,
+    "right": 47.5
+   },
+   "oDN1": {
+    "left": 68.0,
+    "right": 67.0
+   },
+   "DNg13": {
+    "left": 40.0,
+    "right": 34.0
+   },
+   "RRN": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  }
+ },
+ "smell_suppression_inputs": [
+  {
+   "id": "720575940618165393",
+   "contribution": -7236.0,
+   "synapses": 603.0,
+   "delta": 12.0,
+   "type": "CB0580",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940622998627",
+   "contribution": -4270.0,
+   "synapses": 305.0,
+   "delta": 14.0,
+   "type": "CB0580",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940632804435",
+   "contribution": 4185.0,
+   "synapses": 155.0,
+   "delta": 27.0,
+   "type": "VES005",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940624434323",
+   "contribution": 3382.0,
+   "synapses": 178.0,
+   "delta": 19.0,
+   "type": "VES005",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940631705130",
+   "contribution": -2772.0,
+   "synapses": 132.0,
+   "delta": 21.0,
+   "type": "DNg111",
+   "nt": "glutamate",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940633556644",
+   "contribution": -1975.0,
+   "synapses": 25.0,
+   "delta": 79.0,
+   "type": "AOTU019",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940623478115",
+   "contribution": -1971.0,
+   "synapses": 73.0,
+   "delta": 27.0,
+   "type": "CB0009",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940631517251",
+   "contribution": -1800.0,
+   "synapses": 25.0,
+   "delta": 72.0,
+   "type": "AOTU019",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940611981029",
+   "contribution": -1786.0,
+   "synapses": 94.0,
+   "delta": 19.0,
+   "type": "DNg111",
+   "nt": "glutamate",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940622161366",
+   "contribution": -1752.0,
+   "synapses": 146.0,
+   "delta": 12.0,
+   "type": "DNge054",
+   "nt": "gaba",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940622552675",
+   "contribution": -1736.0,
+   "synapses": 62.0,
+   "delta": 28.0,
+   "type": "CB0009",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940606726834",
+   "contribution": 1624.0,
+   "synapses": 58.0,
+   "delta": 28.0,
+   "type": "LAL081",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940621319924",
+   "contribution": -1482.0,
+   "synapses": 494.0,
+   "delta": 3.0,
+   "type": "CB0283",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940637210334",
+   "contribution": 1479.0,
+   "synapses": 51.0,
+   "delta": 29.0,
+   "type": "LAL081",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940630539535",
+   "contribution": 1326.0,
+   "synapses": 39.0,
+   "delta": 34.0,
+   "type": "LAL182",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940635872101",
+   "contribution": -1024.0,
+   "synapses": 64.0,
+   "delta": -16.0,
+   "type": "DNp09",
+   "nt": "acetylcholine",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940628891396",
+   "contribution": 986.0,
+   "synapses": 58.0,
+   "delta": 17.0,
+   "type": "CB0244",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940612990321",
+   "contribution": -942.0,
+   "synapses": 471.0,
+   "delta": 2.0,
+   "type": "CB0283",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940618263365",
+   "contribution": 868.0,
+   "synapses": 31.0,
+   "delta": 28.0,
+   "type": "LAL182",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940619403942",
+   "contribution": 832.0,
+   "synapses": 64.0,
+   "delta": 13.0,
+   "type": "CB0244",
+   "nt": "acetylcholine",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940612603289",
+   "contribution": -672.0,
+   "synapses": 32.0,
+   "delta": -21.0,
+   "type": "DNg75",
+   "nt": "acetylcholine",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940614441834",
+   "contribution": -660.0,
+   "synapses": 30.0,
+   "delta": 22.0,
+   "type": "LAL099",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940643919908",
+   "contribution": -600.0,
+   "synapses": 30.0,
+   "delta": 20.0,
+   "type": "LAL099",
+   "nt": "gaba",
+   "flow": "intrinsic"
+  },
+  {
+   "id": "720575940620541099",
+   "contribution": -582.0,
+   "synapses": 97.0,
+   "delta": 6.0,
+   "type": "DNge054",
+   "nt": "gaba",
+   "flow": "efferent"
+  },
+  {
+   "id": "720575940620714150",
+   "contribution": -574.0,
+   "synapses": 82.0,
+   "delta": 7.0,
+   "type": "DNge046",
+   "nt": "gaba",
+   "flow": "efferent"
+  }
+ ],
+ "smell_net_contribution_by_nt": {
+  "acetylcholine": 15582.0,
+  "dopamine": 14.0,
+  "gaba": -28376.0,
+  "glutamate": -4941.0,
+  "octopamine": 700.0,
+  "serotonin": 0.0
+ }
+}
