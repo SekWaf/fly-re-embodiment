@@ -7,7 +7,7 @@ rostrum and rostrum -> haustellum (pitch), with position actuators. The body seg
 exist in FlyGym's NeuroMechFly model (``c_rostrum``, ``c_haustellum``); only the joints are new.
 
 Measured anatomy used (flybody model, ``flygym/assets/model/flybody/{fruitfly.xml,joints.yaml}``,
-read verbatim; flybody = Vaxenburg et al. 2025 Nature, a micro-CT based fly model):
+read verbatim; flybody = Vaxenburg et al., Nature (year and micro-CT basis UNVERIFIED, from memory)):
   * ``rostrum`` hinge: range -1.24 .. 0.183 rad; ``haustellum`` hinge: range -1.59 .. 0.7 rad;
     both with a spring pulling to the retracted pose (``springref`` 0.8, outside the range, so
     the rest pose is the retracted end) -- the spring return is why no retraction motor neuron

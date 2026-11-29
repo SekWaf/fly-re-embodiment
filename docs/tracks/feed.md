@@ -40,4 +40,6 @@ calibration). Stand-in: the stop. Not carried: speed readout (class exists, unus
 
 ## Not checked
 Closed-loop runs came later (docs/FOOD_SEEKING.md step 19: runs/feed-closed, feed-timing, feed-brake, feed-brake2). Still not checked: the real Sapkal et al. IDs; how fast flies stop on sugar
-(Sapkal 2024 reports latencies only in a figure); proboscis extension in the body.
+(Sapkal 2024 reports latencies only in a figure). Proboscis extension in the body was added
+afterwards (docs/FOOD_SEEKING.md step 20, `src/fly_reembodiment/proboscis.py`): still not checked
+are the real extension timing and the muscle each of the 24 motor neurons drives.
