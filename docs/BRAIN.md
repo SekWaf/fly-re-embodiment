@@ -90,7 +90,9 @@ from fly_reembodiment.brain import FlyWireBrain
 recipe = json.loads(Path("configs/circuits/grooming_ce_v783.json").read_text())
 brain = FlyWireBrain(
     Path.home() / ".cache/fly-reembodiment/data/flywire-v783",
-    readout_ids=recipe["readout_ids"], neuron_ids=recipe["neuron_ids"], seed=42,
+    readout_ids=recipe["readout_ids"],
+    neuron_ids=recipe["neuron_ids"],
+    seed=42,
 )
 rates = brain.step(0.02, dict.fromkeys(recipe["input_ids"], 200.0))
 counts = brain.last_spike_counts  # this window, selected IDs only

@@ -42,3 +42,18 @@ Free public files, about 0.8 MB, into `~/.cache/fly-reembodiment/data/door`: DoO
 (`ropensci/DoOR.data`, `data/`): `door_response_matrix.csv`, `door_mappings.csv`, `ORs.csv`,
 `door_response_matrix_non_normalized.csv`, `door_response_range.csv`, `odor.csv`, and one `<receptor>.csv`
 per mapped receptor.
+
+## Result (pre-registered test, `runs/al-measured/PLAN.md`, 6 seeds, judged once)
+Main arm = measured receptors + gap junctions (total 4) + remaining feedback x0.3, no cut lobe, receptor x1.
+- Relay (projection neurons) graded: no odor 0.9 Hz; concentrations 0.01/0.03/0.1/0.3/1.0 give 9.0/20.1/32.7/39.5/42.0 Hz. PASS.
+- FB5AB graded: FAIL. 1.9 Hz at rest, falls to 0 with odor.
+- Odor-stop signal in relay (+2.7 to +3.7 Hz) and DNa01: PASS, none in no-odor control; FB5AB none.
+- No runaway: open loop max 1.04 Hz, closed loop 4 runs peak 0.41-0.65 Hz. PASS.
+- Scrambled connectome: all 0 Hz. PASS.
+Verdict: primary NOT met (FB5AB). Legacy arm (cut + x0.16) relay tops at 13 Hz and also fails. Without the gap
+junctions or with feedback x0.6 the excitatory local neurons stay active after the odor stops (ignition).
+The x0.3 feedback is still a fitted hand number; the default settings keep cut lobe and x0.16.
+
+## Remaining
+The gap is not in the antennal lobe inputs we now have measured: whatever excites FB5AB with vinegar lies
+downstream (lateral horn / mushroom-body-to-FB pathways) and needs its own measured look.

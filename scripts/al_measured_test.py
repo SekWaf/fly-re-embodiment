@@ -84,6 +84,9 @@ def main() -> int:
     parser.add_argument("--sides", action="store_true", help="also left-only and right-only at 0.3")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
+        "--resume", action="store_true", help="skip seeds already in OUT/report.json"
+    )
+    parser.add_argument(
         "--multi",
         type=Path,
         help="JSON list of {name, set: [KEY=VALUE, ...]}: run each in this one process "
@@ -132,7 +135,33 @@ def run(args) -> int:
     n_pre, n_on, n_off = (round(x / STEP_S) for x in (PRE_S, ON_S, OFF_S))
     per_bin = round(BIN_S / STEP_S)
     results = []
+
+    def save():
+        args.out.mkdir(parents=True, exist_ok=True)
+        report = {
+            "name": args.name,
+            "overrides": args.set,
+            "seeds": args.seeds,
+            "bin_s": BIN_S,
+            "pre_s": PRE_S,
+            "on_s": ON_S,
+            "off_s": OFF_S,
+            "group_sizes": {g: len(m) for g, m in groups.items()},
+            "brain_changes": {
+                k: brain.metadata[k]
+                for k in ("scaled_connections", "gap_junctions", "short_term_depression")
+                if k in brain.metadata
+            },
+            "results": results,
+        }
+        (args.out / "report.json").write_text(json.dumps(report), "utf-8")
+
+    if args.resume and (args.out / "report.json").exists():
+        results = json.loads((args.out / "report.json").read_text("utf-8"))["results"]
+    finished = {r["seed"] for r in results}
     for seed in args.seeds:
+        if seed in finished:
+            continue
         brain.set_state(built)
         _seed(seed)
         s = copy.deepcopy(fresh_sense)
@@ -175,24 +204,8 @@ def run(args) -> int:
                 on["BRAIN"],
                 flush=True,
             )
-    args.out.mkdir(parents=True, exist_ok=True)
-    report = {
-        "name": args.name,
-        "overrides": args.set,
-        "seeds": args.seeds,
-        "bin_s": BIN_S,
-        "pre_s": PRE_S,
-        "on_s": ON_S,
-        "off_s": OFF_S,
-        "group_sizes": {g: len(m) for g, m in groups.items()},
-        "brain_changes": {
-            k: brain.metadata[k]
-            for k in ("scaled_connections", "gap_junctions", "short_term_depression")
-            if k in brain.metadata
-        },
-        "results": results,
-    }
-    (args.out / "report.json").write_text(json.dumps(report), "utf-8")
+        save()
+    save()
     return 0
 
 
