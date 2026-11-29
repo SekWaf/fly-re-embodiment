@@ -46,6 +46,7 @@ WALKERS = (
     "braincxa",
     "braincxm",
     "braincxsac",
+    "braincxpiv",
 )
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
@@ -84,6 +85,9 @@ STUDIES = {
     # Eighth (runs/tunnel-cxsac/PLAN.md): as braincxa, but the search stand-in turns the body
     # with the published-model walker's saccade rule (cx_model search_mode "saccade").
     "cxsaccade": ("runs/tunnel-cxsac", "proportional", {"braincxsac": range(1040, 1048)}),
+    # Ninth (runs/tunnel-cxpiv/PLAN.md): as braincxsac, but the saccade's drive pair is taken
+    # relative to the fly's normal walking drive (pivot: outer at walking pace, inner stopped).
+    "cxpivot": ("runs/tunnel-cxpiv", "proportional", {"braincxpiv": range(1050, 1058)}),
 }
 LOW_LEVEL = 0.05  # weak odor for the hunger study (hand-set; ORNs about 30 Hz instead of 125)
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
@@ -112,6 +116,7 @@ def config(walker: str, seed: int) -> dict:
             "braincxa",
             "braincxm",
             "braincxsac",
+            "braincxpiv",
         ):
             c.update(motor_mapping="measured")  # measured steering mapping (step 3)
         if walker in ("brainfed", "brainhungry"):
@@ -137,6 +142,11 @@ def config(walker: str, seed: int) -> dict:
             c.update(
                 extra_parts=["fly_reembodiment.cx_model:factory"],
                 cx_model={"search_standin": True, "search_mode": "saccade"},
+            )
+        if walker == "braincxpiv":
+            c.update(
+                extra_parts=["fly_reembodiment.cx_model:factory"],
+                cx_model={"search_standin": True, "search_mode": "pivot"},
             )
         if walker in ("braincxa", "braincxm"):
             c.update(
@@ -285,7 +295,9 @@ def summary() -> dict:
         (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
         print(json.dumps(out, indent=1))
         return out
-    search = next((w for w in ("braincxs", "braincxa", "braincxsac") if w in rules), None)
+    search = next(
+        (w for w in ("braincxs", "braincxa", "braincxsac", "braincxpiv") if w in rules), None
+    )
     if search:
         a = rules[search]
         out["search_met"] = bool(

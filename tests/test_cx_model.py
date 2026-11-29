@@ -125,3 +125,20 @@ def test_search_saccade_reports_the_target_error_and_blends_the_saccade_rule():
     assert blend_search_saccade((0.1, 0.1), 0.1, -40.0, 15.0, 1.0, 0.0) == (1.0, 0.0)
     assert blend_search_saccade((0.2, 0.3), 0.1, 0.0, 15.0, 1.0, 0.0) == (0.2, 0.3)
     assert plain.search_error_deg == 0.0
+
+
+def test_search_pivot_takes_the_saccade_pair_relative_to_the_walking_drive():
+    from fly_reembodiment.cx_model import CxInputs
+
+    m = CxModel(seed=5, search_standin=True, search_mode="pivot", base_drive=0.43)
+    d = wind(0)
+    for _ in range(500):
+        m.step(0.02, 0.0, *d, 12.0)
+    for _ in range(50):
+        m.step(0.02, 0.0, *d, 0.0)
+    reader = CxInputs.__new__(CxInputs)
+    reader.model, reader.jo_ids, reader.odor_ids = m, {}, []
+    err, _deg, outer, inner = reader.read({}, None)["search_turn"]
+    assert outer == pytest.approx(0.43 * m.search.saccade_outer)
+    assert inner == pytest.approx(0.43 * m.search.saccade_inner)
+    assert err == m.search_error_deg

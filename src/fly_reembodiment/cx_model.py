@@ -188,6 +188,12 @@ class CxModel:
     # by the published model's own body rule (the saccade rule the published-model walker uses,
     # plume.WindNavigator): the outer legs speed up, the inner legs slow, by the target error;
     # blended with the brain's steering by that error (foraging.BehaviourChooser). Not via PFL3.
+    # "pivot" (runs/tunnel-cxpiv): as "saccade", with the rule's drive pair taken relative to
+    # this fly's normal walking drive (base_drive) instead of the body's 1.0: outer legs at the
+    # normal walking pace, inner legs stopped. The published walker's outer 1.0 is its own normal
+    # drive (plume.WindNavigator base_drive 1.0); real flies turn mostly by pivots in which the
+    # outer stride is kept and the inner stride shortens, and forward speed falls (Yang et al.
+    # 2024 Fig 1D-E, 4; docs/tracks/slow-turn-lit.md).
     search_mode: str = "hold"
     search_off_floor: float = 0.01
     base_drive: float = 0.43  # the loop's forward drive, scaled by the stand-in's slowing
@@ -207,8 +213,8 @@ class CxModel:
         self.forward = self.base_drive
         self.search_goal, self.search_left_s = 0.0, 0.0
         self.search_target = None
-        if self.search_mode not in ("hold", "accumulate", "saccade"):
-            raise ValueError("search_mode must be hold, accumulate or saccade")
+        if self.search_mode not in ("hold", "accumulate", "saccade", "pivot"):
+            raise ValueError("search_mode must be hold, accumulate, saccade or pivot")
         self.search_error_deg = 0.0
         self.search = None
         if self.search_standin:
@@ -266,7 +272,7 @@ class CxModel:
                 if self.search.turned:
                     search_turn = turn
             self.forward = self.base_drive * self.search.speed_mm_s / self.search.v_base_mm_s
-            if self.search_mode in ("accumulate", "saccade"):
+            if self.search_mode in ("accumulate", "saccade", "pivot"):
                 if self.search_target is None or self.search.off < self.search_off_floor:
                     self.search_target = psi
                 self.search_target = float(
@@ -354,13 +360,14 @@ class CxInputs:
         self.odor_hz = float(np.mean([rates.get(x, 0.0) for x in self.odor_ids]))
         if self.model.search is not None:  # the stand-in's slowing after odor loss
             out = {"forward": self.model.forward}
-            if self.model.search_mode == "saccade":
+            if self.model.search_mode in ("saccade", "pivot"):
                 nav = self.model.search
+                k = self.model.base_drive if self.model.search_mode == "pivot" else 1.0
                 out["search_turn"] = (
                     self.model.search_error_deg,
                     nav.saccade_deg,
-                    nav.saccade_outer,
-                    nav.saccade_inner,
+                    k * nav.saccade_outer,
+                    k * nav.saccade_inner,
                 )
             return out
         return {}
