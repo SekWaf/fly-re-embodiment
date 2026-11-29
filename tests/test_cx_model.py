@@ -67,3 +67,18 @@ def test_antenna_displacement_reads_push_minus_pull():
 def test_ring_default_is_noorman_optimal_excitation():
     ring = RingAttractor(8)
     assert ring.je == pytest.approx(4.0) and ring.ji < 0
+
+
+def test_search_standin_turns_more_and_slows_after_the_smell_is_lost():
+    m = CxModel(seed=5, search_standin=True)
+    d = wind(0)
+    for _ in range(500):  # 10 s of odor
+        m.step(0.02, 0.0, *d, 12.0)
+    during = m.forward
+    turns = 0
+    for _ in range(150):  # 3 s after the odor stops
+        m.step(0.02, 0.0, *d, 0.0)
+        turns += m.last["cx_search_turn_deg"] != 0
+    assert turns >= 5 and m.forward < during
+    plain = CxModel(seed=5)
+    assert plain.search is None and plain.forward == plain.base_drive

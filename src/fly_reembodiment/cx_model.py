@@ -174,6 +174,13 @@ class CxModel:
     pfl3_max_hz: float = 40.0  # hand-set
     pfl3_slope: float = 3.0  # hand-set
     pfl3_threshold: float = 0.5  # hand-set
+    # Owner-approved, labelled stand-in (2026-11-28): the search after losing the smell uses
+    # the published walking model's OFF pathway (Alvarez-Salvado et al. 2018, authors' fitted
+    # filters, plume.WindNavigator): after odor loss, random turns become more frequent and
+    # walking slows. Each turn becomes a short goal to that side, carried by PFL3 like any goal.
+    search_standin: bool = False
+    search_hold_s: float = 0.3  # how long one search turn's goal is held; hand-set
+    base_drive: float = 0.43  # the loop's forward drive, scaled by the stand-in's slowing
     ring: RingAttractor = field(init=False, repr=False)
 
     def __post_init__(self):
@@ -187,6 +194,22 @@ class CxModel:
         self.ring.set_phase(0.0)
         self.odor_gate = 0.0
         self.last = {}
+        self.forward = self.base_drive
+        self.search_goal, self.search_left_s = 0.0, 0.0
+        self.search = None
+        if self.search_standin:
+            from .plume import WindNavigator
+
+            # OFF pathway only: no baseline turns, no ON terms, no up/downwind steering
+            self.search = WindNavigator(
+                0.0,
+                seed=self.seed + 7,
+                turn_base=0.0,
+                turn_mod_on=0.0,
+                speed_mod_on=0.0,
+                k_up_deg=0.0,
+                k_down_deg=0.0,
+            )
 
     def wind_bearing(self, d_left: float, d_right: float) -> tuple[float, float]:
         """Wind source direction relative to the heading (+ = from the left) and strength,
@@ -222,6 +245,19 @@ class CxModel:
         goal_phase = psi + bearing  # PFN-like: compass phase plus egocentric upwind
         th = self.ring.theta
         goal = self.goal_gain * self.odor_gate * strength * np.cos(th - goal_phase)
+        search_turn = 0.0
+        if self.search is not None:
+            for _ in range(max(1, round(dt / 0.02))):  # the published model runs at 50 Hz
+                turn = self.search.sample(self.odor_gate, 0.0)
+                if self.search.turned:
+                    search_turn = turn
+            self.forward = self.base_drive * self.search.speed_mm_s / self.search.v_base_mm_s
+            if search_turn:
+                self.search_goal = psi + math.radians(search_turn)
+                self.search_left_s = self.search_hold_s
+            if self.search_left_s > 0:
+                goal = goal + self.goal_gain * np.cos(th - self.search_goal)
+                self.search_left_s -= dt
 
         def pfl3(shift: float) -> float:
             x = np.cos(th - (psi + shift)) + goal
@@ -242,6 +278,12 @@ class CxModel:
             "cx_r1_hz": [round(r1[0], 2), round(r1[1], 2)],
             "cx_pfl3_hz": [round(left, 2), round(right, 2)],
         }
+        if self.search is not None:
+            self.last |= {
+                "cx_search_off": round(self.search.off, 3),
+                "cx_search_turn_deg": round(search_turn, 1),
+                "cx_forward": round(self.forward, 3),
+            }
         return left, right
 
 
@@ -280,6 +322,8 @@ class CxInputs:
             for key, ids in self.jo_ids.items()
         }
         self.odor_hz = float(np.mean([rates.get(x, 0.0) for x in self.odor_ids]))
+        if self.model.search is not None:  # the stand-in's slowing after odor loss
+            return {"forward": self.model.forward}
         return {}
 
     def row(self) -> dict:
@@ -354,7 +398,11 @@ def factory(config: dict, dataset, circuit) -> list:
         raise ValueError("cx_model.odor_source must be pn or fb5ab")
     if not odor_ids:
         raise ValueError("cx_model: no odor neurons found")
-    model = CxModel(**({"seed": int(config.get("seed", 0))} | spec))
+    defaults = {
+        "seed": int(config.get("seed", 0)),
+        "base_drive": float(config.get("base_drive", 0.43)),
+    }
+    model = CxModel(**(defaults | spec))
     inputs = CxInputs(model, jo_wind_ids(table), odor_ids)
     pfl3 = table[ct == "PFL3"]
     output = CxOutput(
