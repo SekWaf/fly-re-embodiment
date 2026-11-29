@@ -29,5 +29,21 @@
    null
   ]
  },
- "met": false
+ "full2": {
+  "trials": 8,
+  "trials_that_ate": 0,
+  "foods_found_total": 0,
+  "first_meal_s": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "met": false,
+ "met2": false
 }
