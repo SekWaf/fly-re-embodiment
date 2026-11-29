@@ -15,3 +15,14 @@ Judged once: MET if the brain fly passes the whole real-fly yardstick, pooled ov
 upwind velocity during > before and rising in >= 6 of 8 trials; ground speed during > before
 (faster in odor); turn probability after > during; ground speed after < during.
 Reported: the size of the upwind rise against runs/tunnel-cx braincx and runs/tunnel-cxa braincxa.
+
+## Result (judged once, 2026-11-29 08:10, tunnel_test.py --study cxmeasured summary): NOT MET
+
+Pooled before / during / after (8 trials): upwind 0.03 / 0.65 / 1.28 mm/s, up in 7 of 8 (met);
+ground speed 4.63 / 4.60 / 3.18 (faster in odor: NOT met; slower after: met); turn probability
+0.342 / 0.399 / 0.315 (more turns after: NOT met).
+Size of the upwind rise: +0.63 mm/s, against +0.57 for the compass model with the 6-glomerulus
+input (runs/tunnel-cx braincx) and +0.98 for the accumulate search with that input
+(runs/tunnel-cxa). The measured smell input, which gives the real one-antenna see-saw
+(runs/fictive-odor PLAN-measured MET), did not make upwind walking in the tunnel stronger, and
+with it the fly turned more in odor (0.40), where the real fly turns less.
