@@ -1012,8 +1012,12 @@ two hinge joints to the FlyGym body, head to rostrum and rostrum to haustellum
 (`src/fly_reembodiment/proboscis.py`). Sizes of the extension swing come from the flybody model's
 joint ranges (read from `fruitfly.xml` and `joints.yaml`: rostrum 1.24 rad, haustellum 1.59 rad;
 the retracted pose is the spring rest). The signs were found in the FlyGym model by sweeping the
-joints: full extension drops the labellum tip by about 0.45 mm and moves it about 0.19 mm forward,
-to 0.18 mm above the ground. The 24 proboscis motor neurons drive one extension channel (spike
+joints: full extension drops the labellum tip by about 0.28 mm and moves it about 0.13 mm forward,
+to 0.46 mm above the ground. (Hinge fix, 2026-11-28: the haustellum hinge was at a corner where the
+two meshes only touch, so at high extension the labellum looked detached; it was moved 0.125 model
+units into the overlap of the two meshes, where they stay joined over the whole swing. This
+shortened the reach from 0.44 mm drop and 0.20 mm forward; the two pre-registered tests below were
+run with the earlier hinge and were not rerun.) The 24 proboscis motor neurons drive one extension channel (spike
 rate, full at 40 spikes/s, lag 0.15 s up and 0.20 s down: hand-set, no measured timing found);
 retraction is the spring. The muscle each of the 24 neurons drives is not known (McKellar et al.
 2020 eLife name mn9 as rostrum protractor, mn4 haustellum extensor, mn1 retractor, mn2, mn3, mn6,

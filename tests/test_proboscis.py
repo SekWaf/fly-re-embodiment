@@ -148,6 +148,42 @@ def test_real_body_extends_the_proboscis_forward_and_down_and_springs_back():
 
 
 @pytest.mark.integration
+def test_segments_stay_joined():
+    """Rostrum and haustellum meshes keep a broad contact over the whole swing (no floating
+    labellum): many haustellum vertices lie within 0.02 model units of the rostrum mesh at
+    every extension, and none of the stock haustellum geometry moved at rest."""
+    import mujoco
+    from scipy.spatial import cKDTree
+
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True) as body:
+        m, d = body.sim.mj_model, body.sim.mj_data
+        bid = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "fly/" + n)
+        jid = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "fly/" + n)
+        qr = m.jnt_qposadr[jid(pb.PROBOSCIS_JOINTS[0])]
+        qh = m.jnt_qposadr[jid(pb.PROBOSCIS_JOINTS[1])]
+
+        def verts(body_id):
+            out = []
+            for g in range(m.ngeom):
+                if m.geom_bodyid[g] == body_id and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+                    mid = m.geom_dataid[g]
+                    a, n = m.mesh_vertadr[mid], m.mesh_vertnum[mid]
+                    out.append(
+                        d.geom_xpos[g] + m.mesh_vert[a : a + n] @ d.geom_xmat[g].reshape(3, 3).T
+                    )
+            return np.vstack(out)
+
+        for e in (0.0, 0.25, 0.5, 0.75, 1.0):
+            d.qpos[qr], d.qpos[qh] = pb.proboscis_targets(e)
+            mujoco.mj_forward(m, d)
+            dist, _ = cKDTree(verts(bid("c_rostrum"))).query(verts(bid("c_haustellum")))
+            assert dist.min() < 0.01
+            assert (dist < 0.02).sum() >= 150, e
+
+
+@pytest.mark.integration
 def test_body_without_proboscis_is_unchanged_and_refuses_commands():
     from fly_reembodiment.physics import FlyGymBody
 

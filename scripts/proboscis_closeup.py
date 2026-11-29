@@ -85,7 +85,7 @@ def main() -> int:
                 lines = [
                     f"t = {t:.2f} s  (playback {args.slow:g}x)",
                     f"proboscis extension {r.get('proboscis_extension', 0.0):.2f}",
-                    f"labellum on sugar: {r.get('labellum_on_food')}   tip height {r.get('labellum_height_mm', 0):.2f} mm",
+                    f"labellum on sugar (recorded): {r.get('labellum_on_food')}   tip height {tip[2]:.2f} mm",
                     f"proboscis motor neuron spikes / 0.2 s: {r.get('feeding_window_spikes', 0)}",
                     f"brain says eat: {r.get('eat_signal')}",
                 ]

@@ -16,8 +16,9 @@ read verbatim; flybody = Vaxenburg et al., Nature (year and micro-CT basis UNVER
     retracted pose (the sizes of the extension sides of those ranges). The flybody hinge axes are
     in flybody's own frames, so only the sizes carry over; the SIGNS were found in the FlyGym
     model by sweeping the joints and checking that the labellum tip swings forward and down to
-    the ground (rostrum -, haustellum +; see tests). Result: the tip drops about 0.45 mm and moves
-    about 0.19 mm forward, ending at ground level.
+    the ground (rostrum -, haustellum +; see tests). Result with the hinge fix below: the tip
+    drops about 0.28 mm and moves about 0.13 mm forward (before the hinge was moved into the
+    mesh overlap: 0.44 mm and 0.20 mm).
   * FlyGym's neuromechfly joints have no ranges, so the ranges below are enforced by clipping the
     command (the position servo cannot reach outside them).
 
@@ -49,6 +50,33 @@ ROSTRUM_SIGN = -1.0
 HAUSTELLUM_SIGN = +1.0
 
 PROBOSCIS_JOINTS = ("c_head-c_rostrum-pitch", "c_rostrum-c_haustellum-pitch")
+
+
+# The haustellum hinge. The stock body origin of the haustellum sits at the far corner of the
+# rostrum mesh, where the two meshes only touch at a point; swinging the haustellum 1.6 rad about
+# that point opens a visible gap (the labellum looked detached). The hinge is moved this far
+# (model units, along the rostrum/haustellum shared +x, towards the head) to a point inside the
+# overlap of the two meshes, where they stay in contact over the whole swing (found by sweeping
+# candidate pivots; see tests/test_proboscis.py::test_segments_stay_joined). The meshes do not
+# move at rest: only the pivot does.
+HAUSTELLUM_HINGE_SHIFT = (0.125, 0.0, 0.0)
+
+
+def _move_haustellum_hinge(fly) -> None:
+    """Move the haustellum body origin (the hinge) by HAUSTELLUM_HINGE_SHIFT and shift its
+    geoms and child bodies back, so the rest pose is unchanged."""
+    spec = fly.mjcf_root
+    body = spec.body("c_haustellum")
+    shift = np.asarray(HAUSTELLUM_HINGE_SHIFT, dtype=float)
+    body.pos = np.asarray(body.pos, dtype=float) + shift
+    for geom in body.geoms:
+        geom.pos = np.asarray(geom.pos, dtype=float) - shift
+    for child in body.bodies:
+        child.pos = np.asarray(child.pos, dtype=float) - shift
+    for site in body.sites:
+        site.pos = np.asarray(site.pos, dtype=float) - shift
+    for cam in body.cameras:
+        cam.pos = np.asarray(cam.pos, dtype=float) - shift
 
 
 def make_proboscis_fly(name: str = "fly", colorize: bool = True):
@@ -86,6 +114,7 @@ def make_proboscis_fly(name: str = "fly", colorize: bool = True):
         kp=45.0,
         forcerange=(-65.0, 65.0),
     )
+    _move_haustellum_hinge(fly)
     proboscis = [d for d in made if d.name in PROBOSCIS_JOINTS]
     # Hand-set servo strength: gentle (the proboscis is tiny and light); not measured.
     fly.add_actuators(proboscis, ActuatorType.POSITION, kp=0.5, forcerange=(-5.0, 5.0))
