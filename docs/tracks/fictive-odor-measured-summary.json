@@ -1,0 +1,77 @@
+{
+ "seeds": {
+  "1000": {
+   "acv1": {
+    "DNa02_ipsi_change": 13.0,
+    "DNa02_contra_change": -26.0,
+    "DNa01_ipsi_change": 6.67,
+    "DNa01_contra_change": 4.33
+   },
+   "acv0.2": {
+    "DNa02_ipsi_change": 11.0,
+    "DNa02_contra_change": -31.0,
+    "DNa01_ipsi_change": 7.0,
+    "DNa01_contra_change": -5.33
+   }
+  },
+  "1001": {
+   "acv1": {
+    "DNa02_ipsi_change": 7.0,
+    "DNa02_contra_change": -25.0,
+    "DNa01_ipsi_change": 4.0,
+    "DNa01_contra_change": 4.0
+   },
+   "acv0.2": {
+    "DNa02_ipsi_change": -0.67,
+    "DNa02_contra_change": -22.0,
+    "DNa01_ipsi_change": 10.0,
+    "DNa01_contra_change": 5.33
+   }
+  },
+  "1002": {
+   "acv1": {
+    "DNa02_ipsi_change": 7.33,
+    "DNa02_contra_change": -29.0,
+    "DNa01_ipsi_change": 7.33,
+    "DNa01_contra_change": 0.67
+   },
+   "acv0.2": {
+    "DNa02_ipsi_change": 9.67,
+    "DNa02_contra_change": -27.33,
+    "DNa01_ipsi_change": 6.0,
+    "DNa01_contra_change": 0.67
+   }
+  },
+  "1003": {
+   "acv1": {
+    "DNa02_ipsi_change": 7.33,
+    "DNa02_contra_change": -22.0,
+    "DNa01_ipsi_change": 10.33,
+    "DNa01_contra_change": -1.0
+   },
+   "acv0.2": {
+    "DNa02_ipsi_change": 11.67,
+    "DNa02_contra_change": -28.67,
+    "DNa01_ipsi_change": 5.67,
+    "DNa01_contra_change": 7.0
+   }
+  }
+ },
+ "blocks": {
+  "acv1": {
+   "DNa02_ipsi_change": 8.66,
+   "DNa02_contra_change": -25.5,
+   "DNa01_ipsi_change": 7.08,
+   "DNa01_contra_change": 2.0,
+   "seeds_seesaw": 4
+  },
+  "acv0.2": {
+   "DNa02_ipsi_change": 7.92,
+   "DNa02_contra_change": -27.25,
+   "DNa01_ipsi_change": 7.17,
+   "DNa01_contra_change": 1.92,
+   "seeds_seesaw": 3
+  }
+ },
+ "met": true
+}

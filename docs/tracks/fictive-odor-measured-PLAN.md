@@ -24,3 +24,12 @@ Reported, not judged: strength 0.2; DNa01.
 MET: the measured smell input gives the real lateral see-saw, a reason to move the food tests to
 it (a new pre-registered food test, not this one). NOT MET: the measured input loses the near-side
 rise; trace why before changing anything.
+
+## Result (judged once, 2026-11-29 04:46)
+MET: 4 of 4 seeds show the see-saw at strength 1.0. Mean: near-side DNa02 +8.7 Hz (seeds +7.0 to
++13.0), far side -25.5 Hz (-22 to -29). Not judged: strength 0.2 gave +7.9 / -27.3 Hz (3 of 4);
+DNa01 near +7.1, far +2.0.
+Meaning: with measured receptor input for every receptor type, real vinegar on one antenna gives
+the real lateral see-saw (with the loop's 6-glomerulus input the near side rose only +1.2 Hz).
+The food and wind-tunnel tests still use the 6-glomerulus input; moving them to the measured input
+is the next pre-registered test.
