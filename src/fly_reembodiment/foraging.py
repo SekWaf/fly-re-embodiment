@@ -1241,7 +1241,12 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 head = np.mean([obs.antenna_left_mm, obs.antenna_right_mm], axis=0)
                 distance = math.dist(head[:2], (food.x_mm, food.y_mm))
                 feet_on = []
-                if leg_taste or chooser.brake is not None or leg_drive is not None:
+                if (
+                    leg_taste
+                    or chooser.brake is not None
+                    or leg_drive is not None
+                    or config.get("record_feet_on_food")  # recorded only, changes nothing
+                ):
                     # Feet standing inside the food patch (the fly tastes with its feet).
                     from .physics import FEET
 

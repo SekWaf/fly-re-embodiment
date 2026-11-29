@@ -24,6 +24,22 @@ DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
 ARMS = ("default", "full", "full2", "full3", "full4", "full5", "full6", "full7")
 SEEDS = range(990, 998)
+# Study -> (folder, seeds). "debug": the seeds every arm so far was tuned and judged on;
+# "confirm": fresh seeds for confirming a candidate (pre-registered in its folder's PLAN.md);
+# there every arm also records which feet stand on the food (recorded only, changes nothing).
+STUDIES = {
+    "debug": (Path("runs/find-food"), range(990, 998)),
+    "confirm": (Path("runs/find-food-confirm"), range(1300, 1308)),
+}
+STUDY = "debug"
+
+
+def use_study(name: str) -> None:
+    global STUDY, ROOT, SEEDS
+    STUDY = name
+    ROOT, SEEDS = STUDIES[name]
+
+
 DURATION_S = 30.0
 # Real flies on sugar walk at 0.30 of their speed on water (Thoma et al. 2016 Nat Commun 7:10678,
 # Fig 6i, read by eye: 3.0 vs 9.9 mm/s) and still turn (Fig 6j: 62 vs 87 deg/s). In this body a
@@ -73,6 +89,8 @@ def config(arm: str, seed: int) -> dict:
     if arm == "full7":  # PLAN-6.md: plus the mouth reaching when a foot tastes sugar
         c["proboscis"] = True
         c["proboscis_leg_extension"] = {"level": 1.0, "hold_s": 0.5}
+    if STUDY == "confirm":
+        c["record_feet_on_food"] = True
     return c
 
 
@@ -153,7 +171,9 @@ VERDICTS = {
 }
 
 
-def summary(root: Path = ROOT, seeds=SEEDS, arms=ARMS, write: bool = True) -> dict:
+def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True) -> dict:
+    root = ROOT if root is None else root
+    seeds = SEEDS if seeds is None else seeds
     out = {arm: arm_summary(root, arm, seeds) for arm in arms}
     for field, arm in VERDICTS.items():
         if arm in out and "default" in out:
@@ -166,6 +186,7 @@ def summary(root: Path = ROOT, seeds=SEEDS, arms=ARMS, write: bool = True) -> di
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--study", choices=STUDIES, default="debug")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--arm", choices=ARMS, required=True)
@@ -174,12 +195,13 @@ def main() -> int:
     jb = sub.add_parser("jobs")
     jb.add_argument("--arms", nargs="+", choices=ARMS)
     a = p.parse_args()
+    use_study(a.study)
     if a.cmd == "jobs":
         for arm in a.arms or ARMS:
             for s in SEEDS:
                 print(
-                    f"{arm}{s}|uv run --frozen python scripts/find_food_test.py run "
-                    f"--arm {arm} --seed {s}"
+                    f"{arm}{s}|uv run --frozen python scripts/find_food_test.py --study {a.study} "
+                    f"run --arm {arm} --seed {s}"
                 )
     elif a.cmd == "run":
         run(a.arm, a.seed)
