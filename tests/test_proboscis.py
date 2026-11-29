@@ -51,6 +51,27 @@ def test_joint_targets_use_the_flybody_swing_sizes_and_clip():
     assert np.allclose(pb.proboscis_targets(-1.0), 0.0)
 
 
+def test_leg_drive_extends_on_sugar_feet_only_and_holds():
+    drive = pb.LegProboscisDrive(level=1.0, hold_s=0.5)
+    drive.feel(0.0, [], "sugar")
+    assert drive.extension(0.2) == 0.2 and not drive.active
+    drive.feel(0.1, ["lf"], "bitter")  # bitter or plain food does not start it
+    assert not drive.active
+    drive.feel(0.2, ["lf"], "sugar")
+    assert drive.active and drive.extension(0.2) == 1.0
+    drive.feel(0.5, [], "sugar")  # held 0.5 s after the last foot left
+    assert drive.active
+    drive.feel(0.8, [], "sugar")
+    assert not drive.active and drive.row() == {"leg_proboscis_drive": False}
+    assert drive.provenance.kind == "stand-in"
+    with pytest.raises(ValueError):
+        pb.LegProboscisDrive(level=0.0, hold_s=0.5)
+    assert pb.make_leg_drive({}) is None
+    assert pb.make_leg_drive({"proboscis_leg_extension": {"level": 1, "hold_s": 0.5}}).level == 1.0
+    with pytest.raises(ValueError):
+        pb.make_leg_drive({"proboscis_leg_extension": {"level": 1, "hold_s": 0.5, "x": 1}})
+
+
 class _TipBody:
     proboscis = True
 
@@ -72,6 +93,9 @@ def test_taste_contact_uses_the_real_tip_and_its_height():
     assert sense.stimulus(ctx(_TipBody(0.5, 0.0, 1.2))) == {}  # held too high
     assert sense.stimulus(ctx(_TipBody(1.5, 0.0, 0.1))) == {}  # beside the food
     assert sense.row()["labellum_height_mm"] == pytest.approx(0.1)
+    import json
+
+    json.dumps(sense.row(), allow_nan=False)  # rows go to trace.jsonl: plain Python types only
     old = LabellumTasteSense(["s"], [])  # default: height ignored, rows unchanged
     assert old.stimulus(ctx(_TipBody(0.5, 0.0, 1.2))) == {"s": 50.0}
     assert "labellum_height_mm" not in old.row()
@@ -94,6 +118,8 @@ def test_config_needs_brain_eating_and_is_off_by_default():
     with pytest.raises(ValueError, match="proboscis needs eating_rule"):
         validate_food_config(base | {"proboscis": True})
     validate_food_config(base | {"proboscis": True, "eating_rule": "brain"})
+    with pytest.raises(ValueError, match="needs proboscis"):
+        validate_food_config(base | {"proboscis_leg_extension": {"level": 1, "hold_s": 0.5}})
     with pytest.raises(ValueError, match="touch_height"):
         validate_food_config(
             base | {"proboscis": True, "eating_rule": "brain", "proboscis_touch_height_mm": -1}

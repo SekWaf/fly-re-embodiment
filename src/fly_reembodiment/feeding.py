@@ -111,7 +111,7 @@ class LabellumTasteSense:
         inside = self.distance_mm <= ctx.food.radius_mm + self.margin_mm
         self.tip_height_mm = float(tip[2])
         if self.touch_height_mm is not None and getattr(ctx.body, "proboscis", False):
-            inside = inside and tip[2] <= self.touch_height_mm
+            inside = inside and bool(tip[2] <= self.touch_height_mm)
         return inside
 
     def stimulus(self, ctx: StepContext) -> dict:

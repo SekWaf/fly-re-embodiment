@@ -66,6 +66,11 @@ measured one without touching the loop:
   the fixed `base_drive`), an optional `leg_sugar_brake` (stand-in for leg sweet neurons in the
   nerve cord) scales it while a foot is on sugar, "turn" becomes left/right leg drives
   (`turn_to_drive`), held for the next interval.
+- **Movable proboscis** (`proboscis.py`, `proboscis = true`, needs `eating_rule = "brain"`):
+  `FlyGymBody(proboscis=True)` adds rostrum and haustellum hinge joints (ranges from the
+  flybody model); the `ProboscisReadout` part turns the 24 proboscis motor neurons' spikes
+  into an extension signal and the loop passes it to `body.set_proboscis`; the taste sense
+  then uses the real labellum tip (`body.labellum_tip_mm()`) and its height above the ground.
 - **Provenance**: every part declares brain / measured / hand-made / stand-in; each run
   writes the list to `parts.json` and its manifest, so the hand-made share is visible.
 - `scripts/loop_parity.py` checks that a change to the loop leaves runs identical

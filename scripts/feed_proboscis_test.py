@@ -30,6 +30,16 @@ CONDITIONS = {
     "sugar_frozen": ("sugar", False, True),
 }
 BRAKE = {"factor": 0.15, "hold_s": 0.5}
+# Study "leg" (runs/feed-proboscis2/PLAN.md): the same, plus a foot on sugar extends the proboscis
+# (stand-in), new seeds, no frozen control.
+LEG_EXTENSION = {"level": 1.0, "hold_s": 0.5}
+STUDY = "base"
+
+
+def use_leg_study() -> None:
+    global STUDY, ROOT, SEEDS, CONDITIONS
+    STUDY, ROOT, SEEDS = "leg", Path("runs/feed-proboscis2"), range(760, 776)
+    CONDITIONS = {k: v for k, v in CONDITIONS.items() if k != "sugar_frozen"}
 
 
 def config(condition: str, seed: int) -> dict:
@@ -40,6 +50,8 @@ def config(condition: str, seed: int) -> dict:
     c["leg_sugar_brake"] = dict(BRAKE, any_food=any_food)
     c["proboscis"] = True
     c["proboscis_frozen"] = frozen
+    if STUDY == "leg":
+        c["proboscis_leg_extension"] = dict(LEG_EXTENSION)
     return c
 
 
@@ -108,22 +120,27 @@ def jobs() -> None:
         for s in SEEDS:
             print(
                 f"{c}{s}|uv run --frozen python scripts/feed_proboscis_test.py "
-                f"run --condition {c} --seed {s}"
+                f"--study {STUDY} run --condition {c} --seed {s}"
             )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--study", choices=("base", "leg"), default="base")
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--condition", choices=CONDITIONS, required=True)
+    r.add_argument("--condition", required=True)
     r.add_argument("--seed", type=int, required=True)
-    r.add_argument("--root", type=Path, default=ROOT, help="output folder (scratch runs)")
+    r.add_argument("--root", type=Path, help="output folder (scratch runs)")
     sub.add_parser("summary")
     sub.add_parser("jobs")
     args = parser.parse_args()
+    if args.study == "leg":
+        use_leg_study()
     if args.cmd == "run":
-        run(args.condition, args.seed, args.root)
+        if args.condition not in CONDITIONS:
+            raise SystemExit(f"condition must be one of {sorted(CONDITIONS)}")
+        run(args.condition, args.seed, args.root or ROOT)
     elif args.cmd == "jobs":
         jobs()
     else:

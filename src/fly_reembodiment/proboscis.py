@@ -190,3 +190,64 @@ class ProboscisReadout:
 
     def reset(self) -> None:
         self.extension, self.rate_hz, self._smooth = 0.0, 0.0, 0.0
+
+
+@dataclass
+class LegProboscisDrive:
+    """Stand-in: a foot standing on sugar extends the proboscis (proboscis extension response,
+    PER, to sugar on the legs), until ``hold_s`` after the last foot leaves the sugar.
+
+    In the fly, leg sweet neurons drive proboscis extension (Thoma et al. 2016 Nat Commun
+    7:10678, from a search summary: UNVERIFIED in detail) through the nerve cord and the
+    subesophageal zone. The brain data hold no leg sweet neurons that reach the proboscis motor
+    neurons (open-loop screen runs/leg-taste-screen: LgAG -> MN9 = 0 Hz), so the brain cannot do
+    this and this stand-in does. ``level`` and ``hold_s`` are hand-made. Only sugar counts
+    (bitter and plain food do not start it). The larger of this and the brain's own
+    motor-neuron extension is used. Opt-in: ``proboscis_leg_extension = {level, hold_s}``.
+    """
+
+    level: float
+    hold_s: float
+    until: float = -math.inf
+    active: bool = False
+    name: str = "leg_proboscis_drive"
+
+    def __post_init__(self):
+        if not (0.0 < self.level <= 1.0 and math.isfinite(self.hold_s) and self.hold_s >= 0):
+            raise ValueError("leg drive level must be in (0, 1] and hold_s finite, nonnegative")
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "stand-in",
+            f"a foot on sugar extends the proboscis to {self.level:g} until {self.hold_s:g} s "
+            "after the last foot leaves (leg sweet neurons -> proboscis, absent from the brain "
+            "data; level and hold hand-made)",
+            "Thoma et al. 2016 Nat Commun 7:10678",
+        )
+
+    def feel(self, t: float, feet_on: list, what: str) -> None:
+        on = bool(feet_on) and what in ("sugar", "both")
+        if on:
+            self.until = t + self.hold_s
+        self.active = on or t < self.until - 1e-9
+
+    def extension(self, brain_extension: float) -> float:
+        return max(brain_extension, self.level) if self.active else brain_extension
+
+    def row(self) -> dict:
+        return {"leg_proboscis_drive": self.active}
+
+    def reset(self) -> None:
+        self.until, self.active = -math.inf, False
+
+
+def make_leg_drive(config: dict):
+    """``proboscis_leg_extension = {level, hold_s}`` -> LegProboscisDrive, else None."""
+    spec = config.get("proboscis_leg_extension")
+    if not spec:
+        return None
+    unknown = set(spec) - {"level", "hold_s"}
+    if unknown:
+        raise ValueError(f"proboscis_leg_extension: unknown keys {sorted(unknown)}")
+    return LegProboscisDrive(float(spec["level"]), float(spec["hold_s"]))
