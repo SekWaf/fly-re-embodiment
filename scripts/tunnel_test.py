@@ -34,7 +34,7 @@ POINT = Path("runs/tunnel/point.json")
 DT = 0.02
 ON_S, PULSE_S, DURATION_S = 10.0, 10.0, 35.0
 WINDOWS = {"before": (-10.0, 0.0), "during": (2.0, 3.0), "after": (11.0, 13.0)}
-WALKERS = ("model", "random", "brain", "braincx", "brainmeas")
+WALKERS = ("model", "random", "brain", "braincx", "brainmeas", "braincxs")
 SEEDS = {"model": range(900, 916), "random": range(900, 916), "brain": range(900, 908)}
 TRANSLATOR = "proportional"
 # First study: the first hand-made turn rule. Second (runs/tunnel-saccade/PLAN.md): the
@@ -53,6 +53,9 @@ STUDIES = {
         "proportional",
         {"braincx": range(960, 968), "brainmeas": range(960, 968)},
     ),
+    # Fourth (runs/tunnel-cxs/PLAN.md): as braincx plus the owner-approved lost-smell search
+    # stand-in (cx_model.search_standin); same seeds as runs/tunnel-cx.
+    "cxsearch": ("runs/tunnel-cxs", "proportional", {"braincxs": range(960, 968)}),
 }
 BASE_DRIVE = 0.43  # the model's 6 mm/s baseline (authors' fit) at ~14 mm/s per unit drive
 FAR_MM = 5000.0  # a food this far upwind is never reached: it only sets the wind direction
@@ -71,10 +74,15 @@ def config(walker: str, seed: int) -> dict:
         for key in ("eating_rule", "tastant"):
             c.pop(key, None)
         c.update(wind_sense_hz=80.0, base_drive=BASE_DRIVE)
-        if walker in ("braincx", "brainmeas"):  # measured steering mapping (step 3)
+        if walker in ("braincx", "brainmeas", "braincxs"):  # measured steering mapping (step 3)
             c.update(motor_mapping="measured")
         if walker == "braincx":
             c.update(extra_parts=["fly_reembodiment.cx_model:factory"], cx_model={})
+        if walker == "braincxs":
+            c.update(
+                extra_parts=["fly_reembodiment.cx_model:factory"],
+                cx_model={"search_standin": True},
+            )
     else:
         c = tomllib.loads(Path("configs/food.toml").read_text(encoding="utf-8"))
         c.update(wind_base_drive=BASE_DRIVE, seed=seed, wind_translator=TRANSLATOR)
@@ -193,6 +201,21 @@ def summary() -> dict:
             "n": len(tr),
         }
     out["rules"] = rules
+    if "braincxs" in rules:
+        a = rules["braincxs"]
+        out["search_met"] = bool(
+            a["more_turns_after"]
+            and a["slower_after"]
+            and a["upwind_up_in_odor"]
+            and a["upwind_up_trials"] >= 6
+        )
+        out["search_brain_like_model"] = bool(out["search_met"] and a["faster_in_odor"])
+        ref = Path("runs/tunnel-cx/summary.json")
+        if ref.exists():
+            out["braincx_reference"] = json.loads(ref.read_text("utf-8")).get("braincx")
+        (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
+        print(json.dumps(out, indent=1))
+        return out
     if "braincx" in rules:
         a, b = rules["braincx"], rules["brainmeas"]
         out["cx_met"] = bool(
