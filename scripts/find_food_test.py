@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
-ARMS = ("default", "full", "full2", "full3", "full4")
+ARMS = ("default", "full", "full2", "full3", "full4", "full5")
 SEEDS = range(990, 998)
 DURATION_S = 30.0
 
@@ -33,7 +33,7 @@ def config(arm: str, seed: int) -> dict:
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
     c.update(max_duration_s=DURATION_S, foods_mm=foods, wind_sense_hz=80.0)
-    if arm in ("full", "full2", "full3", "full4"):
+    if arm in ("full", "full2", "full3", "full4", "full5"):
         c.update(
             motor_mapping="measured",
             extra_parts=["fly_reembodiment.cx_model:factory"],
@@ -44,10 +44,14 @@ def config(arm: str, seed: int) -> dict:
 
         c.update(MEASURED)
         c["cx_model"] = {"search_standin": True, "search_mode": "accumulate"}
-    if arm in ("full3", "full4"):  # PLAN-3.md: search turns as pivots (runs/tunnel-cxpiv)
+    if arm in ("full3", "full4", "full5"):  # PLAN-3.md: search turns as pivots (runs/tunnel-cxpiv)
         c["cx_model"] = {"search_standin": True, "search_mode": "pivot"}
-    if arm == "full4":  # PLAN-4.md: real walking speed, as in the wind tunnel (6 mm/s baseline)
+    if arm in ("full4", "full5"):  # PLAN-4.md: real walking speed, as in the wind tunnel (6 mm/s)
         c["base_drive"] = 0.43
+    if arm == "full5":  # PLAN-5.md: foot-on-sugar stop (owner-approved stand-in, 2026-11-29)
+        from feed_brake_test import BRAKE
+
+        c["leg_sugar_brake"] = dict(BRAKE)
     return c
 
 
@@ -97,6 +101,11 @@ def summary() -> dict:
     if a4.get("trials") == len(SEEDS):
         out["met4"] = bool(
             a4["trials_that_ate"] >= 4 and a4["trials_that_ate"] > b["trials_that_ate"]
+        )
+    a5 = out.get("full5", {})
+    if a5.get("trials") == len(SEEDS):
+        out["met5"] = bool(
+            a5["trials_that_ate"] >= 4 and a5["trials_that_ate"] > b["trials_that_ate"]
         )
     (ROOT / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))

@@ -187,6 +187,18 @@ def test_leg_sugar_brake_slows_walking_on_sugar_and_holds():
         LegSugarBrake(1.5, 0.1)
 
 
+def test_leg_sugar_brake_also_slows_the_search_turn():
+    from fly_reembodiment.feeding import LegSugarBrake
+    from fly_reembodiment.foraging import BehaviourChooser, BrainEating
+
+    brake = LegSugarBrake(0.15, 0.5)
+    chooser = BehaviourChooser(BrainEating(0.4), base_drive=0.43, max_reverse=0.4, brake=brake)
+    pivot = {"turn": 0.0, "search_turn": (90.0, 45.0, 0.43, 0.0)}  # full pivot to the left
+    assert chooser.walk(pivot) == pytest.approx((0.0, 0.43))
+    chooser.feel(0.0, ["lf"], "sugar")
+    assert chooser.walk(pivot) == pytest.approx((0.0, 0.15 * 0.43))
+
+
 def test_brake_is_refused_where_the_brain_does_not_walk():
     import tomllib
     from pathlib import Path

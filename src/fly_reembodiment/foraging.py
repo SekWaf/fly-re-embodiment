@@ -698,16 +698,20 @@ class BehaviourChooser:
         if signals.get("stop"):
             return (0.0, 0.0)
         forward = signals.get("forward", self.base_drive)
-        if self.brake is not None and self.brake.active:
-            forward *= self.brake.factor
+        k = self.brake.factor if self.brake is not None and self.brake.active else 1.0
+        forward *= k
         if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
             from .motor import apply_turn_delta
 
             drive = apply_turn_delta(forward, signals["turn_delta"], self.max_reverse)
         else:
             drive = turn_to_drive(signals["turn"], forward, self.max_reverse)
-        if "search_turn" in signals:  # cx_model search stand-in, search_mode "saccade"
-            drive = blend_search_saccade(drive, forward, *signals["search_turn"])
+        if "search_turn" in signals:  # cx_model search stand-in, search_mode "saccade"/"pivot"
+            error_deg, saccade_deg, outer, inner = signals["search_turn"]
+            # the foot-on-sugar stop slows the search turn's legs too (all legs stop on sugar)
+            drive = blend_search_saccade(
+                drive, forward, error_deg, saccade_deg, k * outer, k * inner
+            )
         return drive
 
     def reset(self) -> None:
