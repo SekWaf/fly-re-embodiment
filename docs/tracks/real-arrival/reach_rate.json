@@ -1,0 +1,72 @@
+{
+ "sucrose/1/1": {
+  "approaches": 7814,
+  "flies": 34,
+  "share_head_over_patch_30s": 0.218,
+  "share_within_feeding_reach_30s": 0.526
+ },
+ "sucrose/2/1": {
+  "approaches": 9638,
+  "flies": 35,
+  "share_head_over_patch_30s": 0.234,
+  "share_within_feeding_reach_30s": 0.568
+ },
+ "sucrose/2/2": {
+  "approaches": 17286,
+  "flies": 36,
+  "share_head_over_patch_30s": 0.271,
+  "share_within_feeding_reach_30s": 0.582
+ },
+ "sucrose/3/1": {
+  "approaches": 8562,
+  "flies": 26,
+  "share_head_over_patch_30s": 0.29,
+  "share_within_feeding_reach_30s": 0.576
+ },
+ "sucrose/3/2": {
+  "approaches": 6462,
+  "flies": 15,
+  "share_head_over_patch_30s": 0.297,
+  "share_within_feeding_reach_30s": 0.589
+ },
+ "yeast/1/1": {
+  "approaches": 7200,
+  "flies": 34,
+  "share_head_over_patch_30s": 0.18,
+  "share_within_feeding_reach_30s": 0.504
+ },
+ "yeast/2/1": {
+  "approaches": 9353,
+  "flies": 35,
+  "share_head_over_patch_30s": 0.233,
+  "share_within_feeding_reach_30s": 0.537
+ },
+ "yeast/2/2": {
+  "approaches": 14724,
+  "flies": 36,
+  "share_head_over_patch_30s": 0.163,
+  "share_within_feeding_reach_30s": 0.487
+ },
+ "yeast/3/1": {
+  "approaches": 7749,
+  "flies": 26,
+  "share_head_over_patch_30s": 0.219,
+  "share_within_feeding_reach_30s": 0.515
+ },
+ "yeast/3/2": {
+  "approaches": 5805,
+  "flies": 15,
+  "share_head_over_patch_30s": 0.204,
+  "share_within_feeding_reach_30s": 0.517
+ },
+ "sucrose": {
+  "approaches": 49762,
+  "share_head_over_patch_30s": 0.262,
+  "share_within_feeding_reach_30s": 0.571
+ },
+ "yeast": {
+  "approaches": 44831,
+  "share_head_over_patch_30s": 0.195,
+  "share_within_feeding_reach_30s": 0.509
+ }
+}

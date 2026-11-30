@@ -68,3 +68,12 @@ the paper counts feeding with the head up to 1 mm outside the patch edge (95% of
 extensions). Ours needs the mouth tip over the sugar, so the difference is the reach from where
 it stops. Why real flies reach that far (proboscis length, the patch spreading wider than its
 nominal size, or tracking of the head centroid) is not known from these data.
+
+## How often real flies near food reach it (2026-11-29, scripts/real_reach_rate.py)
+Every time a real fly's head came within 4 mm of a patch centre (from farther away): within 30 s
+its head got within the dataset's feeding radius (2.5 mm) in 57% of 49,762 sucrose approaches
+(51% of 44,831 yeast), and over the patch itself in 26% (yeast 20%). Similar across the five
+diet/mating groups (sucrose 53-59%); these flies were protein-deprived or not, never sugar-starved,
+so this says nothing about sugar hunger. Our candidate on fresh seeds got its mouth within reach
+in 2 of 8 trials (each trial usually has several approaches within 4 mm), so at close range our
+fly converts approaches into reaching food less often than real flies do.
