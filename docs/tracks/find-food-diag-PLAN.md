@@ -21,3 +21,23 @@ on sugar, 2 of 8 mouth on sugar): trials that ate, foot on sugar, mouth on sugar
 closest approach. A diagnostic "points to" a cause if it eats in at least 2 more trials than full8
 (4 or more of 8) or reaches sugar with a foot in at least 2 more trials. No MET/NOT MET for the
 model; the result decides what to build next.
+
+## Result (read 2026-11-29 21:01): both diagnostics point to a cause
+
+All 16 runs complete (scorer: complete). Compared with full8 on the same seeds (ate 2, foot 4,
+mouth 2, foods 2):
+
+| arm | foot on sugar | mouth on sugar | ate | foods found | first meals (s) |
+|---|---|---|---|---|---|
+| full8 (runs/find-food-confirm) | 4 of 8 | 2 | 2 | 2 | 4.1, 4.3 |
+| diag_big (real-size patches, radius 1.5 mm) | 6 of 8 | 5 | 5 | 6 | 3.6-4.5 |
+| diag_odorcap (strong odor scaled to mid-range) | 5 of 8 | 4 | 4 | 4 | 3.7, 3.8, 4.6, 19.1 |
+
+By the rule above both point to a cause (each ate in at least 2 more trials than full8 and in 4
+or more of 8). With the real assay's patch size the paths are almost the same as full8's (closest
+approach and time in odor nearly unchanged), but more of the near passes become foot contact and
+then meals. With strong odor scaled down (left/right ratio kept), the paths change: the fly gets
+closer in some trials (1303: 3.4 -> 1.4 mm) and eats there. Reading: (1) our hand-set patches are
+smaller than the real assay's, and much of the "failure" is that; (2) the saturating smell input
+also costs meals, so real gain control/adaptation is worth building. 8 trials each; not a model
+change and not a confirmation.
