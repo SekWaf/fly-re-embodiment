@@ -1,0 +1,58 @@
+# Whole food test on new fresh seeds: real-size sugar patches, and the measured smell input (written before running, 2026-11-29 22:50)
+
+Why: owner 2026-11-29 "Yes, do both" (real-size sugar, and real smell adaptation, then confirm on
+new seeds). Diagnostics on seeds 1300-1307 (runs/find-food-diag/PLAN.md): with sugar patches the
+size of the real assay the candidate ate in 5 of 8 (2 of 8 before); with strong odor scaled to
+mid-range 4 of 8.
+
+Checked after those diagnostics, before writing this plan (scripts/smell_contrast_replay.py,
+runs are deterministic):
+- Real-size patches: the paths are identical to the old candidate's until the head first comes
+  within about 3 mm of a patch, and differ only after that. The gain is mechanical (near passes
+  become foot contacts), not chance.
+- Odor scaled to mid-range: that setting acted only 1-7% of the time, but each path split right
+  after its first action (0.04-0.08 s later), after which the trial is effectively a different
+  trial. So 4 of 8 cannot be told apart from a reshuffle (the always-hungry version also
+  reshuffled which seeds ate, 2 of 8). The earlier reading "saturating smell input costs meals" is
+  not supported.
+- Replaying the recorded odor through the encoders: within 2 mm of the food the current input
+  gives a left/right difference of about 5.0 Hz and the higher side is the food side in 100% of
+  samples; the measured receptor input with adaptation (orn.py, DM1) gives 1.8 Hz and 87%; at
+  2-4 mm 4.7 vs 2.2 Hz, 96% vs 98%. The measured adaptation compresses the input, it does not
+  restore a lost difference.
+
+Real-fly facts for the adaptation (helper read, 2026-11-29; numbers through a summariser, spot-
+check before relying on them): Gorur-Shandilya et al. 2017 eLife (full text): transduction gain
+falls with the mean stimulus with exponent about -1 (Weber), mean over the preceding ~300 ms;
+spiking gain largely unchanged over a 10-fold mean change. Cafaro 2016 Physiol Rep (full text):
+projection neurons encode contrast; background responses mostly plateau within 5 s. Alvarez-
+Salvado et al. 2018 eLife (full text): walking flies' odor responses fit by adaptive compression
+C = odor / (odor + kd + A), A following odor with a time constant of 9.8 s. Nagel & Wilson 2011,
+Martelli et al. 2013, Gaudry et al. 2013: abstracts only, UNVERIFIED.
+
+The model already has this adaptation as a measured part: the measured smell input
+(orn.OrnSense: every receptor type's measured response to vinegar, with filtering, divisive gain
+control and slow adaptation; measured antennal lobe with gap junctions; scripts/odor_dn_trace.py
+MEASURED). It gave the real one-antenna DNa02 see-saw (fictive-odor PLAN-measured, MET 4/4) and
+about the same upwind rise in the wind tunnel as the current input (runs/tunnel-cxm, NOT MET on
+the full yardstick). So nothing new is built for adaptation; it is tested in the food test.
+
+## Scene and arms
+Study "confirm2" (scripts/find_food_test.py --study confirm2): scene, brain and 30 s as all whole
+food tests, except the sugar patches have radius 1.5 mm (the real assay's, Corrales-Carvajal et al.
+2016; was 0.8 mm hand-set) for every arm. Odor source and positions unchanged. Every arm records
+which feet stand on the food (changes nothing). NEW seeds 1400-1415 (16, never run before; 16
+instead of 8 because any change reshuffles a trial, so 8 trials are too few to judge).
+- default: the loop as it is (control);
+- full8 (candidate): measured steering, compass model, pivot search, real walking speed, foot-on-
+  sugar stop, movable proboscis extended by a foot on sugar, measured feeding reach;
+- full10: full8 + the measured smell input (MEASURED above).
+
+## Judged once (summary --study confirm2), only if every planned run is complete
+- met8: MET if full8 eats in >= 8 of 16 trials and in more trials than default.
+- met10: MET if full10 eats in >= 8 of 16 trials and in more trials than default.
+- Measured smell "helps" if full10 eats in at least 3 more trials than full8, "hurts" if at least
+  3 fewer, otherwise "no clear difference". Prediction written now (from the replay): no clear
+  difference or hurts.
+Reported, not judged: trials with a foot on sugar, mouth on sugar, ate, foods found, first meal
+time, time in odor, closest approach.

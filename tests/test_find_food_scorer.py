@@ -62,3 +62,14 @@ def test_unfinished_or_mismatched_runs_make_the_batch_incomplete(fft, tmp_path):
     assert out["full"]["problems"] == {seeds[0]: "no metrics.json"}
     assert "base_drive" in out["default"]["problems"][seeds[1]]
     assert fft.check_run(tmp_path / "nowhere", "full", seeds[0]) == "missing"
+
+
+def test_sixteen_seed_study_needs_half_of_them(fft, tmp_path):
+    fft.use_study("confirm2")
+    for i, s in enumerate(fft.SEEDS):
+        fake_run(fft, tmp_path, "full8", s, ate=i < 7)
+        fake_run(fft, tmp_path, "default", s, ate=False)
+    out = fft.summary(tmp_path, arms=("default", "full8"), write=False)
+    assert len(fft.SEEDS) == 16 and out["full8"]["trials_that_ate"] == 7
+    assert out["met8"] is False  # 7 of 16 is below half
+    assert fft.config("default", 1400)["food_radius_mm"] == 1.5

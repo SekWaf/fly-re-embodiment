@@ -33,6 +33,7 @@ ARMS = (
     "full7",
     "full8",
     "full9",
+    "full10",
     "diag_big",
     "diag_odorcap",
 )
@@ -45,6 +46,9 @@ STUDIES = {
     "confirm": (Path("runs/find-food-confirm"), range(1300, 1308)),
     # diagnostics only (find-food-diag/PLAN.md), on the confirm seeds, paired with full8 there
     "diag": (Path("runs/find-food-diag"), range(1300, 1308)),
+    # find-food-confirm2/PLAN.md: new fresh seeds, 16 of them; every arm with sugar patches the
+    # real assay's size (radius 1.5 mm, Corrales-Carvajal et al. 2016)
+    "confirm2": (Path("runs/find-food-confirm2"), range(1400, 1416)),
 }
 STUDY = "debug"
 
@@ -67,7 +71,8 @@ MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
 def config(arm: str, seed: int) -> dict:
     from feed_closed_test import config as loop_config
 
-    diag, arm = arm, ("full8" if arm.startswith("diag_") else arm)  # diagnostics = full8 + one
+    # diagnostics and full10 = full8 + one change
+    diag, arm = arm, ("full8" if arm.startswith("diag_") or arm == "full10" else arm)
 
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
@@ -110,7 +115,13 @@ def config(arm: str, seed: int) -> dict:
         c["food_radius_mm"] = 1.5
     if diag == "diag_odorcap":  # find-food-diag/PLAN.md: strong odor scaled to mid-range
         c["odor_level_cap"] = 0.2
-    if STUDY in ("confirm", "diag"):
+    if diag == "full10":  # find-food-confirm2/PLAN.md: the measured smell input (adaptation)
+        from odor_dn_trace import MEASURED
+
+        c.update(MEASURED)
+    if STUDY == "confirm2":  # the scene: sugar patches the real assay's size, every arm
+        c["food_radius_mm"] = 1.5
+    if STUDY in ("confirm", "diag", "confirm2"):
         c["record_feet_on_food"] = True
     return c
 
@@ -191,6 +202,7 @@ VERDICTS = {
     "met7": "full7",
     "met8": "full8",
     "met9": "full9",
+    "met10": "full10",
 }
 
 
@@ -200,7 +212,7 @@ def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True)
     out = {arm: arm_summary(root, arm, seeds) for arm in arms}
     for field, arm in VERDICTS.items():
         if arm in out and "default" in out:
-            out[field] = judge(out[arm], out["default"])
+            out[field] = judge(out[arm], out["default"], need=(len(seeds) + 1) // 2)
     if write:
         (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))
