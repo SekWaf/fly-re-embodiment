@@ -34,6 +34,8 @@ ARMS = (
     "full8",
     "full9",
     "full10",
+    "blind10",
+    "same10",
     "diag_big",
     "diag_odorcap",
 )
@@ -49,6 +51,9 @@ STUDIES = {
     # find-food-confirm2/PLAN.md: new fresh seeds, 16 of them; every arm with sugar patches the
     # real assay's size (radius 1.5 mm, Corrales-Carvajal et al. 2016)
     "confirm2": (Path("runs/find-food-confirm2"), range(1400, 1416)),
+    # find-food-control2/PLAN.md: full10 without smell, and without left/right smell difference,
+    # on the confirm2 seeds and scene, judged against full10 there
+    "control2": (Path("runs/find-food-control2"), range(1400, 1416)),
 }
 STUDY = "debug"
 
@@ -71,8 +76,11 @@ MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
 def config(arm: str, seed: int) -> dict:
     from feed_closed_test import config as loop_config
 
-    # diagnostics and full10 = full8 + one change
-    diag, arm = arm, ("full8" if arm.startswith("diag_") or arm == "full10" else arm)
+    # diagnostics and full10 = full8 + one change; blind10 and same10 = full10 + one control
+    diag, arm = (
+        arm,
+        ("full8" if arm.startswith("diag_") or arm in ("full10", "blind10", "same10") else arm),
+    )
 
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
@@ -115,13 +123,20 @@ def config(arm: str, seed: int) -> dict:
         c["food_radius_mm"] = 1.5
     if diag == "diag_odorcap":  # find-food-diag/PLAN.md: strong odor scaled to mid-range
         c["odor_level_cap"] = 0.2
-    if diag == "full10":  # find-food-confirm2/PLAN.md: the measured smell input (adaptation)
+    if diag in ("full10", "blind10", "same10"):  # find-food-confirm2/PLAN.md: measured smell input
         from odor_dn_trace import MEASURED
 
         c.update(MEASURED)
-    if STUDY == "confirm2":  # the scene: sugar patches the real assay's size, every arm
+    if diag == "blind10":  # find-food-control2/PLAN.md: control, no smell at all
+        c["odor_blind"] = True
+    if diag == "same10":  # find-food-control2/PLAN.md: control, both antennae smell the mean
+        c["same_odor_both_antennae"] = True
+    if STUDY in (
+        "confirm2",
+        "control2",
+    ):  # the scene: sugar patches the real assay's size, every arm
         c["food_radius_mm"] = 1.5
-    if STUDY in ("confirm", "diag", "confirm2"):
+    if STUDY in ("confirm", "diag", "confirm2", "control2"):
         c["record_feet_on_food"] = True
     return c
 
@@ -206,13 +221,31 @@ VERDICTS = {
 }
 
 
+# find-food-control2/PLAN.md: a control "removes" what full10 needs if it eats in at most this
+# many of 16 trials (full10 ate in 9 of 16; 9 vs 3 is one-sided Fisher p = 0.033)
+CONTROL_AT_MOST = 3
+
+
+def judge_control(control: dict, reference: dict, at_most: int = CONTROL_AT_MOST):
+    """True if the control ate in at most ``at_most`` trials, both arms complete."""
+    if not (control.get("complete") and reference.get("complete")):
+        return "incomplete"
+    return bool(control["trials_that_ate"] <= at_most)
+
+
 def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True) -> dict:
     root = ROOT if root is None else root
     seeds = SEEDS if seeds is None else seeds
+    if STUDY == "control2":  # the controls, judged against full10 of confirm2 (same scene, seeds)
+        arms = ("blind10", "same10")
     out = {arm: arm_summary(root, arm, seeds) for arm in arms}
     for field, arm in VERDICTS.items():
         if arm in out and "default" in out:
             out[field] = judge(out[arm], out["default"], need=(len(seeds) + 1) // 2)
+    if STUDY == "control2":
+        out["full10_from_confirm2"] = ref = arm_summary(STUDIES["confirm2"][0], "full10", seeds)
+        out["smell_needed"] = judge_control(out["blind10"], ref)
+        out["smell_sides_needed"] = judge_control(out["same10"], ref)
     if write:
         (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))

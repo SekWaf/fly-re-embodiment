@@ -73,3 +73,29 @@ def test_sixteen_seed_study_needs_half_of_them(fft, tmp_path):
     assert len(fft.SEEDS) == 16 and out["full8"]["trials_that_ate"] == 7
     assert out["met8"] is False  # 7 of 16 is below half
     assert fft.config("default", 1400)["food_radius_mm"] == 1.5
+
+
+def test_control_study_is_judged_against_full10_and_never_when_incomplete(
+    fft, tmp_path, monkeypatch
+):
+    fft.use_study("control2")
+    ref, ctl = tmp_path / "confirm2", tmp_path / "control2"
+    monkeypatch.setitem(fft.STUDIES, "confirm2", (ref, fft.STUDIES["confirm2"][1]))
+    seeds = list(fft.SEEDS)
+    for i, s in enumerate(seeds):
+        fake_run(fft, ref, "full10", s, ate=i < 9)
+        fake_run(fft, ctl, "blind10", s, ate=i < 3)
+    out = fft.summary(ctl, write=False)
+    assert out["smell_needed"] is True
+    assert out["smell_sides_needed"] == "incomplete"  # no same10 runs
+    assert fft.config("blind10", seeds[0])["odor_blind"] is True
+    assert fft.config("same10", seeds[0])["same_odor_both_antennae"] is True
+    assert fft.config("blind10", seeds[0])["food_radius_mm"] == 1.5
+    for s in seeds:
+        fake_run(fft, ctl, "same10", s, ate=s == seeds[0] or s in seeds[1:5])  # 5 of 16
+    out = fft.summary(ctl, write=False)
+    assert out["smell_sides_needed"] is False
+    # full10's settings under control2 equal those it ran with under confirm2
+    under_control = fft.config("full10", seeds[0])
+    fft.use_study("confirm2")
+    assert fft.config("full10", seeds[0]) == under_control

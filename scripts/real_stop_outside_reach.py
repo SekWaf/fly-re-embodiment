@@ -39,12 +39,14 @@ SUCROSE = 2
 
 
 def main() -> int:
-    read = lambda name: pd.read_csv(DATA / name, sep=";", dtype=np.float32).to_numpy()  # noqa: E731
+    read = lambda name: pd.read_csv(DATA / name, sep=";", dtype=np.float32).to_numpy()
     hx, hy = read("CANS_HeadXCentroids.csv"), read("CANS_HeadYCentroids.csv")
     bx, by = read("CANS_BodyXCentroids.csv"), read("CANS_BodyYCentroids.csv")
     events = {k: [] for k in BANDS}
     for f in range(hx.shape[1]):
-        info = pd.read_csv(DATA / f"CANS_Info_fly_{f + 1:03d}.csv", sep=";", header=None, skiprows=1)
+        info = pd.read_csv(
+            DATA / f"CANS_Info_fly_{f + 1:03d}.csv", sep=";", header=None, skiprows=1
+        )
         patches = info[[7, 8, 9]].dropna().to_numpy(float)
         ok = np.flatnonzero(np.isfinite(bx[:, f]))
         if not len(ok):
@@ -53,7 +55,11 @@ def main() -> int:
         x, y = bx[:end, f] * PX_MM, by[:end, f] * PX_MM
         u, w = hx[:end, f] * PX_MM, hy[:end, f] * PX_MM
         xp, yp = np.pad(x, SPAN, mode="edge"), np.pad(y, SPAN, mode="edge")
-        v = np.hypot(xp[2 * SPAN :] - xp[: -2 * SPAN], yp[2 * SPAN :] - yp[: -2 * SPAN]) * FPS / (2 * SPAN)
+        v = (
+            np.hypot(xp[2 * SPAN :] - xp[: -2 * SPAN], yp[2 * SPAN :] - yp[: -2 * SPAN])
+            * FPS
+            / (2 * SPAN)
+        )
         stopped = np.nan_to_num(v, nan=99.0) < STOP_MM_S
         onsets = np.flatnonzero(stopped[1:] & ~stopped[:-1]) + 1
         for kind, px, py in patches:
@@ -100,13 +106,17 @@ def main() -> int:
         reach5 = [e for e in ev if e["reach_s"] is not None and e["reach_s"] <= 5]
         reach30 = [e for e in ev if e["reach_s"] is not None]
         left_first = [
-            e for e in ev if e["left_s"] is not None and (e["reach_s"] is None or e["left_s"] < e["reach_s"])
+            e
+            for e in ev
+            if e["left_s"] is not None and (e["reach_s"] is None or e["left_s"] < e["reach_s"])
         ]
         stop = np.array([e["stop_s"] for e in ev])
         res[band] = {
             "stops": n,
             "flies": len({e["fly"] for e in ev}),
-            "stop_duration_s_percentiles_25_50_75_90": [round(float(q), 2) for q in np.percentile(stop, [25, 50, 75, 90])],
+            "stop_duration_s_percentiles_25_50_75_90": [
+                round(float(q), 2) for q in np.percentile(stop, [25, 50, 75, 90])
+            ],
             "min_stop_s": MIN_STOP_S,
             "share_stopped_longer_than_10s": round(float(np.mean(stop > 10)), 3),
             "share_stopped_longer_than_25s": round(float(np.mean(stop > 25)), 3),
@@ -118,7 +128,9 @@ def main() -> int:
             )
             if reach30
             else None,
-            "reach_s_median": round(float(np.median([e["reach_s"] for e in reach30])), 2) if reach30 else None,
+            "reach_s_median": round(float(np.median([e["reach_s"] for e in reach30])), 2)
+            if reach30
+            else None,
         }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "stop_outside_reach.json").write_text(json.dumps(res, indent=1), "utf-8")

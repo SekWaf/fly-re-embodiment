@@ -1272,6 +1272,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     right = plume.concentration(obs.antenna_right_mm)
                     if config.get("same_odor_both_antennae"):  # control: no side information
                         left = right = (left + right) / 2
+                    if config.get("odor_blind"):  # control: no smell at all (wind still felt)
+                        left = right = 0.0
                     if config.get("swap_antennae"):  # control: the smell side reversed
                         left, right = right, left
                     cap = config.get("odor_level_cap")
