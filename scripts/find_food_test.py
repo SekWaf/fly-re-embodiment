@@ -22,7 +22,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
-ARMS = ("default", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "full9")
+ARMS = (
+    "default",
+    "full",
+    "full2",
+    "full3",
+    "full4",
+    "full5",
+    "full6",
+    "full7",
+    "full8",
+    "full9",
+    "diag_big",
+    "diag_odorcap",
+)
 SEEDS = range(990, 998)
 # Study -> (folder, seeds). "debug": the seeds every arm so far was tuned and judged on;
 # "confirm": fresh seeds for confirming a candidate (pre-registered in its folder's PLAN.md);
@@ -30,6 +43,8 @@ SEEDS = range(990, 998)
 STUDIES = {
     "debug": (Path("runs/find-food"), range(990, 998)),
     "confirm": (Path("runs/find-food-confirm"), range(1300, 1308)),
+    # diagnostics only (find-food-diag/PLAN.md), on the confirm seeds, paired with full8 there
+    "diag": (Path("runs/find-food-diag"), range(1300, 1308)),
 }
 STUDY = "debug"
 
@@ -51,6 +66,8 @@ MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
 
 def config(arm: str, seed: int) -> dict:
     from feed_closed_test import config as loop_config
+
+    diag, arm = arm, ("full8" if arm.startswith("diag_") else arm)  # diagnostics = full8 + one
 
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
@@ -89,7 +106,11 @@ def config(arm: str, seed: int) -> dict:
         c["feeding_reach"] = {"head_mm": 1.0, "min_extension": 0.5}
     if arm == "full9":  # find-food-confirm/PLAN-2.md: kept hungry (measured starvation gains)
         c["hunger_hours"] = 24.0
-    if STUDY == "confirm":
+    if diag == "diag_big":  # find-food-diag/PLAN.md: sugar patches the real assay's size
+        c["food_radius_mm"] = 1.5
+    if diag == "diag_odorcap":  # find-food-diag/PLAN.md: strong odor scaled to mid-range
+        c["odor_level_cap"] = 0.2
+    if STUDY in ("confirm", "diag"):
         c["record_feet_on_food"] = True
     return c
 

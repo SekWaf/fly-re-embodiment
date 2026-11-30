@@ -413,7 +413,14 @@ def make_handmade(config: dict) -> BilateralOdorSteering:
 
 
 def validate_food_config(config: dict) -> list[FoodPatch]:
-    foods = [FoodPatch(float(x), float(y)) for x, y in config["foods_mm"]]
+    radius = float(config.get("food_radius_mm", FoodPatch.radius_mm))  # opt-in; default 0.8
+    if not (math.isfinite(radius) and radius > 0):
+        raise ValueError("food_radius_mm must be finite and positive")
+    if "odor_level_cap" in config and not (
+        math.isfinite(float(config["odor_level_cap"])) and float(config["odor_level_cap"]) > 0
+    ):
+        raise ValueError("odor_level_cap must be finite and positive")
+    foods = [FoodPatch(float(x), float(y), radius) for x, y in config["foods_mm"]]
     if not foods or not all(math.isfinite(v) for f in foods for v in (f.x_mm, f.y_mm)):
         raise ValueError("foods_mm must list at least one finite [x, y] position")
     keys = ["coupling_s", "max_duration_s", "odor_length_mm", "reach_mm", "eat_s"]
@@ -1267,6 +1274,12 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         left = right = (left + right) / 2
                     if config.get("swap_antennae"):  # control: the smell side reversed
                         left, right = right, left
+                    cap = config.get("odor_level_cap")
+                    if cap is not None and (left + right) / 2 > cap:
+                        # diagnostic only: strong odor scaled down to a mid-range level, the
+                        # left/right ratio kept (what gain control would do; not a model part)
+                        k = cap / ((left + right) / 2)
+                        left, right = left * k, right * k
                 else:
                     cloud = (config.get("odor_cloud_radius_mm"), config.get("odor_cloud_edge_mm"))
                     left = odor_intensity(
