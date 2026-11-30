@@ -1,0 +1,38 @@
+{
+ "outside_reach_2.5_3.5mm": {
+  "stops": 3363,
+  "flies": 146,
+  "stop_duration_s_percentiles_25_50_75_90": [
+   1.62,
+   2.84,
+   5.8,
+   11.2
+  ],
+  "min_stop_s": 1.0,
+  "share_stopped_longer_than_10s": 0.117,
+  "share_stopped_longer_than_25s": 0.03,
+  "share_reached_feeding_within_5s": 0.285,
+  "share_reached_feeding_within_30s": 0.555,
+  "share_left_beyond_5mm_before_reaching": 0.36,
+  "of_those_reaching_body_moved_mm_median": 0.66,
+  "reach_s_median": 4.81
+ },
+ "within_reach_1.5_2.5mm": {
+  "stops": 11,
+  "flies": 8,
+  "stop_duration_s_percentiles_25_50_75_90": [
+   1.65,
+   2.28,
+   3.83,
+   4.4
+  ],
+  "min_stop_s": 1.0,
+  "share_stopped_longer_than_10s": 0.0,
+  "share_stopped_longer_than_25s": 0.0,
+  "share_reached_feeding_within_5s": 1.0,
+  "share_reached_feeding_within_30s": 1.0,
+  "share_left_beyond_5mm_before_reaching": 0.0,
+  "of_those_reaching_body_moved_mm_median": 0.0,
+  "reach_s_median": 0.0
+ }
+}

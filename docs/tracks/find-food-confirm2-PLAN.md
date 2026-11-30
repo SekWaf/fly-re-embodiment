@@ -84,3 +84,9 @@ scene, then the next food becomes the target.
   food centre, passed it and walked on; afterwards in odor 0-3% of the time in 10 of 14 (up to 39%
   in the rest), as in the earlier diagnosis
   (docs/tracks/walking-plume-lit.md, docs/tracks/odor-offset-lit.md).
+
+## Checked after judging (not part of the verdict)
+Real flies that stop for 1 s or more with the head just out of feeding reach of a sugar patch
+(2.5-3.5 mm from its centre; Corrales-Carvajal 2016 tracks, 3363 stops): median stop 2.8 s, 3%
+longer than 25 s; 56% then reach feeding distance within 30 s (body moves about 0.7 mm), 36% walk
+away first. Our two stuck trials stood for 25 s. docs/tracks/real-stop-outside-reach.md.
