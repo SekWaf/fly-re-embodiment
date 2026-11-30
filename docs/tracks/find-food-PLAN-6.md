@@ -45,3 +45,16 @@ fresh seeds for confirmation). Not judged: full6 990-992 had finished (none ate;
 middle-foot trials 991 and 992 slowed for 2.1 s and 1.4 s and walked on instead of freezing),
 full6 993-996 were cut off unfinished (moved to runs/find-food/stopped-2026-11-29), full7 never
 started. The scorer now reports this arm as incomplete (met6 = met7 = "incomplete").
+
+## Correction (2026-11-29 16:40)
+
+The "real" on-sugar numbers used here (walking 0.30 and turning about 0.7 of off-sugar, read by eye
+from Thoma et al. 2016 Fig 6i-j) are most likely tracking noise, not movement. The paper tracks
+frame to frame with errors of 0.108 mm (centroid) and 2.2 deg (body axis) and does not state its
+frame rate; at 20 frames/s those errors alone give about 3.1 mm/s and 62 deg/s, the on-sugar values
+read (docs/tracks/sugar-stop-search-lit.md). Its Fig 6c-d shows most flies on sugar not moving
+within 1 s. So real flies on sugar most likely stand nearly still; the x0.38 stop is NOT a measured
+setting, and the hand-made x0.15 was closer. After stopping, real flies lower the body and extend
+the proboscis toward the touched spot (Thoma 2017 review; McKellar et al. 2020), and optogenetic
+sweet-neuron activation gives stopping, then a local search (Corfas et al. 2019 Curr Biol 29:1660;
+no leg-only line tested).

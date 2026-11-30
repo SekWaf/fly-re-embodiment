@@ -41,10 +41,11 @@ def use_study(name: str) -> None:
 
 
 DURATION_S = 30.0
-# Real flies on sugar walk at 0.30 of their speed on water (Thoma et al. 2016 Nat Commun 7:10678,
-# Fig 6i, read by eye: 3.0 vs 9.9 mm/s) and still turn (Fig 6j: 62 vs 87 deg/s). In this body a
-# leg drive of 0.164 gives 0.30 of the 0.43 walking speed (1.8 of 6.0 mm/s;
-# runs/tunnel/straight_sweep_low.json), so the stop scales the walking drive by 0.164 / 0.43.
+# PLAN-6.md: read by eye from Thoma et al. 2016 Fig 6i (3.0 vs 9.9 mm/s on sugar vs water); in
+# this body a leg drive of 0.164 gives 0.30 of the 0.43 walking speed. CORRECTION (2026-11-29):
+# the on-sugar value is most likely tracking noise (frame-to-frame error at an unstated frame rate,
+# docs/tracks/sugar-stop-search-lit.md); real flies on sugar most likely stand nearly still, so
+# this is not a measured setting.
 MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
 
 
