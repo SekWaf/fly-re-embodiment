@@ -56,3 +56,31 @@ instead of 8 because any change reshuffles a trial, so 8 trials are too few to j
   difference or hurts.
 Reported, not judged: trials with a foot on sugar, mouth on sugar, ate, foods found, first meal
 time, time in odor, closest approach.
+
+## Result (judged once, 2026-11-30 04:30; all 48 runs complete, none failed)
+`summary --study confirm2`: **met8 NOT MET, met10 MET.**
+
+| arm | ate (of 16) | mouth on sugar | foot on sugar | foods eaten | head within 4 mm of food 1 | of those reached feeding reach |
+|---|---|---|---|---|---|---|
+| default | 1 | 1 | 7 | 3 | 9 | 7 (0.78) |
+| full8 | 7 | 7 | 9 | 7 | 14 | 7 (0.50) |
+| full10 (full8 + measured smell input) | 9 | 9 | 9 | 11 | 12 | 9 (0.75) |
+
+Real flies (Corrales-Carvajal 2016, no wind, 30 s): 0.57 reach feeding reach after the head comes
+within 4 mm. Distances: head centre for full8/full10, antenna midpoint for default (head not
+recorded there). First meals 3.1-7.2 s (full10), 3.5-3.8 s (full8). Each meal lasts 0.4 s in the
+scene, then the next food becomes the target.
+
+- met10 MET: the candidate with the measured smell input eats in 9 of 16 (default 1 of 16).
+- met8 NOT MET: 7 of 16, one short of the pass mark.
+- Measured smell vs full8: +2 trials, "no clear difference" by the rule written before running
+  (prediction: no clear difference or hurts; held). With chaotic trials 9 vs 7 is not evidence that
+  the measured input helps; it is evidence that it does not hurt.
+- Stuck on sugar came back on new seeds: full8 1407 and 1412 stood still for about 25 s from 5 s
+  with the left middle foot on sugar and the head centre 2.8-3.0 mm from the food centre
+  (1.3-1.5 mm outside the patch edge, feeding reach 1 mm), and never ate. full10: 0 of 16. The
+  real-size patch made this rarer (on seeds 1300-1307 it was 2 of 8), not impossible.
+- The other failures (full8 and full10, 14 trials): the head came within 3.0-5.4 mm of the first
+  food centre, passed it and walked on; afterwards in odor 0-3% of the time in 10 of 14 (up to 39%
+  in the rest), as in the earlier diagnosis
+  (docs/tracks/walking-plume-lit.md, docs/tracks/odor-offset-lit.md).
