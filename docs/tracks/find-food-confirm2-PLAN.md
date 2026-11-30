@@ -62,9 +62,9 @@ time, time in odor, closest approach.
 
 | arm | ate (of 16) | mouth on sugar | foot on sugar | foods eaten | head within 4 mm of food 1 | of those reached feeding reach |
 |---|---|---|---|---|---|---|
-| default | 1 | 1 | 7 | 3 | 9 | 7 (0.78) |
+| default | 1 | 1 | 7 | 2 (3 counted, see correction) | 9 | 7 (0.78) |
 | full8 | 7 | 7 | 9 | 7 | 14 | 7 (0.50) |
-| full10 (full8 + measured smell input) | 9 | 9 | 9 | 11 | 12 | 9 (0.75) |
+| full10 (full8 + measured smell input) | 9 | 9 | 9 | 9 (11 counted, see correction) | 12 | 9 (0.75) |
 
 Real flies (Corrales-Carvajal 2016, no wind, 30 s): 0.57 reach feeding reach after the head comes
 within 4 mm. Distances: head centre for full8/full10, antenna midpoint for default (head not
@@ -90,3 +90,14 @@ Real flies that stop for 1 s or more with the head just out of feeding reach of 
 (2.5-3.5 mm from its centre; Corrales-Carvajal 2016 tracks, 3363 stops): median stop 2.8 s, 3%
 longer than 25 s; 56% then reach feeding distance within 30 s (body moves about 0.7 mm), 36% walk
 away first. Our two stuck trials stood for 25 s. docs/tracks/real-stop-outside-reach.md.
+
+## Correction (2026-11-30, after judging): foods eaten was overcounted
+A meal right after another meal was counted with the next sugar 11-14 mm away: default 1412 at
+5.02 s, full10 1401 at 4.94 s and 1411 at 4.30 s, each 0.02 s after the previous meal ended. The
+brain's eat signal outlasts a meal by a few steps; when a meal ends the next sugar becomes the
+target and the leftover signal started a "meal" there with nothing under the mouth (the fly
+stood still for 0.4 s). Corrected foods eaten: default 2, full8 7, full10 9 (not 3, 7, 11). The
+verdicts count trials that ate (first meals), which are all genuine (head 1.3-2.5 mm from the
+sugar centre, mouth on it the step before), so met8 and met10 are unchanged. Every one of the 40
+genuine meals in all food tests had the mouth on that sugar in the step before; the loop will
+require that from the next runs (not changed while the control batch runs).

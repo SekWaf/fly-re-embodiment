@@ -41,3 +41,13 @@ within 0.1-3.7 mm in every trial (full3: 2.9-25.9 mm, only one trial within 5 mm
 odor 5-37% of the time (full3 2-5%). In 6 of 8 trials it circles within a few mm without the
 mouth touching the sugar. Not changed and still open: the foot-on-sugar stop (not approved);
 odor masking the steering neurons at strong odor; the 6-glomerulus smell input.
+
+## Correction (2026-11-30): two of the counted meals were not meals
+A meal right after another meal was counted when the fly was far from the next food: 994's third
+"meal" at 16.7 s began 0.02 s after the second ended, with the third sugar 11.8 mm away, and 997's
+second "meal" at 4.6 s with the second sugar 14.0 mm away. The brain's eat signal outlasts a meal
+by a few steps; when the meal ends the next sugar becomes the target, and the leftover signal
+started a meal there with nothing under the mouth. So seed 994 found two sugars and 997 one;
+foods found 3, not 5. The verdict (trials that ate) is unchanged. Every genuine meal in all food
+tests had the mouth on that sugar in the step before; the loop now requires that
+(docs/tracks/find-food-confirm2-PLAN.md, correction).
