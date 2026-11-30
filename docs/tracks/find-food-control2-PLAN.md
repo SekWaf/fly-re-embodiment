@@ -22,3 +22,23 @@ Reference: full10 from runs/find-food-confirm2 (same settings, checked by the sc
   "odor present" plus wind, so same10 eats about as often as full10 (5-10 of 16).
 Reported, not judged: foot on sugar, mouth on sugar, foods eaten, closest head approach to the
 first food and when the head first came within 4 mm (scripts/food_approach_stats.py).
+
+## Result (judged once, 2026-11-30 08:20; all 32 runs complete, none failed)
+`summary --study control2`: **smell_needed TRUE, smell_sides_needed FALSE** (both as predicted).
+
+| arm | ate (of 16) | head within 4 mm of food 1 | first came within 4 mm (s) | of those reached feeding reach | closest head approach, median (mm) |
+|---|---|---|---|---|---|
+| full10 (confirm2) | 9 | 12 | 2.5-3.2 (two later) | 9 (0.75) | 2.5 |
+| blind10, no smell | 3 | 9 | 2.6-3.4 (two later) | 3 (0.33) | 3.7 |
+| same10, no left/right difference | 10 | 12 | 2.3-3.1 | 10 (0.83) | 2.3 |
+
+- Without smell the fly eats in 3 of 16 instead of 9: smell is needed for the meals.
+- Without a left/right difference it eats in 10 of 16: the fly does not need to compare its
+  antennae here; "odor present" plus wind is enough.
+- Caveat found by this control: even without smell the head comes within 4 mm of the first sugar
+  in 9 of 16 trials, about as early as with smell. The fly starts at the origin facing +x and the
+  first sugar is at (12, 6) mm, 27 deg to the left and 13 mm away: walking roughly straight
+  ahead brings it close. So this scene tests mainly the last few millimetres (homing in and
+  stopping on the sugar), not finding the food from afar. Smell's measurable effect here: blind
+  flies that came within 4 mm reached feeding reach in 3 of 9, flies with smell in 9-10 of 12.
+- Blind and same10 runs also had 2 trials each stuck on sugar without eating; no miscounted meals.
