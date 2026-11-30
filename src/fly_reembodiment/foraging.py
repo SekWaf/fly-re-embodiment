@@ -624,7 +624,7 @@ class ReachEating:
             what += " or a foot stands on it (stand-in for the nerve cord)"
         return Provenance("hand-made", what + f"; lasts {self.eat_s:g} s")
 
-    def starts(self, distance_mm: float, feet_on: list, signals: dict) -> bool:
+    def starts(self, distance_mm: float, feet_on: list, signals: dict, mouth_on=None) -> bool:
         return distance_mm <= self.reach_mm or bool(feet_on)
 
     def ends(self, t: float, dt: float, until: float, signals: dict) -> bool:
@@ -653,8 +653,12 @@ class BrainEating:
             "runs/feed-calibration (threshold), Sapkal et al. 2024 (halting is in the nerve cord)",
         )
 
-    def starts(self, distance_mm: float, feet_on: list, signals: dict) -> bool:
-        return bool(signals.get("eat"))
+    def starts(self, distance_mm: float, feet_on: list, signals: dict, mouth_on=None) -> bool:
+        # A meal needs food under the mouth: the eat signal must come with the labellum on
+        # this food in the same step (``mouth_on``; None when there is no labellum sense).
+        # Without it, the eat signal that outlasts a meal by a few steps started a "meal" at
+        # the next target 11-14 mm away (docs/tracks/find-food-confirm2-PLAN.md, correction).
+        return bool(signals.get("eat")) and mouth_on is not False
 
     def ends(self, t: float, dt: float, until: float, signals: dict) -> bool:
         return t + dt >= until - 1e-9
@@ -692,8 +696,10 @@ class BehaviourChooser:
     def eating(self) -> bool:
         return self.eating_until is not None
 
-    def start_eating(self, t, distance_mm, feet_on, signals) -> bool:
-        if self.eating_until is None and self.eat_rule.starts(distance_mm, feet_on, signals):
+    def start_eating(self, t, distance_mm, feet_on, signals, mouth_on=None) -> bool:
+        if self.eating_until is None and self.eat_rule.starts(
+            distance_mm, feet_on, signals, mouth_on
+        ):
             self.eating_until = t + self.eat_rule.eat_s
             return True
         return False
@@ -1221,6 +1227,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             primary = parts.steering if brain_mode else parts.handmade
             groom_pending = 0.0
             last_signals = {}
+            last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
             wind_to = wind_to_rad(foods)
             leg_taste = bool(config.get("leg_taste")) and brain_mode
             plume = make_plume(config, foods[0], wind_to, 0) if plume_mode else None
@@ -1252,6 +1259,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     raise ValueError("this run already found every food; nothing to continue")
                 pending, groom_pending = saved["pending"], saved["groom_pending"]
                 last_signals = saved["last_signals"]
+                last_mouth_on = saved.get("last_mouth_on")
                 initial, prior_loop_wall_s = saved["initial"], saved["loop_wall_s"]
                 plume, navigator, parts = saved["plume"], saved["navigator"], saved["parts"]
                 primary = parts.steering if brain_mode else parts.handmade
@@ -1308,7 +1316,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     on = (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
                     feet_on = [FEET[i] for i in np.flatnonzero(on)]
                 by_foot = leg_taste and bool(feet_on) and distance > config["reach_mm"]
-                if chooser.start_eating(t, distance, feet_on if leg_taste else [], last_signals):
+                if chooser.start_eating(
+                    t, distance, feet_on if leg_taste else [], last_signals, last_mouth_on
+                ):
                     # Foot contact starting the meal is a stand-in: in the fly, leg sugar
                     # neurons stop walking and start feeding through the nerve cord, which
                     # the brain-only data lacks (runs/leg-taste-screen: LgAG -> MN9 = 0 Hz).
@@ -1428,9 +1438,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 rows.append(row)
                 pending = decided
                 last_signals = signals
+                if "labellum_on_food" in ctx.extra:
+                    last_mouth_on = bool(ctx.extra["labellum_on_food"])
                 if eating and chooser.finish_eating(t, dt, signals):
                     target += 1
                     last_signals = {}  # the meal's "eat" must not start a meal at the next food
+                    if last_mouth_on is not None:
+                        last_mouth_on = False  # the mouth is not on the next food yet
                     for part in [*parts.all(), chooser.eat_rule]:
                         part.reset()
                     if chooser.brake is not None:
@@ -1461,6 +1475,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         "pending": pending,
                         "groom_pending": groom_pending,
                         "last_signals": last_signals,
+                        "last_mouth_on": last_mouth_on,
                         "initial": initial,
                         "loop_wall_s": loop_wall_s,
                         "plume": plume,
