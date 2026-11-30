@@ -14,6 +14,7 @@ wind), 30 s, the loop brain of scripts/feed_closed_test.py (sugar). Arms:
 
 import argparse
 import json
+import math
 import sys
 import tomllib
 from pathlib import Path
@@ -54,6 +55,10 @@ STUDIES = {
     # find-food-control2/PLAN.md: full10 without smell, and without left/right smell difference,
     # on the confirm2 seeds and scene, judged against full10 there
     "control2": (Path("runs/find-food-control2"), range(1400, 1416)),
+    # find-food-turned/PLAN.md: the same scene turned about the start so the first sugar lies
+    # 90 deg to the fly's left (even seeds) or right (odd seeds), not nearly straight ahead
+    "turned": (Path("runs/find-food-turned"), range(1500, 1516)),
+    "turned-dry": (Path("runs/find-food-turned-dry"), range(1490, 1492)),
 }
 STUDY = "debug"
 
@@ -131,14 +136,26 @@ def config(arm: str, seed: int) -> dict:
         c["odor_blind"] = True
     if diag == "same10":  # find-food-control2/PLAN.md: control, both antennae smell the mean
         c["same_odor_both_antennae"] = True
-    if STUDY in (
-        "confirm2",
-        "control2",
-    ):  # the scene: sugar patches the real assay's size, every arm
+    if STUDY in TURNED:
+        c["foods_mm"] = turned_foods(c["foods_mm"], seed)
+    if STUDY in ("confirm2", "control2", *TURNED):  # sugar patches the real assay's size
         c["food_radius_mm"] = 1.5
-    if STUDY in ("confirm", "diag", "confirm2", "control2"):
+    if STUDY in ("confirm", "diag", "confirm2", "control2", *TURNED):
         c["record_feet_on_food"] = True
     return c
+
+
+TURNED = ("turned", "turned-dry")
+
+
+def turned_foods(foods: list, seed: int) -> list:
+    """Every food turned about the start (the origin) so the first one lies 90 deg to the left
+    of the start heading (+x) for even seeds, 90 deg to the right for odd seeds; distances,
+    spacing and the wind (first food -> start) turn with them."""
+    x0, y0 = foods[0][:2]
+    turn = math.radians(90.0 if seed % 2 == 0 else -90.0) - math.atan2(y0, x0)
+    c, s = math.cos(turn), math.sin(turn)
+    return [[round(c * f[0] - s * f[1], 4), round(s * f[0] + c * f[1], 4), *f[2:]] for f in foods]
 
 
 def run(arm: str, seed: int) -> None:
