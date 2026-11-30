@@ -21,3 +21,23 @@ the meal (scripts/meal_mouth_audit.py), foot on sugar, time stood next to the su
 labellum approach. Expectation written now: real11 eats in 0-2 of 8 (the fly stands ~1 mm short),
 real12 in 1-5 of 8. If real12 helps, a pre-registered test on new seeds follows, after the owner
 answers the decision card.
+
+## Result (2026-11-30 11:00, exploratory, not judged; all 16 runs complete)
+Every counted meal now had the labellum tip inside the sugar (scripts/meal_mouth_audit.py).
+
+| seed | foot on sugar first (s) | real11: stood (s), ate | real12: stopped (s), then | real12 ate |
+|---|---|---|---|---|
+| 1400 | 3.64 | 26.4, no (mouth 0.75 mm outside the edge) | 4.1, walked away | no |
+| 1401 | 3.96 | 26.0, no (mouth 0.96 mm outside) | 6.3, walked away | no |
+| 1403 | 3.08 | 6.2, yes at 8.92 s (mouth crept onto the edge) | 3.3, stepped closer | yes, 6.90 s (mouth 0.48 mm from centre) |
+| 1404 | 2.94 | 27.1, no (mouth 0.02 mm outside) | 1.5, stepped closer | yes, 4.74 s (0.83 mm from centre) |
+| 1402, 1405-1407 | never (passed the sugar 3.1-4.2 mm away) | - | - | - |
+
+- real11 ate in 1 of 8, real12 in 2 of 8. With the stop lasting while a foot is on, 3 of the 4
+  flies that touched the sugar stood for about 26 s, 0.02-0.96 mm short, and never ate. With
+  real-length stops (1.5-6.3 s) 2 of those 4 then stepped closer and ate with the mouth on the
+  sugar and 2 walked away (real flies in that position: 56% step closer, 36% walk away).
+- The other half of the trials never touched the sugar: they passed 3-4 mm from it and walked on
+  (the lost-smell problem; docs/tracks/odor-offset-lit.md).
+- Small and on used seeds: this shows the mechanism, not a rate. The real-length stop is the
+  default of the owner's open decision card; not adopted until answered.
