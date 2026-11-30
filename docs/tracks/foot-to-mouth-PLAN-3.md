@@ -1,4 +1,4 @@
-# Short test 3: the measured feeding reach (written before running, 2026-11-29 18:00)
+# Short test 3: the measured feeding reach (written before running, 2026-11-29 17:52)
 
 Why: real flies' heads stop a median 0.46 mm outside a sugar patch's edge (runs/real-arrival,
 Corrales-Carvajal et al. 2016 tracks: 11,482 stops), the same range as our fly's (short tests 1-2:
@@ -17,3 +17,18 @@ setup without the reach rule; none ate at 0.6, 1.0, 2.0).
 Exploratory: if it eats at 0.6 and 1.0 mm (front-foot contacts, head within 1 mm of the edge),
 the candidate goes to the fresh-seed whole food test (to be pre-registered separately). Recorded
 as before, plus the head-centre distance.
+
+## Result (2026-11-29 17:59, exploratory)
+
+| sugar to the left | first foot | mouth on sugar (by the reach rule) | ate | without the rule (short test 2) |
+|---|---|---|---|---|
+| 0 | left front, 0.48 s | 0.50 s, for 0.64 s | 0.74 s | ate (stop015 arm, short test 1) |
+| 0.6 mm | left front, 0.50 s | 0.52 s, for 0.48 s | 0.60 s | no (mouth 0.01 mm short) |
+| 1.0 mm | left front, 0.38 s | 0.40 s, for 0.74 s | 0.74 s | no (0.69 mm short) |
+| 2.0 mm | left middle, 0.86 s | never (head centre stayed 0.97 mm or more outside, mostly further) | no | no |
+
+With the measured reach, the fly eats after every front-foot contact here, 0.1-0.35 s after its
+mouth counts as on the sugar (6-11 feeding motor-neuron spikes before the meal), and the stop
+then lasts only until the meal (0.5-0.76 s). The middle-foot contact still fails: the head
+stays about 1 mm or more outside the edge, at the limit of the real reach. Candidate for the
+fresh-seed whole food test: food arm full8 (runs/find-food-confirm/PLAN.md).

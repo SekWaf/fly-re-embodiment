@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/find-food")
-ARMS = ("default", "full", "full2", "full3", "full4", "full5", "full6", "full7")
+ARMS = ("default", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8")
 SEEDS = range(990, 998)
 # Study -> (folder, seeds). "debug": the seeds every arm so far was tuned and judged on;
 # "confirm": fresh seeds for confirming a candidate (pre-registered in its folder's PLAN.md);
@@ -55,7 +55,7 @@ def config(arm: str, seed: int) -> dict:
     c = loop_config("sugar", seed)
     foods = tomllib.loads(Path("configs/food_brain.toml").read_text("utf-8"))["foods_mm"]
     c.update(max_duration_s=DURATION_S, foods_mm=foods, wind_sense_hz=80.0)
-    if arm in ("full", "full2", "full3", "full4", "full5", "full6", "full7"):
+    if arm != "default":  # full, full2 .. full8
         c.update(
             motor_mapping="measured",
             extra_parts=["fly_reembodiment.cx_model:factory"],
@@ -66,22 +66,11 @@ def config(arm: str, seed: int) -> dict:
 
         c.update(MEASURED)
         c["cx_model"] = {"search_standin": True, "search_mode": "accumulate"}
-    if arm in (
-        "full3",
-        "full4",
-        "full5",
-        "full6",
-        "full7",
-    ):  # PLAN-3.md: search turns as pivots (runs/tunnel-cxpiv)
-        c["cx_model"] = {"search_standin": True, "search_mode": "pivot"}
-    if arm in (
-        "full4",
-        "full5",
-        "full6",
-        "full7",
-    ):  # PLAN-4.md: real walking speed, as in the wind tunnel (6 mm/s)
-        c["base_drive"] = 0.43
-    if arm == "full5":  # PLAN-5.md: foot-on-sugar stop (owner-approved stand-in, 2026-11-29)
+    if arm in ("full3", "full4", "full5", "full6", "full7", "full8"):
+        c["cx_model"] = {"search_standin": True, "search_mode": "pivot"}  # PLAN-3.md: pivots
+    if arm in ("full4", "full5", "full6", "full7", "full8"):
+        c["base_drive"] = 0.43  # PLAN-4.md: real walking speed, as in the wind tunnel (6 mm/s)
+    if arm in ("full5", "full8"):  # PLAN-5.md: foot-on-sugar stop (owner-approved, 2026-11-29)
         from feed_brake_test import BRAKE
 
         c["leg_sugar_brake"] = dict(BRAKE)
@@ -90,6 +79,10 @@ def config(arm: str, seed: int) -> dict:
     if arm == "full7":  # PLAN-6.md: plus the mouth reaching when a foot tastes sugar
         c["proboscis"] = True
         c["proboscis_leg_extension"] = {"level": 1.0, "hold_s": 0.5}
+    if arm == "full8":  # runs/find-food-confirm/PLAN.md: mouth reaches from where real flies feed
+        c["proboscis"] = True
+        c["proboscis_leg_extension"] = {"level": 1.0, "hold_s": 0.5}
+        c["feeding_reach"] = {"head_mm": 1.0, "min_extension": 0.5}
     if STUDY == "confirm":
         c["record_feet_on_food"] = True
     return c
@@ -169,6 +162,7 @@ VERDICTS = {
     "met5": "full5",
     "met6": "full6",
     "met7": "full7",
+    "met8": "full8",
 }
 
 

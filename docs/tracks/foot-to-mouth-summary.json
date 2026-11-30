@@ -346,5 +346,81 @@
   "max_feeding_spikes_before_meal": 0,
   "first_meal_s": null,
   "outcome": "foot on sugar, mouth never reached (1.17 mm short)"
+ },
+ "stop015_mouth_leg_reach_y0_1200": {
+  "first_foot": [
+   0.48,
+   [
+    "lf"
+   ]
+  ],
+  "stop_s": 0.66,
+  "first_mouth_s": 0.5,
+  "mouth_on_s": 0.64,
+  "mouth_closest_to_edge_mm": -0.21,
+  "max_brain_extension": 0.91,
+  "leg_extension_s": 0.66,
+  "aim_s": 0.0,
+  "max_head_turn_rad": 0.0,
+  "max_feeding_spikes_before_meal": 6,
+  "first_meal_s": 0.74,
+  "outcome": "ate"
+ },
+ "stop015_mouth_leg_reach_y0.6_1200": {
+  "first_foot": [
+   0.5,
+   [
+    "lf"
+   ]
+  ],
+  "stop_s": 0.5,
+  "first_mouth_s": 0.52,
+  "mouth_on_s": 0.48,
+  "mouth_closest_to_edge_mm": 0.07,
+  "max_brain_extension": 0.88,
+  "leg_extension_s": 0.5,
+  "aim_s": 0.0,
+  "max_head_turn_rad": 0.0,
+  "max_feeding_spikes_before_meal": 11,
+  "first_meal_s": 0.6,
+  "outcome": "ate"
+ },
+ "stop015_mouth_leg_reach_y1_1200": {
+  "first_foot": [
+   0.38,
+   [
+    "lf"
+   ]
+  ],
+  "stop_s": 0.76,
+  "first_mouth_s": 0.4,
+  "mouth_on_s": 0.74,
+  "mouth_closest_to_edge_mm": 0.72,
+  "max_brain_extension": 0.91,
+  "leg_extension_s": 0.76,
+  "aim_s": 0.0,
+  "max_head_turn_rad": 0.0,
+  "max_feeding_spikes_before_meal": 6,
+  "first_meal_s": 0.74,
+  "outcome": "ate"
+ },
+ "stop015_mouth_leg_reach_y2_1200": {
+  "first_foot": [
+   0.86,
+   [
+    "lm"
+   ]
+  ],
+  "stop_s": 3.14,
+  "first_mouth_s": null,
+  "mouth_on_s": 0.0,
+  "mouth_closest_to_edge_mm": 0.98,
+  "max_brain_extension": 0.0,
+  "leg_extension_s": 3.14,
+  "aim_s": 0.0,
+  "max_head_turn_rad": 0.0,
+  "max_feeding_spikes_before_meal": 0,
+  "first_meal_s": null,
+  "outcome": "foot on sugar, mouth never reached (0.98 mm short)"
  }
 }
