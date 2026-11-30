@@ -37,6 +37,8 @@ ARMS = (
     "full10",
     "blind10",
     "same10",
+    "real11",
+    "real12",
     "diag_big",
     "diag_odorcap",
 )
@@ -59,6 +61,9 @@ STUDIES = {
     # 90 deg to the fly's left (even seeds) or right (odd seeds), not nearly straight ahead
     "turned": (Path("runs/find-food-turned"), range(1500, 1516)),
     "turned-dry": (Path("runs/find-food-turned-dry"), range(1490, 1492)),
+    # find-food-real-short/PLAN.md: meals need the labellum tip on the sugar (no head-centre
+    # reach rule); short test on 8 already used seeds (confirm2's first 8)
+    "real-short": (Path("runs/find-food-real-short"), range(1400, 1408)),
 }
 STUDY = "debug"
 
@@ -76,6 +81,10 @@ DURATION_S = 30.0
 # docs/tracks/sugar-stop-search-lit.md); real flies on sugar most likely stand nearly still, so
 # this is not a measured setting.
 MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
+# Real flies' stops next to sugar with the head just out of reach (Corrales-Carvajal 2016 tracks,
+# scripts/real_stop_outside_reach.py, docs/tracks/real-stop-outside-reach.md): stops >= 1 s,
+# median 2.84 s, quartiles 1.62-5.8 s, fitted log-normal sigma (ln 5.8 - ln 1.62) / 1.349 = 0.95.
+REAL_STOP_S = {"median": 2.84, "sigma": 0.95, "min": 1.0}
 
 
 def config(arm: str, seed: int) -> dict:
@@ -84,7 +93,11 @@ def config(arm: str, seed: int) -> dict:
     # diagnostics and full10 = full8 + one change; blind10 and same10 = full10 + one control
     diag, arm = (
         arm,
-        ("full8" if arm.startswith("diag_") or arm in ("full10", "blind10", "same10") else arm),
+        (
+            "full8"
+            if arm.startswith("diag_") or arm in ("full10", "blind10", "same10", "real11", "real12")
+            else arm
+        ),
     )
 
     c = loop_config("sugar", seed)
@@ -128,7 +141,7 @@ def config(arm: str, seed: int) -> dict:
         c["food_radius_mm"] = 1.5
     if diag == "diag_odorcap":  # find-food-diag/PLAN.md: strong odor scaled to mid-range
         c["odor_level_cap"] = 0.2
-    if diag in ("full10", "blind10", "same10"):  # find-food-confirm2/PLAN.md: measured smell input
+    if diag in ("full10", "blind10", "same10", "real11", "real12"):  # confirm2: measured smell
         from odor_dn_trace import MEASURED
 
         c.update(MEASURED)
@@ -136,11 +149,15 @@ def config(arm: str, seed: int) -> dict:
         c["odor_blind"] = True
     if diag == "same10":  # find-food-control2/PLAN.md: control, both antennae smell the mean
         c["same_odor_both_antennae"] = True
+    if diag in ("real11", "real12"):  # find-food-real-short/PLAN.md: the mouth must touch
+        c.pop("feeding_reach", None)  # withdrawn head-centre reach rule (confirm2, correction 2)
+    if diag == "real12":  # + the stop on sugar ends after a real stop's length (decision card)
+        c["leg_sugar_brake"] = dict(c["leg_sugar_brake"], stop_s=dict(REAL_STOP_S))
     if STUDY in TURNED:
         c["foods_mm"] = turned_foods(c["foods_mm"], seed)
-    if STUDY in ("confirm2", "control2", *TURNED):  # sugar patches the real assay's size
+    if STUDY in ("confirm2", "control2", "real-short", *TURNED):  # real assay's patch size
         c["food_radius_mm"] = 1.5
-    if STUDY in ("confirm", "diag", "confirm2", "control2", *TURNED):
+    if STUDY in ("confirm", "diag", "confirm2", "control2", "real-short", *TURNED):
         c["record_feet_on_food"] = True
     return c
 

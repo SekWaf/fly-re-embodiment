@@ -22,3 +22,19 @@ def test_chooser_passes_mouth_contact_to_the_rule():
 def test_reach_rule_does_not_depend_on_mouth_contact():
     rule = ReachEating(reach_mm=1.0, eat_s=0.4)
     assert rule.starts(0.5, [], {}, mouth_on=False)
+
+
+def test_the_withdrawn_head_reach_rule_is_refused_for_new_runs():
+    import pytest
+
+    from fly_reembodiment.foraging import validate_food_config
+
+    base = {
+        "steering": "brain",
+        "proboscis": True,
+        "eating_rule": "brain",
+        "feeding_reach": {"head_mm": 1.0, "min_extension": 0.5},
+        "foods_mm": [[12.0, 6.0]],
+    }
+    with pytest.raises(ValueError, match="withdrawn"):
+        validate_food_config(dict(base))

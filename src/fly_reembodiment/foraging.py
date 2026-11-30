@@ -460,6 +460,13 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     if config.get("proboscis_head_aim") and not config.get("proboscis"):
         raise ValueError("proboscis_head_aim needs proboscis = true")
     if config.get("feeding_reach"):
+        if not config.get("reproduce_withdrawn_reach"):
+            raise ValueError(
+                "feeding_reach was withdrawn (2026-11-30): it let the mouth count as on the food "
+                "with the labellum tip up to 1 mm outside it; a mouth reaches about 0.2 mm in front "
+                "of the head (docs/tracks/find-food-confirm2-PLAN.md, correction 2). Set "
+                "reproduce_withdrawn_reach = true only to reproduce an old run."
+            )
         if not config.get("proboscis"):
             raise ValueError("feeding_reach needs proboscis = true")
         unknown = set(config["feeding_reach"]) - {"head_mm", "min_extension"}
@@ -807,15 +814,18 @@ def make_brake(config: dict):
         return None
     from .feeding import LegSugarBrake
 
-    unknown = set(spec) - {"factor", "hold_s", "any_food", "turn_factor"}
+    unknown = set(spec) - {"factor", "hold_s", "any_food", "turn_factor", "stop_s"}
     if unknown:
         raise ValueError(f"leg_sugar_brake: unknown keys {sorted(unknown)}")
     turn = spec.get("turn_factor")
+    stop_s = spec.get("stop_s")
     return LegSugarBrake(
         float(spec["factor"]),
         float(spec["hold_s"]),
         bool(spec.get("any_food", False)),
         None if turn is None else float(turn),
+        None if stop_s is None else {k: float(v) for k, v in stop_s.items()},
+        seed=int(config.get("seed", 0)) + 7919,  # its own stream, fixed by the run's seed
     )
 
 

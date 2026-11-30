@@ -282,8 +282,19 @@ class LegSugarBrake:
     hold_s: float
     any_food: bool = False
     turn_factor: float | None = None
+    # Optional stop length (opt-in, owner decision card "how long to stop on sugar", default A
+    # prepared 2026-11-30): each stop ends after a length drawn from the real flies' stops next to
+    # sugar (Corrales-Carvajal 2016 tracks, scripts/real_stop_outside_reach.py: stops >= 1 s with
+    # the head just out of reach, median 2.84 s, quartiles 1.62-5.8 s -> log-normal, sigma 0.95,
+    # at least 1 s). After that the fly walks normally until every foot has left the sugar, then
+    # the stop can start again (re-arming rule hand-made). None: the stop lasts while a foot is on.
+    stop_s: dict | None = None
+    seed: int = 0
     until: float = -math.inf
     active: bool = False
+    started: float | None = None
+    limit_s: float = math.inf
+    spent: bool = False
     name: str = "leg_sugar_brake"
 
     def __post_init__(self):
@@ -291,6 +302,12 @@ class LegSugarBrake:
             raise ValueError("brake factor must be in [0, 1] and hold_s finite and nonnegative")
         if self.turn_factor is not None and not (0.0 <= self.turn_factor <= 3.0):
             raise ValueError("brake turn_factor must be in [0, 3]")
+        if self.stop_s is not None:
+            if set(self.stop_s) != {"median", "sigma", "min"}:
+                raise ValueError("brake stop_s = {median, sigma, min}")
+            if not all(math.isfinite(v) and v >= 0 for v in self.stop_s.values()):
+                raise ValueError("brake stop_s values must be finite and nonnegative")
+        self._rng = np.random.default_rng(self.seed)
 
     @property
     def provenance(self) -> Provenance:
@@ -307,15 +324,34 @@ class LegSugarBrake:
     def feel(self, t: float, feet_on: list, what: str) -> None:
         """``feet_on``: feet standing on the food; ``what``: its tastant (see ``tastant``)."""
         on = bool(feet_on) and (self.any_food or what in ("sugar", "both"))
+        if self.stop_s is not None:
+            if not on and t >= self.until - 1e-9:
+                self.spent, self.started = False, None  # every foot off: the stop re-arms
+            if self.spent:
+                self.active = False
+                return
         if on:
             self.until = t + self.hold_s
         self.active = on or t < self.until - 1e-9
+        if self.stop_s is not None and self.active:
+            if self.started is None:
+                self.started = t
+                s = self.stop_s
+                self.limit_s = max(
+                    s["min"], float(s["median"] * np.exp(s["sigma"] * self._rng.normal()))
+                )
+            if t - self.started >= self.limit_s - 1e-9:
+                self.spent, self.active = True, False
 
     def row(self) -> dict:
-        return {"leg_brake": self.active}
+        row = {"leg_brake": self.active}
+        if self.stop_s is not None:
+            row["leg_brake_limit_s"] = round(self.limit_s, 3) if self.started is not None else None
+        return row
 
     def reset(self) -> None:
         self.until, self.active = -math.inf, False
+        self.started, self.limit_s, self.spent = None, math.inf, False
 
 
 @dataclass
