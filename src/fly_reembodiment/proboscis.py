@@ -155,6 +155,23 @@ def proboscis_targets(extension: float) -> np.ndarray:
     )
 
 
+def geom_centre_local(mj_model, geom_name: str) -> tuple[int, np.ndarray]:
+    """(body id, centre) of a mesh geom: the middle of its vertices' bounding box, in the frame
+    of the body that carries it (MuJoCo merges a rigidly attached segment, such as the head
+    without head aim, into its parent body)."""
+    import mujoco
+
+    g = mujoco.mj_name2id(mj_model, mujoco.mjtObj.mjOBJ_GEOM, geom_name)
+    if g < 0 or mj_model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
+        raise RuntimeError(f"mesh geom {geom_name!r} not found")
+    mid = mj_model.geom_dataid[g]
+    a, n = mj_model.mesh_vertadr[mid], mj_model.mesh_vertnum[mid]
+    rot = np.zeros(9)
+    mujoco.mju_quat2Mat(rot, mj_model.geom_quat[g])
+    v = mj_model.geom_pos[g] + mj_model.mesh_vert[a : a + n] @ rot.reshape(3, 3).T
+    return int(mj_model.geom_bodyid[g]), (v.min(axis=0) + v.max(axis=0)) / 2
+
+
 def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
     """The labellum tip in the haustellum body's frame: the mean of the haustellum mesh vertices
     farthest along the body's +x (the proboscis' long axis at rest)."""

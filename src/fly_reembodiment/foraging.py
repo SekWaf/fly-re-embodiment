@@ -452,6 +452,12 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("proboscis_leg_extension needs proboscis = true")
     if config.get("proboscis_head_aim") and not config.get("proboscis"):
         raise ValueError("proboscis_head_aim needs proboscis = true")
+    if config.get("feeding_reach"):
+        if not config.get("proboscis"):
+            raise ValueError("feeding_reach needs proboscis = true")
+        unknown = set(config["feeding_reach"]) - {"head_mm", "min_extension"}
+        if unknown or "head_mm" not in config["feeding_reach"]:
+            raise ValueError("feeding_reach = {head_mm, min_extension?}")
     if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
         raise ValueError("leg_sugar_brake needs steering = brain")
     if config.get("leg_sugar_brake") and config.get("navigation", "odor") == "wind":
@@ -975,6 +981,16 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 touch_height_mm=float(config.get("proboscis_touch_height_mm", 0.7))
                 if config.get("proboscis")
                 else None,
+                **(
+                    {
+                        "head_reach_mm": float(config["feeding_reach"]["head_mm"]),
+                        "reach_min_extension": float(
+                            config["feeding_reach"].get("min_extension", 0.5)
+                        ),
+                    }
+                    if config.get("feeding_reach")
+                    else {}
+                ),
             )
         )
         parts.readouts.append(FeedingReadout(fm["proboscis_motor_ids"], PROBOSCIS_THRESHOLD))

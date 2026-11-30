@@ -85,10 +85,21 @@ class LabellumTasteSense:
     bitter_hz: float = BITTER_RATE_HZ
     margin_mm: float = 0.0
     touch_height_mm: float | None = None  # movable proboscis only: tip must be this near the ground
+    # Measured feeding reach (opt-in, movable proboscis only): the mouth also counts as on the
+    # food while the proboscis is extended (commanded extension >= ``reach_min_extension``) and
+    # the head's centre is within ``head_reach_mm`` of the patch edge. Real flies' first
+    # proboscis extensions on a food patch: 95% with the head centre within 1 mm of the edge of a
+    # 1.5 mm-radius patch (Corrales-Carvajal et al. 2016 eLife 5:e19920, Methods and Fig 1-fig
+    # suppl 1D; the dataset's patch_feeding_radius 2.5 mm); real heads stop a median 0.46 mm
+    # outside the edge (runs/real-arrival). Why real flies reach that far (proboscis length,
+    # the drop spreading, head-centroid tracking) is not known.
+    head_reach_mm: float | None = None
+    reach_min_extension: float = 0.5
     tastant: str = "sugar"  # what every food contains unless the food has its own ``tastant``
     on: bool = False
     distance_mm: float = math.inf
     tip_height_mm: float = math.nan
+    head_distance_mm: float = math.nan
     name: str = "labellum_taste"
     provenance: Provenance = field(
         default=Provenance(
@@ -104,14 +115,38 @@ class LabellumTasteSense:
         for value in (self.sugar_hz, self.bitter_hz, self.margin_mm):
             if not (math.isfinite(value) and value >= 0):
                 raise ValueError("taste rates and margin must be finite and nonnegative")
+        if self.head_reach_mm is not None:
+            if not (math.isfinite(self.head_reach_mm) and self.head_reach_mm >= 0):
+                raise ValueError("head_reach_mm must be finite and nonnegative")
+            if not 0.0 <= self.reach_min_extension <= 1.0:
+                raise ValueError("reach_min_extension must be in [0, 1]")
+            self.provenance = Provenance(
+                "measured",
+                "labellum (FlyGym c_haustellum) inside the food patch, or the proboscis extended "
+                f"(>= {self.reach_min_extension:g}) with the head centre within "
+                f"{self.head_reach_mm:g} mm of the patch edge -> labellar sugar/bitter receptor "
+                "neurons at 50/40 Hz (bitter rate UNVERIFIED)",
+                "Corrales-Carvajal et al. 2016 eLife 5:e19920 (feeding reach); Charlu et al. "
+                "2013 (sugar rate order)",
+            )
 
     def contact(self, ctx: StepContext) -> bool:
         tip = labellum_mm(ctx.body)
         self.distance_mm = float(math.hypot(tip[0] - ctx.food.x_mm, tip[1] - ctx.food.y_mm))
         inside = self.distance_mm <= ctx.food.radius_mm + self.margin_mm
         self.tip_height_mm = float(tip[2])
-        if self.touch_height_mm is not None and getattr(ctx.body, "proboscis", False):
+        movable = getattr(ctx.body, "proboscis", False)
+        if self.touch_height_mm is not None and movable:
             inside = inside and bool(tip[2] <= self.touch_height_mm)
+        self.head_distance_mm = math.nan
+        if self.head_reach_mm is not None and movable:
+            head = ctx.body.head_centre_mm()
+            self.head_distance_mm = float(
+                math.hypot(head[0] - ctx.food.x_mm, head[1] - ctx.food.y_mm)
+            )
+            extended = ctx.body.proboscis_extension >= self.reach_min_extension
+            near = self.head_distance_mm <= ctx.food.radius_mm + self.head_reach_mm
+            inside = inside or (extended and near)
         return inside
 
     def stimulus(self, ctx: StepContext) -> dict:
@@ -131,6 +166,8 @@ class LabellumTasteSense:
         row = {"labellum_on_food": self.on, "labellum_distance_mm": round(self.distance_mm, 3)}
         if self.touch_height_mm is not None:  # movable proboscis: keep old rows unchanged
             row["labellum_height_mm"] = round(self.tip_height_mm, 3)
+        if self.head_reach_mm is not None and math.isfinite(self.head_distance_mm):
+            row["head_distance_mm"] = round(self.head_distance_mm, 3)
         return row
 
     def reset(self) -> None:

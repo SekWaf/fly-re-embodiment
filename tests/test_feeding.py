@@ -124,3 +124,32 @@ def test_make_feeding_parts_uses_the_calibrated_threshold_and_no_speed_part():
     assert set(parts) == {"sense", "eat", "stop"}
     assert parts["eat"].threshold == PROBOSCIS_THRESHOLD == 3 and len(parts["eat"].ids) == 24
     assert parts["stop"].provenance.kind == "stand-in"
+
+
+def test_measured_feeding_reach_counts_an_extended_mouth_near_the_edge():
+    """Corrales-Carvajal 2016: real flies feed with the head centre up to 1 mm outside the food
+    patch edge. With ``head_reach_mm`` the mouth counts as on the food when the proboscis is
+    extended and the head centre is that near; without it only the tip itself counts."""
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from fly_reembodiment.feeding import LabellumTasteSense
+    from fly_reembodiment.foraging import FoodPatch
+
+    body = SimpleNamespace(
+        proboscis=True,
+        proboscis_extension=1.0,
+        labellum_tip_mm=lambda: np.array([3.0, 0.0, 0.3]),  # 2.2 mm from the patch edge
+        head_centre_mm=lambda: np.array([2.9, 0.0, 1.0]),
+    )
+    ctx = SimpleNamespace(body=body, food=FoodPatch(0.0, 0.0, 0.8), extra={})
+    strict = LabellumTasteSense([1], [2], touch_height_mm=0.7)
+    reach = LabellumTasteSense([1], [2], touch_height_mm=0.7, head_reach_mm=1.0)
+    assert not strict.contact(ctx) and not reach.contact(ctx)  # head 2.1 mm out: too far
+    body.head_centre_mm = lambda: np.array([1.7, 0.0, 1.0])  # 0.9 mm outside the edge
+    assert not strict.contact(ctx) and reach.contact(ctx)
+    assert reach.row()["head_distance_mm"] == 1.7
+    body.proboscis_extension = 0.2  # mouth not extended: no reach
+    assert not reach.contact(ctx)
+    assert reach.provenance.kind == "measured" and "Corrales-Carvajal" in reach.provenance.source

@@ -33,6 +33,7 @@ ARMS = (
     "stop_mouth_leg",
     "stop015_mouth_leg",  # PLAN-2.md
     "stop015_mouth_leg_aim",  # PLAN-2.md: plus the head and mouth aim stand-in
+    "stop015_mouth_leg_reach",  # PLAN-3.md: stop015_mouth_leg plus the measured feeding reach
 )
 OFFSETS = (0.0, 0.6, 1.0, 2.0)
 SEEDS = (1200,)
@@ -55,6 +56,8 @@ def config(arm: str, offset: float, seed: int) -> dict:
         c["proboscis_leg_extension"] = {"level": 1.0, "hold_s": 0.5}
     if arm.endswith("_aim"):
         c["proboscis_head_aim"] = {"hold_s": 0.5}
+    if arm.endswith("_reach"):  # Corrales-Carvajal 2016: head centre within 1 mm of the edge
+        c["feeding_reach"] = {"head_mm": 1.0, "min_extension": 0.5}
     return c
 
 

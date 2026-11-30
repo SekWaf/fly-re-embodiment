@@ -176,6 +176,9 @@ class FlyGymBody:
                 self.sim.mj_model, mujoco.mjtObj.mjOBJ_BODY, "fly/c_haustellum"
             )
             self._tip_local = labellum_tip_local(self.sim.mj_model, self._haustellum_body)
+            from .proboscis import geom_centre_local
+
+            self._head_body, self._head_local = geom_centre_local(self.sim.mj_model, "fly/c_head")
 
     def _apply(self, action) -> None:
         """Write leg commands (and the proboscis targets, if the body has them) and adhesion."""
@@ -214,6 +217,20 @@ class FlyGymBody:
                 raise ValueError("aim angles must be finite")
             low, high = AIM_RANGES[name]
             self._aim[name] = min(high, max(low, float(value)))
+
+    @property
+    def proboscis_extension(self) -> float:
+        """The commanded proboscis extension, 0 (retracted) .. 1 (full)."""
+        return self._proboscis_extension
+
+    def head_centre_mm(self) -> np.ndarray:
+        """World position (mm) of the centre of the head capsule's mesh (needs ``proboscis``):
+        what an overhead camera tracks as the head (Corrales-Carvajal et al. 2016)."""
+        if self._tip_local is None:
+            raise RuntimeError("Body constructed without a proboscis")
+        d = self.sim.mj_data
+        b = self._head_body
+        return d.xpos[b] + d.xmat[b].reshape(3, 3) @ self._head_local
 
     def labellum_tip_mm(self) -> np.ndarray:
         """World position (mm) of the labellum tip (needs ``proboscis=True``)."""
