@@ -250,11 +250,25 @@ def judge_control(control: dict, reference: dict, at_most: int = CONTROL_AT_MOST
     return bool(control["trials_that_ate"] <= at_most)
 
 
+def judge_fisher(treatment: dict, control: dict, alpha: float = 0.05):
+    """True if the treatment ate in more trials than the control with one-sided Fisher exact
+    p < ``alpha``, both arms complete; ``"incomplete"`` otherwise."""
+    if not (treatment.get("complete") and control.get("complete")):
+        return "incomplete"
+    from scipy.stats import fisher_exact
+
+    a, n = treatment["trials_that_ate"], treatment["trials"]
+    b, m = control["trials_that_ate"], control["trials"]
+    return bool(fisher_exact([[a, n - a], [b, m - b]], alternative="greater")[1] < alpha)
+
+
 def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True) -> dict:
     root = ROOT if root is None else root
     seeds = SEEDS if seeds is None else seeds
     if STUDY == "control2":  # the controls, judged against full10 of confirm2 (same scene, seeds)
         arms = ("blind10", "same10")
+    if STUDY in TURNED:  # find-food-turned/PLAN.md
+        arms = ("full10", "blind10")
     out = {arm: arm_summary(root, arm, seeds) for arm in arms}
     for field, arm in VERDICTS.items():
         if arm in out and "default" in out:
@@ -263,6 +277,9 @@ def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True)
         out["full10_from_confirm2"] = ref = arm_summary(STUDIES["confirm2"][0], "full10", seeds)
         out["smell_needed"] = judge_control(out["blind10"], ref)
         out["smell_sides_needed"] = judge_control(out["same10"], ref)
+    if STUDY in TURNED:
+        out["met_turned"] = judge(out["full10"], out["blind10"], need=(len(seeds) + 1) // 2)
+        out["smell_finds"] = judge_fisher(out["full10"], out["blind10"])
     if write:
         (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))

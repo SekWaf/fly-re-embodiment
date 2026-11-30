@@ -99,3 +99,19 @@ def test_control_study_is_judged_against_full10_and_never_when_incomplete(
     under_control = fft.config("full10", seeds[0])
     fft.use_study("confirm2")
     assert fft.config("full10", seeds[0]) == under_control
+
+
+def test_turned_study_judges_smell_against_no_smell(fft, tmp_path):
+    fft.use_study("turned")
+    seeds = list(fft.SEEDS)
+    c = fft.config("full10", seeds[0])["foods_mm"]
+    assert abs(c[0][0]) < 1e-6 and c[0][1] > 13  # first sugar 90 deg to the left (even seed)
+    assert fft.config("full10", seeds[1])["foods_mm"][0][1] < -13  # right (odd seed)
+    for i, s in enumerate(seeds):
+        fake_run(fft, tmp_path, "full10", s, ate=i < 8)
+    out = fft.summary(tmp_path, write=False)
+    assert out["met_turned"] == "incomplete" and out["smell_finds"] == "incomplete"
+    for i, s in enumerate(seeds):
+        fake_run(fft, tmp_path, "blind10", s, ate=i < 2)
+    out = fft.summary(tmp_path, write=False)
+    assert out["met_turned"] is True and out["smell_finds"] is True  # 8 vs 2: p = 0.03
