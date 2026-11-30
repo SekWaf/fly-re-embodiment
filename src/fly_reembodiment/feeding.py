@@ -235,11 +235,16 @@ class LegSugarBrake:
     suppress walking on sugar (Thoma et al. 2016 Nat Commun 7:10678); the nerve cord is absent
     from the brain data, so the brain cannot do it. ``factor`` and ``hold_s`` are hand-made.
     ``any_food`` (control only): brake on any food, so sugar, bitter and plain get equal time
-    under the mouth and only the brain tells them apart."""
+    under the mouth and only the brain tells them apart.
+    ``turn_factor`` (optional): walking and turning slowed separately, as measured in real flies
+    on sugar (Thoma 2016 Fig 6i-j: speed x0.30, turning about x0.71): the legs' common drive is
+    scaled by ``factor`` and their left-right difference by ``turn_factor`` (BehaviourChooser).
+    Without it, the walking drive is scaled before the turn is added (the earlier rule)."""
 
     factor: float
     hold_s: float
     any_food: bool = False
+    turn_factor: float | None = None
     until: float = -math.inf
     active: bool = False
     name: str = "leg_sugar_brake"
@@ -247,14 +252,18 @@ class LegSugarBrake:
     def __post_init__(self):
         if not (0.0 <= self.factor <= 1.0 and math.isfinite(self.hold_s) and self.hold_s >= 0):
             raise ValueError("brake factor must be in [0, 1] and hold_s finite and nonnegative")
+        if self.turn_factor is not None and not (0.0 <= self.turn_factor <= 3.0):
+            raise ValueError("brake turn_factor must be in [0, 3]")
 
     @property
     def provenance(self) -> Provenance:
         what = "any food" if self.any_food else "sugar"
+        turn = "" if self.turn_factor is None else f" and its turning x{self.turn_factor:g}"
         return Provenance(
             "stand-in",
-            f"a foot on {what} slows walking to x{self.factor:g} until {self.hold_s:g} s after "
-            "the last foot leaves (leg sweet neurons -> nerve cord, absent from the brain data)",
+            f"a foot on {what} slows walking to x{self.factor:g}{turn} until {self.hold_s:g} s "
+            "after the last foot leaves (leg sweet neurons -> nerve cord, absent from the brain "
+            "data)",
             "Thoma et al. 2016 Nat Commun 7:10678",
         )
 

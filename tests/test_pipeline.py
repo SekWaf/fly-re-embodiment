@@ -199,6 +199,27 @@ def test_leg_sugar_brake_also_slows_the_search_turn():
     assert chooser.walk(pivot) == pytest.approx((0.0, 0.15 * 0.43))
 
 
+def test_leg_sugar_brake_can_slow_walking_and_turning_separately():
+    from fly_reembodiment.feeding import LegSugarBrake
+    from fly_reembodiment.foraging import BehaviourChooser, BrainEating, make_brake
+
+    brake = LegSugarBrake(0.4, 0.5, turn_factor=1.5)
+    chooser = BehaviourChooser(BrainEating(0.4), base_drive=0.43, max_reverse=0.4, brake=brake)
+    turn = {"turn_delta": (0.1, -0.1)}
+    assert chooser.walk(turn) == pytest.approx((0.53, 0.33))  # off sugar: unchanged
+    chooser.feel(0.0, ["lf"], "sugar")
+    # common 0.43 x 0.4, difference 0.1 x 1.5
+    assert chooser.walk(turn) == pytest.approx((0.172 + 0.15, 0.172 - 0.15))
+    hard = {"turn_delta": (0.3, -0.6)}  # the inner side stops at the walking floor -0.4 x 0.43
+    assert chooser.walk(hard)[1] == pytest.approx(-0.172)
+    assert "turning x1.5" in brake.provenance.what
+    spec = {"leg_sugar_brake": {"factor": 0.4, "hold_s": 0.5, "turn_factor": 1.5}}
+    assert make_brake(spec).turn_factor == 1.5
+    assert make_brake({"leg_sugar_brake": {"factor": 0.4, "hold_s": 0.5}}).turn_factor is None
+    with pytest.raises(ValueError):
+        LegSugarBrake(0.4, 0.5, turn_factor=-1.0)
+
+
 def test_brake_is_refused_where_the_brain_does_not_walk():
     import tomllib
     from pathlib import Path

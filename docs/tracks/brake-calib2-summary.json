@@ -1,0 +1,73 @@
+{
+ "recorded": [
+  3.9082635485202286,
+  68.19762767310374,
+  2.8697241094113006,
+  51.524233092539816
+ ],
+ "candidates": [
+  {
+   "name": "k0.2_kt0.7",
+   "step_speed": 0.44,
+   "step_turn": 0.42,
+   "speed_0.1s": 0.27,
+   "turn_0.1s": 0.14
+  },
+  {
+   "name": "k0.2_kt1.0",
+   "step_speed": 0.68,
+   "step_turn": 0.59,
+   "speed_0.1s": 0.45,
+   "turn_0.1s": 0.34
+  },
+  {
+   "name": "k0.2_kt1.3",
+   "step_speed": 0.73,
+   "step_turn": 0.64,
+   "speed_0.1s": 0.73,
+   "turn_0.1s": 0.62
+  },
+  {
+   "name": "k0.38_kt0.7",
+   "step_speed": 0.52,
+   "step_turn": 0.5,
+   "speed_0.1s": 0.36,
+   "turn_0.1s": 0.24
+  },
+  {
+   "name": "k0.38_kt1.0",
+   "step_speed": 0.64,
+   "step_turn": 0.55,
+   "speed_0.1s": 0.54,
+   "turn_0.1s": 0.33
+  },
+  {
+   "name": "k0.38_kt1.3",
+   "step_speed": 0.88,
+   "step_turn": 0.78,
+   "speed_0.1s": 0.8,
+   "turn_0.1s": 0.65
+  },
+  {
+   "name": "k0.3_kt0.7",
+   "step_speed": 0.52,
+   "step_turn": 0.49,
+   "speed_0.1s": 0.27,
+   "turn_0.1s": 0.17
+  },
+  {
+   "name": "k0.3_kt1.0",
+   "step_speed": 0.66,
+   "step_turn": 0.56,
+   "speed_0.1s": 0.52,
+   "turn_0.1s": 0.29
+  },
+  {
+   "name": "k0.3_kt1.3",
+   "step_speed": 0.84,
+   "step_turn": 0.67,
+   "speed_0.1s": 0.53,
+   "turn_0.1s": 0.37
+  }
+ ]
+}

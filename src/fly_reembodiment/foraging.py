@@ -698,7 +698,18 @@ class BehaviourChooser:
         if signals.get("stop"):
             return (0.0, 0.0)
         forward = signals.get("forward", self.base_drive)
-        k = self.brake.factor if self.brake is not None and self.brake.active else 1.0
+        braked = self.brake is not None and self.brake.active
+        if braked and self.brake.turn_factor is not None:
+            # measured on-sugar slowing: the legs' common drive x factor, their difference
+            # (the turn) x turn_factor, a side never below the walking floor
+            left, right = self._walk(signals, forward, 1.0)
+            common, turn = (left + right) / 2, (left - right) / 2
+            low = -self.max_reverse * forward
+            k, kt = self.brake.factor, self.brake.turn_factor
+            return tuple(min(1.5, max(low, common * k + s * turn * kt)) for s in (1, -1))
+        return self._walk(signals, forward, self.brake.factor if braked else 1.0)
+
+    def _walk(self, signals: dict, forward: float, k: float) -> tuple[float, float]:
         forward *= k
         if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
             from .motor import apply_turn_delta
@@ -775,11 +786,15 @@ def make_brake(config: dict):
         return None
     from .feeding import LegSugarBrake
 
-    unknown = set(spec) - {"factor", "hold_s", "any_food"}
+    unknown = set(spec) - {"factor", "hold_s", "any_food", "turn_factor"}
     if unknown:
         raise ValueError(f"leg_sugar_brake: unknown keys {sorted(unknown)}")
+    turn = spec.get("turn_factor")
     return LegSugarBrake(
-        float(spec["factor"]), float(spec["hold_s"]), bool(spec.get("any_food", False))
+        float(spec["factor"]),
+        float(spec["hold_s"]),
+        bool(spec.get("any_food", False)),
+        None if turn is None else float(turn),
     )
 
 
