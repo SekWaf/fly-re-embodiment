@@ -24,3 +24,18 @@ complete with the planned settings (else "incomplete"): MET if full8 eats in >= 
 in more trials than default.
 Reported for every arm, not judged: trials in which a foot reached sugar, trials in which the mouth
 was on sugar, trials that ate, foods found, first meal time.
+
+## Result (judged 2026-11-29 19:56): NOT MET, full8 ate in 2 of 8 (needed 4)
+
+All 32 runs complete with the planned settings (scorer: complete). met8 = false.
+
+| arm | foot reached sugar | mouth on sugar | ate | foods found |
+|---|---|---|---|---|
+| default | 0 of 8 | 0 | 0 | 0 |
+| full4 (best on the old seeds, 2 of 8 there) | 2 of 8 | 0 | 0 | 0 |
+| full5 (+ foot-on-sugar stop) | 2 of 8 | 0 | 0 | 0 |
+| full8 (+ mouth extension and measured feeding reach) | 4 of 8 | 2 | 2 (seeds 1304, 1305; first meals 4.1 and 4.3 s) | 2 |
+
+On fresh seeds the candidate is the only arm that ate (2 vs 0), but it misses the bar. In half the
+trials no foot ever reached sugar; the fly was in odor only 5-12% of the time. In the 4 trials
+where a foot reached sugar, the mouth got within reach in 2.
