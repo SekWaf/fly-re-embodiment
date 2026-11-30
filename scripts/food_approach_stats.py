@@ -25,13 +25,16 @@ def trial(folder: Path, radius: float) -> dict:
     rows = [json.loads(x) for x in (folder / "trace.jsonl").open()]
     first = [r for r in rows if r["food_index"] == 0]
     t = np.array([r["time_s"] for r in first])
-    d = np.array([r["distance_to_food_mm"] for r in first])
+    # head centre to food centre, as in the real tracks (antenna midpoint when not recorded)
+    d = np.array([r.get("head_distance_mm", r["distance_to_food_mm"]) for r in first])
+    measure = "head centre" if all("head_distance_mm" in r for r in first) else "antenna midpoint"
     odor = np.array([np.mean(r["odor"]) for r in first])
     p = np.array([r["position_mm"][:2] for r in first])
     ate = any(r.get("eating") for r in rows)
     near = np.flatnonzero(d < NEAR_MM)
     k = int(np.argmin(d))
     out = {
+        "distance_measured_from": measure,
         "came_within_4mm_s": round(float(t[near[0]]), 2) if len(near) else None,
         "reached_feeding_reach": bool(len(near) and d[near[0] :].min() <= radius + REACH_OUTSIDE_MM),
         "closest_mm": round(float(d.min()), 2),
