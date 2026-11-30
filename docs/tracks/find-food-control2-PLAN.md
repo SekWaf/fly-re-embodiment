@@ -42,3 +42,11 @@ first food and when the head first came within 4 mm (scripts/food_approach_stats
   stopping on the sugar), not finding the food from afar. Smell's measurable effect here: blind
   flies that came within 4 mm reached feeding reach in 3 of 9, flies with smell in 9-10 of 12.
 - Blind and same10 runs also had 2 trials each stuck on sugar without eating; no miscounted meals.
+
+## Correction (2026-11-30 09:30): meals were counted without the mouth on the sugar
+Every arm here used the "measured feeding reach" rule, which let the mouth count as on the sugar
+with the labellum tip up to 1 mm outside it (runs/find-food-confirm2/PLAN.md, correction 2).
+Meals with the tip actually inside the sugar: blind10 0 of 16, same10 2 of 16 (1406, 1414),
+full10 0 of 16. So the smell controls do not show that smell gets the mouth onto the sugar; they
+show only that smell brings the head near it (closest approach median 2.5 mm with smell, 3.7 mm
+without). smell_needed and smell_sides_needed are WITHDRAWN as tests of eating.

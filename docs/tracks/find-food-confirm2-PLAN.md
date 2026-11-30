@@ -101,3 +101,22 @@ verdicts count trials that ate (first meals), which are all genuine (head 1.3-2.
 sugar centre, mouth on it the step before), so met8 and met10 are unchanged. Every one of the 40
 genuine meals in all food tests had the mouth on that sugar in the step before; the loop will
 require that from the next runs (not changed while the control batch runs).
+
+## Correction 2 (2026-11-30 09:30): most meals were counted without the mouth on the sugar
+The owner saw in the video (seed 1411) that the mouth was not on the first sugar when the fly
+"ate". Checked every meal (scripts/meal_mouth_audit.py): the "measured feeding reach" rule (mouth
+counts as on the food when the proboscis is extended and the HEAD CENTRE is within 1 mm of the
+patch edge) let the labellum taste sugar while the labellum tip was up to 1 mm outside the sugar
+and about 0.3 mm above the ground. In 1411 the tip was 2.31 mm from the centre (0.8 mm outside
+the 1.5 mm edge). Meals with the labellum tip actually inside the sugar during the meal's first
+0.4 s: default 1 trial (unchanged, it has no reach rule), full8 3 trials (1400, 1410, 1411),
+full10 0 trials. So met10 ("9 of 16") rested entirely on the reach rule and is WITHDRAWN; met8 was
+already not met. Without the rule the brain would not have tasted sugar in the other trials, so
+these real-contact counts are approximate (the paths would differ), but no trial would gain a
+meal.
+Why the rule was wrong: the 1 mm came from how Corrales-Carvajal et al. 2016 classified feeding
+from tracked head centroids (the dataset's 2.5 mm "feeding radius"), not from how far a mouth
+reaches. In the published flybody model (scripts/flybody_proboscis_reach.py) the fully extended
+labellum lies only about 0.2 mm in front of the head centre and about 0.9 mm below it; in our body
+about 0.1 mm in front. A mouth cannot reach sugar 1 mm away. From now on a meal needs the labellum
+tip inside the sugar (no head-centre reach rule).

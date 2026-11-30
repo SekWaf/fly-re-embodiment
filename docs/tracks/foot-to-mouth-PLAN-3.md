@@ -32,3 +32,10 @@ mouth counts as on the sugar (6-11 feeding motor-neuron spikes before the meal),
 then lasts only until the meal (0.5-0.76 s). The middle-foot contact still fails: the head
 stays about 1 mm or more outside the edge, at the limit of the real reach. Candidate for the
 fresh-seed whole food test: food arm full8 (runs/find-food-confirm/PLAN.md).
+
+## Correction (2026-11-30): the reach rule does not hold
+The owner saw in a video that the mouth was not on the sugar during a meal. The 1 mm reach is how
+the real study scored feeding from tracked head centroids, not how far a mouth reaches: in the
+flybody model the fully extended labellum is about 0.2 mm in front of the head centre and 0.9 mm
+below it (scripts/flybody_proboscis_reach.py). The rule let the labellum taste sugar 1 mm away.
+It is no longer used (runs/find-food-confirm2/PLAN.md, correction 2).

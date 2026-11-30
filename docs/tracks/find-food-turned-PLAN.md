@@ -25,3 +25,8 @@ side and reached it; the odor gate of the compass model stayed mostly below 0.4 
   smell_finds TRUE; met_turned uncertain.
 Reported, not judged: first meal times, closest head approach to the first sugar, time to come
 within 4 mm, share of time in odor, trials stuck on sugar.
+
+## Withdrawn before judging (2026-11-30 09:10)
+Stopped after about 15 minutes, no run judged: the owner saw that meals were counted without the
+mouth on the sugar (the head-centre reach rule; runs/find-food-confirm2/PLAN.md, correction 2).
+To be re-planned with meals that need the labellum tip inside the sugar.
