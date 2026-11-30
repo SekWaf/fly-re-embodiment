@@ -1,0 +1,86 @@
+{
+ "patch_radius_mm": 1.499964131,
+ "events": 47795,
+ "sucrose": {
+  "encounters_walking_in": 26140,
+  "stopped_within_3s": 11482,
+  "head_at_stop_mm_percentiles_10_25_50_75_90": [
+   1.24,
+   1.57,
+   1.96,
+   2.44,
+   2.81
+  ],
+  "share_head_inside_patch_at_stop": 0.20980665389305,
+  "share_head_within_0.5mm_outside_edge": 0.5253440167218255,
+  "stop_after_entry_s_median": 0.28,
+  "mean_speed_profile_minus0.6_to_plus0.4s": [
+   10.57,
+   10.75,
+   10.58,
+   9.77,
+   7.95,
+   4.11,
+   0.37,
+   0.87,
+   1.62,
+   2.41,
+   3.22
+  ],
+  "mean_head_distance_profile": [
+   5.88,
+   4.96,
+   4.05,
+   3.2,
+   2.48,
+   2.07,
+   1.99,
+   1.97,
+   1.99,
+   2.06,
+   2.19
+  ],
+  "passes_head_min_mm_median": 2.140462758288078
+ },
+ "yeast": {
+  "encounters_walking_in": 21655,
+  "stopped_within_3s": 5115,
+  "head_at_stop_mm_percentiles_10_25_50_75_90": [
+   1.43,
+   1.81,
+   2.26,
+   2.68,
+   2.9
+  ],
+  "share_head_inside_patch_at_stop": 0.11906158357771261,
+  "share_head_within_0.5mm_outside_edge": 0.34095796676441836,
+  "stop_after_entry_s_median": 0.28,
+  "mean_speed_profile_minus0.6_to_plus0.4s": [
+   6.99,
+   7.02,
+   6.84,
+   6.56,
+   5.75,
+   3.41,
+   0.37,
+   0.97,
+   1.77,
+   2.35,
+   2.76
+  ],
+  "mean_head_distance_profile": [
+   4.85,
+   4.27,
+   3.69,
+   3.12,
+   2.62,
+   2.29,
+   2.2,
+   2.19,
+   2.19,
+   2.23,
+   2.31
+  ],
+  "passes_head_min_mm_median": 2.1736838702586523
+ }
+}

@@ -48,3 +48,23 @@ Not given: latency from first contact to proboscis extension; deceleration dista
 - Count a "visit" by head position (head within about 2.5-3 mm of the patch centre), as the real literature does, not by first foot contact.
 - Real flies sometimes pass without stopping, and the stop fraction changes with hunger state (so not 100% stop).
 - The real fly's head ends up on the food; our 0.5-1 mm short result is a real discrepancy, not matched by real data.
+
+## Measured from the real tracks (2026-11-29, scripts/real_arrival_analysis.py)
+Corrales-Carvajal 2016 Dryad data (downloaded 2026-11-29 with the owner's approval; 836.5 MB zip,
+md5 f69801f52514e4a64aae14e111b46c1a; in ~/.cache/fly-reembodiment/data/corrales-carvajal-2016),
+146 Canton S flies, 50 frames/s, 0.155 mm/pixel; sucrose patches radius 1.50 mm; the dataset's
+own "patch_feeding_radius" is 2.5 mm. Body speed smoothed over 0.1 s; stop = body speed below
+0.5 mm/s with the head within 3 mm of the patch centre, within 3 s of the head entering 3 mm while
+walking in (median speed above 2 mm/s in the second before).
+- Sucrose: 26,140 walk-in encounters; 11,482 (44%) stopped within 3 s (median 0.28 s after entry).
+- Head distance outside the patch edge at the stop: 10/25/50/75/90th percentiles -0.26 / 0.07 /
+  0.46 / 0.94 / 1.31 mm; only 21% with the head over the patch; 53% within 0.5 mm outside.
+- Mean body speed around the stop (every 0.1 s from -0.6 to +0.4 s): 10.6, 10.8, 10.6, 9.8, 8.0,
+  4.1, 0.4, 0.9, 1.6, 2.4, 3.2 mm/s: about 0.3 s from walking to stopped, the head moving about
+  1.2 mm meanwhile (3.2 -> 2.0 mm from the centre).
+- Yeast: 21,655 encounters, 24% stopped; head at stop 0.76 mm outside the edge (median).
+Reading: real flies stop about where our fly does (our short tests: head 0.0-1.4 mm outside), and
+the paper counts feeding with the head up to 1 mm outside the patch edge (95% of first proboscis
+extensions). Ours needs the mouth tip over the sugar, so the difference is the reach from where
+it stops. Why real flies reach that far (proboscis length, the patch spreading wider than its
+nominal size, or tracking of the head centroid) is not known from these data.
