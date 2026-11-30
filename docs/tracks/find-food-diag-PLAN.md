@@ -41,3 +41,13 @@ closer in some trials (1303: 3.4 -> 1.4 mm) and eats there. Reading: (1) our han
 smaller than the real assay's, and much of the "failure" is that; (2) the saturating smell input
 also costs meals, so real gain control/adaptation is worth building. 8 trials each; not a model
 change and not a confirmation.
+
+## Correction (2026-11-29 22:45, after the reading above)
+The reading of diag_odorcap above is not supported. Runs are deterministic; the odor cap acted
+only 1-7% of the time, but every path split 0.04-0.08 s after the cap first acted, so each
+diag_odorcap trial is effectively a new trial (the always-hungry version also reshuffled which
+seeds ate). 4 of 8 against 2 of 8 cannot be told apart from that reshuffle. Replaying the
+recorded odor (scripts/smell_contrast_replay.py) shows no lost left/right difference near the
+food: within 2 mm the current input differs by about 5 Hz between the antennae and the higher
+side is the food side in 100% of samples. diag_big stands: its paths are identical to full8's
+until the head first comes within about 3 mm of a patch. Follow-up: runs/find-food-confirm2/PLAN.md.
