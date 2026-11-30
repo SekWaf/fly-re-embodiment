@@ -73,6 +73,15 @@ AIM_RANGES = {
 # candidate pivots; see tests/test_proboscis.py::test_segments_stay_joined). The meshes do not
 # move at rest: only the pivot does.
 HAUSTELLUM_HINGE_SHIFT = (0.125, 0.0, 0.0)
+# Anatomical hinge (opt-in ``anatomical_hinge``, 2026-11-30): the haustellum turns about its stock
+# origin, where FlyGym's mesh put it. The shift above shortened the rostrum's lever from 0.372 to
+# 0.247 mm and the fully extended mouth then ended 0.74 mm below the head centre, 0.34 mm above the
+# floor of a standing fly. At the stock origin the rostrum lever is 0.372 mm, as in the published
+# flybody model (0.377 mm, scripts/flybody_proboscis_reach.py), and the extended mouth ends 0.89 mm
+# below the head centre (flybody 0.92 mm). The meshes then open at the joint when extended (a real
+# proboscis has a membrane there), so a small sphere in the proboscis colour is drawn at the hinge:
+# drawing only (no mass, no collisions), it does not move the tip.
+JOINT_MEMBRANE_RADIUS = 0.055
 
 
 def _move_haustellum_hinge(fly) -> None:
@@ -92,9 +101,12 @@ def _move_haustellum_hinge(fly) -> None:
         cam.pos = np.asarray(cam.pos, dtype=float) - shift
 
 
-def make_proboscis_fly(name: str = "fly", colorize: bool = True, head_aim: bool = False):
+def make_proboscis_fly(
+    name: str = "fly", colorize: bool = True, head_aim: bool = False, anatomical_hinge: bool = False
+):
     """FlyGym's legs-only locomotion fly plus the two proboscis joints and their actuators;
-    ``head_aim`` also frees the head (yaw, pitch) and the haustellum's sideways swing."""
+    ``head_aim`` also frees the head (yaw, pitch) and the haustellum's sideways swing;
+    ``anatomical_hinge`` keeps the haustellum hinge at its stock place (see above)."""
     from flygym.anatomy import (
         PASSIVE_TARSAL_LINKS,
         ActuatedDOFPreset,
@@ -131,7 +143,8 @@ def make_proboscis_fly(name: str = "fly", colorize: bool = True, head_aim: bool 
         kp=45.0,
         forcerange=(-65.0, 65.0),
     )
-    _move_haustellum_hinge(fly)
+    if not anatomical_hinge:
+        _move_haustellum_hinge(fly)
     proboscis = [d for d in made if d.name in PROBOSCIS_JOINTS]
     # Hand-set servo strength: gentle (the proboscis is tiny and light); not measured.
     fly.add_actuators(proboscis, ActuatorType.POSITION, kp=0.5, forcerange=(-5.0, 5.0))
@@ -144,7 +157,26 @@ def make_proboscis_fly(name: str = "fly", colorize: bool = True, head_aim: bool 
     fly.add_leg_adhesion(gain=40.0)
     if colorize:
         fly.colorize()
+    if anatomical_hinge:
+        _add_joint_membrane(fly)
     return fly
+
+
+def _add_joint_membrane(fly) -> None:
+    """A drawn-only sphere at the haustellum hinge, in the proboscis' own material."""
+    import mujoco
+
+    body = fly.mjcf_root.body("c_haustellum")
+    mesh = next(g for g in body.geoms if g.type == mujoco.mjtGeom.mjGEOM_MESH)
+    g = body.add_geom()
+    g.name = "c_haustellum_joint_membrane"
+    g.type = mujoco.mjtGeom.mjGEOM_SPHERE
+    g.size = [JOINT_MEMBRANE_RADIUS, 0.0, 0.0]
+    g.pos = [0.0, 0.0, 0.0]
+    g.contype, g.conaffinity = 0, 0
+    g.mass, g.density = 0.0, 0.0
+    g.material = mesh.material
+    g.rgba = mesh.rgba
 
 
 def proboscis_targets(extension: float) -> np.ndarray:

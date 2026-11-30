@@ -39,6 +39,8 @@ ARMS = (
     "same10",
     "real11",
     "real12",
+    "real13",
+    "real14",
     "diag_big",
     "diag_odorcap",
 )
@@ -64,6 +66,7 @@ STUDIES = {
     # find-food-real-short/PLAN.md: meals need the labellum tip on the sugar (no head-centre
     # reach rule); short test on 8 already used seeds (confirm2's first 8)
     "real-short": (Path("runs/find-food-real-short"), range(1400, 1408)),
+    "real-short2": (Path("runs/find-food-real-short2"), range(1400, 1408)),
 }
 STUDY = "debug"
 
@@ -85,6 +88,10 @@ MEASURED_BRAKE = {"factor": 0.38, "hold_s": 0.5}
 # scripts/real_stop_outside_reach.py, docs/tracks/real-stop-outside-reach.md): stops >= 1 s,
 # median 2.84 s, quartiles 1.62-5.8 s, fitted log-normal sigma (ln 5.8 - ln 1.62) / 1.349 = 0.95.
 REAL_STOP_S = {"median": 2.84, "sigma": 0.95, "min": 1.0}
+REAL = ("real11", "real12", "real13", "real14")
+# The mouth touches: the labellum tip point within 0.06 mm of the floor (at full extension the
+# lowest labellum vertex lies 0.047 mm below the tip point, so the labellum then touches).
+TOUCH_HEIGHT_MM = 0.06
 
 
 def config(arm: str, seed: int) -> dict:
@@ -95,7 +102,7 @@ def config(arm: str, seed: int) -> dict:
         arm,
         (
             "full8"
-            if arm.startswith("diag_") or arm in ("full10", "blind10", "same10", "real11", "real12")
+            if arm.startswith("diag_") or arm in ("full10", "blind10", "same10", *REAL)
             else arm
         ),
     )
@@ -141,7 +148,7 @@ def config(arm: str, seed: int) -> dict:
         c["food_radius_mm"] = 1.5
     if diag == "diag_odorcap":  # find-food-diag/PLAN.md: strong odor scaled to mid-range
         c["odor_level_cap"] = 0.2
-    if diag in ("full10", "blind10", "same10", "real11", "real12"):  # confirm2: measured smell
+    if diag in ("full10", "blind10", "same10", *REAL):  # confirm2: measured smell
         from odor_dn_trace import MEASURED
 
         c.update(MEASURED)
@@ -149,15 +156,18 @@ def config(arm: str, seed: int) -> dict:
         c["odor_blind"] = True
     if diag == "same10":  # find-food-control2/PLAN.md: control, both antennae smell the mean
         c["same_odor_both_antennae"] = True
-    if diag in ("real11", "real12"):  # find-food-real-short/PLAN.md: the mouth must touch
+    if diag in REAL:  # find-food-real-short/PLAN.md: the mouth must touch
         c.pop("feeding_reach", None)  # withdrawn head-centre reach rule (confirm2, correction 2)
-    if diag == "real12":  # + the stop on sugar ends after a real stop's length (decision card)
+    if diag in ("real12", "real13"):  # + a stop on sugar ends after a real stop's length
         c["leg_sugar_brake"] = dict(c["leg_sugar_brake"], stop_s=dict(REAL_STOP_S))
+    if diag in ("real13", "real14"):  # find-food-real-short2/PLAN.md: mouth reaches the floor
+        c["proboscis_anatomical_hinge"] = True
+        c["proboscis_touch_height_mm"] = TOUCH_HEIGHT_MM
     if STUDY in TURNED:
         c["foods_mm"] = turned_foods(c["foods_mm"], seed)
-    if STUDY in ("confirm2", "control2", "real-short", *TURNED):  # real assay's patch size
+    if STUDY in ("confirm2", "control2", "real-short", "real-short2", *TURNED):  # real size
         c["food_radius_mm"] = 1.5
-    if STUDY in ("confirm", "diag", "confirm2", "control2", "real-short", *TURNED):
+    if STUDY in ("confirm", "diag", "confirm2", "control2", "real-short", "real-short2", *TURNED):
         c["record_feet_on_food"] = True
     return c
 

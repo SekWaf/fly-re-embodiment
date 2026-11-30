@@ -240,3 +240,27 @@ def test_head_aim_turns_the_mouth_to_the_commanded_side():
         assert body.observe().upright_cosine > 0.95
     with FlyGymBody(seed=1, proboscis=True) as body, pytest.raises(RuntimeError):
         body.set_aim(0.1, 0.0, 0.0)
+
+
+@pytest.mark.integration
+def test_anatomical_hinge_reaches_like_flybody_and_draws_a_membrane():
+    """With the hinge at its stock place the fully extended mouth ends about 0.9 mm below the
+    head centre (flybody: 0.92 mm), farther than with the shifted hinge, and the drawn joint
+    membrane has no mass and no collisions."""
+    import mujoco
+
+    from fly_reembodiment.physics import FlyGymBody
+
+    drops = {}
+    for anatomical in (False, True):
+        with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=anatomical) as body:
+            body.advance(0.3, (0.0, 0.0))
+            body.set_proboscis(1.0)
+            body.advance(0.4, (0.0, 0.0))
+            drops[anatomical] = body.head_centre_mm()[2] - body.labellum_tip_mm()[2]
+            m = body.sim.mj_model
+            g = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "fly/c_haustellum_joint_membrane")
+            assert (g >= 0) == anatomical
+            if anatomical:
+                assert m.geom_contype[g] == 0 and m.geom_conaffinity[g] == 0
+    assert drops[True] > 0.85 and drops[True] > drops[False] + 0.1

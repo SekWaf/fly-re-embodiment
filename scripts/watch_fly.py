@@ -2321,6 +2321,7 @@ def replay_saved(
         vision=eyes,
         food_marks=marks,
         proboscis=bool(SESSION.config.get("proboscis")),  # saved poses include its joints
+        anatomical_hinge=bool(SESSION.config.get("proboscis_anatomical_hinge")),
     ) as body:
         SESSION.bind(body)
         if eyes:

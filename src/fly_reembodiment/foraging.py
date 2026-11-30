@@ -457,6 +457,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             raise ValueError("proboscis_touch_height_mm must be finite and positive")
     if config.get("proboscis_leg_extension") and not config.get("proboscis"):
         raise ValueError("proboscis_leg_extension needs proboscis = true")
+    if config.get("proboscis_anatomical_hinge") and not config.get("proboscis"):
+        raise ValueError("proboscis_anatomical_hinge needs proboscis = true")
     if config.get("proboscis_head_aim") and not config.get("proboscis"):
         raise ValueError("proboscis_head_aim needs proboscis = true")
     if config.get("feeding_reach"):
@@ -1231,6 +1233,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             food_marks=marks,
             proboscis=bool(config.get("proboscis")),
             head_aim=mouth_aim is not None,
+            anatomical_hinge=bool(config.get("proboscis_anatomical_hinge")),
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)

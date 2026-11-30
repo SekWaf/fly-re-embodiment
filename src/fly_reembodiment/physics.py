@@ -22,11 +22,14 @@ class FlyGymBody:
         food_marks: list[tuple[float, float, float]] | None = None,
         proboscis: bool = False,
         head_aim: bool = False,
+        anatomical_hinge: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
         ``proboscis`` adds the two movable proboscis joints (see proboscis.py); ``head_aim``
-        (needs ``proboscis``) also lets the head turn and nod and the mouth swing sideways."""
+        (needs ``proboscis``) also lets the head turn and nod and the mouth swing sideways;
+        ``anatomical_hinge`` (needs ``proboscis``) keeps the haustellum hinge where the anatomy
+        puts it (proboscis.py)."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -47,7 +50,9 @@ class FlyGymBody:
         if proboscis:
             from .proboscis import HEAD_AIM_JOINTS, make_proboscis_fly
 
-            self.fly = make_proboscis_fly(name="fly", head_aim=head_aim)
+            self.fly = make_proboscis_fly(
+                name="fly", head_aim=head_aim, anatomical_hinge=anatomical_hinge
+            )
             self._aim = dict.fromkeys(HEAD_AIM_JOINTS, 0.0) if head_aim else {}
         else:
             self.fly = make_locomotion_fly(name="fly", add_adhesion=True, colorize=True)
