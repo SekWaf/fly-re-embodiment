@@ -193,3 +193,50 @@ def test_body_without_proboscis_is_unchanged_and_refuses_commands():
             body.set_proboscis(0.5)
         with pytest.raises(RuntimeError):
             body.labellum_tip_mm()
+
+
+def test_leg_mouth_aim_turns_head_then_mouth_toward_the_touched_spot():
+    import math
+
+    aim = pb.LegMouthAim(hold_s=0.5)
+    head = (0.0, 0.0)
+    aim.feel(0.0, {"lf": (1.0, 0.05)}, "sugar", head, 0.0)  # slightly left: head alone
+    assert aim.active and aim.head_yaw == pytest.approx(math.atan2(0.05, 1.0))
+    assert aim.mouth_yaw == pytest.approx(0.0)
+    aim.feel(0.02, {"lm": (0.0, 1.0), "lf": (0.5, 0.5)}, "sugar", head, 0.0)  # nearest foot
+    assert aim.head_yaw == pytest.approx(0.2) and aim.mouth_yaw == pytest.approx(0.0873)
+    assert aim.angles() == (aim.head_yaw, 0.0, aim.mouth_yaw)
+    aim.feel(0.04, {"rf": (1.0, -1.0)}, "sugar", head, math.pi / 2)  # far right of the heading
+    assert aim.head_yaw == pytest.approx(-0.2) and aim.mouth_yaw == pytest.approx(-0.0873)
+    aim.feel(0.30, {}, "sugar", head, 0.0)  # held after the foot leaves
+    assert aim.active
+    aim.feel(0.60, {}, "sugar", head, 0.0)
+    assert not aim.active and aim.angles() == (0.0, 0.0, 0.0)
+    aim.feel(0.62, {"lf": (1.0, 0.5)}, "bitter", head, 0.0)  # only sugar starts it
+    assert not aim.active
+    assert aim.provenance.kind == "stand-in"
+    assert pb.make_mouth_aim({}) is None
+    assert pb.make_mouth_aim({"proboscis_head_aim": {"hold_s": 0.3}}).hold_s == 0.3
+    with pytest.raises(ValueError, match="unknown"):
+        pb.make_mouth_aim({"proboscis_head_aim": {"hold_s": 0.3, "gain": 1}})
+
+
+@pytest.mark.integration
+def test_head_aim_turns_the_mouth_to_the_commanded_side():
+    """Head yaw +0.2 rad (left) moves the labellum tip to the fly's left, within the flybody
+    range; commands outside the range are clipped; a body without head aim refuses."""
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True, head_aim=True) as body:
+        for _ in range(10):
+            body.advance(0.02, (0.0, 0.0))
+        before = body.labellum_tip_mm()
+        body.set_aim(5.0, 0.0, 0.0)  # clipped to 0.2
+        for _ in range(25):
+            body.advance(0.02, (0.0, 0.0))
+        after = body.labellum_tip_mm()
+        assert body._aim["c_thorax-c_head-yaw"] == pytest.approx(0.2)
+        assert after[1] - before[1] > 0.05  # heading +x at the start: left = +y
+        assert body.observe().upright_cosine > 0.95
+    with FlyGymBody(seed=1, proboscis=True) as body, pytest.raises(RuntimeError):
+        body.set_aim(0.1, 0.0, 0.0)

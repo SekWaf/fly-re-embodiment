@@ -51,6 +51,19 @@ HAUSTELLUM_SIGN = +1.0
 
 PROBOSCIS_JOINTS = ("c_head-c_rostrum-pitch", "c_rostrum-c_haustellum-pitch")
 
+# Head and mouth aim (opt-in ``head_aim``): a fly that tastes sugar with a leg aims the proboscis
+# at the touched spot and moves its head toward the sugar (McKellar et al. 2020 eLife 9:e54978,
+# Methods, Fig 2H-M; measured in the vertical plane only). Joint ranges from the flybody model
+# (``flygym/assets/model/flybody/joints.yaml``, read 2026-11-29): head yaw -0.2..0.2 rad, head
+# pitch -0.5..0.3 rad, haustellum yaw -0.0873..0.0873 rad. The directions in FlyGym's frames are
+# found by geometry (tests/test_proboscis.py), as for the extension.
+HEAD_AIM_JOINTS = ("c_thorax-c_head-yaw", "c_thorax-c_head-pitch", "c_rostrum-c_haustellum-yaw")
+AIM_RANGES = {
+    "c_thorax-c_head-yaw": (-0.2, 0.2),
+    "c_thorax-c_head-pitch": (-0.5, 0.3),
+    "c_rostrum-c_haustellum-yaw": (-0.0873, 0.0873),
+}
+
 
 # The haustellum hinge. The stock body origin of the haustellum sits at the far corner of the
 # rostrum mesh, where the two meshes only touch at a point; swinging the haustellum 1.6 rad about
@@ -79,8 +92,9 @@ def _move_haustellum_hinge(fly) -> None:
         cam.pos = np.asarray(cam.pos, dtype=float) - shift
 
 
-def make_proboscis_fly(name: str = "fly", colorize: bool = True):
-    """FlyGym's legs-only locomotion fly plus the two proboscis joints and their actuators."""
+def make_proboscis_fly(name: str = "fly", colorize: bool = True, head_aim: bool = False):
+    """FlyGym's legs-only locomotion fly plus the two proboscis joints and their actuators;
+    ``head_aim`` also frees the head (yaw, pitch) and the haustellum's sideways swing."""
     from flygym.anatomy import (
         PASSIVE_TARSAL_LINKS,
         ActuatedDOFPreset,
@@ -96,9 +110,12 @@ def make_proboscis_fly(name: str = "fly", colorize: bool = True):
     legs = Skeleton(axis_order=AxisOrder.YAW_PITCH_ROLL, joint_preset=JointPreset.LEGS_ONLY)
     joints = [
         *legs.anatomical_joints,
-        AnatomicalJoint("c_thorax", "c_head", AxesSet([])),  # head stays rigid on the thorax
+        # without head_aim the head stays rigid on the thorax
+        AnatomicalJoint("c_thorax", "c_head", AxesSet(["yaw", "pitch"] if head_aim else [])),
         AnatomicalJoint("c_head", "c_rostrum", AxesSet(["pitch"])),
-        AnatomicalJoint("c_rostrum", "c_haustellum", AxesSet(["pitch"])),
+        AnatomicalJoint(
+            "c_rostrum", "c_haustellum", AxesSet(["pitch", "yaw"] if head_aim else ["pitch"])
+        ),
     ]
     skeleton = Skeleton(axis_order=AxisOrder.YAW_PITCH_ROLL, anatomical_joints=joints)
     fly = NeuroMechFly(name=name)
@@ -118,6 +135,12 @@ def make_proboscis_fly(name: str = "fly", colorize: bool = True):
     proboscis = [d for d in made if d.name in PROBOSCIS_JOINTS]
     # Hand-set servo strength: gentle (the proboscis is tiny and light); not measured.
     fly.add_actuators(proboscis, ActuatorType.POSITION, kp=0.5, forcerange=(-5.0, 5.0))
+    if head_aim:
+        aim = [d for d in made if d.name in HEAD_AIM_JOINTS]
+        if len(aim) != len(HEAD_AIM_JOINTS):
+            raise RuntimeError(f"head aim joints missing: {[d.name for d in aim]}")
+        # Hand-set servo strength (the head is heavier than the proboscis); not measured.
+        fly.add_actuators(aim, ActuatorType.POSITION, kp=5.0, forcerange=(-20.0, 20.0))
     fly.add_leg_adhesion(gain=40.0)
     if colorize:
         fly.colorize()
@@ -269,6 +292,89 @@ class LegProboscisDrive:
 
     def reset(self) -> None:
         self.until, self.active = -math.inf, False
+
+
+@dataclass
+class LegMouthAim:
+    """Stand-in: a foot standing on sugar turns the head and swings the mouth toward the spot that
+    foot touched, until ``hold_s`` after the last foot leaves the sugar; then they return to
+    straight ahead.
+
+    Real flies aim the proboscis at the spot where the legs tasted sugar and move the head toward
+    it (McKellar et al. 2020 eLife 9:e54978, Methods, Fig 2H-M; tethered flies, measured in the
+    vertical plane only, so the sideways aim used here is UNVERIFIED). The path from leg taste
+    to the head and mouth muscles runs through the nerve cord, absent from the brain data.
+    Angles are limited to the flybody joint ranges (``AIM_RANGES``): the head turns first, the
+    mouth takes the rest. The head does not nod (pitch stays 0). ``hold_s`` is hand-made.
+    Opt-in: ``proboscis_head_aim = {hold_s}`` (needs ``proboscis = true``).
+    """
+
+    hold_s: float
+    until: float = -math.inf
+    active: bool = False
+    target_mm: tuple | None = None
+    head_yaw: float = 0.0
+    mouth_yaw: float = 0.0
+    name: str = "leg_mouth_aim"
+
+    def __post_init__(self):
+        if not (math.isfinite(self.hold_s) and self.hold_s >= 0):
+            raise ValueError("mouth aim hold_s must be finite and nonnegative")
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "stand-in",
+            "a foot on sugar turns the head (up to 0.2 rad) and swings the mouth (up to 0.087 rad) "
+            f"toward the touched spot, until {self.hold_s:g} s after the last foot leaves (leg "
+            "taste -> head and mouth muscles through the nerve cord, absent from the brain data)",
+            "McKellar et al. 2020 eLife 9:e54978; flybody joint ranges",
+        )
+
+    def feel(self, t: float, feet_on: dict, what: str, head_mm, heading_rad: float) -> None:
+        """``feet_on``: foot name -> (x, y) mm of each foot standing on the food; ``head_mm``:
+        the head's (x, y); ``heading_rad``: the body's heading."""
+        on = bool(feet_on) and what in ("sugar", "both")
+        if on:
+            self.until = t + self.hold_s
+            self.target_mm = min(
+                feet_on.values(), key=lambda p: math.dist(p[:2], tuple(head_mm[:2]))
+            )[:2]
+        self.active = on or t < self.until - 1e-9
+        self.head_yaw = self.mouth_yaw = 0.0
+        if self.active and self.target_mm is not None:
+            dx, dy = self.target_mm[0] - head_mm[0], self.target_mm[1] - head_mm[1]
+            bearing = math.remainder(math.atan2(dy, dx) - heading_rad, math.tau)
+            low, high = AIM_RANGES["c_thorax-c_head-yaw"]
+            self.head_yaw = min(high, max(low, bearing))
+            low, high = AIM_RANGES["c_rostrum-c_haustellum-yaw"]
+            self.mouth_yaw = min(high, max(low, bearing - self.head_yaw))
+
+    def angles(self) -> tuple[float, float, float]:
+        """(head yaw, head pitch, mouth yaw) for ``FlyGymBody.set_aim``; positive = left."""
+        return (self.head_yaw, 0.0, self.mouth_yaw)
+
+    def row(self) -> dict:
+        return {
+            "mouth_aim": self.active,
+            "head_yaw": round(self.head_yaw, 4),
+            "mouth_yaw": round(self.mouth_yaw, 4),
+        }
+
+    def reset(self) -> None:
+        self.until, self.active, self.target_mm = -math.inf, False, None
+        self.head_yaw = self.mouth_yaw = 0.0
+
+
+def make_mouth_aim(config: dict):
+    """``proboscis_head_aim = {hold_s}`` -> LegMouthAim, else None."""
+    spec = config.get("proboscis_head_aim")
+    if not spec:
+        return None
+    unknown = set(spec) - {"hold_s"}
+    if unknown:
+        raise ValueError(f"proboscis_head_aim: unknown keys {sorted(unknown)}")
+    return LegMouthAim(float(spec["hold_s"]))
 
 
 def make_leg_drive(config: dict):

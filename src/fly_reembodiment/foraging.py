@@ -450,6 +450,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             raise ValueError("proboscis_touch_height_mm must be finite and positive")
     if config.get("proboscis_leg_extension") and not config.get("proboscis"):
         raise ValueError("proboscis_leg_extension needs proboscis = true")
+    if config.get("proboscis_head_aim") and not config.get("proboscis"):
+        raise ValueError("proboscis_head_aim needs proboscis = true")
     if config.get("leg_sugar_brake") and config.get("steering", "handmade") != "brain":
         raise ValueError("leg_sugar_brake needs steering = brain")
     if config.get("leg_sugar_brake") and config.get("navigation", "odor") == "wind":
@@ -1168,11 +1170,14 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             brake=make_brake(config),
         )
         extra = [chooser.brake] if chooser.brake is not None else []
-        from .proboscis import make_leg_drive
+        from .proboscis import make_leg_drive, make_mouth_aim
 
         leg_drive = make_leg_drive(config)
         if leg_drive is not None:
             extra.append(leg_drive)
+        mouth_aim = make_mouth_aim(config)
+        if mouth_aim is not None:
+            extra.append(mouth_aim)
         ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser, *extra]) + [
             {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
             for p in world_ledger(config, plume_mode, wind_mode)
@@ -1186,6 +1191,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             vision=eyes,
             food_marks=marks,
             proboscis=bool(config.get("proboscis")),
+            head_aim=mouth_aim is not None,
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)
@@ -1260,6 +1266,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     leg_taste
                     or chooser.brake is not None
                     or leg_drive is not None
+                    or mouth_aim is not None
                     or config.get("record_feet_on_food")  # recorded only, changes nothing
                 ):
                     # Feet standing inside the food patch (the fly tastes with its feet).
@@ -1287,6 +1294,18 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 chooser.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
                 if leg_drive is not None:
                     leg_drive.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
+                if mouth_aim is not None:
+                    from .physics import FEET
+
+                    spots = {f: tuple(feet[FEET.index(f)][:2]) for f in feet_on}
+                    mouth_aim.feel(
+                        t,
+                        spots,
+                        food_tastant(food, config.get("tastant", "sugar")),
+                        head,
+                        obs.yaw_rad,
+                    )
+                    body.set_aim(*mouth_aim.angles())
                 ctx = StepContext(
                     t,
                     dt,
@@ -1362,6 +1381,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     row |= chooser.brake.row()
                 if leg_drive is not None:
                     row |= leg_drive.row()
+                if mouth_aim is not None:
+                    row |= mouth_aim.row()
                 if plume is not None:
                     row |= {"wind_to_rad": wind_to, "puffs": np.round(plume.puffs, 3).tolist()}
                 if navigator is not None:
@@ -1385,6 +1406,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         chooser.brake.reset()
                     if leg_drive is not None:
                         leg_drive.reset()
+                    if mouth_aim is not None:
+                        mouth_aim.reset()
                     if target == len(foods):
                         break
                     if plume is not None:

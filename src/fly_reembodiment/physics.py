@@ -21,10 +21,12 @@ class FlyGymBody:
         vision: bool = False,
         food_marks: list[tuple[float, float, float]] | None = None,
         proboscis: bool = False,
+        head_aim: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
-        ``proboscis`` adds the two movable proboscis joints (see proboscis.py)."""
+        ``proboscis`` adds the two movable proboscis joints (see proboscis.py); ``head_aim``
+        (needs ``proboscis``) also lets the head turn and nod and the mouth swing sideways."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -36,12 +38,17 @@ class FlyGymBody:
             make_locomotion_fly,
         )
 
+        if head_aim and not proboscis:
+            raise ValueError("head_aim needs proboscis = True")
         self.proboscis = proboscis
+        self.head_aim = head_aim
         self._proboscis_extension = 0.0
+        self._aim = {}
         if proboscis:
-            from .proboscis import make_proboscis_fly
+            from .proboscis import HEAD_AIM_JOINTS, make_proboscis_fly
 
-            self.fly = make_proboscis_fly(name="fly")
+            self.fly = make_proboscis_fly(name="fly", head_aim=head_aim)
+            self._aim = dict.fromkeys(HEAD_AIM_JOINTS, 0.0) if head_aim else {}
         else:
             self.fly = make_locomotion_fly(name="fly", add_adhesion=True, colorize=True)
         self._vision = vision
@@ -121,10 +128,16 @@ class FlyGymBody:
         self.camera_name = cam.name
         steps = PreprogrammedSteps()
         order = self.fly.get_actuated_jointdofs_order("position")
-        if proboscis:  # the leg controller drives the legs only; the proboscis is added below
-            from .proboscis import PROBOSCIS_JOINTS
+        self._mouth_order = []
+        if proboscis:  # the leg controller drives the legs only; the mouth parts are added below
+            from .proboscis import HEAD_AIM_JOINTS, PROBOSCIS_JOINTS
 
-            order = [d for d in order if d.name not in PROBOSCIS_JOINTS]
+            mouth = set(PROBOSCIS_JOINTS) | (set(HEAD_AIM_JOINTS) if head_aim else set())
+            is_mouth = [d.name in mouth for d in order]
+            if any(is_mouth[: len(order) - sum(is_mouth)]):
+                raise RuntimeError("mouth actuators must follow the leg actuators")
+            self._mouth_order = [d.name for d in order if d.name in mouth]
+            order = [d for d in order if d.name not in mouth]
         self._dof_order = order
         self._neutral = steps.default_pose_by_dof_order(order)
         self._foreleg_indices = [
@@ -169,11 +182,15 @@ class FlyGymBody:
         from flygym_demo.complex_terrain import LocomotionAction, apply_locomotion_action
 
         if self.proboscis:
-            from .proboscis import proboscis_targets
+            from .proboscis import PROBOSCIS_JOINTS, proboscis_targets
 
+            target = dict(
+                zip(PROBOSCIS_JOINTS, proboscis_targets(self._proboscis_extension), strict=True)
+            )
+            target |= self._aim
+            mouth = [target[name] for name in self._mouth_order]
             action = LocomotionAction(
-                np.concatenate([action.joint_angles, proboscis_targets(self._proboscis_extension)]),
-                action.adhesion_onoff,
+                np.concatenate([action.joint_angles, mouth]), action.adhesion_onoff
             )
         apply_locomotion_action(self.sim, self.fly.name, action)
 
@@ -184,6 +201,19 @@ class FlyGymBody:
         if not math.isfinite(extension):
             raise ValueError("proboscis extension must be finite")
         self._proboscis_extension = min(1.0, max(0.0, float(extension)))
+
+    def set_aim(self, head_yaw: float, head_pitch: float, mouth_yaw: float) -> None:
+        """Command the head's turn and nod and the mouth's sideways swing (rad, joint frames;
+        clipped to the flybody ranges), applied from the next step. Needs ``head_aim``."""
+        if not self.head_aim:
+            raise RuntimeError("Body constructed without head aim")
+        from .proboscis import AIM_RANGES, HEAD_AIM_JOINTS
+
+        for name, value in zip(HEAD_AIM_JOINTS, (head_yaw, head_pitch, mouth_yaw), strict=True):
+            if not math.isfinite(value):
+                raise ValueError("aim angles must be finite")
+            low, high = AIM_RANGES[name]
+            self._aim[name] = min(high, max(low, float(value)))
 
     def labellum_tip_mm(self) -> np.ndarray:
         """World position (mm) of the labellum tip (needs ``proboscis=True``)."""

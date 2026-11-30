@@ -26,8 +26,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 ROOT = Path("runs/foot-to-mouth")
-ARMS = ("stop015", "stop", "stop_mouth", "stop_mouth_leg")
-OFFSETS = (0.0, 1.0, 2.0)
+ARMS = (
+    "stop015",
+    "stop",
+    "stop_mouth",
+    "stop_mouth_leg",
+    "stop015_mouth_leg",  # PLAN-2.md
+    "stop015_mouth_leg_aim",  # PLAN-2.md: plus the head and mouth aim stand-in
+)
+OFFSETS = (0.0, 0.6, 1.0, 2.0)
 SEEDS = (1200,)
 AHEAD_MM = 3.5
 DURATION_S = 4.0
@@ -40,12 +47,14 @@ def config(arm: str, offset: float, seed: int) -> dict:
 
     c = food_config("full6", seed)
     c.update(foods_mm=[[AHEAD_MM, offset]], max_duration_s=DURATION_S)
-    if arm == "stop015":
+    if arm.startswith("stop015"):
         c["leg_sugar_brake"] = dict(BRAKE)
-    if arm in ("stop_mouth", "stop_mouth_leg"):
+    if "_mouth" in arm:
         c["proboscis"] = True
-    if arm == "stop_mouth_leg":
+    if "_mouth_leg" in arm:
         c["proboscis_leg_extension"] = {"level": 1.0, "hold_s": 0.5}
+    if arm.endswith("_aim"):
+        c["proboscis_head_aim"] = {"hold_s": 0.5}
     return c
 
 
@@ -80,6 +89,8 @@ def describe(rows: list) -> dict:
         "mouth_closest_to_edge_mm": round(edge, 2),
         "max_brain_extension": round(max(r.get("proboscis_extension", 0.0) for r in rows), 2),
         "leg_extension_s": round(sum(bool(r.get("leg_proboscis_drive")) for r in rows) * dt, 2),
+        "aim_s": round(sum(bool(r.get("mouth_aim")) for r in rows) * dt, 2),
+        "max_head_turn_rad": round(max(abs(r.get("head_yaw", 0.0)) for r in rows), 3),
         "max_feeding_spikes_before_meal": max(
             (int(r.get("feeding_window_spikes") or 0) for r in before), default=0
         ),
@@ -121,11 +132,13 @@ def main() -> int:
     r.add_argument("--offset", type=float, required=True)
     r.add_argument("--seed", type=int, required=True)
     sub.add_parser("summary")
-    sub.add_parser("jobs")
+    jb = sub.add_parser("jobs")
+    jb.add_argument("--arms", nargs="+", choices=ARMS)
+    jb.add_argument("--offsets", nargs="+", type=float)
     a = p.parse_args()
     if a.cmd == "jobs":
-        for y in OFFSETS:
-            for arm in ARMS:
+        for y in a.offsets or OFFSETS:
+            for arm in a.arms or ARMS:
                 for s in SEEDS:
                     print(
                         f"{arm}_y{y:g}_{s}|uv run --frozen python scripts/foot_to_mouth_test.py "
