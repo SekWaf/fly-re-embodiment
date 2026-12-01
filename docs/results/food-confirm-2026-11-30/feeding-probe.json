@@ -1,0 +1,626 @@
+{
+  "seed": 1605,
+  "matched_baseline_samples": 303,
+  "condition": "left_760ms_then_stop",
+  "intervention_start_s": 6.06,
+  "intervention_end_s": 7.32,
+  "drive_segments": [
+    {
+      "left_right": [
+        0.0,
+        0.43
+      ],
+      "duration_s": 0.76
+    },
+    {
+      "left_right": [
+        0.0,
+        0.0
+      ],
+      "duration_s": 0.5
+    }
+  ],
+  "max_body_geometry_error_mm": 0.0,
+  "first_contact_s": 6.72,
+  "first_eating_s": 6.96,
+  "longest_contact_s": 0.48,
+  "verified_meal_times_s": [
+    6.96
+  ],
+  "verified_meals_during_intervention": [],
+  "first_patch_samples": [
+    {
+      "input_time_s": 6.0600000000000005,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.004,
+      "labellum_distance_mm": 2.215,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.08,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.023,
+      "labellum_distance_mm": 2.218,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.1000000000000005,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.031,
+      "labellum_distance_mm": 2.198,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.12,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.039,
+      "labellum_distance_mm": 2.227,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.140000000000001,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.005,
+      "labellum_distance_mm": 2.233,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.16,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.004,
+      "labellum_distance_mm": 2.183,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.18,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.08,
+      "labellum_distance_mm": 2.139,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.2,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.07,
+      "labellum_distance_mm": 2.153,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.22,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.04,
+      "labellum_distance_mm": 2.163,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.24,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.044,
+      "labellum_distance_mm": 2.122,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.26,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.087,
+      "labellum_distance_mm": 2.064,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.28,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.068,
+      "labellum_distance_mm": 2.005,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.3,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.042,
+      "labellum_distance_mm": 2.046,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.32,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.078,
+      "labellum_distance_mm": 2.007,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.34,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.071,
+      "labellum_distance_mm": 1.947,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.36,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.051,
+      "labellum_distance_mm": 1.865,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.38,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.046,
+      "labellum_distance_mm": 1.912,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.4,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.075,
+      "labellum_distance_mm": 1.883,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.42,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.072,
+      "labellum_distance_mm": 1.827,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.44,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.03,
+      "labellum_distance_mm": 1.75,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.46,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.057,
+      "labellum_distance_mm": 1.786,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.48,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.043,
+      "labellum_distance_mm": 1.769,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.5,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.071,
+      "labellum_distance_mm": 1.717,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.5200000000000005,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.026,
+      "labellum_distance_mm": 1.662,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.54,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.067,
+      "labellum_distance_mm": 1.673,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.5600000000000005,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.013,
+      "labellum_distance_mm": 1.675,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.58,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.045,
+      "labellum_distance_mm": 1.619,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.6000000000000005,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.067,
+      "labellum_distance_mm": 1.574,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.62,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.076,
+      "labellum_distance_mm": 1.561,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.640000000000001,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.009,
+      "labellum_distance_mm": 1.582,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.66,
+      "labellum_on_food": false,
+      "labellum_height_mm": -0.0,
+      "labellum_distance_mm": 1.525,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.68,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.105,
+      "labellum_distance_mm": 1.48,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.7,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.077,
+      "labellum_distance_mm": 1.452,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.72,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.486,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.74,
+      "labellum_on_food": true,
+      "labellum_height_mm": -0.049,
+      "labellum_distance_mm": 1.438,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.76,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.094,
+      "labellum_distance_mm": 1.389,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.78,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.088,
+      "labellum_distance_mm": 1.352,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.8,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.047,
+      "labellum_distance_mm": 1.395,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.82,
+      "labellum_on_food": true,
+      "labellum_height_mm": -0.074,
+      "labellum_distance_mm": 1.358,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.84,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.062,
+      "labellum_distance_mm": 1.325,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.86,
+      "labellum_on_food": false,
+      "labellum_height_mm": 0.062,
+      "labellum_distance_mm": 1.303,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.88,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.058,
+      "labellum_distance_mm": 1.318,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.9,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.012,
+      "labellum_distance_mm": 1.326,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.92,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.038,
+      "labellum_distance_mm": 1.319,
+      "eating": false,
+      "eat_signal": false,
+      "feeding_window_spikes": 0
+    },
+    {
+      "input_time_s": 6.94,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.023,
+      "labellum_distance_mm": 1.316,
+      "eating": false,
+      "eat_signal": true,
+      "feeding_window_spikes": 6
+    },
+    {
+      "input_time_s": 6.96,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.024,
+      "labellum_distance_mm": 1.32,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 6
+    },
+    {
+      "input_time_s": 6.98,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.024,
+      "labellum_distance_mm": 1.323,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 6
+    },
+    {
+      "input_time_s": 7.0,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.03,
+      "labellum_distance_mm": 1.321,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 12
+    },
+    {
+      "input_time_s": 7.0200000000000005,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.019,
+      "labellum_distance_mm": 1.318,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 12
+    },
+    {
+      "input_time_s": 7.04,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 12
+    },
+    {
+      "input_time_s": 7.0600000000000005,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.029,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 12
+    },
+    {
+      "input_time_s": 7.08,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 19
+    },
+    {
+      "input_time_s": 7.1000000000000005,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 28
+    },
+    {
+      "input_time_s": 7.12,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 28
+    },
+    {
+      "input_time_s": 7.140000000000001,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.026,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 22
+    },
+    {
+      "input_time_s": 7.16,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 22
+    },
+    {
+      "input_time_s": 7.18,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.027,
+      "labellum_distance_mm": 1.321,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 22
+    },
+    {
+      "input_time_s": 7.2,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 16
+    },
+    {
+      "input_time_s": 7.22,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 16
+    },
+    {
+      "input_time_s": 7.24,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 20
+    },
+    {
+      "input_time_s": 7.26,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 30
+    },
+    {
+      "input_time_s": 7.28,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 35
+    },
+    {
+      "input_time_s": 7.3,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.021,
+      "labellum_distance_mm": 1.319,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 27
+    },
+    {
+      "input_time_s": 7.32,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.028,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 27
+    },
+    {
+      "input_time_s": 7.34,
+      "labellum_on_food": true,
+      "labellum_height_mm": 0.017,
+      "labellum_distance_mm": 1.322,
+      "eating": true,
+      "eat_signal": true,
+      "feeding_window_spikes": 33
+    }
+  ],
+  "sample_interval_s": 0.02,
+  "first_eat_signal_s": 6.94,
+  "verified_interval": {
+    "onset_s": 6.96,
+    "last_sample_s": 7.34,
+    "eligible_samples": 20,
+    "samples_after_normal_commands_resumed": 2
+  }
+}

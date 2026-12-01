@@ -1,0 +1,22 @@
+{
+  "seed": 1605,
+  "time_s": 6.06,
+  "recorded_edge_gap_mm": 0.7151,
+  "articulated_neutral_edge_gap_mm": 0.7151,
+  "articulated_neutral_tip_shift_mm": 0.0,
+  "head_and_mouth_yaw_only": {
+    "closest_at_any_height_edge_gap_mm": 0.5214,
+    "closest_at_feeding_height_edge_gap_mm": 0.5214,
+    "closest_near_but_above_floor_edge_gap_mm": 0.5214,
+    "tip_height_mm": 0.0273,
+    "head_yaw_rad": 0.2,
+    "mouth_yaw_rad": 0.0873,
+    "closest_with_any_rigid_thorax_yaw_edge_gap_mm": 0.1544
+  },
+  "rigid_thorax_pivot": {
+    "pivot_to_tip_mm": 0.5809,
+    "pivot_to_sugar_centre_mm": 2.2663,
+    "best_possible_edge_gap_mm": 0.1854,
+    "smallest_yaw_to_edge_deg": null
+  }
+}

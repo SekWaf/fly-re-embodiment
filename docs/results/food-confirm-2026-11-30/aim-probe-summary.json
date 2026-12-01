@@ -1,0 +1,50 @@
+{
+  "1603": {
+    "first_1um_displacement_relative_to_legacy_s": 0.08,
+    "first_1um_displacement_between_aim_and_neutral_s": null,
+    "neutral": {
+      "first_foot_s": null,
+      "first_contact_s": null,
+      "first_nonzero_aim_s": null,
+      "min_gap_at_any_height_mm": 2.551,
+      "min_gap_at_feeding_height_mm": null,
+      "longest_contact_s": 0.0,
+      "brain_eating_started_s": null,
+      "verified_first_patch_meals_s": []
+    },
+    "aim": {
+      "first_foot_s": null,
+      "first_contact_s": null,
+      "first_nonzero_aim_s": null,
+      "min_gap_at_any_height_mm": 2.551,
+      "min_gap_at_feeding_height_mm": null,
+      "longest_contact_s": 0.0,
+      "brain_eating_started_s": null,
+      "verified_first_patch_meals_s": []
+    }
+  },
+  "1605": {
+    "first_1um_displacement_relative_to_legacy_s": 0.02,
+    "first_1um_displacement_between_aim_and_neutral_s": 3.62,
+    "neutral": {
+      "first_foot_s": 3.26,
+      "first_contact_s": 5.96,
+      "first_nonzero_aim_s": null,
+      "min_gap_at_any_height_mm": -0.565,
+      "min_gap_at_feeding_height_mm": -0.193,
+      "longest_contact_s": 0.02,
+      "brain_eating_started_s": null,
+      "verified_first_patch_meals_s": []
+    },
+    "aim": {
+      "first_foot_s": 3.26,
+      "first_contact_s": 5.8,
+      "first_nonzero_aim_s": 3.26,
+      "min_gap_at_any_height_mm": -0.998,
+      "min_gap_at_feeding_height_mm": -0.94,
+      "longest_contact_s": 0.02,
+      "brain_eating_started_s": null,
+      "verified_first_patch_meals_s": []
+    }
+  }
+}

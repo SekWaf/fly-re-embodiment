@@ -1,0 +1,4479 @@
+{
+  "seed": 1605,
+  "release_s": 6.06,
+  "sample_interval_s": 0.02,
+  "patch_radius_mm": 1.5,
+  "touch_height_mm": 0.06,
+  "release_state": {
+    "body_radius_mm": 2.2662077507495857,
+    "tip_radius_mm": 2.215010224554259,
+    "tip_height_mm": 0.003941406811712345,
+    "yaw_rad": 0.44614447704893456,
+    "upright_cosine": 0.9999447654024305,
+    "_steps": 60600,
+    "_lower_level": 0.9999998538423657,
+    "_lower_target": 1.0,
+    "_lower_rad": -0.15,
+    "_lower_tau_s": 0.15,
+    "_proboscis_extension": 1.0
+  },
+  "conditions": {
+    "stationary_drive": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.0
+          ],
+          "duration_s": 1.0
+        }
+      ],
+      "first_touch_s": null,
+      "longest_touch_s": 0.0,
+      "smallest_edge_gap_at_feeding_height_mm": 0.715,
+      "body_radial_gain_mm": 0.004,
+      "yaw_change_deg": -0.14,
+      "minimum_upright_cosine": 1.0,
+      "trace": [
+        {
+          "body_radius_mm": 2.2646656694686853,
+          "tip_radius_mm": 2.2190573025732245,
+          "tip_height_mm": 0.014149585747150972,
+          "yaw_rad": 0.44119022633888166,
+          "upright_cosine": 0.9999874968918055,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262896296020987,
+          "tip_radius_mm": 2.2168367076265376,
+          "tip_height_mm": 0.013835937554731809,
+          "yaw_rad": 0.44289570299884573,
+          "upright_cosine": 0.9999860659040166,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612526912003545,
+          "tip_radius_mm": 2.215532879369647,
+          "tip_height_mm": 0.011898983694505871,
+          "yaw_rad": 0.4429613209849217,
+          "upright_cosine": 0.9999840251517852,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2624819149550426,
+          "tip_radius_mm": 2.214875725487681,
+          "tip_height_mm": 0.008209319973912999,
+          "yaw_rad": 0.44443446705406253,
+          "upright_cosine": 0.9999692028662103,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2630479838409916,
+          "tip_radius_mm": 2.2161620912430897,
+          "tip_height_mm": 0.010594348141119148,
+          "yaw_rad": 0.4431974268315496,
+          "upright_cosine": 0.9999758263922782,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2627290020562185,
+          "tip_radius_mm": 2.2154271294628103,
+          "tip_height_mm": 0.011455141702179622,
+          "yaw_rad": 0.4436430362816618,
+          "upright_cosine": 0.9999831950948036,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2625802751027146,
+          "tip_radius_mm": 2.215530196356116,
+          "tip_height_mm": 0.012127686873529608,
+          "yaw_rad": 0.44346994265774553,
+          "upright_cosine": 0.9999852839979786,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262631260334652,
+          "tip_radius_mm": 2.2159359911269374,
+          "tip_height_mm": 0.01065197409173363,
+          "yaw_rad": 0.44348014292345267,
+          "upright_cosine": 0.999978784862793,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262663610592593,
+          "tip_radius_mm": 2.215547661514604,
+          "tip_height_mm": 0.01023846318087493,
+          "yaw_rad": 0.4435245801726263,
+          "upright_cosine": 0.9999741434855274,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262728794659177,
+          "tip_radius_mm": 2.21562839147764,
+          "tip_height_mm": 0.010990996160264083,
+          "yaw_rad": 0.44364468029621873,
+          "upright_cosine": 0.9999804680812191,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2626387327068436,
+          "tip_radius_mm": 2.2154366602133417,
+          "tip_height_mm": 0.012138030516469639,
+          "yaw_rad": 0.4435723292690758,
+          "upright_cosine": 0.9999852107359906,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262467739043718,
+          "tip_radius_mm": 2.2152039439742315,
+          "tip_height_mm": 0.010929072624626224,
+          "yaw_rad": 0.44345549332950257,
+          "upright_cosine": 0.9999778800687905,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2624280774964602,
+          "tip_radius_mm": 2.215315307057613,
+          "tip_height_mm": 0.01021772411938332,
+          "yaw_rad": 0.443613342362235,
+          "upright_cosine": 0.9999732030924938,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262356999026156,
+          "tip_radius_mm": 2.215363756578375,
+          "tip_height_mm": 0.011108593579018694,
+          "yaw_rad": 0.4438155652358202,
+          "upright_cosine": 0.9999799589851983,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262515520054273,
+          "tip_radius_mm": 2.215269432095528,
+          "tip_height_mm": 0.012073278869482867,
+          "yaw_rad": 0.4436368536589766,
+          "upright_cosine": 0.9999850448088488,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262358191435907,
+          "tip_radius_mm": 2.215112877668444,
+          "tip_height_mm": 0.010933285360383932,
+          "yaw_rad": 0.443445842673914,
+          "upright_cosine": 0.9999768135464197,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262225741276875,
+          "tip_radius_mm": 2.2151617670876553,
+          "tip_height_mm": 0.01021341379424176,
+          "yaw_rad": 0.44364043103984957,
+          "upright_cosine": 0.9999713477250696,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262281295386944,
+          "tip_radius_mm": 2.2151004697602827,
+          "tip_height_mm": 0.011595645168765795,
+          "yaw_rad": 0.44394560174005115,
+          "upright_cosine": 0.9999815321364758,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2624089610619467,
+          "tip_radius_mm": 2.2151335354239765,
+          "tip_height_mm": 0.012079214876062727,
+          "yaw_rad": 0.4436824188231949,
+          "upright_cosine": 0.9999855624059297,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262337470394574,
+          "tip_radius_mm": 2.215161637902155,
+          "tip_height_mm": 0.010978030694407032,
+          "yaw_rad": 0.4433662989328615,
+          "upright_cosine": 0.9999786698374986,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262157649331717,
+          "tip_radius_mm": 2.215117730634347,
+          "tip_height_mm": 0.010139654180838065,
+          "yaw_rad": 0.44364647342548563,
+          "upright_cosine": 0.9999699942778664,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262253782836975,
+          "tip_radius_mm": 2.2151978991917485,
+          "tip_height_mm": 0.011461330427712635,
+          "yaw_rad": 0.44389670192874775,
+          "upright_cosine": 0.9999803619084907,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262360172891902,
+          "tip_radius_mm": 2.215201558588411,
+          "tip_height_mm": 0.012526837570191657,
+          "yaw_rad": 0.44362245278473655,
+          "upright_cosine": 0.9999874019002151,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2622788381546957,
+          "tip_radius_mm": 2.214871452128471,
+          "tip_height_mm": 0.011783969976593117,
+          "yaw_rad": 0.4435475421002475,
+          "upright_cosine": 0.9999842061925134,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2621343675878487,
+          "tip_radius_mm": 2.2150280222699696,
+          "tip_height_mm": 0.009994227163480918,
+          "yaw_rad": 0.4437252769414797,
+          "upright_cosine": 0.9999709964114917,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262046417348975,
+          "tip_radius_mm": 2.215062124971331,
+          "tip_height_mm": 0.010287801367152433,
+          "yaw_rad": 0.44375644292922095,
+          "upright_cosine": 0.999975265422912,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2622937061204773,
+          "tip_radius_mm": 2.215214399991915,
+          "tip_height_mm": 0.012775126156119199,
+          "yaw_rad": 0.443613317451303,
+          "upright_cosine": 0.9999879915168369,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262313570810627,
+          "tip_radius_mm": 2.2150957340085093,
+          "tip_height_mm": 0.012203217021381996,
+          "yaw_rad": 0.44368408664472314,
+          "upright_cosine": 0.9999860283285154,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.26215133754123,
+          "tip_radius_mm": 2.2150206218636166,
+          "tip_height_mm": 0.010404611561258242,
+          "yaw_rad": 0.4437158072350156,
+          "upright_cosine": 0.9999758961973828,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2620177029524475,
+          "tip_radius_mm": 2.2150275356845164,
+          "tip_height_mm": 0.0102736161669425,
+          "yaw_rad": 0.4437672799016062,
+          "upright_cosine": 0.9999738607444739,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2622444654734837,
+          "tip_radius_mm": 2.214633969094397,
+          "tip_height_mm": 0.01144934189428376,
+          "yaw_rad": 0.4438747112481407,
+          "upright_cosine": 0.9999833614312613,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2622816979658324,
+          "tip_radius_mm": 2.2150884102269517,
+          "tip_height_mm": 0.01218277201887838,
+          "yaw_rad": 0.44368618305271273,
+          "upright_cosine": 0.9999857813846207,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262381926844999,
+          "tip_radius_mm": 2.2157281683450623,
+          "tip_height_mm": 0.011288161310922168,
+          "yaw_rad": 0.4433882202987016,
+          "upright_cosine": 0.9999800003323754,
+          "elapsed_s": 0.66,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262102162040756,
+          "tip_radius_mm": 2.2150454373619297,
+          "tip_height_mm": 0.010282079804486366,
+          "yaw_rad": 0.4436939204234988,
+          "upright_cosine": 0.9999739215638818,
+          "elapsed_s": 0.68,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262299925388252,
+          "tip_radius_mm": 2.215143712787957,
+          "tip_height_mm": 0.01107144380670419,
+          "yaw_rad": 0.44378668251694486,
+          "upright_cosine": 0.9999805231747788,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262227175255122,
+          "tip_radius_mm": 2.2150560587868093,
+          "tip_height_mm": 0.0121895574530968,
+          "yaw_rad": 0.4436933898004616,
+          "upright_cosine": 0.9999854463115544,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262171537396432,
+          "tip_radius_mm": 2.2149385404971897,
+          "tip_height_mm": 0.011079692051915863,
+          "yaw_rad": 0.4435111383896448,
+          "upright_cosine": 0.9999781903658431,
+          "elapsed_s": 0.74,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2620530838521096,
+          "tip_radius_mm": 2.2150055499673664,
+          "tip_height_mm": 0.010209501173581187,
+          "yaw_rad": 0.4437085155468736,
+          "upright_cosine": 0.9999731544747017,
+          "elapsed_s": 0.76,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262021962465057,
+          "tip_radius_mm": 2.2150488416436858,
+          "tip_height_mm": 0.011119843807495394,
+          "yaw_rad": 0.44391629728685855,
+          "upright_cosine": 0.9999799736273457,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2622171139776692,
+          "tip_radius_mm": 2.2150167422457896,
+          "tip_height_mm": 0.012043564213986724,
+          "yaw_rad": 0.4437226794851343,
+          "upright_cosine": 0.9999851089613165,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2621347238418066,
+          "tip_radius_mm": 2.2149324695582973,
+          "tip_height_mm": 0.010885249884839382,
+          "yaw_rad": 0.4435113967902345,
+          "upright_cosine": 0.9999768337983805,
+          "elapsed_s": 0.82,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2620075276201264,
+          "tip_radius_mm": 2.2150055501420605,
+          "tip_height_mm": 0.010113293847972243,
+          "yaw_rad": 0.443703826332814,
+          "upright_cosine": 0.9999712329692216,
+          "elapsed_s": 0.84,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262072888592535,
+          "tip_radius_mm": 2.214940290431558,
+          "tip_height_mm": 0.01150776829468153,
+          "yaw_rad": 0.44401235482945217,
+          "upright_cosine": 0.9999814656146647,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262205750340611,
+          "tip_radius_mm": 2.214980118450592,
+          "tip_height_mm": 0.011980738798634094,
+          "yaw_rad": 0.44374719569486976,
+          "upright_cosine": 0.9999855147527326,
+          "elapsed_s": 0.88,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262158347249195,
+          "tip_radius_mm": 2.2150207243035616,
+          "tip_height_mm": 0.010933911962299592,
+          "yaw_rad": 0.4434298433038172,
+          "upright_cosine": 0.9999787802042048,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2619666607016464,
+          "tip_radius_mm": 2.2149779317930856,
+          "tip_height_mm": 0.010054456839747122,
+          "yaw_rad": 0.44370761130225456,
+          "upright_cosine": 0.9999699214622345,
+          "elapsed_s": 0.92,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262065035405606,
+          "tip_radius_mm": 2.2150549466944898,
+          "tip_height_mm": 0.011379977905878746,
+          "yaw_rad": 0.4439596049261662,
+          "upright_cosine": 0.9999802879899574,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2621740368680983,
+          "tip_radius_mm": 2.215055929765765,
+          "tip_height_mm": 0.012442684887708666,
+          "yaw_rad": 0.44368647377154097,
+          "upright_cosine": 0.9999873537458717,
+          "elapsed_s": 0.96,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2620965092557803,
+          "tip_radius_mm": 2.2147806835750607,
+          "tip_height_mm": 0.011704720710914107,
+          "yaw_rad": 0.4436025256491534,
+          "upright_cosine": 0.9999842086818762,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2619574024296942,
+          "tip_radius_mm": 2.2148949973257626,
+          "tip_height_mm": 0.00992451963932045,
+          "yaw_rad": 0.4437863994426475,
+          "upright_cosine": 0.9999709508307985,
+          "elapsed_s": 1.0,
+          "touch": false
+        }
+      ]
+    },
+    "forward": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.43,
+            0.43
+          ],
+          "duration_s": 1.0
+        }
+      ],
+      "first_touch_s": null,
+      "longest_touch_s": 0.0,
+      "smallest_edge_gap_at_feeding_height_mm": 0.711,
+      "body_radial_gain_mm": -3.049,
+      "yaw_change_deg": -11.36,
+      "minimum_upright_cosine": 0.997,
+      "trace": [
+        {
+          "body_radius_mm": 2.2727920902060763,
+          "tip_radius_mm": 2.2343862088322797,
+          "tip_height_mm": 0.031122967038402588,
+          "yaw_rad": 0.4306680870530259,
+          "upright_cosine": 0.999987740771314,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.262156675413448,
+          "tip_radius_mm": 2.224069915608062,
+          "tip_height_mm": 0.038370567397244704,
+          "yaw_rad": 0.4407244655392065,
+          "upright_cosine": 0.9999482542181553,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2169685576421765,
+          "tip_radius_mm": 2.2110726053213763,
+          "tip_height_mm": 0.03130557936867756,
+          "yaw_rad": 0.44837270526059936,
+          "upright_cosine": 0.999843677861148,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2123628947444285,
+          "tip_radius_mm": 2.246963965282765,
+          "tip_height_mm": -0.03639806137922108,
+          "yaw_rad": 0.42788774371764376,
+          "upright_cosine": 0.9991877765952765,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.280472792068308,
+          "tip_radius_mm": 2.300089662432704,
+          "tip_height_mm": -0.052805090896799634,
+          "yaw_rad": 0.3919220656470918,
+          "upright_cosine": 0.9991617659681065,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2507642555175718,
+          "tip_radius_mm": 2.3089140128794345,
+          "tip_height_mm": 0.07731840612129393,
+          "yaw_rad": 0.4230240983279442,
+          "upright_cosine": 0.9995159727775819,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2092737438262606,
+          "tip_radius_mm": 2.262594569272443,
+          "tip_height_mm": 0.024141940395371625,
+          "yaw_rad": 0.44492994704100786,
+          "upright_cosine": 0.9995974323471608,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200205405987558,
+          "tip_radius_mm": 2.3510008589622586,
+          "tip_height_mm": 0.016738179779149487,
+          "yaw_rad": 0.39745088666240547,
+          "upright_cosine": 0.9991147941105945,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3023291911535604,
+          "tip_radius_mm": 2.438389614846859,
+          "tip_height_mm": -0.03373954306326435,
+          "yaw_rad": 0.3583011392132114,
+          "upright_cosine": 0.9995043954589714,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3020612242974066,
+          "tip_radius_mm": 2.4677800098176474,
+          "tip_height_mm": 0.06545679314335687,
+          "yaw_rad": 0.38666836029140084,
+          "upright_cosine": 0.9998198998360256,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2647355326379865,
+          "tip_radius_mm": 2.4252691265978004,
+          "tip_height_mm": 0.02030638933637932,
+          "yaw_rad": 0.4178453829907357,
+          "upright_cosine": 0.9996155798378421,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2459882458918705,
+          "tip_radius_mm": 2.511400640218052,
+          "tip_height_mm": 0.048084183684322324,
+          "yaw_rad": 0.3876471806664264,
+          "upright_cosine": 0.9986072671727605,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.358444928414613,
+          "tip_radius_mm": 2.6267389414285587,
+          "tip_height_mm": 0.056696464654414,
+          "yaw_rad": 0.33917496746169346,
+          "upright_cosine": 0.9998614791966557,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.420364819155572,
+          "tip_radius_mm": 2.674485517015683,
+          "tip_height_mm": 0.06837143694769701,
+          "yaw_rad": 0.3626155615713489,
+          "upright_cosine": 0.9995643815585946,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3881493688403634,
+          "tip_radius_mm": 2.66312183760992,
+          "tip_height_mm": 0.09656002415187431,
+          "yaw_rad": 0.4102399373368005,
+          "upright_cosine": 0.9994394853384895,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.4056248507734725,
+          "tip_radius_mm": 2.7400966329358702,
+          "tip_height_mm": 0.03331972113517517,
+          "yaw_rad": 0.38916849977830265,
+          "upright_cosine": 0.9989427017760821,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.5083662516799765,
+          "tip_radius_mm": 2.877948620718188,
+          "tip_height_mm": 0.10905685877502305,
+          "yaw_rad": 0.32970314503212284,
+          "upright_cosine": 0.9992477805080464,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.6337742169852114,
+          "tip_radius_mm": 2.963634513768571,
+          "tip_height_mm": 0.03324804182451577,
+          "yaw_rad": 0.3327235014769296,
+          "upright_cosine": 0.9994177310468116,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.6081089793341174,
+          "tip_radius_mm": 2.9701135236321683,
+          "tip_height_mm": 0.12887115445097874,
+          "yaw_rad": 0.3929165448183332,
+          "upright_cosine": 0.9988763156448357,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.624465919371171,
+          "tip_radius_mm": 3.0050572438520393,
+          "tip_height_mm": 0.03315802711189972,
+          "yaw_rad": 0.3928816757151656,
+          "upright_cosine": 0.9997843232212055,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.743447586329329,
+          "tip_radius_mm": 3.1821664721781335,
+          "tip_height_mm": 0.13556938852424966,
+          "yaw_rad": 0.322671804361128,
+          "upright_cosine": 0.9988001749959634,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.8978376896766567,
+          "tip_radius_mm": 3.2896918694719703,
+          "tip_height_mm": 0.020896301297750552,
+          "yaw_rad": 0.30429182295785123,
+          "upright_cosine": 0.9994799550189014,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.8870233756423813,
+          "tip_radius_mm": 3.307276537551325,
+          "tip_height_mm": 0.14266059899025152,
+          "yaw_rad": 0.37220412260119196,
+          "upright_cosine": 0.9987808827690815,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.898931203127797,
+          "tip_radius_mm": 3.3317913263948364,
+          "tip_height_mm": 0.023971569322651598,
+          "yaw_rad": 0.38287637503055305,
+          "upright_cosine": 0.9996237853991332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.0219795398640525,
+          "tip_radius_mm": 3.509998409916812,
+          "tip_height_mm": 0.14945940486394085,
+          "yaw_rad": 0.31419170946711933,
+          "upright_cosine": 0.9987409536431245,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.1835398394451633,
+          "tip_radius_mm": 3.618471949118335,
+          "tip_height_mm": 0.017358957981847084,
+          "yaw_rad": 0.2926018303620766,
+          "upright_cosine": 0.9994586347915755,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.2064773795567763,
+          "tip_radius_mm": 3.6626930907886472,
+          "tip_height_mm": 0.15259292085600906,
+          "yaw_rad": 0.350554614704351,
+          "upright_cosine": 0.9988799865591504,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.2297813491817995,
+          "tip_radius_mm": 3.6987252297796855,
+          "tip_height_mm": 0.01806912030468602,
+          "yaw_rad": 0.3613399615740745,
+          "upright_cosine": 0.9996298634099227,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.339210581098262,
+          "tip_radius_mm": 3.855075428121007,
+          "tip_height_mm": 0.14938879102045327,
+          "yaw_rad": 0.3105253059772843,
+          "upright_cosine": 0.9989865345136582,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.4930945269482176,
+          "tip_radius_mm": 3.962561696018601,
+          "tip_height_mm": 0.021869419725927403,
+          "yaw_rad": 0.28877398388331366,
+          "upright_cosine": 0.999743143088905,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.5607749570324247,
+          "tip_radius_mm": 4.0370978180370845,
+          "tip_height_mm": 0.14876735973998023,
+          "yaw_rad": 0.3280229629942591,
+          "upright_cosine": 0.998983355157882,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.5951204829783485,
+          "tip_radius_mm": 4.081138710840885,
+          "tip_height_mm": 0.03138420083144852,
+          "yaw_rad": 0.3431090711221742,
+          "upright_cosine": 0.9999623017302514,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.6924403103566097,
+          "tip_radius_mm": 4.224892441653781,
+          "tip_height_mm": 0.14930713772785362,
+          "yaw_rad": 0.30856905651804767,
+          "upright_cosine": 0.9990755054609013,
+          "elapsed_s": 0.66,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.823000437956315,
+          "tip_radius_mm": 4.33065691515174,
+          "tip_height_mm": 0.06204813580126986,
+          "yaw_rad": 0.27659369703126285,
+          "upright_cosine": 0.9999854542862141,
+          "elapsed_s": 0.68,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.9310230245622444,
+          "tip_radius_mm": 4.430962024782796,
+          "tip_height_mm": 0.14591238249318159,
+          "yaw_rad": 0.30205190065049936,
+          "upright_cosine": 0.9990529092778843,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.9543341644426153,
+          "tip_radius_mm": 4.474124748801922,
+          "tip_height_mm": 0.10969640025052227,
+          "yaw_rad": 0.33740008115020204,
+          "upright_cosine": 0.9997542030697469,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.065601183860069,
+          "tip_radius_mm": 4.606588791121687,
+          "tip_height_mm": 0.1573223684165989,
+          "yaw_rad": 0.3146670058123277,
+          "upright_cosine": 0.9995122081065904,
+          "elapsed_s": 0.74,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.160416877063053,
+          "tip_radius_mm": 4.71523423803586,
+          "tip_height_mm": 0.15080321844268013,
+          "yaw_rad": 0.2586292394722972,
+          "upright_cosine": 0.9993500393217217,
+          "elapsed_s": 0.76,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.309379897843626,
+          "tip_radius_mm": 4.837642481133385,
+          "tip_height_mm": 0.13700193731607727,
+          "yaw_rad": 0.2705476792705884,
+          "upright_cosine": 0.9996562152853435,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.320062534097122,
+          "tip_radius_mm": 4.867711453857343,
+          "tip_height_mm": 0.18546484387915407,
+          "yaw_rad": 0.3333805050368094,
+          "upright_cosine": 0.9985519878993213,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.444595117252404,
+          "tip_radius_mm": 4.983563897815391,
+          "tip_height_mm": 0.1292760258958069,
+          "yaw_rad": 0.3131359668941104,
+          "upright_cosine": 0.9998980689461926,
+          "elapsed_s": 0.82,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.53295912956079,
+          "tip_radius_mm": 5.122372312386403,
+          "tip_height_mm": 0.20032154969081953,
+          "yaw_rad": 0.24539683828071174,
+          "upright_cosine": 0.9982909068508276,
+          "elapsed_s": 0.84,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.692782987447341,
+          "tip_radius_mm": 5.229056014867781,
+          "tip_height_mm": 0.10435225902526712,
+          "yaw_rad": 0.2443490318820422,
+          "upright_cosine": 0.99981478743321,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.725914705393897,
+          "tip_radius_mm": 5.292569872376284,
+          "tip_height_mm": 0.20302904980458555,
+          "yaw_rad": 0.31400995894918254,
+          "upright_cosine": 0.9980276754516328,
+          "elapsed_s": 0.88,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.82066416426058,
+          "tip_radius_mm": 5.361390735059644,
+          "tip_height_mm": 0.0972543575210805,
+          "yaw_rad": 0.31354276168011286,
+          "upright_cosine": 0.9999342249100946,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.9216144867392515,
+          "tip_radius_mm": 5.529705067551051,
+          "tip_height_mm": 0.2320835242964517,
+          "yaw_rad": 0.24529676515012008,
+          "upright_cosine": 0.9971659834093997,
+          "elapsed_s": 0.92,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 5.08059309087428,
+          "tip_radius_mm": 5.6155403030178,
+          "tip_height_mm": 0.08160998466678154,
+          "yaw_rad": 0.23402515421476672,
+          "upright_cosine": 0.9992503653450135,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 5.132891717202314,
+          "tip_radius_mm": 5.701236048373509,
+          "tip_height_mm": 0.19815502213427819,
+          "yaw_rad": 0.3028099390867183,
+          "upright_cosine": 0.9982659290294642,
+          "elapsed_s": 0.96,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 5.205317768873116,
+          "tip_radius_mm": 5.753205274850984,
+          "tip_height_mm": 0.07753785998962881,
+          "yaw_rad": 0.31742019033436103,
+          "upright_cosine": 0.99983251443326,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 5.3150037301932915,
+          "tip_radius_mm": 5.921650518847406,
+          "tip_height_mm": 0.21954302713514,
+          "yaw_rad": 0.24783556374637458,
+          "upright_cosine": 0.9979819243505005,
+          "elapsed_s": 1.0,
+          "touch": false
+        }
+      ]
+    },
+    "left_outer_leg_drive": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.43
+          ],
+          "duration_s": 1.0
+        }
+      ],
+      "first_touch_s": 0.66,
+      "longest_touch_s": 0.04,
+      "smallest_edge_gap_at_feeding_height_mm": -0.322,
+      "body_radial_gain_mm": 1.214,
+      "yaw_change_deg": 59.54,
+      "minimum_upright_cosine": 0.997,
+      "trace": [
+        {
+          "body_radius_mm": 2.262623459120984,
+          "tip_radius_mm": 2.217838723785596,
+          "tip_height_mm": 0.02348936571224125,
+          "yaw_rad": 0.44007245333292216,
+          "upright_cosine": 0.9999885605670773,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.257446954848491,
+          "tip_radius_mm": 2.198282094852693,
+          "tip_height_mm": 0.030659060897082174,
+          "yaw_rad": 0.4583291419786671,
+          "upright_cosine": 0.9999673235606334,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612654830365195,
+          "tip_radius_mm": 2.227166480291958,
+          "tip_height_mm": 0.03930327717064516,
+          "yaw_rad": 0.4660071300106392,
+          "upright_cosine": 0.9998618097981885,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.267043680378332,
+          "tip_radius_mm": 2.2327531727871013,
+          "tip_height_mm": 0.004833106259863995,
+          "yaw_rad": 0.45728315621472215,
+          "upright_cosine": 0.9999693452441192,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2413367520466156,
+          "tip_radius_mm": 2.182598715836906,
+          "tip_height_mm": -0.003566638630767477,
+          "yaw_rad": 0.48818900176938484,
+          "upright_cosine": 0.9996386427311732,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200375134652889,
+          "tip_radius_mm": 2.139082362546304,
+          "tip_height_mm": 0.08005125880639305,
+          "yaw_rad": 0.5252697486184588,
+          "upright_cosine": 0.9997878725391592,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.187206105290883,
+          "tip_radius_mm": 2.1532188619119386,
+          "tip_height_mm": 0.0697791534718478,
+          "yaw_rad": 0.5364764650555507,
+          "upright_cosine": 0.9999600863766006,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.178704248267603,
+          "tip_radius_mm": 2.162817803073028,
+          "tip_height_mm": 0.0404392386009311,
+          "yaw_rad": 0.5306844871690484,
+          "upright_cosine": 0.9999649028056923,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.1884747931344153,
+          "tip_radius_mm": 2.122420280478486,
+          "tip_height_mm": -0.0443091140711831,
+          "yaw_rad": 0.5572394400116275,
+          "upright_cosine": 0.9986693163382862,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.123961794229322,
+          "tip_radius_mm": 2.0644319076306323,
+          "tip_height_mm": 0.08655378964189994,
+          "yaw_rad": 0.6060258897758025,
+          "upright_cosine": 0.9996645879805562,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0518314557296247,
+          "tip_radius_mm": 2.005058932026569,
+          "tip_height_mm": 0.06792936331961555,
+          "yaw_rad": 0.6334395394359047,
+          "upright_cosine": 0.9999890547430528,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.058677466642903,
+          "tip_radius_mm": 2.0460093849025798,
+          "tip_height_mm": 0.04169854191034977,
+          "yaw_rad": 0.6231709301167779,
+          "upright_cosine": 0.9998900914890875,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0910789320590113,
+          "tip_radius_mm": 2.00698928660474,
+          "tip_height_mm": -0.07825250040522055,
+          "yaw_rad": 0.6455811423092372,
+          "upright_cosine": 0.9976360968960714,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.01589566025373,
+          "tip_radius_mm": 1.9472447287835142,
+          "tip_height_mm": 0.07055758066053397,
+          "yaw_rad": 0.6975333106934103,
+          "upright_cosine": 0.9996732885428069,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9273994594656303,
+          "tip_radius_mm": 1.864697704594371,
+          "tip_height_mm": 0.05114711947874945,
+          "yaw_rad": 0.7237871968341478,
+          "upright_cosine": 0.9998869834352625,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.92065508860221,
+          "tip_radius_mm": 1.9116553561091063,
+          "tip_height_mm": 0.046337218172318284,
+          "yaw_rad": 0.71594594860275,
+          "upright_cosine": 0.9997747512633409,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9634823861885988,
+          "tip_radius_mm": 1.8830010679566573,
+          "tip_height_mm": -0.07451675074773542,
+          "yaw_rad": 0.7302963745004474,
+          "upright_cosine": 0.9980188978760192,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8870200461473434,
+          "tip_radius_mm": 1.8266617296759151,
+          "tip_height_mm": 0.0719039838477803,
+          "yaw_rad": 0.7812816648111935,
+          "upright_cosine": 0.9996201446688745,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8153822935020272,
+          "tip_radius_mm": 1.7503484966002925,
+          "tip_height_mm": 0.030348902655164156,
+          "yaw_rad": 0.804665974607874,
+          "upright_cosine": 0.9996752997910224,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.777284358626536,
+          "tip_radius_mm": 1.7862019743324544,
+          "tip_height_mm": 0.056863834146812814,
+          "yaw_rad": 0.8025540947710971,
+          "upright_cosine": 0.9994356019295573,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8268971419073448,
+          "tip_radius_mm": 1.769271039232658,
+          "tip_height_mm": -0.042634642046120885,
+          "yaw_rad": 0.8109801329153096,
+          "upright_cosine": 0.999078250942097,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7645701577003712,
+          "tip_radius_mm": 1.7174318091443288,
+          "tip_height_mm": 0.07108037883902216,
+          "yaw_rad": 0.8594957272241409,
+          "upright_cosine": 0.9997833476385428,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7170784976219544,
+          "tip_radius_mm": 1.662110311397099,
+          "tip_height_mm": 0.02575813690235959,
+          "yaw_rad": 0.8785563014226268,
+          "upright_cosine": 0.999502670104231,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.648796108289799,
+          "tip_radius_mm": 1.6730659930368708,
+          "tip_height_mm": 0.06727128419225539,
+          "yaw_rad": 0.8912241733694299,
+          "upright_cosine": 0.9992936015598332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.702018956908366,
+          "tip_radius_mm": 1.6752617869604138,
+          "tip_height_mm": -0.013300701099831919,
+          "yaw_rad": 0.8897503939817244,
+          "upright_cosine": 0.9996993233697073,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.655652202602222,
+          "tip_radius_mm": 1.619206708687436,
+          "tip_height_mm": 0.044771875389408966,
+          "yaw_rad": 0.9384100315787387,
+          "upright_cosine": 0.9999475964702642,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6131584499654297,
+          "tip_radius_mm": 1.5743056690830373,
+          "tip_height_mm": 0.06739693817821599,
+          "yaw_rad": 0.9638034249558448,
+          "upright_cosine": 0.9997989932529998,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5374264794944852,
+          "tip_radius_mm": 1.560807757454502,
+          "tip_height_mm": 0.07640671756583545,
+          "yaw_rad": 0.9901188034853045,
+          "upright_cosine": 0.9997225264104173,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.578759515677948,
+          "tip_radius_mm": 1.5817892976063852,
+          "tip_height_mm": 0.008516952180202902,
+          "yaw_rad": 0.9820470847654763,
+          "upright_cosine": 0.9999243668631208,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.555818889324249,
+          "tip_radius_mm": 1.5253938298050165,
+          "tip_height_mm": -0.0003885471697463172,
+          "yaw_rad": 1.0237348384953895,
+          "upright_cosine": 0.9993582168968181,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5019423300744787,
+          "tip_radius_mm": 1.4803335839519254,
+          "tip_height_mm": 0.10474655605418778,
+          "yaw_rad": 1.063922611113768,
+          "upright_cosine": 0.9997050156377626,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4315983999805018,
+          "tip_radius_mm": 1.452296799528864,
+          "tip_height_mm": 0.07669096020554486,
+          "yaw_rad": 1.0886487195063985,
+          "upright_cosine": 0.9999865626613077,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4526213691760144,
+          "tip_radius_mm": 1.4857007271241987,
+          "tip_height_mm": 0.028410208036366014,
+          "yaw_rad": 1.0827735938225584,
+          "upright_cosine": 0.9999898819765876,
+          "elapsed_s": 0.66,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.463336435136885,
+          "tip_radius_mm": 1.4375499177859807,
+          "tip_height_mm": -0.04913259823106961,
+          "yaw_rad": 1.1120022876986364,
+          "upright_cosine": 0.9980293211941103,
+          "elapsed_s": 0.68,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3931763300634892,
+          "tip_radius_mm": 1.38901012055049,
+          "tip_height_mm": 0.09352670404920288,
+          "yaw_rad": 1.1620107240909399,
+          "upright_cosine": 0.9996636985744871,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3301343476101386,
+          "tip_radius_mm": 1.3519766665432265,
+          "tip_height_mm": 0.08782751667314212,
+          "yaw_rad": 1.1871803381154158,
+          "upright_cosine": 0.9997881283642263,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3310233256544366,
+          "tip_radius_mm": 1.3950686291591876,
+          "tip_height_mm": 0.04715105185193183,
+          "yaw_rad": 1.1823566772200196,
+          "upright_cosine": 0.9999648507902402,
+          "elapsed_s": 0.74,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3687819982208678,
+          "tip_radius_mm": 1.3575632697526065,
+          "tip_height_mm": -0.07443650828836104,
+          "yaw_rad": 1.2043230836612675,
+          "upright_cosine": 0.997207852325182,
+          "elapsed_s": 0.76,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.290915238867261,
+          "tip_radius_mm": 1.3145061005900749,
+          "tip_height_mm": 0.07701304896544478,
+          "yaw_rad": 1.2563899309298856,
+          "upright_cosine": 0.9996626944243254,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2270028120152017,
+          "tip_radius_mm": 1.266425389299494,
+          "tip_height_mm": 0.08500845176840213,
+          "yaw_rad": 1.283604681606896,
+          "upright_cosine": 0.9995234641859531,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2119005864852956,
+          "tip_radius_mm": 1.3185247984193171,
+          "tip_height_mm": 0.05670255932441698,
+          "yaw_rad": 1.2798136358421142,
+          "upright_cosine": 0.9997931817690927,
+          "elapsed_s": 0.82,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.262969121009396,
+          "tip_radius_mm": 1.2905176517017254,
+          "tip_height_mm": -0.05998737435197102,
+          "yaw_rad": 1.2982525382219918,
+          "upright_cosine": 0.9979020665137794,
+          "elapsed_s": 0.84,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.188187896036496,
+          "tip_radius_mm": 1.255519791906218,
+          "tip_height_mm": 0.07864075584856373,
+          "yaw_rad": 1.3471404487673089,
+          "upright_cosine": 0.9996087229600138,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1322670443183889,
+          "tip_radius_mm": 1.2096317125976435,
+          "tip_height_mm": 0.05757364950353902,
+          "yaw_rad": 1.371437758722196,
+          "upright_cosine": 0.9996616152811464,
+          "elapsed_s": 0.88,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0995348962083278,
+          "tip_radius_mm": 1.2604712049611144,
+          "tip_height_mm": 0.07307017112313499,
+          "yaw_rad": 1.3773784127525777,
+          "upright_cosine": 0.9994755594719964,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1495334134597972,
+          "tip_radius_mm": 1.2379438329514572,
+          "tip_height_mm": -0.023780915942394593,
+          "yaw_rad": 1.3940397264965296,
+          "upright_cosine": 0.9990309078286924,
+          "elapsed_s": 0.92,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0901850739712833,
+          "tip_radius_mm": 1.2088863658292501,
+          "tip_height_mm": 0.0799446197997564,
+          "yaw_rad": 1.4391667046706782,
+          "upright_cosine": 0.9997303495738706,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0517370859882145,
+          "tip_radius_mm": 1.1776687308152634,
+          "tip_height_mm": 0.04793827005039111,
+          "yaw_rad": 1.4604781531152142,
+          "upright_cosine": 0.999673861027364,
+          "elapsed_s": 0.96,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0025803173650187,
+          "tip_radius_mm": 1.216862119969507,
+          "tip_height_mm": 0.08809674706896889,
+          "yaw_rad": 1.4830417620576488,
+          "upright_cosine": 0.9994303545699303,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0525307789433078,
+          "tip_radius_mm": 1.2118998600461166,
+          "tip_height_mm": 0.0008787043828206442,
+          "yaw_rad": 1.4852510289398961,
+          "upright_cosine": 0.9997311781119158,
+          "elapsed_s": 1.0,
+          "touch": true
+        }
+      ]
+    },
+    "right_outer_leg_drive": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.43,
+            0.0
+          ],
+          "duration_s": 1.0
+        }
+      ],
+      "first_touch_s": null,
+      "longest_touch_s": 0.0,
+      "smallest_edge_gap_at_feeding_height_mm": 0.707,
+      "body_radial_gain_mm": -1.735,
+      "yaw_change_deg": -60.89,
+      "minimum_upright_cosine": 0.998,
+      "trace": [
+        {
+          "body_radius_mm": 2.2729567036485765,
+          "tip_radius_mm": 2.2346803352529085,
+          "tip_height_mm": 0.0315052414249308,
+          "yaw_rad": 0.4310842067920604,
+          "upright_cosine": 0.9999801977659791,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2695119558870678,
+          "tip_radius_mm": 2.241995496517544,
+          "tip_height_mm": 0.015601055219734677,
+          "yaw_rad": 0.42558942131978,
+          "upright_cosine": 0.9999979956094319,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2267336276970044,
+          "tip_radius_mm": 2.2072863026987255,
+          "tip_height_mm": -0.0031775574197361323,
+          "yaw_rad": 0.4229170062359821,
+          "upright_cosine": 0.9999961776330765,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2234678329933377,
+          "tip_radius_mm": 2.2122669594205555,
+          "tip_height_mm": -0.07391658947480856,
+          "yaw_rad": 0.4368654710533986,
+          "upright_cosine": 0.9986595261022893,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2736734182683334,
+          "tip_radius_mm": 2.286383131759093,
+          "tip_height_mm": 0.03640189444552758,
+          "yaw_rad": 0.38762105499167954,
+          "upright_cosine": 0.9998876841162253,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.283326589193273,
+          "tip_radius_mm": 2.343249258886954,
+          "tip_height_mm": 0.034200888345776975,
+          "yaw_rad": 0.3684951261240155,
+          "upright_cosine": 0.999687372815631,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2672749313519107,
+          "tip_radius_mm": 2.3120153000286843,
+          "tip_height_mm": 0.012418536825828413,
+          "yaw_rad": 0.37174067324243054,
+          "upright_cosine": 0.9999601990791727,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.250350572174146,
+          "tip_radius_mm": 2.3252393090976615,
+          "tip_height_mm": -0.08621121045230637,
+          "yaw_rad": 0.3748890343395144,
+          "upright_cosine": 0.9978857903435442,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3196946483312715,
+          "tip_radius_mm": 2.4089894476803386,
+          "tip_height_mm": 0.05781566866920895,
+          "yaw_rad": 0.3215596408330664,
+          "upright_cosine": 0.9996889847331722,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3407338222454825,
+          "tip_radius_mm": 2.4888159288684815,
+          "tip_height_mm": 0.031235667991144855,
+          "yaw_rad": 0.295720134004615,
+          "upright_cosine": 0.9993243944352539,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.365066592593735,
+          "tip_radius_mm": 2.4835974057412717,
+          "tip_height_mm": 0.03247747367495893,
+          "yaw_rad": 0.29967393940586856,
+          "upright_cosine": 0.9998341318444299,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3225502459919043,
+          "tip_radius_mm": 2.492976212588113,
+          "tip_height_mm": -0.06454813620876701,
+          "yaw_rad": 0.28792872922288837,
+          "upright_cosine": 0.9983448446375756,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.387960311449255,
+          "tip_radius_mm": 2.5673917571401494,
+          "tip_height_mm": 0.06876994178541465,
+          "yaw_rad": 0.23859511424223162,
+          "upright_cosine": 0.9996155970273816,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.417254547111929,
+          "tip_radius_mm": 2.645978326584108,
+          "tip_height_mm": 0.02391579420507095,
+          "yaw_rad": 0.21859429201321207,
+          "upright_cosine": 0.9992249225138519,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.492783913569601,
+          "tip_radius_mm": 2.6905289331616813,
+          "tip_height_mm": 0.044700470491152555,
+          "yaw_rad": 0.208985691349481,
+          "upright_cosine": 0.9996280319395872,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.441366055067167,
+          "tip_radius_mm": 2.6858857749595058,
+          "tip_height_mm": -0.03791379713294277,
+          "yaw_rad": 0.20338966829555444,
+          "upright_cosine": 0.9992474106964865,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.48834512100957,
+          "tip_radius_mm": 2.7428792935835227,
+          "tip_height_mm": 0.02959794867137333,
+          "yaw_rad": 0.16093345079956886,
+          "upright_cosine": 0.9999350340795451,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.555881077300849,
+          "tip_radius_mm": 2.8445417479266584,
+          "tip_height_mm": 0.03156804454169371,
+          "yaw_rad": 0.1304934909845631,
+          "upright_cosine": 0.9997230937876074,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.6423469601787826,
+          "tip_radius_mm": 2.920090832702082,
+          "tip_height_mm": 0.0677703512564925,
+          "yaw_rad": 0.10897907075175729,
+          "upright_cosine": 0.9995946980474988,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.587422271282786,
+          "tip_radius_mm": 2.8954988213923816,
+          "tip_height_mm": -0.00894305029090467,
+          "yaw_rad": 0.11383656435623749,
+          "upright_cosine": 0.9997959419822926,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.624762415321317,
+          "tip_radius_mm": 2.948724308134847,
+          "tip_height_mm": 0.00484716318666506,
+          "yaw_rad": 0.0693852329956838,
+          "upright_cosine": 0.9996949250191347,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.699985066914308,
+          "tip_radius_mm": 3.0660946143687404,
+          "tip_height_mm": 0.08451187446470848,
+          "yaw_rad": 0.024804713241536262,
+          "upright_cosine": 0.9995579516813369,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.794860472644158,
+          "tip_radius_mm": 3.148141146195944,
+          "tip_height_mm": 0.07152678957668213,
+          "yaw_rad": 0.0061042595482813725,
+          "upright_cosine": 0.9998154614255474,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.772046815260759,
+          "tip_radius_mm": 3.140986385675843,
+          "tip_height_mm": 0.01900822165365043,
+          "yaw_rad": 0.01089873428692771,
+          "upright_cosine": 0.9999912540173045,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.782194512137392,
+          "tip_radius_mm": 3.163772071764481,
+          "tip_height_mm": -0.03551197179109791,
+          "yaw_rad": -0.024005405874540062,
+          "upright_cosine": 0.998907878020617,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.8433306201731288,
+          "tip_radius_mm": 3.264911762270325,
+          "tip_height_mm": 0.10216460418159182,
+          "yaw_rad": -0.07539585901138282,
+          "upright_cosine": 0.9993720002492735,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.9511641698814133,
+          "tip_radius_mm": 3.377297606614409,
+          "tip_height_mm": 0.08199036347191915,
+          "yaw_rad": -0.09590519343622117,
+          "upright_cosine": 0.9998785375453706,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.970505819005491,
+          "tip_radius_mm": 3.3904579123151257,
+          "tip_height_mm": 0.03968249633338311,
+          "yaw_rad": -0.09348780979541636,
+          "upright_cosine": 0.9999450976223666,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.95588585645135,
+          "tip_radius_mm": 3.3866007332118424,
+          "tip_height_mm": -0.06883683824256431,
+          "yaw_rad": -0.11787046206832245,
+          "upright_cosine": 0.99814488195296,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.0211995001818193,
+          "tip_radius_mm": 3.49146027579631,
+          "tip_height_mm": 0.08209675147153553,
+          "yaw_rad": -0.17209124244184448,
+          "upright_cosine": 0.999514164661616,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.122467517283837,
+          "tip_radius_mm": 3.6058249825476376,
+          "tip_height_mm": 0.08874518288814207,
+          "yaw_rad": -0.1965811871306479,
+          "upright_cosine": 0.9995529918269883,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.1712049786968497,
+          "tip_radius_mm": 3.628925822230475,
+          "tip_height_mm": 0.052791565697376724,
+          "yaw_rad": -0.19413276469513505,
+          "upright_cosine": 0.9998381034640428,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.1473345054996678,
+          "tip_radius_mm": 3.6242820302454812,
+          "tip_height_mm": -0.07448829560811412,
+          "yaw_rad": -0.21411874380990578,
+          "upright_cosine": 0.9981340584859192,
+          "elapsed_s": 0.66,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.2101215478397123,
+          "tip_radius_mm": 3.7172260945593627,
+          "tip_height_mm": 0.07641234817154482,
+          "yaw_rad": -0.2649283993483958,
+          "upright_cosine": 0.9995355316081994,
+          "elapsed_s": 0.68,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.3041622156256594,
+          "tip_radius_mm": 3.814965578470788,
+          "tip_height_mm": 0.06938935239438512,
+          "yaw_rad": -0.2900538887905608,
+          "upright_cosine": 0.9996488700903318,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.3797354766663523,
+          "tip_radius_mm": 3.861698868828867,
+          "tip_height_mm": 0.05924833181716657,
+          "yaw_rad": -0.291727603670001,
+          "upright_cosine": 0.9995313958837652,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.354051683737913,
+          "tip_radius_mm": 3.8703853252792912,
+          "tip_height_mm": -0.04871291604759334,
+          "yaw_rad": -0.3123886019603245,
+          "upright_cosine": 0.9987628327002571,
+          "elapsed_s": 0.74,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.4024747579222514,
+          "tip_radius_mm": 3.9356702651959914,
+          "tip_height_mm": 0.07765360111788633,
+          "yaw_rad": -0.3555996366105364,
+          "upright_cosine": 0.9995979837824013,
+          "elapsed_s": 0.76,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.48771475592207,
+          "tip_radius_mm": 4.012110489683349,
+          "tip_height_mm": 0.04270024881967102,
+          "yaw_rad": -0.37669648865390015,
+          "upright_cosine": 0.9997108788889933,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.5899432751120566,
+          "tip_radius_mm": 4.094959387256327,
+          "tip_height_mm": 0.06670126879311922,
+          "yaw_rad": -0.3895546817274755,
+          "upright_cosine": 0.9991222717089123,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.560081677591832,
+          "tip_radius_mm": 4.097967588423789,
+          "tip_height_mm": -0.019531890792634038,
+          "yaw_rad": -0.3995610324015383,
+          "upright_cosine": 0.9995465126011108,
+          "elapsed_s": 0.82,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.597488678630635,
+          "tip_radius_mm": 4.142049467558273,
+          "tip_height_mm": 0.05577201240420876,
+          "yaw_rad": -0.44300032282629137,
+          "upright_cosine": 0.9999522146453558,
+          "elapsed_s": 0.84,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.6726526246629843,
+          "tip_radius_mm": 4.22343670781996,
+          "tip_height_mm": 0.05272774503106717,
+          "yaw_rad": -0.4708339631577919,
+          "upright_cosine": 0.9997499745237907,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.7903991317363745,
+          "tip_radius_mm": 4.325031858144429,
+          "tip_height_mm": 0.07055277859901807,
+          "yaw_rad": -0.4910305185712556,
+          "upright_cosine": 0.9992404676061178,
+          "elapsed_s": 0.88,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.7672663502109147,
+          "tip_radius_mm": 4.3161839994766815,
+          "tip_height_mm": -0.001248765369937982,
+          "yaw_rad": -0.48439981702770074,
+          "upright_cosine": 0.9999272754810928,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.7997549594787445,
+          "tip_radius_mm": 4.348935379351115,
+          "tip_height_mm": 0.01700593652808899,
+          "yaw_rad": -0.5319030421476724,
+          "upright_cosine": 0.9998132083682667,
+          "elapsed_s": 0.92,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.8463976029753306,
+          "tip_radius_mm": 4.428339972864792,
+          "tip_height_mm": 0.0913377558002553,
+          "yaw_rad": -0.5674599220858911,
+          "upright_cosine": 0.9996585975034017,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.9768865111717857,
+          "tip_radius_mm": 4.538968749945789,
+          "tip_height_mm": 0.070263969493121,
+          "yaw_rad": -0.5902443233866844,
+          "upright_cosine": 0.9997306250924013,
+          "elapsed_s": 0.96,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 3.9898923949409935,
+          "tip_radius_mm": 4.551729160550183,
+          "tip_height_mm": 0.014560803680808171,
+          "yaw_rad": -0.5811866241828403,
+          "upright_cosine": 0.9999895308694452,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 4.001178805565398,
+          "tip_radius_mm": 4.549584703839817,
+          "tip_height_mm": -0.03171601045922068,
+          "yaw_rad": -0.6166156333360381,
+          "upright_cosine": 0.998924625528848,
+          "elapsed_s": 1.0,
+          "touch": false
+        }
+      ]
+    },
+    "left_then_forward": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.43
+          ],
+          "duration_s": 0.5
+        },
+        {
+          "left_right": [
+            0.43,
+            0.43
+          ],
+          "duration_s": 0.5
+        }
+      ],
+      "first_touch_s": null,
+      "longest_touch_s": 0.0,
+      "smallest_edge_gap_at_feeding_height_mm": 0.088,
+      "body_radial_gain_mm": -0.345,
+      "yaw_change_deg": 32.01,
+      "minimum_upright_cosine": 0.998,
+      "trace": [
+        {
+          "body_radius_mm": 2.262623459120984,
+          "tip_radius_mm": 2.217838723785596,
+          "tip_height_mm": 0.02348936571224125,
+          "yaw_rad": 0.44007245333292216,
+          "upright_cosine": 0.9999885605670773,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.257446954848491,
+          "tip_radius_mm": 2.198282094852693,
+          "tip_height_mm": 0.030659060897082174,
+          "yaw_rad": 0.4583291419786671,
+          "upright_cosine": 0.9999673235606334,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612654830365195,
+          "tip_radius_mm": 2.227166480291958,
+          "tip_height_mm": 0.03930327717064516,
+          "yaw_rad": 0.4660071300106392,
+          "upright_cosine": 0.9998618097981885,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.267043680378332,
+          "tip_radius_mm": 2.2327531727871013,
+          "tip_height_mm": 0.004833106259863995,
+          "yaw_rad": 0.45728315621472215,
+          "upright_cosine": 0.9999693452441192,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2413367520466156,
+          "tip_radius_mm": 2.182598715836906,
+          "tip_height_mm": -0.003566638630767477,
+          "yaw_rad": 0.48818900176938484,
+          "upright_cosine": 0.9996386427311732,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200375134652889,
+          "tip_radius_mm": 2.139082362546304,
+          "tip_height_mm": 0.08005125880639305,
+          "yaw_rad": 0.5252697486184588,
+          "upright_cosine": 0.9997878725391592,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.187206105290883,
+          "tip_radius_mm": 2.1532188619119386,
+          "tip_height_mm": 0.0697791534718478,
+          "yaw_rad": 0.5364764650555507,
+          "upright_cosine": 0.9999600863766006,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.178704248267603,
+          "tip_radius_mm": 2.162817803073028,
+          "tip_height_mm": 0.0404392386009311,
+          "yaw_rad": 0.5306844871690484,
+          "upright_cosine": 0.9999649028056923,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.1884747931344153,
+          "tip_radius_mm": 2.122420280478486,
+          "tip_height_mm": -0.0443091140711831,
+          "yaw_rad": 0.5572394400116275,
+          "upright_cosine": 0.9986693163382862,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.123961794229322,
+          "tip_radius_mm": 2.0644319076306323,
+          "tip_height_mm": 0.08655378964189994,
+          "yaw_rad": 0.6060258897758025,
+          "upright_cosine": 0.9996645879805562,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0518314557296247,
+          "tip_radius_mm": 2.005058932026569,
+          "tip_height_mm": 0.06792936331961555,
+          "yaw_rad": 0.6334395394359047,
+          "upright_cosine": 0.9999890547430528,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.058677466642903,
+          "tip_radius_mm": 2.0460093849025798,
+          "tip_height_mm": 0.04169854191034977,
+          "yaw_rad": 0.6231709301167779,
+          "upright_cosine": 0.9998900914890875,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0910789320590113,
+          "tip_radius_mm": 2.00698928660474,
+          "tip_height_mm": -0.07825250040522055,
+          "yaw_rad": 0.6455811423092372,
+          "upright_cosine": 0.9976360968960714,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.01589566025373,
+          "tip_radius_mm": 1.9472447287835142,
+          "tip_height_mm": 0.07055758066053397,
+          "yaw_rad": 0.6975333106934103,
+          "upright_cosine": 0.9996732885428069,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9273994594656303,
+          "tip_radius_mm": 1.864697704594371,
+          "tip_height_mm": 0.05114711947874945,
+          "yaw_rad": 0.7237871968341478,
+          "upright_cosine": 0.9998869834352625,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.92065508860221,
+          "tip_radius_mm": 1.9116553561091063,
+          "tip_height_mm": 0.046337218172318284,
+          "yaw_rad": 0.71594594860275,
+          "upright_cosine": 0.9997747512633409,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9634823861885988,
+          "tip_radius_mm": 1.8830010679566573,
+          "tip_height_mm": -0.07451675074773542,
+          "yaw_rad": 0.7302963745004474,
+          "upright_cosine": 0.9980188978760192,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8870200461473434,
+          "tip_radius_mm": 1.8266617296759151,
+          "tip_height_mm": 0.0719039838477803,
+          "yaw_rad": 0.7812816648111935,
+          "upright_cosine": 0.9996201446688745,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8153822935020272,
+          "tip_radius_mm": 1.7503484966002925,
+          "tip_height_mm": 0.030348902655164156,
+          "yaw_rad": 0.804665974607874,
+          "upright_cosine": 0.9996752997910224,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.777284358626536,
+          "tip_radius_mm": 1.7862019743324544,
+          "tip_height_mm": 0.056863834146812814,
+          "yaw_rad": 0.8025540947710971,
+          "upright_cosine": 0.9994356019295573,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8268971419073448,
+          "tip_radius_mm": 1.769271039232658,
+          "tip_height_mm": -0.042634642046120885,
+          "yaw_rad": 0.8109801329153096,
+          "upright_cosine": 0.999078250942097,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7645701577003712,
+          "tip_radius_mm": 1.7174318091443288,
+          "tip_height_mm": 0.07108037883902216,
+          "yaw_rad": 0.8594957272241409,
+          "upright_cosine": 0.9997833476385428,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7170784976219544,
+          "tip_radius_mm": 1.662110311397099,
+          "tip_height_mm": 0.02575813690235959,
+          "yaw_rad": 0.8785563014226268,
+          "upright_cosine": 0.999502670104231,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.648796108289799,
+          "tip_radius_mm": 1.6730659930368708,
+          "tip_height_mm": 0.06727128419225539,
+          "yaw_rad": 0.8912241733694299,
+          "upright_cosine": 0.9992936015598332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.702018956908366,
+          "tip_radius_mm": 1.6752617869604138,
+          "tip_height_mm": -0.013300701099831919,
+          "yaw_rad": 0.8897503939817244,
+          "upright_cosine": 0.9996993233697073,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6571817856052786,
+          "tip_radius_mm": 1.6304363821117063,
+          "tip_height_mm": 0.0443058950950633,
+          "yaw_rad": 0.9362078093977131,
+          "upright_cosine": 0.9998473531322871,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6025709577354355,
+          "tip_radius_mm": 1.5884467579512758,
+          "tip_height_mm": 0.03707581780319949,
+          "yaw_rad": 0.9671111372664984,
+          "upright_cosine": 0.9998654562447395,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5281096967369174,
+          "tip_radius_mm": 1.6108420630566942,
+          "tip_height_mm": 0.03717214557188875,
+          "yaw_rad": 0.9626129827008442,
+          "upright_cosine": 0.9990393950079702,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5962366697182004,
+          "tip_radius_mm": 1.691901898771575,
+          "tip_height_mm": 0.039186080811791424,
+          "yaw_rad": 0.9244448138524743,
+          "upright_cosine": 0.9999507441311236,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6100104875692038,
+          "tip_radius_mm": 1.7012205819872614,
+          "tip_height_mm": 0.031550929116705484,
+          "yaw_rad": 0.9578928795423809,
+          "upright_cosine": 0.9995146436529895,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5445761891884886,
+          "tip_radius_mm": 1.6606062922582254,
+          "tip_height_mm": 0.08331993506545335,
+          "yaw_rad": 1.009841502936465,
+          "upright_cosine": 0.9996258343684323,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4959784275128944,
+          "tip_radius_mm": 1.6948979383261502,
+          "tip_height_mm": 0.008967832092422107,
+          "yaw_rad": 1.0023583979218582,
+          "upright_cosine": 0.9989704265120686,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5823804028787753,
+          "tip_radius_mm": 1.8287766316186602,
+          "tip_height_mm": 0.09562717766832873,
+          "yaw_rad": 0.9448618985325269,
+          "upright_cosine": 0.9993094593685424,
+          "elapsed_s": 0.66,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.676538803716651,
+          "tip_radius_mm": 1.903548127115739,
+          "tip_height_mm": 0.0146169165093048,
+          "yaw_rad": 0.9519706166403642,
+          "upright_cosine": 0.9996341009539695,
+          "elapsed_s": 0.68,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6208495354682593,
+          "tip_radius_mm": 1.879645746006158,
+          "tip_height_mm": 0.1183893380911559,
+          "yaw_rad": 1.0205213966665814,
+          "upright_cosine": 0.9990246932650753,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5801766884680672,
+          "tip_radius_mm": 1.8837843775485557,
+          "tip_height_mm": 0.007446377707719359,
+          "yaw_rad": 1.035683502370037,
+          "upright_cosine": 0.9993323724765467,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6940662504333328,
+          "tip_radius_mm": 2.0573150559740614,
+          "tip_height_mm": 0.12430848663286834,
+          "yaw_rad": 0.9664190392042553,
+          "upright_cosine": 0.9989880337423751,
+          "elapsed_s": 0.74,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8370574000947748,
+          "tip_radius_mm": 2.1632547103586073,
+          "tip_height_mm": 0.012392111120146848,
+          "yaw_rad": 0.9552961420728944,
+          "upright_cosine": 0.9996354832982712,
+          "elapsed_s": 0.76,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8034027627635325,
+          "tip_radius_mm": 2.160638596259456,
+          "tip_height_mm": 0.1399482717562589,
+          "yaw_rad": 1.0276570501035953,
+          "upright_cosine": 0.9988247093347454,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.778973541694501,
+          "tip_radius_mm": 2.1690240231095435,
+          "tip_height_mm": 0.009483567074497934,
+          "yaw_rad": 1.050931685388189,
+          "upright_cosine": 0.9992813994339692,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.898038976830837,
+          "tip_radius_mm": 2.3414630441448927,
+          "tip_height_mm": 0.1455758418809752,
+          "yaw_rad": 0.9859314950166829,
+          "upright_cosine": 0.9988988925191833,
+          "elapsed_s": 0.82,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0558061741781906,
+          "tip_radius_mm": 2.449356678370874,
+          "tip_height_mm": 0.012572849495674526,
+          "yaw_rad": 0.9737182644171598,
+          "upright_cosine": 0.9995793437559342,
+          "elapsed_s": 0.84,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.071656489672881,
+          "tip_radius_mm": 2.4883272191501846,
+          "tip_height_mm": 0.14649694997431692,
+          "yaw_rad": 1.0303470817139084,
+          "upright_cosine": 0.9989669105431224,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.070453852101548,
+          "tip_radius_mm": 2.5120271867429778,
+          "tip_height_mm": 0.01957191157745211,
+          "yaw_rad": 1.0525859048919164,
+          "upright_cosine": 0.999616684700387,
+          "elapsed_s": 0.88,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.169856354151644,
+          "tip_radius_mm": 2.659844826130048,
+          "tip_height_mm": 0.14694284248203998,
+          "yaw_rad": 1.008373280053958,
+          "upright_cosine": 0.9989544864957457,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.3164167041096557,
+          "tip_radius_mm": 2.7656942392329014,
+          "tip_height_mm": 0.025355036284924498,
+          "yaw_rad": 0.9965034569201803,
+          "upright_cosine": 0.999909033317227,
+          "elapsed_s": 0.92,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.389541512340445,
+          "tip_radius_mm": 2.8421930878607826,
+          "tip_height_mm": 0.14155515739134134,
+          "yaw_rad": 1.0325574069899244,
+          "upright_cosine": 0.9991022614816127,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.4064320609435015,
+          "tip_radius_mm": 2.877315377927933,
+          "tip_height_mm": 0.05143565528218044,
+          "yaw_rad": 1.0571324171667003,
+          "upright_cosine": 0.9999768287161974,
+          "elapsed_s": 0.96,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.49701738317306,
+          "tip_radius_mm": 3.010647137963414,
+          "tip_height_mm": 0.1408042548961489,
+          "yaw_rad": 1.0324584585467593,
+          "upright_cosine": 0.9989984510891369,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.61073670274278,
+          "tip_radius_mm": 3.11227117286622,
+          "tip_height_mm": 0.07965199293850014,
+          "yaw_rad": 1.0048542669726006,
+          "upright_cosine": 0.9999396214463477,
+          "elapsed_s": 1.0,
+          "touch": false
+        }
+      ]
+    },
+    "left_760ms_then_stop": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.43
+          ],
+          "duration_s": 0.76
+        },
+        {
+          "left_right": [
+            0.0,
+            0.0
+          ],
+          "duration_s": 0.5
+        }
+      ],
+      "first_touch_s": 0.66,
+      "longest_touch_s": 0.46,
+      "smallest_edge_gap_at_feeding_height_mm": -0.184,
+      "body_radial_gain_mm": 1.001,
+      "yaw_change_deg": 45.8,
+      "minimum_upright_cosine": 0.997,
+      "trace": [
+        {
+          "body_radius_mm": 2.262623459120984,
+          "tip_radius_mm": 2.217838723785596,
+          "tip_height_mm": 0.02348936571224125,
+          "yaw_rad": 0.44007245333292216,
+          "upright_cosine": 0.9999885605670773,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.257446954848491,
+          "tip_radius_mm": 2.198282094852693,
+          "tip_height_mm": 0.030659060897082174,
+          "yaw_rad": 0.4583291419786671,
+          "upright_cosine": 0.9999673235606334,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612654830365195,
+          "tip_radius_mm": 2.227166480291958,
+          "tip_height_mm": 0.03930327717064516,
+          "yaw_rad": 0.4660071300106392,
+          "upright_cosine": 0.9998618097981885,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.267043680378332,
+          "tip_radius_mm": 2.2327531727871013,
+          "tip_height_mm": 0.004833106259863995,
+          "yaw_rad": 0.45728315621472215,
+          "upright_cosine": 0.9999693452441192,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2413367520466156,
+          "tip_radius_mm": 2.182598715836906,
+          "tip_height_mm": -0.003566638630767477,
+          "yaw_rad": 0.48818900176938484,
+          "upright_cosine": 0.9996386427311732,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200375134652889,
+          "tip_radius_mm": 2.139082362546304,
+          "tip_height_mm": 0.08005125880639305,
+          "yaw_rad": 0.5252697486184588,
+          "upright_cosine": 0.9997878725391592,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.187206105290883,
+          "tip_radius_mm": 2.1532188619119386,
+          "tip_height_mm": 0.0697791534718478,
+          "yaw_rad": 0.5364764650555507,
+          "upright_cosine": 0.9999600863766006,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.178704248267603,
+          "tip_radius_mm": 2.162817803073028,
+          "tip_height_mm": 0.0404392386009311,
+          "yaw_rad": 0.5306844871690484,
+          "upright_cosine": 0.9999649028056923,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.1884747931344153,
+          "tip_radius_mm": 2.122420280478486,
+          "tip_height_mm": -0.0443091140711831,
+          "yaw_rad": 0.5572394400116275,
+          "upright_cosine": 0.9986693163382862,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.123961794229322,
+          "tip_radius_mm": 2.0644319076306323,
+          "tip_height_mm": 0.08655378964189994,
+          "yaw_rad": 0.6060258897758025,
+          "upright_cosine": 0.9996645879805562,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0518314557296247,
+          "tip_radius_mm": 2.005058932026569,
+          "tip_height_mm": 0.06792936331961555,
+          "yaw_rad": 0.6334395394359047,
+          "upright_cosine": 0.9999890547430528,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.058677466642903,
+          "tip_radius_mm": 2.0460093849025798,
+          "tip_height_mm": 0.04169854191034977,
+          "yaw_rad": 0.6231709301167779,
+          "upright_cosine": 0.9998900914890875,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0910789320590113,
+          "tip_radius_mm": 2.00698928660474,
+          "tip_height_mm": -0.07825250040522055,
+          "yaw_rad": 0.6455811423092372,
+          "upright_cosine": 0.9976360968960714,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.01589566025373,
+          "tip_radius_mm": 1.9472447287835142,
+          "tip_height_mm": 0.07055758066053397,
+          "yaw_rad": 0.6975333106934103,
+          "upright_cosine": 0.9996732885428069,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9273994594656303,
+          "tip_radius_mm": 1.864697704594371,
+          "tip_height_mm": 0.05114711947874945,
+          "yaw_rad": 0.7237871968341478,
+          "upright_cosine": 0.9998869834352625,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.92065508860221,
+          "tip_radius_mm": 1.9116553561091063,
+          "tip_height_mm": 0.046337218172318284,
+          "yaw_rad": 0.71594594860275,
+          "upright_cosine": 0.9997747512633409,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9634823861885988,
+          "tip_radius_mm": 1.8830010679566573,
+          "tip_height_mm": -0.07451675074773542,
+          "yaw_rad": 0.7302963745004474,
+          "upright_cosine": 0.9980188978760192,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8870200461473434,
+          "tip_radius_mm": 1.8266617296759151,
+          "tip_height_mm": 0.0719039838477803,
+          "yaw_rad": 0.7812816648111935,
+          "upright_cosine": 0.9996201446688745,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8153822935020272,
+          "tip_radius_mm": 1.7503484966002925,
+          "tip_height_mm": 0.030348902655164156,
+          "yaw_rad": 0.804665974607874,
+          "upright_cosine": 0.9996752997910224,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.777284358626536,
+          "tip_radius_mm": 1.7862019743324544,
+          "tip_height_mm": 0.056863834146812814,
+          "yaw_rad": 0.8025540947710971,
+          "upright_cosine": 0.9994356019295573,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8268971419073448,
+          "tip_radius_mm": 1.769271039232658,
+          "tip_height_mm": -0.042634642046120885,
+          "yaw_rad": 0.8109801329153096,
+          "upright_cosine": 0.999078250942097,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7645701577003712,
+          "tip_radius_mm": 1.7174318091443288,
+          "tip_height_mm": 0.07108037883902216,
+          "yaw_rad": 0.8594957272241409,
+          "upright_cosine": 0.9997833476385428,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7170784976219544,
+          "tip_radius_mm": 1.662110311397099,
+          "tip_height_mm": 0.02575813690235959,
+          "yaw_rad": 0.8785563014226268,
+          "upright_cosine": 0.999502670104231,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.648796108289799,
+          "tip_radius_mm": 1.6730659930368708,
+          "tip_height_mm": 0.06727128419225539,
+          "yaw_rad": 0.8912241733694299,
+          "upright_cosine": 0.9992936015598332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.702018956908366,
+          "tip_radius_mm": 1.6752617869604138,
+          "tip_height_mm": -0.013300701099831919,
+          "yaw_rad": 0.8897503939817244,
+          "upright_cosine": 0.9996993233697073,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.655652202602222,
+          "tip_radius_mm": 1.619206708687436,
+          "tip_height_mm": 0.044771875389408966,
+          "yaw_rad": 0.9384100315787387,
+          "upright_cosine": 0.9999475964702642,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6131584499654297,
+          "tip_radius_mm": 1.5743056690830373,
+          "tip_height_mm": 0.06739693817821599,
+          "yaw_rad": 0.9638034249558448,
+          "upright_cosine": 0.9997989932529998,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5374264794944852,
+          "tip_radius_mm": 1.560807757454502,
+          "tip_height_mm": 0.07640671756583545,
+          "yaw_rad": 0.9901188034853045,
+          "upright_cosine": 0.9997225264104173,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.578759515677948,
+          "tip_radius_mm": 1.5817892976063852,
+          "tip_height_mm": 0.008516952180202902,
+          "yaw_rad": 0.9820470847654763,
+          "upright_cosine": 0.9999243668631208,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.555818889324249,
+          "tip_radius_mm": 1.5253938298050165,
+          "tip_height_mm": -0.0003885471697463172,
+          "yaw_rad": 1.0237348384953895,
+          "upright_cosine": 0.9993582168968181,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5019423300744787,
+          "tip_radius_mm": 1.4803335839519254,
+          "tip_height_mm": 0.10474655605418778,
+          "yaw_rad": 1.063922611113768,
+          "upright_cosine": 0.9997050156377626,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4315983999805018,
+          "tip_radius_mm": 1.452296799528864,
+          "tip_height_mm": 0.07669096020554486,
+          "yaw_rad": 1.0886487195063985,
+          "upright_cosine": 0.9999865626613077,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4526213691760144,
+          "tip_radius_mm": 1.4857007271241987,
+          "tip_height_mm": 0.028410208036366014,
+          "yaw_rad": 1.0827735938225584,
+          "upright_cosine": 0.9999898819765876,
+          "elapsed_s": 0.66,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.463336435136885,
+          "tip_radius_mm": 1.4375499177859807,
+          "tip_height_mm": -0.04913259823106961,
+          "yaw_rad": 1.1120022876986364,
+          "upright_cosine": 0.9980293211941103,
+          "elapsed_s": 0.68,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3931763300634892,
+          "tip_radius_mm": 1.38901012055049,
+          "tip_height_mm": 0.09352670404920288,
+          "yaw_rad": 1.1620107240909399,
+          "upright_cosine": 0.9996636985744871,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3301343476101386,
+          "tip_radius_mm": 1.3519766665432265,
+          "tip_height_mm": 0.08782751667314212,
+          "yaw_rad": 1.1871803381154158,
+          "upright_cosine": 0.9997881283642263,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3310233256544366,
+          "tip_radius_mm": 1.3950686291591876,
+          "tip_height_mm": 0.04715105185193183,
+          "yaw_rad": 1.1823566772200196,
+          "upright_cosine": 0.9999648507902402,
+          "elapsed_s": 0.74,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3687819982208678,
+          "tip_radius_mm": 1.3575632697526065,
+          "tip_height_mm": -0.07443650828836104,
+          "yaw_rad": 1.2043230836612675,
+          "upright_cosine": 0.997207852325182,
+          "elapsed_s": 0.76,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3014638394167664,
+          "tip_radius_mm": 1.3248957297032349,
+          "tip_height_mm": 0.062267016691994026,
+          "yaw_rad": 1.2470571752483586,
+          "upright_cosine": 0.9997657699364692,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2628452518312705,
+          "tip_radius_mm": 1.3030877933985612,
+          "tip_height_mm": 0.06158763465505482,
+          "yaw_rad": 1.25222059743731,
+          "upright_cosine": 0.9998573956397522,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2571227062776889,
+          "tip_radius_mm": 1.3175574009061073,
+          "tip_height_mm": 0.05839607470756092,
+          "yaw_rad": 1.251718226549905,
+          "upright_cosine": 0.9999940454012772,
+          "elapsed_s": 0.82,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.278111806265099,
+          "tip_radius_mm": 1.3256225049692107,
+          "tip_height_mm": 0.012354691535124945,
+          "yaw_rad": 1.2371467547442054,
+          "upright_cosine": 0.9998509803256663,
+          "elapsed_s": 0.84,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2645647425700373,
+          "tip_radius_mm": 1.319076569804173,
+          "tip_height_mm": 0.0378383368160726,
+          "yaw_rad": 1.2465217096002248,
+          "upright_cosine": 0.9999497457277563,
+          "elapsed_s": 0.86,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2653571295830266,
+          "tip_radius_mm": 1.3164183669986946,
+          "tip_height_mm": 0.022955315272557314,
+          "yaw_rad": 1.2484682153497988,
+          "upright_cosine": 0.9999007279243497,
+          "elapsed_s": 0.88,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2627361837906323,
+          "tip_radius_mm": 1.3197256845408682,
+          "tip_height_mm": 0.023905007848723542,
+          "yaw_rad": 1.2474237606959462,
+          "upright_cosine": 0.9999530817105488,
+          "elapsed_s": 0.9,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2678527242393558,
+          "tip_radius_mm": 1.3234805525760722,
+          "tip_height_mm": 0.024288593279045312,
+          "yaw_rad": 1.2446065130535446,
+          "upright_cosine": 0.9999434222167349,
+          "elapsed_s": 0.92,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2645168652283487,
+          "tip_radius_mm": 1.3213753087291185,
+          "tip_height_mm": 0.029529042128213362,
+          "yaw_rad": 1.2453300763154829,
+          "upright_cosine": 0.9999665519578099,
+          "elapsed_s": 0.94,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2641706306112597,
+          "tip_radius_mm": 1.3178608955743958,
+          "tip_height_mm": 0.019376465404509963,
+          "yaw_rad": 1.2471472697828545,
+          "upright_cosine": 0.9999271034518356,
+          "elapsed_s": 0.96,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2637634949878733,
+          "tip_radius_mm": 1.3188361899390642,
+          "tip_height_mm": 0.021262927782560254,
+          "yaw_rad": 1.2467722273583315,
+          "upright_cosine": 0.9999442058212624,
+          "elapsed_s": 0.98,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2658894839022967,
+          "tip_radius_mm": 1.3224835802760095,
+          "tip_height_mm": 0.028724772267443938,
+          "yaw_rad": 1.245375690593737,
+          "upright_cosine": 0.999957270752656,
+          "elapsed_s": 1.0,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2652298756284743,
+          "tip_radius_mm": 1.321816418552543,
+          "tip_height_mm": 0.028031376882680537,
+          "yaw_rad": 1.2454327909483236,
+          "upright_cosine": 0.9999634448913559,
+          "elapsed_s": 1.02,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2641387999385065,
+          "tip_radius_mm": 1.3188896098483718,
+          "tip_height_mm": 0.021171843291839965,
+          "yaw_rad": 1.2467655706572893,
+          "upright_cosine": 0.9999507841486799,
+          "elapsed_s": 1.04,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2642507063351676,
+          "tip_radius_mm": 1.3188215101512792,
+          "tip_height_mm": 0.020996183126632872,
+          "yaw_rad": 1.2466709773331797,
+          "upright_cosine": 0.999944612927424,
+          "elapsed_s": 1.06,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2653805600272061,
+          "tip_radius_mm": 1.3215446295487019,
+          "tip_height_mm": 0.026074084311887874,
+          "yaw_rad": 1.2455741171606272,
+          "upright_cosine": 0.9999629354442986,
+          "elapsed_s": 1.08,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2653557647657596,
+          "tip_radius_mm": 1.3218431284688053,
+          "tip_height_mm": 0.027643206720901342,
+          "yaw_rad": 1.2455053628679096,
+          "upright_cosine": 0.999963381234696,
+          "elapsed_s": 1.1,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2651556063367673,
+          "tip_radius_mm": 1.320738705733756,
+          "tip_height_mm": 0.026785622970938977,
+          "yaw_rad": 1.245848806733537,
+          "upright_cosine": 0.9999556534237096,
+          "elapsed_s": 1.12,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2644123382393582,
+          "tip_radius_mm": 1.3188785150235773,
+          "tip_height_mm": 0.02118480821457558,
+          "yaw_rad": 1.246678179834318,
+          "upright_cosine": 0.9999474346544374,
+          "elapsed_s": 1.14,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2643515134702772,
+          "tip_radius_mm": 1.3193943494506557,
+          "tip_height_mm": 0.021113173705593707,
+          "yaw_rad": 1.2466421158812435,
+          "upright_cosine": 0.9999537392316233,
+          "elapsed_s": 1.16,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.265353506317791,
+          "tip_radius_mm": 1.321790158380355,
+          "tip_height_mm": 0.02758773323922528,
+          "yaw_rad": 1.2455384746019817,
+          "upright_cosine": 0.9999639565551246,
+          "elapsed_s": 1.18,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2655924570136434,
+          "tip_radius_mm": 1.3218237397093493,
+          "tip_height_mm": 0.027694465918818606,
+          "yaw_rad": 1.2454615620933756,
+          "upright_cosine": 0.9999609253558049,
+          "elapsed_s": 1.2,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.264432304678255,
+          "tip_radius_mm": 1.3188650737697603,
+          "tip_height_mm": 0.021135501406695956,
+          "yaw_rad": 1.2466753752756319,
+          "upright_cosine": 0.9999478213081577,
+          "elapsed_s": 1.22,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.264300716510208,
+          "tip_radius_mm": 1.3187544419537145,
+          "tip_height_mm": 0.020947594989233098,
+          "yaw_rad": 1.2467450017167367,
+          "upright_cosine": 0.9999470784813,
+          "elapsed_s": 1.24,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.2653647800722871,
+          "tip_radius_mm": 1.3217729472575694,
+          "tip_height_mm": 0.02766139830808853,
+          "yaw_rad": 1.245582395021161,
+          "upright_cosine": 0.9999639725541937,
+          "elapsed_s": 1.26,
+          "touch": true
+        }
+      ]
+    },
+    "left_1000ms_then_stop": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.43
+          ],
+          "duration_s": 1.0
+        },
+        {
+          "left_right": [
+            0.0,
+            0.0
+          ],
+          "duration_s": 0.5
+        }
+      ],
+      "first_touch_s": 0.66,
+      "longest_touch_s": 0.46,
+      "smallest_edge_gap_at_feeding_height_mm": -0.322,
+      "body_radial_gain_mm": 1.263,
+      "yaw_change_deg": 62.31,
+      "minimum_upright_cosine": 0.997,
+      "trace": [
+        {
+          "body_radius_mm": 2.262623459120984,
+          "tip_radius_mm": 2.217838723785596,
+          "tip_height_mm": 0.02348936571224125,
+          "yaw_rad": 0.44007245333292216,
+          "upright_cosine": 0.9999885605670773,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.257446954848491,
+          "tip_radius_mm": 2.198282094852693,
+          "tip_height_mm": 0.030659060897082174,
+          "yaw_rad": 0.4583291419786671,
+          "upright_cosine": 0.9999673235606334,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612654830365195,
+          "tip_radius_mm": 2.227166480291958,
+          "tip_height_mm": 0.03930327717064516,
+          "yaw_rad": 0.4660071300106392,
+          "upright_cosine": 0.9998618097981885,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.267043680378332,
+          "tip_radius_mm": 2.2327531727871013,
+          "tip_height_mm": 0.004833106259863995,
+          "yaw_rad": 0.45728315621472215,
+          "upright_cosine": 0.9999693452441192,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2413367520466156,
+          "tip_radius_mm": 2.182598715836906,
+          "tip_height_mm": -0.003566638630767477,
+          "yaw_rad": 0.48818900176938484,
+          "upright_cosine": 0.9996386427311732,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200375134652889,
+          "tip_radius_mm": 2.139082362546304,
+          "tip_height_mm": 0.08005125880639305,
+          "yaw_rad": 0.5252697486184588,
+          "upright_cosine": 0.9997878725391592,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.187206105290883,
+          "tip_radius_mm": 2.1532188619119386,
+          "tip_height_mm": 0.0697791534718478,
+          "yaw_rad": 0.5364764650555507,
+          "upright_cosine": 0.9999600863766006,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.178704248267603,
+          "tip_radius_mm": 2.162817803073028,
+          "tip_height_mm": 0.0404392386009311,
+          "yaw_rad": 0.5306844871690484,
+          "upright_cosine": 0.9999649028056923,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.1884747931344153,
+          "tip_radius_mm": 2.122420280478486,
+          "tip_height_mm": -0.0443091140711831,
+          "yaw_rad": 0.5572394400116275,
+          "upright_cosine": 0.9986693163382862,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.123961794229322,
+          "tip_radius_mm": 2.0644319076306323,
+          "tip_height_mm": 0.08655378964189994,
+          "yaw_rad": 0.6060258897758025,
+          "upright_cosine": 0.9996645879805562,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0518314557296247,
+          "tip_radius_mm": 2.005058932026569,
+          "tip_height_mm": 0.06792936331961555,
+          "yaw_rad": 0.6334395394359047,
+          "upright_cosine": 0.9999890547430528,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.058677466642903,
+          "tip_radius_mm": 2.0460093849025798,
+          "tip_height_mm": 0.04169854191034977,
+          "yaw_rad": 0.6231709301167779,
+          "upright_cosine": 0.9998900914890875,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0910789320590113,
+          "tip_radius_mm": 2.00698928660474,
+          "tip_height_mm": -0.07825250040522055,
+          "yaw_rad": 0.6455811423092372,
+          "upright_cosine": 0.9976360968960714,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.01589566025373,
+          "tip_radius_mm": 1.9472447287835142,
+          "tip_height_mm": 0.07055758066053397,
+          "yaw_rad": 0.6975333106934103,
+          "upright_cosine": 0.9996732885428069,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9273994594656303,
+          "tip_radius_mm": 1.864697704594371,
+          "tip_height_mm": 0.05114711947874945,
+          "yaw_rad": 0.7237871968341478,
+          "upright_cosine": 0.9998869834352625,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.92065508860221,
+          "tip_radius_mm": 1.9116553561091063,
+          "tip_height_mm": 0.046337218172318284,
+          "yaw_rad": 0.71594594860275,
+          "upright_cosine": 0.9997747512633409,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9634823861885988,
+          "tip_radius_mm": 1.8830010679566573,
+          "tip_height_mm": -0.07451675074773542,
+          "yaw_rad": 0.7302963745004474,
+          "upright_cosine": 0.9980188978760192,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8870200461473434,
+          "tip_radius_mm": 1.8266617296759151,
+          "tip_height_mm": 0.0719039838477803,
+          "yaw_rad": 0.7812816648111935,
+          "upright_cosine": 0.9996201446688745,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8153822935020272,
+          "tip_radius_mm": 1.7503484966002925,
+          "tip_height_mm": 0.030348902655164156,
+          "yaw_rad": 0.804665974607874,
+          "upright_cosine": 0.9996752997910224,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.777284358626536,
+          "tip_radius_mm": 1.7862019743324544,
+          "tip_height_mm": 0.056863834146812814,
+          "yaw_rad": 0.8025540947710971,
+          "upright_cosine": 0.9994356019295573,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8268971419073448,
+          "tip_radius_mm": 1.769271039232658,
+          "tip_height_mm": -0.042634642046120885,
+          "yaw_rad": 0.8109801329153096,
+          "upright_cosine": 0.999078250942097,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7645701577003712,
+          "tip_radius_mm": 1.7174318091443288,
+          "tip_height_mm": 0.07108037883902216,
+          "yaw_rad": 0.8594957272241409,
+          "upright_cosine": 0.9997833476385428,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7170784976219544,
+          "tip_radius_mm": 1.662110311397099,
+          "tip_height_mm": 0.02575813690235959,
+          "yaw_rad": 0.8785563014226268,
+          "upright_cosine": 0.999502670104231,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.648796108289799,
+          "tip_radius_mm": 1.6730659930368708,
+          "tip_height_mm": 0.06727128419225539,
+          "yaw_rad": 0.8912241733694299,
+          "upright_cosine": 0.9992936015598332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.702018956908366,
+          "tip_radius_mm": 1.6752617869604138,
+          "tip_height_mm": -0.013300701099831919,
+          "yaw_rad": 0.8897503939817244,
+          "upright_cosine": 0.9996993233697073,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.655652202602222,
+          "tip_radius_mm": 1.619206708687436,
+          "tip_height_mm": 0.044771875389408966,
+          "yaw_rad": 0.9384100315787387,
+          "upright_cosine": 0.9999475964702642,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6131584499654297,
+          "tip_radius_mm": 1.5743056690830373,
+          "tip_height_mm": 0.06739693817821599,
+          "yaw_rad": 0.9638034249558448,
+          "upright_cosine": 0.9997989932529998,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5374264794944852,
+          "tip_radius_mm": 1.560807757454502,
+          "tip_height_mm": 0.07640671756583545,
+          "yaw_rad": 0.9901188034853045,
+          "upright_cosine": 0.9997225264104173,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.578759515677948,
+          "tip_radius_mm": 1.5817892976063852,
+          "tip_height_mm": 0.008516952180202902,
+          "yaw_rad": 0.9820470847654763,
+          "upright_cosine": 0.9999243668631208,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.555818889324249,
+          "tip_radius_mm": 1.5253938298050165,
+          "tip_height_mm": -0.0003885471697463172,
+          "yaw_rad": 1.0237348384953895,
+          "upright_cosine": 0.9993582168968181,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5019423300744787,
+          "tip_radius_mm": 1.4803335839519254,
+          "tip_height_mm": 0.10474655605418778,
+          "yaw_rad": 1.063922611113768,
+          "upright_cosine": 0.9997050156377626,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4315983999805018,
+          "tip_radius_mm": 1.452296799528864,
+          "tip_height_mm": 0.07669096020554486,
+          "yaw_rad": 1.0886487195063985,
+          "upright_cosine": 0.9999865626613077,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4526213691760144,
+          "tip_radius_mm": 1.4857007271241987,
+          "tip_height_mm": 0.028410208036366014,
+          "yaw_rad": 1.0827735938225584,
+          "upright_cosine": 0.9999898819765876,
+          "elapsed_s": 0.66,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.463336435136885,
+          "tip_radius_mm": 1.4375499177859807,
+          "tip_height_mm": -0.04913259823106961,
+          "yaw_rad": 1.1120022876986364,
+          "upright_cosine": 0.9980293211941103,
+          "elapsed_s": 0.68,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3931763300634892,
+          "tip_radius_mm": 1.38901012055049,
+          "tip_height_mm": 0.09352670404920288,
+          "yaw_rad": 1.1620107240909399,
+          "upright_cosine": 0.9996636985744871,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3301343476101386,
+          "tip_radius_mm": 1.3519766665432265,
+          "tip_height_mm": 0.08782751667314212,
+          "yaw_rad": 1.1871803381154158,
+          "upright_cosine": 0.9997881283642263,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3310233256544366,
+          "tip_radius_mm": 1.3950686291591876,
+          "tip_height_mm": 0.04715105185193183,
+          "yaw_rad": 1.1823566772200196,
+          "upright_cosine": 0.9999648507902402,
+          "elapsed_s": 0.74,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3687819982208678,
+          "tip_radius_mm": 1.3575632697526065,
+          "tip_height_mm": -0.07443650828836104,
+          "yaw_rad": 1.2043230836612675,
+          "upright_cosine": 0.997207852325182,
+          "elapsed_s": 0.76,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.290915238867261,
+          "tip_radius_mm": 1.3145061005900749,
+          "tip_height_mm": 0.07701304896544478,
+          "yaw_rad": 1.2563899309298856,
+          "upright_cosine": 0.9996626944243254,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2270028120152017,
+          "tip_radius_mm": 1.266425389299494,
+          "tip_height_mm": 0.08500845176840213,
+          "yaw_rad": 1.283604681606896,
+          "upright_cosine": 0.9995234641859531,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2119005864852956,
+          "tip_radius_mm": 1.3185247984193171,
+          "tip_height_mm": 0.05670255932441698,
+          "yaw_rad": 1.2798136358421142,
+          "upright_cosine": 0.9997931817690927,
+          "elapsed_s": 0.82,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.262969121009396,
+          "tip_radius_mm": 1.2905176517017254,
+          "tip_height_mm": -0.05998737435197102,
+          "yaw_rad": 1.2982525382219918,
+          "upright_cosine": 0.9979020665137794,
+          "elapsed_s": 0.84,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.188187896036496,
+          "tip_radius_mm": 1.255519791906218,
+          "tip_height_mm": 0.07864075584856373,
+          "yaw_rad": 1.3471404487673089,
+          "upright_cosine": 0.9996087229600138,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1322670443183889,
+          "tip_radius_mm": 1.2096317125976435,
+          "tip_height_mm": 0.05757364950353902,
+          "yaw_rad": 1.371437758722196,
+          "upright_cosine": 0.9996616152811464,
+          "elapsed_s": 0.88,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0995348962083278,
+          "tip_radius_mm": 1.2604712049611144,
+          "tip_height_mm": 0.07307017112313499,
+          "yaw_rad": 1.3773784127525777,
+          "upright_cosine": 0.9994755594719964,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1495334134597972,
+          "tip_radius_mm": 1.2379438329514572,
+          "tip_height_mm": -0.023780915942394593,
+          "yaw_rad": 1.3940397264965296,
+          "upright_cosine": 0.9990309078286924,
+          "elapsed_s": 0.92,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0901850739712833,
+          "tip_radius_mm": 1.2088863658292501,
+          "tip_height_mm": 0.0799446197997564,
+          "yaw_rad": 1.4391667046706782,
+          "upright_cosine": 0.9997303495738706,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0517370859882145,
+          "tip_radius_mm": 1.1776687308152634,
+          "tip_height_mm": 0.04793827005039111,
+          "yaw_rad": 1.4604781531152142,
+          "upright_cosine": 0.999673861027364,
+          "elapsed_s": 0.96,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0025803173650187,
+          "tip_radius_mm": 1.216862119969507,
+          "tip_height_mm": 0.08809674706896889,
+          "yaw_rad": 1.4830417620576488,
+          "upright_cosine": 0.9994303545699303,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0525307789433078,
+          "tip_radius_mm": 1.2118998600461166,
+          "tip_height_mm": 0.0008787043828206442,
+          "yaw_rad": 1.4852510289398961,
+          "upright_cosine": 0.9997311781119158,
+          "elapsed_s": 1.0,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0148243380459643,
+          "tip_radius_mm": 1.1840313875420092,
+          "tip_height_mm": 0.0533493027128259,
+          "yaw_rad": 1.5236333682868493,
+          "upright_cosine": 0.9999646237423307,
+          "elapsed_s": 1.02,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9977750284657355,
+          "tip_radius_mm": 1.17941318744043,
+          "tip_height_mm": 0.06337556848314121,
+          "yaw_rad": 1.5426992071022563,
+          "upright_cosine": 0.9998329075939554,
+          "elapsed_s": 1.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.9854339906459534,
+          "tip_radius_mm": 1.1916888793501297,
+          "tip_height_mm": 0.051467102614869864,
+          "yaw_rad": 1.53930468558232,
+          "upright_cosine": 0.9999848403728654,
+          "elapsed_s": 1.06,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.001319232837888,
+          "tip_radius_mm": 1.1977942759575109,
+          "tip_height_mm": 0.03503657584310654,
+          "yaw_rad": 1.5349370939280707,
+          "upright_cosine": 0.9999865476848593,
+          "elapsed_s": 1.08,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0009212051584049,
+          "tip_radius_mm": 1.195101896057791,
+          "tip_height_mm": 0.026231284019850892,
+          "yaw_rad": 1.5293316299240658,
+          "upright_cosine": 0.9999869487296883,
+          "elapsed_s": 1.1,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0005263686132628,
+          "tip_radius_mm": 1.19603721726018,
+          "tip_height_mm": 0.028580422286935747,
+          "yaw_rad": 1.5348371468354383,
+          "upright_cosine": 0.9999752292022754,
+          "elapsed_s": 1.12,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0016438230884024,
+          "tip_radius_mm": 1.1963896008114248,
+          "tip_height_mm": 0.02142014968728037,
+          "yaw_rad": 1.5341462403052741,
+          "upright_cosine": 0.999963260427774,
+          "elapsed_s": 1.14,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0037609307356834,
+          "tip_radius_mm": 1.197974706590661,
+          "tip_height_mm": 0.01908238542791396,
+          "yaw_rad": 1.5339852531383569,
+          "upright_cosine": 0.9999645622523058,
+          "elapsed_s": 1.16,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.003001990544611,
+          "tip_radius_mm": 1.195122923972092,
+          "tip_height_mm": 0.018437070815107787,
+          "yaw_rad": 1.5328638731694455,
+          "upright_cosine": 0.9999554401326526,
+          "elapsed_s": 1.18,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0023926346043055,
+          "tip_radius_mm": 1.1952564044378495,
+          "tip_height_mm": 0.02046899665564636,
+          "yaw_rad": 1.533910103284428,
+          "upright_cosine": 0.9999636690595337,
+          "elapsed_s": 1.2,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0026076339782246,
+          "tip_radius_mm": 1.1958263377703198,
+          "tip_height_mm": 0.019535558467994013,
+          "yaw_rad": 1.5332047115169483,
+          "upright_cosine": 0.9999588696127975,
+          "elapsed_s": 1.22,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027613932082124,
+          "tip_radius_mm": 1.1961070196140577,
+          "tip_height_mm": 0.01934591248771339,
+          "yaw_rad": 1.5332729172818214,
+          "upright_cosine": 0.9999611431385474,
+          "elapsed_s": 1.24,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0030020567712823,
+          "tip_radius_mm": 1.1957005229489053,
+          "tip_height_mm": 0.019254805027397015,
+          "yaw_rad": 1.5333735849902526,
+          "upright_cosine": 0.9999592798066816,
+          "elapsed_s": 1.26,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0026861280164778,
+          "tip_radius_mm": 1.195628875803507,
+          "tip_height_mm": 0.019879007315536823,
+          "yaw_rad": 1.533613465504001,
+          "upright_cosine": 0.9999619062947225,
+          "elapsed_s": 1.28,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027430652931832,
+          "tip_radius_mm": 1.1957253207499792,
+          "tip_height_mm": 0.019291221137153147,
+          "yaw_rad": 1.5330792762960523,
+          "upright_cosine": 0.9999584028196333,
+          "elapsed_s": 1.3,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027436458198669,
+          "tip_radius_mm": 1.1958622786998057,
+          "tip_height_mm": 0.019359308950293502,
+          "yaw_rad": 1.5330465342814905,
+          "upright_cosine": 0.9999595568715766,
+          "elapsed_s": 1.32,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.002823858514719,
+          "tip_radius_mm": 1.1956986517460075,
+          "tip_height_mm": 0.019511540982468295,
+          "yaw_rad": 1.533444824815754,
+          "upright_cosine": 0.9999601527131503,
+          "elapsed_s": 1.34,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027627260940546,
+          "tip_radius_mm": 1.1956611280742941,
+          "tip_height_mm": 0.0198215177907472,
+          "yaw_rad": 1.5335396239187453,
+          "upright_cosine": 0.9999613025861901,
+          "elapsed_s": 1.36,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027733056691557,
+          "tip_radius_mm": 1.1956366333459985,
+          "tip_height_mm": 0.019244496727180954,
+          "yaw_rad": 1.533068344707235,
+          "upright_cosine": 0.9999574166043796,
+          "elapsed_s": 1.38,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027256016131725,
+          "tip_radius_mm": 1.195767049878346,
+          "tip_height_mm": 0.019373666895004305,
+          "yaw_rad": 1.5330055058535932,
+          "upright_cosine": 0.999959392578237,
+          "elapsed_s": 1.4,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.002780108353619,
+          "tip_radius_mm": 1.1955962042765422,
+          "tip_height_mm": 0.019716614794888954,
+          "yaw_rad": 1.5334997774414423,
+          "upright_cosine": 0.9999599978986872,
+          "elapsed_s": 1.42,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027716060202758,
+          "tip_radius_mm": 1.1956319664383674,
+          "tip_height_mm": 0.019845461070562564,
+          "yaw_rad": 1.5335156254333766,
+          "upright_cosine": 0.9999611840512336,
+          "elapsed_s": 1.44,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0026858324603143,
+          "tip_radius_mm": 1.1957734978504964,
+          "tip_height_mm": 0.019357196929022324,
+          "yaw_rad": 1.5328941167159966,
+          "upright_cosine": 0.9999595382301776,
+          "elapsed_s": 1.46,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0027211750989167,
+          "tip_radius_mm": 1.1957193993972097,
+          "tip_height_mm": 0.01943332217533164,
+          "yaw_rad": 1.5329863949578015,
+          "upright_cosine": 0.9999595673677714,
+          "elapsed_s": 1.48,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0028654098809222,
+          "tip_radius_mm": 1.1954672583835262,
+          "tip_height_mm": 0.020217466598069944,
+          "yaw_rad": 1.5336735855014423,
+          "upright_cosine": 0.9999605245353697,
+          "elapsed_s": 1.5,
+          "touch": true
+        }
+      ]
+    },
+    "left_1240ms_then_stop": {
+      "drive_segments": [
+        {
+          "left_right": [
+            0.0,
+            0.43
+          ],
+          "duration_s": 1.24
+        },
+        {
+          "left_right": [
+            0.0,
+            0.0
+          ],
+          "duration_s": 0.5
+        }
+      ],
+      "first_touch_s": 0.66,
+      "longest_touch_s": 0.52,
+      "smallest_edge_gap_at_feeding_height_mm": -0.329,
+      "body_radial_gain_mm": 1.363,
+      "yaw_change_deg": 78.9,
+      "minimum_upright_cosine": 0.997,
+      "trace": [
+        {
+          "body_radius_mm": 2.262623459120984,
+          "tip_radius_mm": 2.217838723785596,
+          "tip_height_mm": 0.02348936571224125,
+          "yaw_rad": 0.44007245333292216,
+          "upright_cosine": 0.9999885605670773,
+          "elapsed_s": 0.02,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.257446954848491,
+          "tip_radius_mm": 2.198282094852693,
+          "tip_height_mm": 0.030659060897082174,
+          "yaw_rad": 0.4583291419786671,
+          "upright_cosine": 0.9999673235606334,
+          "elapsed_s": 0.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2612654830365195,
+          "tip_radius_mm": 2.227166480291958,
+          "tip_height_mm": 0.03930327717064516,
+          "yaw_rad": 0.4660071300106392,
+          "upright_cosine": 0.9998618097981885,
+          "elapsed_s": 0.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.267043680378332,
+          "tip_radius_mm": 2.2327531727871013,
+          "tip_height_mm": 0.004833106259863995,
+          "yaw_rad": 0.45728315621472215,
+          "upright_cosine": 0.9999693452441192,
+          "elapsed_s": 0.08,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.2413367520466156,
+          "tip_radius_mm": 2.182598715836906,
+          "tip_height_mm": -0.003566638630767477,
+          "yaw_rad": 0.48818900176938484,
+          "upright_cosine": 0.9996386427311732,
+          "elapsed_s": 0.1,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.200375134652889,
+          "tip_radius_mm": 2.139082362546304,
+          "tip_height_mm": 0.08005125880639305,
+          "yaw_rad": 0.5252697486184588,
+          "upright_cosine": 0.9997878725391592,
+          "elapsed_s": 0.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.187206105290883,
+          "tip_radius_mm": 2.1532188619119386,
+          "tip_height_mm": 0.0697791534718478,
+          "yaw_rad": 0.5364764650555507,
+          "upright_cosine": 0.9999600863766006,
+          "elapsed_s": 0.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.178704248267603,
+          "tip_radius_mm": 2.162817803073028,
+          "tip_height_mm": 0.0404392386009311,
+          "yaw_rad": 0.5306844871690484,
+          "upright_cosine": 0.9999649028056923,
+          "elapsed_s": 0.16,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.1884747931344153,
+          "tip_radius_mm": 2.122420280478486,
+          "tip_height_mm": -0.0443091140711831,
+          "yaw_rad": 0.5572394400116275,
+          "upright_cosine": 0.9986693163382862,
+          "elapsed_s": 0.18,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.123961794229322,
+          "tip_radius_mm": 2.0644319076306323,
+          "tip_height_mm": 0.08655378964189994,
+          "yaw_rad": 0.6060258897758025,
+          "upright_cosine": 0.9996645879805562,
+          "elapsed_s": 0.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0518314557296247,
+          "tip_radius_mm": 2.005058932026569,
+          "tip_height_mm": 0.06792936331961555,
+          "yaw_rad": 0.6334395394359047,
+          "upright_cosine": 0.9999890547430528,
+          "elapsed_s": 0.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.058677466642903,
+          "tip_radius_mm": 2.0460093849025798,
+          "tip_height_mm": 0.04169854191034977,
+          "yaw_rad": 0.6231709301167779,
+          "upright_cosine": 0.9998900914890875,
+          "elapsed_s": 0.24,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.0910789320590113,
+          "tip_radius_mm": 2.00698928660474,
+          "tip_height_mm": -0.07825250040522055,
+          "yaw_rad": 0.6455811423092372,
+          "upright_cosine": 0.9976360968960714,
+          "elapsed_s": 0.26,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 2.01589566025373,
+          "tip_radius_mm": 1.9472447287835142,
+          "tip_height_mm": 0.07055758066053397,
+          "yaw_rad": 0.6975333106934103,
+          "upright_cosine": 0.9996732885428069,
+          "elapsed_s": 0.28,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9273994594656303,
+          "tip_radius_mm": 1.864697704594371,
+          "tip_height_mm": 0.05114711947874945,
+          "yaw_rad": 0.7237871968341478,
+          "upright_cosine": 0.9998869834352625,
+          "elapsed_s": 0.3,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.92065508860221,
+          "tip_radius_mm": 1.9116553561091063,
+          "tip_height_mm": 0.046337218172318284,
+          "yaw_rad": 0.71594594860275,
+          "upright_cosine": 0.9997747512633409,
+          "elapsed_s": 0.32,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.9634823861885988,
+          "tip_radius_mm": 1.8830010679566573,
+          "tip_height_mm": -0.07451675074773542,
+          "yaw_rad": 0.7302963745004474,
+          "upright_cosine": 0.9980188978760192,
+          "elapsed_s": 0.34,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8870200461473434,
+          "tip_radius_mm": 1.8266617296759151,
+          "tip_height_mm": 0.0719039838477803,
+          "yaw_rad": 0.7812816648111935,
+          "upright_cosine": 0.9996201446688745,
+          "elapsed_s": 0.36,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8153822935020272,
+          "tip_radius_mm": 1.7503484966002925,
+          "tip_height_mm": 0.030348902655164156,
+          "yaw_rad": 0.804665974607874,
+          "upright_cosine": 0.9996752997910224,
+          "elapsed_s": 0.38,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.777284358626536,
+          "tip_radius_mm": 1.7862019743324544,
+          "tip_height_mm": 0.056863834146812814,
+          "yaw_rad": 0.8025540947710971,
+          "upright_cosine": 0.9994356019295573,
+          "elapsed_s": 0.4,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.8268971419073448,
+          "tip_radius_mm": 1.769271039232658,
+          "tip_height_mm": -0.042634642046120885,
+          "yaw_rad": 0.8109801329153096,
+          "upright_cosine": 0.999078250942097,
+          "elapsed_s": 0.42,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7645701577003712,
+          "tip_radius_mm": 1.7174318091443288,
+          "tip_height_mm": 0.07108037883902216,
+          "yaw_rad": 0.8594957272241409,
+          "upright_cosine": 0.9997833476385428,
+          "elapsed_s": 0.44,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.7170784976219544,
+          "tip_radius_mm": 1.662110311397099,
+          "tip_height_mm": 0.02575813690235959,
+          "yaw_rad": 0.8785563014226268,
+          "upright_cosine": 0.999502670104231,
+          "elapsed_s": 0.46,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.648796108289799,
+          "tip_radius_mm": 1.6730659930368708,
+          "tip_height_mm": 0.06727128419225539,
+          "yaw_rad": 0.8912241733694299,
+          "upright_cosine": 0.9992936015598332,
+          "elapsed_s": 0.48,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.702018956908366,
+          "tip_radius_mm": 1.6752617869604138,
+          "tip_height_mm": -0.013300701099831919,
+          "yaw_rad": 0.8897503939817244,
+          "upright_cosine": 0.9996993233697073,
+          "elapsed_s": 0.5,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.655652202602222,
+          "tip_radius_mm": 1.619206708687436,
+          "tip_height_mm": 0.044771875389408966,
+          "yaw_rad": 0.9384100315787387,
+          "upright_cosine": 0.9999475964702642,
+          "elapsed_s": 0.52,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.6131584499654297,
+          "tip_radius_mm": 1.5743056690830373,
+          "tip_height_mm": 0.06739693817821599,
+          "yaw_rad": 0.9638034249558448,
+          "upright_cosine": 0.9997989932529998,
+          "elapsed_s": 0.54,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5374264794944852,
+          "tip_radius_mm": 1.560807757454502,
+          "tip_height_mm": 0.07640671756583545,
+          "yaw_rad": 0.9901188034853045,
+          "upright_cosine": 0.9997225264104173,
+          "elapsed_s": 0.56,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.578759515677948,
+          "tip_radius_mm": 1.5817892976063852,
+          "tip_height_mm": 0.008516952180202902,
+          "yaw_rad": 0.9820470847654763,
+          "upright_cosine": 0.9999243668631208,
+          "elapsed_s": 0.58,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.555818889324249,
+          "tip_radius_mm": 1.5253938298050165,
+          "tip_height_mm": -0.0003885471697463172,
+          "yaw_rad": 1.0237348384953895,
+          "upright_cosine": 0.9993582168968181,
+          "elapsed_s": 0.6,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.5019423300744787,
+          "tip_radius_mm": 1.4803335839519254,
+          "tip_height_mm": 0.10474655605418778,
+          "yaw_rad": 1.063922611113768,
+          "upright_cosine": 0.9997050156377626,
+          "elapsed_s": 0.62,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4315983999805018,
+          "tip_radius_mm": 1.452296799528864,
+          "tip_height_mm": 0.07669096020554486,
+          "yaw_rad": 1.0886487195063985,
+          "upright_cosine": 0.9999865626613077,
+          "elapsed_s": 0.64,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.4526213691760144,
+          "tip_radius_mm": 1.4857007271241987,
+          "tip_height_mm": 0.028410208036366014,
+          "yaw_rad": 1.0827735938225584,
+          "upright_cosine": 0.9999898819765876,
+          "elapsed_s": 0.66,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.463336435136885,
+          "tip_radius_mm": 1.4375499177859807,
+          "tip_height_mm": -0.04913259823106961,
+          "yaw_rad": 1.1120022876986364,
+          "upright_cosine": 0.9980293211941103,
+          "elapsed_s": 0.68,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3931763300634892,
+          "tip_radius_mm": 1.38901012055049,
+          "tip_height_mm": 0.09352670404920288,
+          "yaw_rad": 1.1620107240909399,
+          "upright_cosine": 0.9996636985744871,
+          "elapsed_s": 0.7,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3301343476101386,
+          "tip_radius_mm": 1.3519766665432265,
+          "tip_height_mm": 0.08782751667314212,
+          "yaw_rad": 1.1871803381154158,
+          "upright_cosine": 0.9997881283642263,
+          "elapsed_s": 0.72,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.3310233256544366,
+          "tip_radius_mm": 1.3950686291591876,
+          "tip_height_mm": 0.04715105185193183,
+          "yaw_rad": 1.1823566772200196,
+          "upright_cosine": 0.9999648507902402,
+          "elapsed_s": 0.74,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.3687819982208678,
+          "tip_radius_mm": 1.3575632697526065,
+          "tip_height_mm": -0.07443650828836104,
+          "yaw_rad": 1.2043230836612675,
+          "upright_cosine": 0.997207852325182,
+          "elapsed_s": 0.76,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.290915238867261,
+          "tip_radius_mm": 1.3145061005900749,
+          "tip_height_mm": 0.07701304896544478,
+          "yaw_rad": 1.2563899309298856,
+          "upright_cosine": 0.9996626944243254,
+          "elapsed_s": 0.78,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2270028120152017,
+          "tip_radius_mm": 1.266425389299494,
+          "tip_height_mm": 0.08500845176840213,
+          "yaw_rad": 1.283604681606896,
+          "upright_cosine": 0.9995234641859531,
+          "elapsed_s": 0.8,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.2119005864852956,
+          "tip_radius_mm": 1.3185247984193171,
+          "tip_height_mm": 0.05670255932441698,
+          "yaw_rad": 1.2798136358421142,
+          "upright_cosine": 0.9997931817690927,
+          "elapsed_s": 0.82,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.262969121009396,
+          "tip_radius_mm": 1.2905176517017254,
+          "tip_height_mm": -0.05998737435197102,
+          "yaw_rad": 1.2982525382219918,
+          "upright_cosine": 0.9979020665137794,
+          "elapsed_s": 0.84,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.188187896036496,
+          "tip_radius_mm": 1.255519791906218,
+          "tip_height_mm": 0.07864075584856373,
+          "yaw_rad": 1.3471404487673089,
+          "upright_cosine": 0.9996087229600138,
+          "elapsed_s": 0.86,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1322670443183889,
+          "tip_radius_mm": 1.2096317125976435,
+          "tip_height_mm": 0.05757364950353902,
+          "yaw_rad": 1.371437758722196,
+          "upright_cosine": 0.9996616152811464,
+          "elapsed_s": 0.88,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0995348962083278,
+          "tip_radius_mm": 1.2604712049611144,
+          "tip_height_mm": 0.07307017112313499,
+          "yaw_rad": 1.3773784127525777,
+          "upright_cosine": 0.9994755594719964,
+          "elapsed_s": 0.9,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.1495334134597972,
+          "tip_radius_mm": 1.2379438329514572,
+          "tip_height_mm": -0.023780915942394593,
+          "yaw_rad": 1.3940397264965296,
+          "upright_cosine": 0.9990309078286924,
+          "elapsed_s": 0.92,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0901850739712833,
+          "tip_radius_mm": 1.2088863658292501,
+          "tip_height_mm": 0.0799446197997564,
+          "yaw_rad": 1.4391667046706782,
+          "upright_cosine": 0.9997303495738706,
+          "elapsed_s": 0.94,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0517370859882145,
+          "tip_radius_mm": 1.1776687308152634,
+          "tip_height_mm": 0.04793827005039111,
+          "yaw_rad": 1.4604781531152142,
+          "upright_cosine": 0.999673861027364,
+          "elapsed_s": 0.96,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.0025803173650187,
+          "tip_radius_mm": 1.216862119969507,
+          "tip_height_mm": 0.08809674706896889,
+          "yaw_rad": 1.4830417620576488,
+          "upright_cosine": 0.9994303545699303,
+          "elapsed_s": 0.98,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 1.0525307789433078,
+          "tip_radius_mm": 1.2118998600461166,
+          "tip_height_mm": 0.0008787043828206442,
+          "yaw_rad": 1.4852510289398961,
+          "upright_cosine": 0.9997311781119158,
+          "elapsed_s": 1.0,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 1.014141829368198,
+          "tip_radius_mm": 1.1778925115801628,
+          "tip_height_mm": 0.04474430157312989,
+          "yaw_rad": 1.5295841443643197,
+          "upright_cosine": 0.9999625139313252,
+          "elapsed_s": 1.02,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9772674262521095,
+          "tip_radius_mm": 1.1608367798921124,
+          "tip_height_mm": 0.08651592760727911,
+          "yaw_rad": 1.5619220003848182,
+          "upright_cosine": 0.9996574741929923,
+          "elapsed_s": 1.04,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.9353652131524852,
+          "tip_radius_mm": 1.1983394183044154,
+          "tip_height_mm": 0.0846823607641892,
+          "yaw_rad": 1.5878521157935679,
+          "upright_cosine": 0.9996043024938596,
+          "elapsed_s": 1.06,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.9792342021604599,
+          "tip_radius_mm": 1.2140420752303251,
+          "tip_height_mm": 0.015345809362935142,
+          "yaw_rad": 1.5811183846904378,
+          "upright_cosine": 0.9999773830894609,
+          "elapsed_s": 1.08,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.963524051280238,
+          "tip_radius_mm": 1.1710240359533561,
+          "tip_height_mm": -0.0010445369543562733,
+          "yaw_rad": 1.6218405435069185,
+          "upright_cosine": 0.9995425472918673,
+          "elapsed_s": 1.1,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9132383015681727,
+          "tip_radius_mm": 1.1600082205889326,
+          "tip_height_mm": 0.11116153749047819,
+          "yaw_rad": 1.6680127831338833,
+          "upright_cosine": 0.9994446753342952,
+          "elapsed_s": 1.12,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.8972025404194174,
+          "tip_radius_mm": 1.2011366288448209,
+          "tip_height_mm": 0.0829237790902923,
+          "yaw_rad": 1.690051615722171,
+          "upright_cosine": 0.9998915161180731,
+          "elapsed_s": 1.14,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.9279757787439049,
+          "tip_radius_mm": 1.235864959580662,
+          "tip_height_mm": 0.03334387787210877,
+          "yaw_rad": 1.686872066647521,
+          "upright_cosine": 0.9999805477468965,
+          "elapsed_s": 1.16,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9418060504600612,
+          "tip_radius_mm": 1.1876862962835824,
+          "tip_height_mm": -0.05008535004593037,
+          "yaw_rad": 1.7153851746469917,
+          "upright_cosine": 0.9985740990486175,
+          "elapsed_s": 1.18,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.8792155375590507,
+          "tip_radius_mm": 1.186441320578657,
+          "tip_height_mm": 0.09314495265000422,
+          "yaw_rad": 1.7684360044335794,
+          "upright_cosine": 0.9994948248689624,
+          "elapsed_s": 1.2,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.8776363936992698,
+          "tip_radius_mm": 1.2209090729655736,
+          "tip_height_mm": 0.08828699934276013,
+          "yaw_rad": 1.790988075221705,
+          "upright_cosine": 0.9997430558591099,
+          "elapsed_s": 1.22,
+          "touch": false
+        },
+        {
+          "body_radius_mm": 0.9036501112016171,
+          "tip_radius_mm": 1.2722820483436992,
+          "tip_height_mm": 0.04817840396644846,
+          "yaw_rad": 1.7886883514463867,
+          "upright_cosine": 0.9998851180553505,
+          "elapsed_s": 1.24,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9271952003849505,
+          "tip_radius_mm": 1.2415139461882678,
+          "tip_height_mm": -0.03745602887972638,
+          "yaw_rad": 1.8015781847130217,
+          "upright_cosine": 0.9992992447199576,
+          "elapsed_s": 1.26,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.8953651268827054,
+          "tip_radius_mm": 1.2529637791302726,
+          "tip_height_mm": 0.04996368729367193,
+          "yaw_rad": 1.831096906463212,
+          "upright_cosine": 0.9998062765699876,
+          "elapsed_s": 1.28,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.8951904660709898,
+          "tip_radius_mm": 1.2566800386041632,
+          "tip_height_mm": 0.038152022188370494,
+          "yaw_rad": 1.8298771931078233,
+          "upright_cosine": 0.999955502550742,
+          "elapsed_s": 1.3,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.8981665010931225,
+          "tip_radius_mm": 1.2683996445403407,
+          "tip_height_mm": 0.03528004562665163,
+          "yaw_rad": 1.8285284729019795,
+          "upright_cosine": 0.9999957441220851,
+          "elapsed_s": 1.32,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9043023025601526,
+          "tip_radius_mm": 1.259227851359592,
+          "tip_height_mm": 0.005689476622970396,
+          "yaw_rad": 1.8191446109739353,
+          "upright_cosine": 0.999923840352614,
+          "elapsed_s": 1.34,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.8993159097129787,
+          "tip_radius_mm": 1.261208053704569,
+          "tip_height_mm": 0.018235331679577027,
+          "yaw_rad": 1.824246921409832,
+          "upright_cosine": 0.9999886501444047,
+          "elapsed_s": 1.36,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9035711366216247,
+          "tip_radius_mm": 1.2631187067061742,
+          "tip_height_mm": 0.014174183194008982,
+          "yaw_rad": 1.8244096778572485,
+          "upright_cosine": 0.999965926971561,
+          "elapsed_s": 1.38,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9034452680513076,
+          "tip_radius_mm": 1.265191157347784,
+          "tip_height_mm": 0.015656450980116504,
+          "yaw_rad": 1.8238571022223646,
+          "upright_cosine": 0.9999727972673151,
+          "elapsed_s": 1.4,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9048035218780089,
+          "tip_radius_mm": 1.2636528976520267,
+          "tip_height_mm": 0.010851468147059479,
+          "yaw_rad": 1.823187240725624,
+          "upright_cosine": 0.9999600809290731,
+          "elapsed_s": 1.42,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9020716516822255,
+          "tip_radius_mm": 1.2627374377090157,
+          "tip_height_mm": 0.015017908897792281,
+          "yaw_rad": 1.8236865681170906,
+          "upright_cosine": 0.999976132841139,
+          "elapsed_s": 1.44,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031802341690935,
+          "tip_radius_mm": 1.2633712382684807,
+          "tip_height_mm": 0.01389551378133591,
+          "yaw_rad": 1.8234896745479892,
+          "upright_cosine": 0.9999699254873372,
+          "elapsed_s": 1.46,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031669599362074,
+          "tip_radius_mm": 1.2637574548529027,
+          "tip_height_mm": 0.01421746289305409,
+          "yaw_rad": 1.8233835830860614,
+          "upright_cosine": 0.9999706394434555,
+          "elapsed_s": 1.48,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9034802663521009,
+          "tip_radius_mm": 1.2634114409809718,
+          "tip_height_mm": 0.013795813937218238,
+          "yaw_rad": 1.823878838414401,
+          "upright_cosine": 0.999969970197267,
+          "elapsed_s": 1.5,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9028836245991877,
+          "tip_radius_mm": 1.2632174586701042,
+          "tip_height_mm": 0.014176855148428952,
+          "yaw_rad": 1.8236856269359087,
+          "upright_cosine": 0.9999721688229759,
+          "elapsed_s": 1.52,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9030531627511076,
+          "tip_radius_mm": 1.263659625956553,
+          "tip_height_mm": 0.014098374333596453,
+          "yaw_rad": 1.82311262075813,
+          "upright_cosine": 0.9999727377379263,
+          "elapsed_s": 1.54,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031739842925212,
+          "tip_radius_mm": 1.26352527397728,
+          "tip_height_mm": 0.013939099467902422,
+          "yaw_rad": 1.8232538940168987,
+          "upright_cosine": 0.9999705540964922,
+          "elapsed_s": 1.56,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031367268741574,
+          "tip_radius_mm": 1.263663753216642,
+          "tip_height_mm": 0.014332702736650438,
+          "yaw_rad": 1.823723099001328,
+          "upright_cosine": 0.9999747661767445,
+          "elapsed_s": 1.58,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9030226634036777,
+          "tip_radius_mm": 1.2633677961980359,
+          "tip_height_mm": 0.01416467615937303,
+          "yaw_rad": 1.8236852158979358,
+          "upright_cosine": 0.9999724207481919,
+          "elapsed_s": 1.6,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9030346894089464,
+          "tip_radius_mm": 1.2631867940041548,
+          "tip_height_mm": 0.01422745582292026,
+          "yaw_rad": 1.8235526985582504,
+          "upright_cosine": 0.999972246688329,
+          "elapsed_s": 1.62,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031424655810928,
+          "tip_radius_mm": 1.2634994928154903,
+          "tip_height_mm": 0.013997799607187639,
+          "yaw_rad": 1.8231828260414678,
+          "upright_cosine": 0.9999712321556549,
+          "elapsed_s": 1.64,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9029672664361059,
+          "tip_radius_mm": 1.2638667671616681,
+          "tip_height_mm": 0.014101043810855807,
+          "yaw_rad": 1.8231954210655037,
+          "upright_cosine": 0.9999756985142821,
+          "elapsed_s": 1.66,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9030297148916889,
+          "tip_radius_mm": 1.2633815827489383,
+          "tip_height_mm": 0.014281251621789864,
+          "yaw_rad": 1.8236749294728127,
+          "upright_cosine": 0.9999729027245412,
+          "elapsed_s": 1.68,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031046616782356,
+          "tip_radius_mm": 1.263317063132373,
+          "tip_height_mm": 0.014224362215754571,
+          "yaw_rad": 1.823560388506394,
+          "upright_cosine": 0.9999728428541125,
+          "elapsed_s": 1.7,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9031148011180247,
+          "tip_radius_mm": 1.2634604229835185,
+          "tip_height_mm": 0.01405852953608655,
+          "yaw_rad": 1.8231297987351165,
+          "upright_cosine": 0.9999713051038737,
+          "elapsed_s": 1.72,
+          "touch": true
+        },
+        {
+          "body_radius_mm": 0.9029756819444623,
+          "tip_radius_mm": 1.2633499264878945,
+          "tip_height_mm": 0.014006530649496557,
+          "yaw_rad": 1.8232120567793304,
+          "upright_cosine": 0.9999716449535384,
+          "elapsed_s": 1.74,
+          "touch": true
+        }
+      ]
+    }
+  },
+  "max_release_qpos_error": 0.0,
+  "max_baseline_position_error_mm": 0.0
+}

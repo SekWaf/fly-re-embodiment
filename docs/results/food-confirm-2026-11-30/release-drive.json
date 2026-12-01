@@ -1,0 +1,165 @@
+{
+  "real151602": {
+    "brake_release_s": 4.86,
+    "sugar_bearing_at_release_deg": 58.93,
+    "feet_on_sugar_at_release": [
+      "lf"
+    ],
+    "first_unbraked_decision_left_right": [
+      -0.17200000000000001,
+      0.43
+    ],
+    "windows": {
+      "first_0.24_s": {
+        "mean_applied_right_minus_left_drive": 0.43007,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 12
+        },
+        "body_yaw_change_deg": 5.22,
+        "end_sugar_bearing_deg": 60.07,
+        "body_radial_gain_mm": 0.142
+      },
+      "first_1.00_s": {
+        "mean_applied_right_minus_left_drive": 0.05442,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 27,
+          "away": 23
+        },
+        "body_yaw_change_deg": -8.07,
+        "end_sugar_bearing_deg": 125.87,
+        "body_radial_gain_mm": -0.102
+      }
+    }
+  },
+  "real151603": {
+    "brake_release_s": 5.74,
+    "sugar_bearing_at_release_deg": 59.03,
+    "feet_on_sugar_at_release": [
+      "lf"
+    ],
+    "first_unbraked_decision_left_right": [
+      0.17416619753699986,
+      0.43
+    ],
+    "windows": {
+      "first_0.24_s": {
+        "mean_applied_right_minus_left_drive": 0.26776,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 12
+        },
+        "body_yaw_change_deg": 4.18,
+        "end_sugar_bearing_deg": 64.4,
+        "body_radial_gain_mm": 0.277
+      },
+      "first_1.00_s": {
+        "mean_applied_right_minus_left_drive": 0.02508,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 32,
+          "away": 18
+        },
+        "body_yaw_change_deg": 8.24,
+        "end_sugar_bearing_deg": 132.45,
+        "body_radial_gain_mm": 0.044
+      }
+    }
+  },
+  "real151605": {
+    "brake_release_s": 6.06,
+    "sugar_bearing_at_release_deg": 77.68,
+    "feet_on_sugar_at_release": [
+      "lf",
+      "lm"
+    ],
+    "first_unbraked_decision_left_right": [
+      0.425607510411043,
+      0.026212445708796384
+    ],
+    "windows": {
+      "first_0.24_s": {
+        "mean_applied_right_minus_left_drive": -0.27067,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "away": 11,
+          "toward": 1
+        },
+        "body_yaw_change_deg": -6.29,
+        "end_sugar_bearing_deg": 95.01,
+        "body_radial_gain_mm": 0.04
+      },
+      "first_1.00_s": {
+        "mean_applied_right_minus_left_drive": 0.00284,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "away": 22,
+          "toward": 28
+        },
+        "body_yaw_change_deg": 1.32,
+        "end_sugar_bearing_deg": 136.02,
+        "body_radial_gain_mm": -1.148
+      }
+    }
+  },
+  "real151609": {
+    "brake_release_s": 21.64,
+    "sugar_bearing_at_release_deg": 79.36,
+    "feet_on_sugar_at_release": [
+      "lf",
+      "lm"
+    ],
+    "first_unbraked_decision_left_right": [
+      0.2592509996804452,
+      0.43
+    ],
+    "windows": {
+      "first_0.24_s": {
+        "mean_applied_right_minus_left_drive": 0.00867,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 6,
+          "away": 6
+        },
+        "body_yaw_change_deg": -1.45,
+        "end_sugar_bearing_deg": 98.13,
+        "body_radial_gain_mm": 0.046
+      },
+      "first_1.00_s": {
+        "mean_applied_right_minus_left_drive": 0.20102,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 35,
+          "away": 15
+        },
+        "body_yaw_change_deg": 20.46,
+        "end_sugar_bearing_deg": 130.22,
+        "body_radial_gain_mm": -1.045
+      }
+    }
+  },
+  "real151612": {
+    "brake_release_s": 5.12,
+    "sugar_bearing_at_release_deg": 111.29,
+    "feet_on_sugar_at_release": [],
+    "first_unbraked_decision_left_right": [
+      0.025783286000616468,
+      0.35891522124439856
+    ],
+    "windows": {
+      "first_0.24_s": {
+        "mean_applied_right_minus_left_drive": -0.07396,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 6,
+          "away": 6
+        },
+        "body_yaw_change_deg": -2.56,
+        "end_sugar_bearing_deg": 118.17,
+        "body_radial_gain_mm": -0.146
+      },
+      "first_1.00_s": {
+        "mean_applied_right_minus_left_drive": -0.34455,
+        "applied_drive_directions_relative_to_release_bearing": {
+          "toward": 6,
+          "away": 44
+        },
+        "body_yaw_change_deg": -53.53,
+        "end_sugar_bearing_deg": 175.46,
+        "body_radial_gain_mm": -1.994
+      }
+    }
+  }
+}
