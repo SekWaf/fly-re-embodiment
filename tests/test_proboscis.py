@@ -264,3 +264,31 @@ def test_anatomical_hinge_reaches_like_flybody_and_draws_a_membrane():
             if anatomical:
                 assert m.geom_contype[g] == 0 and m.geom_conaffinity[g] == 0
     assert drops[True] > 0.85 and drops[True] > drops[False] + 0.1
+
+
+@pytest.mark.integration
+def test_lowering_brings_the_extended_mouth_to_the_floor_and_back():
+    """Owner decision 2026-11-30: a fly stopped on sugar lowers its body. Every tibia flexed by
+    0.15 rad lowers the head to about 0.9 mm and the fully extended anatomical proboscis then
+    reaches the floor; releasing raises the body again; the fly stays upright."""
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=True) as body:
+        body.set_proboscis(1.0)
+        body.advance(0.6, (0.0, 0.0))
+        up = body.head_centre_mm()[2]
+        body.set_lowering(1.0, -0.15)
+        body.advance(0.8, (0.0, 0.0))
+        low, tip = body.head_centre_mm()[2], body.labellum_tip_mm()[2]
+        assert up - low > 0.1 and 0.85 < low < 0.97
+        assert tip <= 0.06
+        assert body.observe().upright_cosine > 0.99
+        body.set_lowering(0.0, -0.15)
+        body.advance(1.0, (0.43, 0.43))  # walks on: the stance is rebuilt step by step
+        after = body.head_centre_mm()[2]
+    with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=True) as plain:
+        plain.set_proboscis(1.0)
+        plain.advance(0.6, (0.0, 0.0))
+        plain.advance(0.8, (0.0, 0.0))
+        plain.advance(1.0, (0.43, 0.43))
+        assert abs(after - plain.head_centre_mm()[2]) < 0.05

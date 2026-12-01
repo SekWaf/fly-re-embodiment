@@ -12,6 +12,11 @@ from .interfaces import MotorCommand, Observation
 FEET = ("lf", "lm", "lh", "rf", "rm", "rh")  # left/right front, middle, hind legs
 
 
+# Index of each leg's femur-tibia pitch in the 42 leg joint angles (7 per leg: coxa yaw, pitch,
+# roll; trochanter-femur pitch, roll; femur-tibia pitch; tibia-tarsus pitch; FlyGym leg order).
+TIBIA_PITCH_INDEX = [leg * 7 + 5 for leg in range(6)]
+
+
 class FlyGymBody:
     def __init__(
         self,
@@ -47,6 +52,10 @@ class FlyGymBody:
         self.head_aim = head_aim
         self._proboscis_extension = 0.0
         self._aim = {}
+        # Lowering the body (stand-in, owner decision 2026-11-30): every tibia flexed by
+        # ``_lower_rad`` x level; the level follows its target with ``_lower_tau_s``.
+        self._lower_target, self._lower_level = 0.0, 0.0
+        self._lower_rad, self._lower_tau_s = 0.0, 0.15
         if proboscis:
             from .proboscis import HEAD_AIM_JOINTS, make_proboscis_fly
 
@@ -189,6 +198,14 @@ class FlyGymBody:
         """Write leg commands (and the proboscis targets, if the body has them) and adhesion."""
         from flygym_demo.complex_terrain import LocomotionAction, apply_locomotion_action
 
+        if self._lower_rad and (self._lower_level or self._lower_target):
+            self._lower_level += (self._lower_target - self._lower_level) * min(
+                1.0, self.timestep / self._lower_tau_s
+            )
+            angles = np.array(action.joint_angles, dtype=float)
+            angles[TIBIA_PITCH_INDEX] += self._lower_rad * self._lower_level
+            action = LocomotionAction(angles, action.adhesion_onoff)
+
         if self.proboscis:
             from .proboscis import PROBOSCIS_JOINTS, proboscis_targets
 
@@ -201,6 +218,18 @@ class FlyGymBody:
                 np.concatenate([action.joint_angles, mouth]), action.adhesion_onoff
             )
         apply_locomotion_action(self.sim, self.fly.name, action)
+
+    def set_lowering(self, level: float, tibia_rad: float, tau_s: float = 0.15) -> None:
+        """Lower the body: target level 0 (normal) .. 1 (every tibia flexed by ``tibia_rad``,
+        negative = more flexed, body lower), reached with time constant ``tau_s``."""
+        if not (math.isfinite(level) and math.isfinite(tibia_rad) and tau_s > 0):
+            raise ValueError("lowering level, tibia_rad and tau_s must be finite, tau_s > 0")
+        self._lower_target = min(1.0, max(0.0, float(level)))
+        self._lower_rad, self._lower_tau_s = float(tibia_rad), float(tau_s)
+
+    @property
+    def lowering(self) -> float:
+        return self._lower_level
 
     def set_proboscis(self, extension: float) -> None:
         """Command the proboscis: 0 retracted .. 1 fully extended (applied from the next step)."""

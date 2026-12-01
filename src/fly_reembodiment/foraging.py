@@ -457,6 +457,12 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             raise ValueError("proboscis_touch_height_mm must be finite and positive")
     if config.get("proboscis_leg_extension") and not config.get("proboscis"):
         raise ValueError("proboscis_leg_extension needs proboscis = true")
+    if config.get("lower_on_sugar") and not config.get("leg_sugar_brake"):
+        raise ValueError("lower_on_sugar needs leg_sugar_brake (it lowers the stopped fly)")
+    if config.get("lower_on_sugar"):
+        unknown = set(config["lower_on_sugar"]) - {"tibia_rad", "tau_s"}
+        if unknown or "tibia_rad" not in config["lower_on_sugar"]:
+            raise ValueError("lower_on_sugar = {tibia_rad, tau_s?}")
     if config.get("proboscis_anatomical_hinge") and not config.get("proboscis"):
         raise ValueError("proboscis_anatomical_hinge needs proboscis = true")
     if config.get("proboscis_head_aim") and not config.get("proboscis"):
@@ -1346,6 +1352,17 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     )
                 eating = chooser.eating
                 chooser.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
+                lower = config.get("lower_on_sugar")
+                if lower and chooser.brake is not None:
+                    # Stand-in (owner decision 2026-11-30): a fly stopped on sugar lowers its
+                    # body (Thoma, Kobayashi, Tanimoto 2017 review; amount not published: set
+                    # so the extended mouth reaches the floor, head about 0.91 mm up as in a
+                    # feeding fly photographed side-on, McKellar et al. 2020 Fig 2A, rough).
+                    body.set_lowering(
+                        1.0 if chooser.brake.active else 0.0,
+                        float(lower["tibia_rad"]),
+                        float(lower.get("tau_s", 0.15)),
+                    )
                 if leg_drive is not None:
                     leg_drive.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
                 if mouth_aim is not None:
@@ -1433,6 +1450,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     row |= part.row()
                 if chooser.brake is not None:
                     row |= chooser.brake.row()
+                if config.get("lower_on_sugar"):
+                    row["body_lowering"] = round(body.lowering, 3)
                 if leg_drive is not None:
                     row |= leg_drive.row()
                 if mouth_aim is not None:
