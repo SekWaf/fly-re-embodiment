@@ -2,7 +2,7 @@
 """Was the mouth really on the sugar at each counted meal? For every meal onset in the given run
 folders: the labellum tip's distance from the sugar centre and height above the ground, the head
 centre's distance, and whether the tip was inside the sugar patch (and within 0.06 mm of the
-ground) during the first 0.4 s of the meal.
+ground) at any point during the first 0.4 s of the meal. A brief touch can pass this diagnostic.
 
     uv run --frozen python -I scripts/meal_mouth_audit.py "find-food-confirm2/*"
 """
@@ -58,9 +58,9 @@ for pat in sys.argv[1:]:
             prev = r
     print(
         pat,
-        "meals with mouth tip on the sugar:",
+        "onsets with any mouth contact in the next 0.4 s:",
         real,
-        "| counted by the reach shortcut only:",
+        "| onsets without recorded mouth contact:",
         proxy,
     )
     for l in lines:

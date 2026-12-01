@@ -115,3 +115,37 @@ def test_turned_study_judges_smell_against_no_smell(fft, tmp_path):
         fake_run(fft, tmp_path, "blind10", s, ate=i < 2)
     out = fft.summary(tmp_path, write=False)
     assert out["met_turned"] is True and out["smell_finds"] is True  # 8 vs 2: p = 0.03
+
+
+def test_confirmation_rejects_a_meal_with_only_a_brief_touch(fft, tmp_path):
+    fft.use_study("real-confirm")
+    seed = fft.SEEDS[0]
+    config = fft.config("real15", seed)
+    blind = fft.config("blind15", seed)
+    assert blind.pop("odor_blind") is True
+    assert blind == config
+
+    dt = config["coupling_s"]
+    steps = round(config["eat_s"] / dt)
+    for arm in fft.REAL_CONFIRM_ARMS:
+        fake_run(fft, tmp_path, arm, seed, ate=True)
+        rows = [{"input_time_s": 0.0, "eating": False}]
+        for i in range(1, steps + 1):
+            contact = arm == "real15" or i == 2
+            rows.append(
+                {
+                    "input_time_s": i * dt,
+                    "eating": True,
+                    "food_index": 0,
+                    "labellum_on_food": contact,
+                    "labellum_distance_mm": 1.2,
+                    "labellum_height_mm": 0.02 if contact else 0.09,
+                }
+            )
+        path = tmp_path / f"{arm}{seed}" / "trace.jsonl"
+        path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+
+    out = fft.summary(tmp_path, seeds=[seed], write=False)
+    assert out["real15"]["foods_found_total"] == 1
+    assert out["blind15"]["foods_found_total"] == 0
+    assert out["paired_smell_p"] == 0.5

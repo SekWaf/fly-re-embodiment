@@ -46,6 +46,7 @@ ARMS = (
     "diag_odorcap",
 )
 SEEDS = range(990, 998)
+REAL_CONFIRM_ARMS = ("real15", "blind15")
 # Study -> (folder, seeds). "debug": the seeds every arm so far was tuned and judged on;
 # "confirm": fresh seeds for confirming a candidate (pre-registered in its folder's PLAN.md);
 # there every arm also records which feet stand on the food (recorded only, changes nothing).
@@ -69,6 +70,7 @@ STUDIES = {
     "real-short": (Path("runs/find-food-real-short"), range(1400, 1408)),
     "real-short2": (Path("runs/find-food-real-short2"), range(1400, 1408)),
     "real-short3": (Path("runs/find-food-real-short3"), range(1400, 1408)),
+    "real-confirm": (Path("runs/find-food-real-confirm"), range(1600, 1616)),
 }
 STUDY = "debug"
 
@@ -104,6 +106,9 @@ TOUCH_HEIGHT_MM = 0.06
 def config(arm: str, seed: int) -> dict:
     from feed_closed_test import config as loop_config
 
+    blind_real = arm == "blind15"
+    if blind_real:
+        arm = "real15"
     # diagnostics and full10 = full8 + one change; blind10 and same10 = full10 + one control
     diag, arm = (
         arm,
@@ -159,7 +164,7 @@ def config(arm: str, seed: int) -> dict:
         from odor_dn_trace import MEASURED
 
         c.update(MEASURED)
-    if diag == "blind10":  # find-food-control2/PLAN.md: control, no smell at all
+    if diag == "blind10" or blind_real:  # Both antennae receive zero odor. Wind is unchanged.
         c["odor_blind"] = True
     if diag == "same10":  # find-food-control2/PLAN.md: control, both antennae smell the mean
         c["same_odor_both_antennae"] = True
@@ -180,6 +185,7 @@ def config(arm: str, seed: int) -> dict:
         "real-short",
         "real-short2",
         "real-short3",
+        "real-confirm",
         *TURNED,
     ):  # real size
         c["food_radius_mm"] = 1.5
@@ -191,6 +197,7 @@ def config(arm: str, seed: int) -> dict:
         "real-short",
         "real-short2",
         "real-short3",
+        "real-confirm",
         *TURNED,
     ):
         c["record_feet_on_food"] = True
@@ -238,6 +245,37 @@ def check_run(folder: Path, arm: str, seed: int) -> str | None:
     return f"settings differ: {', '.join(differ)}" if differ else None
 
 
+def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
+    """A brain meal counts only with recorded mouth contact through its full feeding interval."""
+    dt = settings["coupling_s"]
+    steps = math.ceil(round(settings["eat_s"] / dt, 9))
+    radius = settings["food_radius_mm"]
+    height = settings["proboscis_touch_height_mm"]
+    verified = []
+    for index, onset in enumerate(rows):
+        if not onset.get("eating") or (index and rows[index - 1].get("eating")):
+            continue
+        meal = rows[index : index + steps]
+        if len(meal) != steps:
+            continue
+        if all(
+            row.get("eating")
+            and row.get("food_index") == onset["food_index"]
+            and row.get("labellum_on_food") is True
+            and row.get("labellum_distance_mm", math.inf) <= radius
+            and row.get("labellum_height_mm", math.inf) <= height
+            and math.isclose(
+                row["input_time_s"],
+                onset["input_time_s"] + offset * dt,
+                rel_tol=0,
+                abs_tol=1e-9,
+            )
+            for offset, row in enumerate(meal)
+        ):
+            verified.append(onset["input_time_s"])
+    return verified
+
+
 def arm_summary(root: Path, arm: str, seeds) -> dict:
     problems, found, first, mouth, feet = {}, [], {}, [], []
     for s in seeds:
@@ -246,10 +284,15 @@ def arm_summary(root: Path, arm: str, seeds) -> dict:
         if problem:
             problems[s] = problem
             continue
-        m = json.loads((f / "metrics.json").read_text("utf-8"))
-        found.append(int(m.get("foods_found", 0)))
         rows = [json.loads(x) for x in (f / "trace.jsonl").open()]
-        first[s] = next((r["input_time_s"] for r in rows if r.get("eating")), None)
+        if STUDY == "real-confirm":
+            meals = verified_meal_times(rows, config(arm, s))
+            found.append(len(meals))
+            first[s] = meals[0] if meals else None
+        else:
+            m = json.loads((f / "metrics.json").read_text("utf-8"))
+            found.append(int(m.get("foods_found", 0)))
+            first[s] = next((r["input_time_s"] for r in rows if r.get("eating")), None)
         mouth.append(any(r.get("labellum_on_food") for r in rows))
         feet.append(any(r.get("feet_on_food") for r in rows))
     return {
@@ -314,6 +357,22 @@ def judge_fisher(treatment: dict, control: dict, alpha: float = 0.05):
     return bool(fisher_exact([[a, n - a], [b, m - b]], alternative="greater")[1] < alpha)
 
 
+def paired_smell_p(treatment: dict, control: dict) -> float | None:
+    """One-sided exact test on complete pairs that disagree about verified feeding."""
+    if not (treatment["complete"] and control["complete"]):
+        return None
+    from scipy.stats import binomtest
+
+    treated = treatment["first_meal_s"]
+    blind = control["first_meal_s"]
+    with_smell_only = sum(t is not None and blind[s] is None for s, t in treated.items())
+    without_smell_only = sum(t is None and blind[s] is not None for s, t in treated.items())
+    discordant = with_smell_only + without_smell_only
+    if not discordant:
+        return 1.0
+    return float(binomtest(with_smell_only, discordant, alternative="greater").pvalue)
+
+
 def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True) -> dict:
     root = ROOT if root is None else root
     seeds = SEEDS if seeds is None else seeds
@@ -321,6 +380,10 @@ def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True)
         arms = ("blind10", "same10")
     if STUDY in TURNED:  # find-food-turned/PLAN.md
         arms = ("full10", "blind10")
+    if STUDY == "real-short3":
+        arms = ("real15",)
+    if STUDY == "real-confirm":
+        arms = REAL_CONFIRM_ARMS
     out = {arm: arm_summary(root, arm, seeds) for arm in arms}
     for field, arm in VERDICTS.items():
         if arm in out and "default" in out:
@@ -332,6 +395,12 @@ def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True)
     if STUDY in TURNED:
         out["met_turned"] = judge(out["full10"], out["blind10"], need=(len(seeds) + 1) // 2)
         out["smell_finds"] = judge_fisher(out["full10"], out["blind10"])
+    if STUDY == "real-confirm":
+        real, blind = (out[arm] for arm in REAL_CONFIRM_ARMS)
+        out["met_feeding"] = judge(real, blind, need=(len(seeds) + 1) // 2)
+        p = paired_smell_p(real, blind)
+        out["paired_smell_p"] = p
+        out["smell_improves_feeding"] = "incomplete" if p is None else p < 0.05
     if write:
         (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))
@@ -343,20 +412,25 @@ def main() -> int:
     p.add_argument("--study", choices=STUDIES, default="debug")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--arm", choices=ARMS, required=True)
+    choices = (*ARMS, "blind15")
+    r.add_argument("--arm", choices=choices, required=True)
     r.add_argument("--seed", type=int, required=True)
     sub.add_parser("summary")
     jb = sub.add_parser("jobs")
-    jb.add_argument("--arms", nargs="+", choices=ARMS)
+    jb.add_argument("--arms", nargs="+", choices=choices)
     a = p.parse_args()
     use_study(a.study)
     if a.cmd == "jobs":
-        for arm in a.arms or ARMS:
-            for s in SEEDS:
-                print(
-                    f"{arm}{s}|uv run --frozen python scripts/find_food_test.py --study {a.study} "
-                    f"run --arm {arm} --seed {s}"
-                )
+        default_arms = REAL_CONFIRM_ARMS if a.study == "real-confirm" else ARMS
+        arms = a.arms or default_arms
+        pairs = ((arm, s) for arm in arms for s in SEEDS)
+        if a.study == "real-confirm":
+            pairs = ((arm, s) for s in SEEDS for arm in arms)
+        for arm, s in pairs:
+            print(
+                f"{arm}{s}|uv run --frozen python scripts/find_food_test.py --study {a.study} "
+                f"run --arm {arm} --seed {s}"
+            )
     elif a.cmd == "run":
         run(a.arm, a.seed)
     else:
