@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Was the mouth really on the sugar at each counted meal? For every meal onset in the given run
 folders: the labellum tip's distance from the sugar centre and height above the ground, the head
-centre's distance, and whether the tip was inside the sugar patch (and within 0.7 mm of the
+centre's distance, and whether the tip was inside the sugar patch (and within 0.06 mm of the
 ground) during the first 0.4 s of the meal.
 
     uv run --frozen python -I scripts/meal_mouth_audit.py "find-food-confirm2/*"
@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-TOUCH_H = 0.7
+TOUCH_H = 0.06  # touching: labellum tip point within 0.06 mm of the floor (lowest vertex at it)
 for pat in sys.argv[1:]:
     real = proxy = 0
     lines = []
