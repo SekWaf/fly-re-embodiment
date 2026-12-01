@@ -1,0 +1,35 @@
+{
+  "stops": 3363,
+  "flies": 146,
+  "still_outside_at_release": 3184,
+  "windows_s": {
+    "0.5": {
+      "valid": 3184,
+      "body_moved_0.5mm": 1526,
+      "mover_displacement_mm_p25_p50_p75": [
+        0.856,
+        1.428,
+        2.254
+      ],
+      "median_radial_gain_mm": 0.47,
+      "toward_by_at_least_1_pixel": 988,
+      "away_by_at_least_1_pixel": 367,
+      "toward_by_at_least_2_pixels": 878,
+      "away_by_at_least_2_pixels": 302
+    },
+    "1.0": {
+      "valid": 3184,
+      "body_moved_0.5mm": 1851,
+      "mover_displacement_mm_p25_p50_p75": [
+        1.027,
+        1.974,
+        4.055
+      ],
+      "median_radial_gain_mm": 0.303,
+      "toward_by_at_least_1_pixel": 1032,
+      "away_by_at_least_1_pixel": 676,
+      "toward_by_at_least_2_pixels": 918,
+      "away_by_at_least_2_pixels": 603
+    }
+  }
+}

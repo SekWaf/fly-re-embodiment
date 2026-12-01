@@ -1,0 +1,148 @@
+{
+  "real151600": {
+    "class": "brief mouth contact",
+    "longest_contact_start_s": 11.16,
+    "samples": 1,
+    "brake_on_at_contact_start": false,
+    "body_lowering_at_contact_start": 0.005,
+    "immediate_next_tip_radius_mm": 1.23,
+    "immediate_next_tip_height_mm": 0.165,
+    "immediate_next_brake": false
+  },
+  "real151601": {
+    "class": "brief mouth contact",
+    "longest_contact_start_s": 4.24,
+    "samples": 2,
+    "brake_on_at_contact_start": false,
+    "body_lowering_at_contact_start": 0.393,
+    "immediate_next_tip_radius_mm": 1.298,
+    "immediate_next_tip_height_mm": 0.062,
+    "immediate_next_brake": false
+  },
+  "real151602": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.5,
+    "best_tip_gap_on_first_stop_mm": 0.67,
+    "stop_duration_s": 1.36,
+    "timer_limit_s": 1.346,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.675,
+    "best_tip_gap_in_next_1s_mm": 0.349,
+    "tip_gap_after_1s_mm": 1.38
+  },
+  "real151603": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.94,
+    "best_tip_gap_on_first_stop_mm": 0.653,
+    "stop_duration_s": 1.8,
+    "timer_limit_s": 1.781,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.664,
+    "best_tip_gap_in_next_1s_mm": 0.137,
+    "tip_gap_after_1s_mm": 1.253
+  },
+  "real151605": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.7,
+    "best_tip_gap_on_first_stop_mm": 0.692,
+    "stop_duration_s": 2.36,
+    "timer_limit_s": 2.348,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.715,
+    "best_tip_gap_in_next_1s_mm": 0.697,
+    "tip_gap_after_1s_mm": 2.351
+  },
+  "real151609": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 20.04,
+    "best_tip_gap_on_first_stop_mm": 0.765,
+    "stop_duration_s": 1.6,
+    "timer_limit_s": 1.592,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.826,
+    "best_tip_gap_in_next_1s_mm": 0.754,
+    "tip_gap_after_1s_mm": 2.311
+  },
+  "real151612": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 4.54,
+    "best_tip_gap_on_first_stop_mm": 1.757,
+    "stop_duration_s": 0.58,
+    "timer_limit_s": 1.274,
+    "feet_still_on_sugar_at_release": false,
+    "body_lowering_before_release": 0.979,
+    "tip_gap_at_release_mm": 2.037,
+    "best_tip_gap_in_next_1s_mm": 1.972,
+    "tip_gap_after_1s_mm": 4.191
+  },
+  "real151613": {
+    "class": "brief mouth contact",
+    "longest_contact_start_s": 13.78,
+    "samples": 1,
+    "brake_on_at_contact_start": false,
+    "body_lowering_at_contact_start": 0.069,
+    "immediate_next_tip_radius_mm": 1.363,
+    "immediate_next_tip_height_mm": 0.173,
+    "immediate_next_brake": false
+  },
+  "real151614": {
+    "class": "brief mouth contact",
+    "longest_contact_start_s": 11.22,
+    "samples": 2,
+    "brake_on_at_contact_start": false,
+    "body_lowering_at_contact_start": 0.344,
+    "immediate_next_tip_radius_mm": 1.389,
+    "immediate_next_tip_height_mm": 0.104,
+    "immediate_next_brake": false
+  },
+  "blind151603": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.48,
+    "best_tip_gap_on_first_stop_mm": 0.468,
+    "stop_duration_s": 1.8,
+    "timer_limit_s": 1.781,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.471,
+    "best_tip_gap_in_next_1s_mm": 0.168,
+    "tip_gap_after_1s_mm": 1.534
+  },
+  "blind151604": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.84,
+    "best_tip_gap_on_first_stop_mm": 0.746,
+    "stop_duration_s": 1.88,
+    "timer_limit_s": 1.86,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.759,
+    "best_tip_gap_in_next_1s_mm": 0.711,
+    "tip_gap_after_1s_mm": 2.265
+  },
+  "blind151605": {
+    "class": "brief mouth contact",
+    "longest_contact_start_s": 5.6,
+    "samples": 6,
+    "brake_on_at_contact_start": false,
+    "body_lowering_at_contact_start": 0.67,
+    "immediate_next_tip_radius_mm": 1.298,
+    "immediate_next_tip_height_mm": 0.091,
+    "immediate_next_brake": false
+  },
+  "blind151613": {
+    "class": "foot contact but mouth never over first sugar",
+    "first_stop_s": 3.42,
+    "best_tip_gap_on_first_stop_mm": 0.52,
+    "stop_duration_s": 10.4,
+    "timer_limit_s": 10.393,
+    "feet_still_on_sugar_at_release": true,
+    "body_lowering_before_release": 1.0,
+    "tip_gap_at_release_mm": 0.527,
+    "best_tip_gap_in_next_1s_mm": 0.391,
+    "tip_gap_after_1s_mm": 2.037
+  }
+}

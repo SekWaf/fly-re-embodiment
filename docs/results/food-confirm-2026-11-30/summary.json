@@ -1,0 +1,59 @@
+{
+ "real15": {
+  "complete": true,
+  "trials": 16,
+  "problems": {},
+  "trials_that_ate": 3,
+  "trials_mouth_on_sugar": 7,
+  "trials_foot_on_sugar": 13,
+  "foods_found_total": 3,
+  "first_meal_s": {
+   "1600": null,
+   "1601": null,
+   "1602": null,
+   "1603": null,
+   "1604": 4.88,
+   "1605": null,
+   "1606": null,
+   "1607": null,
+   "1608": null,
+   "1609": null,
+   "1610": 3.7800000000000002,
+   "1611": 4.0200000000000005,
+   "1612": null,
+   "1613": null,
+   "1614": null,
+   "1615": null
+  }
+ },
+ "blind15": {
+  "complete": true,
+  "trials": 16,
+  "problems": {},
+  "trials_that_ate": 1,
+  "trials_mouth_on_sugar": 2,
+  "trials_foot_on_sugar": 6,
+  "foods_found_total": 1,
+  "first_meal_s": {
+   "1600": null,
+   "1601": null,
+   "1602": null,
+   "1603": null,
+   "1604": null,
+   "1605": null,
+   "1606": null,
+   "1607": null,
+   "1608": null,
+   "1609": null,
+   "1610": null,
+   "1611": null,
+   "1612": null,
+   "1613": null,
+   "1614": null,
+   "1615": 3.68
+  }
+ },
+ "met_feeding": false,
+ "paired_smell_p": 0.3125,
+ "smell_improves_feeding": false
+}

@@ -1,0 +1,50 @@
+{
+  "first_foot_contact": {
+    "t": 3.7,
+    "feet_on_sugar": [
+      "lf"
+    ],
+    "lowering": 0.125,
+    "head_centre_mm": 2.362,
+    "tip_radius_mm": 2.355,
+    "tip_height_mm": 0.586,
+    "sugar_from_tip_forward_mm": 0.213,
+    "sugar_from_tip_left_mm": 2.346
+  },
+  "closest_tip_while_braked": {
+    "t": 3.82,
+    "feet_on_sugar": [
+      "lf",
+      "lm"
+    ],
+    "lowering": 0.607,
+    "head_centre_mm": 2.217,
+    "tip_radius_mm": 2.192,
+    "tip_height_mm": 0.333,
+    "sugar_from_tip_forward_mm": 0.077,
+    "sugar_from_tip_left_mm": 2.191
+  },
+  "brake_release": {
+    "t": 6.06,
+    "feet_on_sugar": [
+      "lf",
+      "lm"
+    ],
+    "lowering": 0.875,
+    "head_centre_mm": 2.225,
+    "tip_radius_mm": 2.215,
+    "tip_height_mm": 0.004,
+    "sugar_from_tip_forward_mm": -0.097,
+    "sugar_from_tip_left_mm": 2.213
+  },
+  "one_second_after_release": {
+    "t": 7.06,
+    "feet_on_sugar": [],
+    "lowering": 0.001,
+    "head_centre_mm": 3.613,
+    "tip_radius_mm": 3.852,
+    "tip_height_mm": 0.09,
+    "sugar_from_tip_forward_mm": -3.022,
+    "sugar_from_tip_left_mm": 2.387
+  }
+}

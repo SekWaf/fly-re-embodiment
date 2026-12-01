@@ -1,0 +1,50 @@
+{
+  "real151602": {
+    "antenna_midpoint_mm_at_brake_start": 2.201,
+    "median_body_speed_during_brake_mm_s": 0.105,
+    "longest_s_below_0.5mm_s": 1.12,
+    "longest_s_below_1.0mm_s": 1.2
+  },
+  "real151603": {
+    "antenna_midpoint_mm_at_brake_start": 2.453,
+    "median_body_speed_during_brake_mm_s": 0.086,
+    "longest_s_below_0.5mm_s": 1.62,
+    "longest_s_below_1.0mm_s": 1.66
+  },
+  "real151605": {
+    "antenna_midpoint_mm_at_brake_start": 2.341,
+    "median_body_speed_during_brake_mm_s": 0.065,
+    "longest_s_below_0.5mm_s": 2.14,
+    "longest_s_below_1.0mm_s": 2.2
+  },
+  "real151609": {
+    "antenna_midpoint_mm_at_brake_start": 2.284,
+    "median_body_speed_during_brake_mm_s": 0.082,
+    "longest_s_below_0.5mm_s": 1.36,
+    "longest_s_below_1.0mm_s": 1.5
+  },
+  "real151612": {
+    "antenna_midpoint_mm_at_brake_start": 3.296,
+    "median_body_speed_during_brake_mm_s": 0.275,
+    "longest_s_below_0.5mm_s": 0.4,
+    "longest_s_below_1.0mm_s": 0.48
+  },
+  "blind151603": {
+    "antenna_midpoint_mm_at_brake_start": 2.254,
+    "median_body_speed_during_brake_mm_s": 0.096,
+    "longest_s_below_0.5mm_s": 1.66,
+    "longest_s_below_1.0mm_s": 1.7
+  },
+  "blind151604": {
+    "antenna_midpoint_mm_at_brake_start": 2.345,
+    "median_body_speed_during_brake_mm_s": 0.067,
+    "longest_s_below_0.5mm_s": 1.68,
+    "longest_s_below_1.0mm_s": 1.78
+  },
+  "blind151613": {
+    "antenna_midpoint_mm_at_brake_start": 2.342,
+    "median_body_speed_during_brake_mm_s": 0.06,
+    "longest_s_below_0.5mm_s": 10.18,
+    "longest_s_below_1.0mm_s": 10.26
+  }
+}
