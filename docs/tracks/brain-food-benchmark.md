@@ -129,10 +129,21 @@ The live DNa readout supplies the turning command. The controller receives
 no target coordinates. The reflected gait changes how the body carries out
 turns with backward steps.
 
-The live arm completed 12 starts with **10 finds** and two trials with verified
-mouth contact. The median time among finds was 5.30 seconds. Seeds 21000 and
-21008 missed. Both 12-trial control arms are running. The final criterion
-requires a paired exact p-value below 0.05 against each control.
+All 36 runs completed the full 30 seconds. The live arm found sugar in **10 of
+12 starts**. The median time among finds was 5.30 seconds. Seeds 21000 and
+21008 missed. Two live trials met the verified mouth-contact criterion.
+
+| Condition | Finds | Trials with verified mouth contact | One-sided exact p against live |
+| --- | ---: | ---: | ---: |
+| Smell and live brain steering | 10/12 | 2/12 | — |
+| Odor-blind | 0/12 | 0/12 | 0.0009765625 |
+| Brain steering disconnected | 0/12 | 0/12 | 0.0009765625 |
+
+Each comparison had ten live-only finds and zero control-only finds. The
+candidate passed the preregistered criterion of at least nine live finds and
+an exact paired p-value below 0.05 against each control. This supports
+repeatable odor-guided finding with live brain steering in the tested
+simulation and layouts. Feeding was less frequent than finding.
 
 The registration, all per-start results, and the startup-pose audit are under
 `runs/brain-find-no-oracle/return-confirmation/`. The test plan records the
@@ -155,3 +166,5 @@ uv run --frozen python scripts/brain_food_benchmark.py repeat --registration doc
 ```
 
 [Frozen retest registration](../results/brain-food-retest-2026-12-02/frozen-protocol.json)
+· [All scored trials](../results/brain-food-retest-2026-12-02/final-summary.json)
+· [Startup-pose audit](../results/brain-food-retest-2026-12-02/startup-pose-audit.json)

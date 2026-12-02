@@ -1,0 +1,262 @@
+{
+  "pending": {
+    "active": [],
+    "blind": [],
+    "no-yaw": []
+  },
+  "results": {
+    "active": {
+      "21000": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 5.031391992761897,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21001": {
+        "contact_s": 7.58,
+        "meals_s": [],
+        "closest_antenna_mm": 2.2882494258178343,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21002": {
+        "contact_s": 4.72,
+        "meals_s": [],
+        "closest_antenna_mm": 0.22787653196793367,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21003": {
+        "contact_s": 7.140000000000001,
+        "meals_s": [
+          27.94,
+          28.36,
+          28.78,
+          29.2
+        ],
+        "closest_antenna_mm": 0.9054754285104266,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21004": {
+        "contact_s": 4.34,
+        "meals_s": [],
+        "closest_antenna_mm": 1.0522814588319815,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21005": {
+        "contact_s": 3.68,
+        "meals_s": [],
+        "closest_antenna_mm": 0.5558217965559867,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21006": {
+        "contact_s": 4.4,
+        "meals_s": [
+          5.16,
+          5.58,
+          6.0,
+          6.42,
+          6.84,
+          7.26,
+          7.68
+        ],
+        "closest_antenna_mm": 0.19005599201916662,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21007": {
+        "contact_s": 5.0,
+        "meals_s": [],
+        "closest_antenna_mm": 1.0383084984384918,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21008": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 8.35030398944334,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21009": {
+        "contact_s": 5.6000000000000005,
+        "meals_s": [],
+        "closest_antenna_mm": 2.160182818037873,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21010": {
+        "contact_s": 16.64,
+        "meals_s": [],
+        "closest_antenna_mm": 2.000989281659813,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21011": {
+        "contact_s": 7.8,
+        "meals_s": [],
+        "closest_antenna_mm": 0.04526807477037108,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      }
+    },
+    "blind": {
+      "21000": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.695939236033146,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21001": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.759179760237759,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21002": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 5.187930375901652,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21003": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 10.617648642814563,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21004": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 5.978786586049754,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21005": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 6.537785855198496,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21006": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.390261727941025,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21007": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 6.212553212410741,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21008": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 10.130482836602242,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21009": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 4.765193419346998,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21010": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.729460400404541,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21011": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.7002967419121,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      }
+    },
+    "no-yaw": {
+      "21000": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.695939236033146,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21001": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.758318494607272,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21002": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.903403226207766,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21003": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.639472034159066,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21004": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 6.572311041989041,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21005": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.23829807406642,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21006": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.497566753019532,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21007": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 9.862839976136012,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21008": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.666844435678758,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21009": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 11.776912609662828,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21010": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.729465741856679,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      },
+      "21011": {
+        "contact_s": null,
+        "meals_s": [],
+        "closest_antenna_mm": 12.7002967419121,
+        "code_sha256": "5a4c912717c24e5f5673e6fac4b761e38eb5164ba8f857de260141be9b1d9045"
+      }
+    }
+  },
+  "contacts": {
+    "active": 10,
+    "blind": 0,
+    "no-yaw": 0
+  },
+  "paired": {
+    "blind": {
+      "active_only": 10,
+      "control_only": 0,
+      "p_value": 0.0009765625
+    },
+    "no-yaw": {
+      "active_only": 10,
+      "control_only": 0,
+      "p_value": 0.0009765625
+    }
+  },
+  "passed": true
+}
