@@ -204,6 +204,13 @@ third earlier miss, seed 21001. Its first verified meal began at 9.16 s,
 with the tip no farther than 1.369 mm from the patch center and no higher than
 0.007 mm. The trajectory also matched the earlier run until foot contact.
 
+In the 21002 taste-disconnection control, the stance and contact sensor were
+preserved and only the labellar sugar-receptor input was removed. The control
+and reference had the same first 363 poses and spike records before mouth
+contact. Each had 87 physical mouth-contact samples. The control recorded zero
+feeding-readout spikes and zero verified meals. The reference recorded three
+complete meals. [Taste-disconnection audit](../results/brain-feeding-2026-12-02/labellar-taste-control.json)
+
 Use a new block of seeds, 22000–22011, to confirm feeding under the same
 30 s trial duration, arena range and matched interventions as the finding
 retest. Register the exact settings and source fingerprint before any of those
@@ -220,3 +227,29 @@ the required nine meals are unreachable and the candidate fails without
 running the controls. A positive verdict requires every registered trial.
 Use `feeding-summary --registration ... --runs ...` to score this endpoint.
 [Frozen feeding protocol](../results/brain-feeding-2026-12-02/frozen-protocol.json)
+
+An offscreen replay of the first meal in fresh seed 22002 reproduced all 325
+body poses through the meal. The average of the 74 independently measured
+tarsi that had tasted sugar reproduced the navigation waypoint within
+4 × 10⁻¹⁵ mm. The labellum tip reached the patch at feeding height for all 20
+samples of the meal. [First fresh meal replay audit](../results/brain-feeding-2026-12-02/first-fresh-meal-audit.json)
+
+### Feeding confirmation results
+
+All 36 registered trials completed for the full 30 simulated seconds. Every
+trace had 1,500 samples and the same source fingerprint. The active arm
+passed the registered count and both paired comparisons.
+
+| Condition | Trials with a verified meal | Pairs favoring active | Pairs favoring control | One-sided exact paired p |
+| --- | ---: | ---: | ---: | ---: |
+| Active | 10/12 | — | — | — |
+| Odor blind | 2/12 | 8 | 0 | 0.00390625 |
+| Steering output disconnected | 0/12 | 10 | 0 | 0.0009765625 |
+
+Each of the ten active flies that reached sugar with a foot also fed. First
+verified meals started between 4.24 and 18.30 s, with a median of 8.25 s. The
+median delay from first foot contact to a verified meal was 1.92 s. Active
+seeds 22001 and 22008 missed the patch entirely. The odor-blind successes
+were seeds 22009 and 22011, which also succeeded in the active arm. Both
+odor-blind trials had zero odor input throughout their traces.
+[All scored trials and verified meal onsets](../results/brain-feeding-2026-12-02/final-summary.json)

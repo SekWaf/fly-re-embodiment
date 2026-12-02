@@ -1,0 +1,17 @@
+{
+  "seed": 21002,
+  "control": "labellar sugar receptors disconnected only",
+  "mouth_contact_first_s": 7.26,
+  "mouth_contact_samples": 87,
+  "meal_onsets_s": [],
+  "reference_meal_onsets_s": [
+    7.44,
+    7.86,
+    8.28
+  ],
+  "source_sha256": "f326c52ed78ffc2c547ea98942fa1163d417581df140fdabd99b2664b938c0a7",
+  "audited_matching_samples_before_mouth_contact": 363,
+  "control_max_feeding_window_spikes": 0,
+  "reference_max_feeding_window_spikes": 41,
+  "receptor_intervention_preserves_physical_taste_sensor_flag": true
+}
