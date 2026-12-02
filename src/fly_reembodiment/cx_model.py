@@ -262,6 +262,7 @@ class CxModel:
         odor_hz: float,
         *,
         walking_drive: float = 0.0,
+        tarsal_feeding_bearing: float | None = None,
     ) -> tuple[float, float]:
         """Advance; returns the PFL3 rates (Hz) of the populations that turn the fly left
         and right."""
@@ -316,6 +317,8 @@ class CxModel:
             )
             if return_goal is not None:
                 goal = self.goal_gain * np.cos(th - return_goal)
+        if tarsal_feeding_bearing is not None:
+            goal = self.goal_gain * np.cos(th - (psi + tarsal_feeding_bearing))
 
         def response(shift: float, goal_input, scale: float = 1.0):
             x = np.cos(th - (psi + shift)) + goal_input
@@ -441,7 +444,13 @@ class CxOutput:
         d_left, d_right = antenna_displacement(self.inputs.jo, self.wind_full_hz)
         walking_drive = ctx.extra["walking_drive"] if self.model.plume_return else 0.0
         left, right = self.model.step(
-            ctx.dt, rate, d_left, d_right, self.inputs.odor_hz, walking_drive=walking_drive
+            ctx.dt,
+            rate,
+            d_left,
+            d_right,
+            self.inputs.odor_hz,
+            walking_drive=walking_drive,
+            tarsal_feeding_bearing=ctx.extra.get("tarsal_feeding_bearing"),
         )
         out = dict.fromkeys(self.pfl3_turn_left_ids, left)
         out.update(dict.fromkeys(self.pfl3_turn_right_ids, right))

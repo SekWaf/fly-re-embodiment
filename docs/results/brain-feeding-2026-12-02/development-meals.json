@@ -1,0 +1,1172 @@
+{
+  "21002": {
+    "source_sha256": "be8399a42a5ce7bab31f3e60900d48bcc979bb795097737c210c1050178c5555",
+    "first_changed_s": 4.72,
+    "previous_meals_s": [],
+    "first_feet_s": 4.72,
+    "first_mouth_s": 7.26,
+    "trigger": {
+      "input_time_s": 7.42,
+      "eating": false,
+      "labellum_on_food": true,
+      "labellum_distance_mm": 1.391,
+      "labellum_height_mm": 0.01,
+      "feeding_window_spikes": 18,
+      "eat_signal": true,
+      "labellum_stance_hold": true,
+      "feet_on_food": [
+        "lf"
+      ],
+      "food_index": 0
+    },
+    "meal_samples": [
+      {
+        "input_time_s": 7.44,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.39,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.46,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.48,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.39,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5200000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.54,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5600000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.58,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.6000000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 24,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.62,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.640000000000001,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.66,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.68,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.7,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.72,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.74,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.76,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.78,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.8,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.82,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      }
+    ]
+  },
+  "21010": {
+    "source_sha256": "be8399a42a5ce7bab31f3e60900d48bcc979bb795097737c210c1050178c5555",
+    "first_changed_s": 16.64,
+    "previous_meals_s": [],
+    "first_feet_s": 16.64,
+    "first_mouth_s": 17.84,
+    "trigger": {
+      "input_time_s": 17.900000000000002,
+      "eating": false,
+      "labellum_on_food": true,
+      "labellum_distance_mm": 1.452,
+      "labellum_height_mm": 0.03,
+      "feeding_window_spikes": 3,
+      "eat_signal": true,
+      "labellum_stance_hold": true,
+      "feet_on_food": [],
+      "food_index": 0
+    },
+    "meal_samples": [
+      {
+        "input_time_s": 17.92,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.458,
+        "labellum_height_mm": 0.005,
+        "feeding_window_spikes": 5,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 17.94,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.45,
+        "labellum_height_mm": 0.011,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 17.96,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.456,
+        "labellum_height_mm": 0.002,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 17.98,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.454,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.0,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.02,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.454,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.04,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.06,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 7,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.080000000000002,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 13,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.1,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 10,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.12,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 8,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.14,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.16,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.18,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.2,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.22,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.240000000000002,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.26,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.28,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 18.3,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.455,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [],
+        "food_index": 0
+      }
+    ]
+  },
+  "21001-strict-runtime": {
+    "source_sha256": "5f1da306da6a7563262613ff41cc5544fd4c6e85897220d9cdc0ebd4dee5338c",
+    "first_changed_s": 7.58,
+    "previous_meals_s": [],
+    "first_feet_s": 7.58,
+    "first_mouth_s": 8.96,
+    "trigger": {
+      "input_time_s": 9.14,
+      "eating": false,
+      "labellum_on_food": true,
+      "labellum_distance_mm": 1.366,
+      "labellum_height_mm": 0.008,
+      "feeding_window_spikes": 8,
+      "eat_signal": true,
+      "labellum_stance_hold": true,
+      "feet_on_food": [
+        "lf"
+      ],
+      "food_index": 0
+    },
+    "meal_samples": [
+      {
+        "input_time_s": 9.16,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.369,
+        "labellum_height_mm": 0.002,
+        "feeding_window_spikes": 12,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.18,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 12,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.200000000000001,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.004,
+        "feeding_window_spikes": 12,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.22,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 12,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.24,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.368,
+        "labellum_height_mm": 0.005,
+        "feeding_window_spikes": 10,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.26,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.368,
+        "labellum_height_mm": 0.005,
+        "feeding_window_spikes": 10,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.28,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.005,
+        "feeding_window_spikes": 10,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.3,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 10,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.32,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 24,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.34,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 21,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.36,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.38,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 20,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.4,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 20,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.42,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 20,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.44,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 34,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.46,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 45,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.48,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 45,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.5,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.006,
+        "feeding_window_spikes": 45,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.52,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 31,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 9.540000000000001,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.367,
+        "labellum_height_mm": 0.007,
+        "feeding_window_spikes": 28,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      }
+    ]
+  },
+  "21002-strict-runtime": {
+    "source_sha256": "caa27bfa6f8e226455b25edf54f615787f70263215e08567e8123f4bae83ed32",
+    "first_changed_s": 4.72,
+    "previous_meals_s": [],
+    "first_feet_s": 4.72,
+    "first_mouth_s": 7.26,
+    "trigger": {
+      "input_time_s": 7.42,
+      "eating": false,
+      "labellum_on_food": true,
+      "labellum_distance_mm": 1.391,
+      "labellum_height_mm": 0.01,
+      "feeding_window_spikes": 18,
+      "eat_signal": true,
+      "labellum_stance_hold": true,
+      "feet_on_food": [
+        "lf"
+      ],
+      "food_index": 0
+    },
+    "meal_samples": [
+      {
+        "input_time_s": 7.44,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.39,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.46,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.48,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.39,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5200000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.54,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.5600000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.58,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 18,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.6000000000000005,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 24,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.62,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.640000000000001,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.66,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.68,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.7,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.72,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.74,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.76,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.78,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 6,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.8,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.009,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      },
+      {
+        "input_time_s": 7.82,
+        "eating": true,
+        "labellum_on_food": true,
+        "labellum_distance_mm": 1.391,
+        "labellum_height_mm": 0.008,
+        "feeding_window_spikes": 0,
+        "eat_signal": true,
+        "labellum_stance_hold": true,
+        "feet_on_food": [
+          "lf"
+        ],
+        "food_index": 0
+      }
+    ]
+  }
+}

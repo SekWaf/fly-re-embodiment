@@ -1,4 +1,4 @@
-"""Matched food-finding runs with independently set start heading, wind, and sugar."""
+"""Matched brain-steered finding and feeding trials with independent arena layouts."""
 
 import argparse
 import json
@@ -69,6 +69,8 @@ def compass_with_local_inputs(stimulus):
     def sense(output, context):
         proprioception = SimpleNamespace(yaw_rad=context.obs.yaw_rad)
         odometry = {"walking_drive": context.extra["walking_drive"]}
+        if "tarsal_feeding_bearing" in context.extra:
+            odometry["tarsal_feeding_bearing"] = context.extra["tarsal_feeding_bearing"]
         return stimulus(output, SimpleNamespace(dt=context.dt, obs=proprioception, extra=odometry))
 
     return sense
@@ -149,6 +151,11 @@ def repeat_registered(arm, seed, registration, output):
     config = frozen["settings"].get(f"{arm}-{seed}")
     if config is None or config["benchmark_arm"] != arm or config["seed"] != seed:
         raise ValueError(f"The registration has no matching {arm} trial for seed {seed}")
+    if (
+        frozen.get("endpoint") == "eat"
+        and environment_metadata()["source"]["tree_sha256"] != frozen["code_sha256"]
+    ):
+        raise ValueError("Confirmation code differs from the frozen feeding protocol")
     if config.get("diagnostic") == "reflected_gait_with_plume_return":
         config["reflected_stride_turns"] = True
     run_config(arm, config, output)
@@ -188,9 +195,15 @@ def score(folder, config, arm):
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,
     )
+    verified_meals = find_food_test.verified_meal_times(rows, config)
+    if (
+        "verified_meals" in manifest.get("metrics", {})
+        and len(verified_meals) != manifest["metrics"]["verified_meals"]
+    ):
+        raise ValueError(f"Runtime meal count disagrees with the contact audit: {folder}")
     return {
         "contact_s": contact,
-        "meals_s": find_food_test.verified_meal_times(rows, config),
+        "meals_s": verified_meals,
         "closest_antenna_mm": min(row["distance_to_food_mm"] for row in rows),
         "code_sha256": manifest.get("environment", {}).get("source", {}).get("tree_sha256"),
     }
@@ -208,6 +221,74 @@ def comparison(active, control):
     }
 
 
+def feeding_summary(registration, root):
+    frozen = json.loads(registration.read_text(encoding="utf-8"))
+    if frozen["endpoint"] != "eat":
+        raise ValueError("The frozen protocol must specify verified eating as its endpoint")
+    configs = frozen["settings"]
+    seeds = frozen["seeds"]
+    if (
+        len(set(seeds)) != len(seeds)
+        or not 1 <= frozen["minimum_active_meals"] <= len(seeds)
+        or set(configs) != {f"{arm}-{seed}" for arm in ARMS for seed in seeds}
+    ):
+        raise ValueError("A feeding protocol must have the same distinct seeds in all three arms")
+    limits = {
+        "coupling_s": 0.02,
+        "eat_s": 0.4,
+        "food_radius_mm": 1.5,
+        "proboscis_touch_height_mm": 0.06,
+        "eating_rule": "brain",
+        "max_duration_s": 30.0,
+        "proboscis": True,
+    }
+    for seed in seeds:
+        active = configs[f"active-{seed}"]
+        if (
+            active["benchmark_arm"] != "active"
+            or active["seed"] != seed
+            or active.get("odor_blind")
+            or active.get("feeding_reach")
+            or any(active.get(key) != value for key, value in limits.items())
+        ):
+            raise ValueError(f"Trial {seed} does not meet the physical feeding protocol")
+        for arm in ARMS[1:]:
+            control = active | {"benchmark_arm": arm}
+            if arm == "blind":
+                control["odor_blind"] = True
+            if configs[f"{arm}-{seed}"] != control:
+                raise ValueError(
+                    f"Control settings differ beyond the registered intervention: {arm}-{seed}"
+                )
+    results = {arm: {} for arm in ARMS}
+    pending = {arm: [] for arm in ARMS}
+    for arm in ARMS:
+        for seed in seeds:
+            name = f"{arm}-{seed}"
+            try:
+                result = score(root / name, configs[name], arm)
+            except (FileNotFoundError, ValueError):
+                pending[arm].append(seed)
+                continue
+            if result["code_sha256"] != frozen["code_sha256"]:
+                raise ValueError(f"Run code fingerprint differs from the feeding protocol: {name}")
+            results[arm][seed] = result
+    report = {"endpoint": "eat", "results": results, "pending": pending}
+    if not any(pending.values()):
+        ate = {arm: [bool(results[arm][seed]["meals_s"]) for seed in seeds] for arm in ARMS}
+        counts = {arm: sum(outcomes) for arm, outcomes in ate.items()}
+        paired = {arm: comparison(ate["active"], ate[arm]) for arm in ARMS[1:]}
+        report.update(
+            trials_that_ate=counts,
+            paired=paired,
+            passed=(
+                counts["active"] >= frozen["minimum_active_meals"]
+                and all(result["p_value"] < 0.05 for result in paired.values())
+            ),
+        )
+    return report
+
+
 def summary(motor, *, pfl2=False):
     results, pending = {}, {}
     root = trial_root(motor, holdout=True, pfl2=pfl2)
@@ -219,7 +300,7 @@ def summary(motor, *, pfl2=False):
                 results[arm][seed] = score(folder, settings(arm, seed, motor, pfl2=pfl2), arm)
             except (FileNotFoundError, ValueError):
                 pending[arm].append(seed)
-    report = {"pending": pending, "results": results}
+    report = {"endpoint": "find", "pending": pending, "results": results}
     if not any(pending.values()):
         frozen = json.loads((root / "frozen-protocol.json").read_text(encoding="utf-8"))
         hashes = {result["code_sha256"] for arm in results.values() for result in arm.values()}
@@ -280,6 +361,11 @@ def main():
     repeat.add_argument("--arm", choices=ARMS, required=True)
     repeat.add_argument("--seed", type=int, required=True)
     repeat.add_argument("--output", type=Path, required=True)
+    feeding = sub.add_parser(
+        "feeding-summary", help="Score verified meals on frozen matched trials"
+    )
+    feeding.add_argument("--registration", type=Path, required=True)
+    feeding.add_argument("--runs", type=Path, required=True)
     batch_cmd = sub.add_parser("batch")
     batch_cmd.add_argument("--worker", choices=(0, 1), type=int, required=True)
     for command in (sub.add_parser("freeze"), batch_cmd, sub.add_parser("summary")):
@@ -295,6 +381,8 @@ def main():
         freeze(args.motor, pfl2=args.pfl2)
     elif args.command == "batch":
         batch(args.motor, args.worker, pfl2=args.pfl2)
+    elif args.command == "feeding-summary":
+        print(json.dumps(feeding_summary(args.registration, args.runs), indent=2))
     else:
         summary(args.motor, pfl2=args.pfl2)
 

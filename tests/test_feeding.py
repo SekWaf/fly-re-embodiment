@@ -9,6 +9,7 @@ from fly_reembodiment.feeding import (
     SpeedReadout,
     StopReadout,
     StopStandIn,
+    TarsalFeedingApproach,
     load_manifest,
 )
 from fly_reembodiment.foraging import FoodPatch
@@ -59,6 +60,23 @@ def test_taste_ids_do_not_clash_with_smell_when_merged():
     rates = LabellumTasteSense(["s"], ["b"]).stimulus(_ctx(_Body(0, 0), FoodPatch(0, 0)))
     with pytest.raises(ValueError):
         merge_stimuli([("smell", {"s": 1.0}), ("taste", rates)], exclusive=("smell",))
+
+
+def test_feeding_approach_uses_only_sweet_contact_and_remembers_it():
+    approach = TarsalFeedingApproach()
+    contacts = np.array([[0.9, -1.1], [1.1, -0.9]])
+    approach.feel(0.0, (0, 0, 1), 0, contacts, sweet=False)
+    assert approach.bearing is None
+    approach.feel(0.02, (0, 0, 1), 0, contacts, sweet=True)
+    assert approach.bearing == pytest.approx(-np.pi / 4)
+    approach.feel(0.04, (0, -1, 1), 0, np.empty((0, 2)), sweet=True)
+    assert approach.bearing == pytest.approx(0)
+    assert approach.forward > 0
+    approach.taste(0.04, sweet_contact=True)
+    approach.feel(0.06, (0, -1, 1), 0, np.empty((0, 2)), sweet=True)
+    assert approach.holding(0.06) and approach.bearing is None
+    approach.feel(5.1, (0, -1, 1), 0, np.empty((0, 2)), sweet=True)
+    assert approach.bearing is None and approach.waypoint is None
 
 
 def test_feeding_fires_at_threshold_holds_then_releases_and_resets():

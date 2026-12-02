@@ -355,6 +355,82 @@ class LegSugarBrake:
 
 
 @dataclass
+class TarsalFeedingApproach:
+    """Experimental bridge from a tarsal sugar sample to a mouth contact.
+
+    The waypoint is the average of positions that actually tasted sugar. The fly
+    uses its own pose to express the waypoint relative to its heading. Only the
+    compass model receives the bearing. The descending-neuron readout still turns
+    the body. Forward drive tapers as the lowered mouth approaches the waypoint.
+    A separate stance hold gives the neural feeding response time to follow touch.
+    """
+
+    name = "tarsal_feeding_approach"
+    reach_mm = 0.59  # thorax to fully extended tip along the body axis when lowered
+    search_s = 5.0
+    hold_s = 0.8
+    rearm_s = 0.50
+    provenance = Provenance(
+        "stand-in",
+        "remember where the feet tasted sugar using ideal self-motion; steer to that "
+        "sample through PFL3 and descending neurons; hold stance at labellar sugar touch",
+    )
+
+    waypoint: np.ndarray | None = None
+    samples: int = 0
+    deadline: float = -math.inf
+    last_foot_s: float = -math.inf
+    hold_until: float = -math.inf
+    bearing: float | None = None
+    forward: float = 0.0
+
+    def feel(self, t, position, yaw, contacts, sweet):
+        self.bearing = None
+        self.forward = 0.0
+        if t - self.last_foot_s >= self.rearm_s and t >= self.deadline:
+            self.waypoint, self.samples = None, 0
+        if len(contacts) and sweet:
+            self.last_foot_s = t
+            if self.waypoint is None:
+                self.deadline = t + self.search_s
+                self.waypoint = np.mean(contacts, axis=0)
+                self.samples = len(contacts)
+            elif t < self.deadline and not self.holding(t):
+                self.samples += len(contacts)
+                self.waypoint += (
+                    np.sum(contacts, axis=0) - len(contacts) * self.waypoint
+                ) / self.samples
+        if self.waypoint is None or t >= self.deadline or self.holding(t):
+            return
+        dx, dy = self.waypoint - position[:2]
+        self.bearing = math.remainder(math.atan2(dy, dx) - yaw, math.tau)
+        alignment = max(0.0, math.cos(self.bearing)) ** 4
+        distance = math.hypot(dx, dy)
+        self.forward = min(0.27, max(0.0, (distance - self.reach_mm) * 0.55)) * alignment
+
+    def taste(self, t, sweet_contact):
+        if sweet_contact:
+            self.hold_until = t + self.hold_s
+
+    def holding(self, t):
+        return t < self.hold_until - 1e-9
+
+    def row(self, t):
+        return {
+            "tarsal_feeding_bearing_rad": self.bearing,
+            "tarsal_feeding_forward": self.forward,
+            "tarsal_feeding_samples": self.samples,
+            "tarsal_feeding_target_mm": None if self.waypoint is None else self.waypoint.tolist(),
+            "labellum_stance_hold": self.holding(t),
+        }
+
+    def reset(self):
+        self.waypoint, self.samples = None, 0
+        self.deadline = self.last_foot_s = self.hold_until = -math.inf
+        self.bearing, self.forward = None, 0.0
+
+
+@dataclass
 class StopReadout:
     """Stop when the GABAergic walk-OFF candidates' mean rate exceeds ``threshold_hz`` (low-pass
     filtered over ``tau_s``). Use only if calibration rule R2 carries."""

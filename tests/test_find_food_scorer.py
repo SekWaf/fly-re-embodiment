@@ -131,6 +131,38 @@ def test_benchmark_requires_both_matched_controls(fft, tmp_path, monkeypatch, ca
         assert result == {"active_only": 7, "control_only": 0, "p_value": 1 / 128}
 
 
+def test_feeding_benchmark_requires_actual_meals(fft, tmp_path, monkeypatch):
+    import brain_food_benchmark as benchmark
+
+    seeds = list(range(5))
+    config = {"code_sha256": "frozen", "endpoint": "eat", "minimum_active_meals": 5, "seeds": seeds}
+    base = benchmark.settings("active", 1900, "forward-only")
+    config["settings"] = {
+        f"{arm}-{seed}": base | {"seed": seed, "benchmark_arm": arm}
+        | ({"odor_blind": True} if arm == "blind" else {})
+        for arm in benchmark.ARMS for seed in seeds
+    }
+    path = tmp_path / "frozen.json"
+    path.write_text(json.dumps(config), encoding="utf-8")
+    active_ate = False
+
+    def score(folder, config, arm):
+        return {
+            "contact_s": 2.0 if arm == "active" else None,
+            "meals_s": [4.0] if active_ate and arm == "active" else [],
+            "code_sha256": "frozen",
+        }
+
+    monkeypatch.setattr(benchmark, "score", score)
+    report = benchmark.feeding_summary(path, tmp_path)
+    assert report["passed"] is False
+    assert report["trials_that_ate"]["active"] == 0
+    active_ate = True
+    report = benchmark.feeding_summary(path, tmp_path)
+    assert report["passed"] is True
+    assert report["trials_that_ate"] == {"active": 5, "blind": 0, "no-yaw": 0}
+
+
 def fake_run(fft, root: Path, arm: str, seed: int, ate: bool, **change) -> None:
     folder = root / f"{arm}{seed}"
     folder.mkdir(parents=True)

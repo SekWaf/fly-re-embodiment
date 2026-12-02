@@ -168,3 +168,55 @@ uv run --frozen python scripts/brain_food_benchmark.py repeat --registration doc
 [Frozen retest registration](../results/brain-food-retest-2026-12-02/frozen-protocol.json)
 · [All scored trials](../results/brain-food-retest-2026-12-02/final-summary.json)
 · [Startup-pose audit](../results/brain-food-retest-2026-12-02/startup-pose-audit.json)
+
+## Feeding follow-up
+
+The finding retest had ten trials with sustained foot contact and two with a
+verified meal. Of the eight foot-contact trials that missed the feeding
+criterion, five had brief mouth contact and three had none. In seed 21010 the
+fly extended its proboscis and lowered its body, but the tip stayed at least
+0.66 mm outside the sugar edge when low enough to feed.
+
+The opt-in feeding approach uses the locations where the feet actually taste
+sugar. It averages those samples, converts the remembered point to a bearing
+using the body's own pose, and gives that bearing to the existing PFL model.
+The live descending-neuron readout continues to supply yaw. The model tapers
+forward drive as the mouth approaches the remembered point and holds the
+feeding posture upon actual labellar sugar contact. These are modeled
+sensorimotor rules, with ideal self-motion and a geometric mouth reach.
+The fly retains the existing labellar receptor and proboscis motor-neuron
+feeding circuit. Loss of labellar sugar contact cancels the meal, and the
+runtime credits completed meals only.
+
+Two development reruns preserved the original brain and body trajectory up to
+the first tarsal sugar contact. Each previously missed the meal criterion and
+each produced a verified first meal with the new approach.
+
+| Seed | First foot contact | Feeding trigger | First verified meal | Furthest tip sample from center during meal | Highest tip sample |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 21002 | 4.72 s | 7.42 s | 7.44 s | 1.391 mm | 0.009 mm |
+| 21010 | 16.64 s | 17.90 s | 17.92 s | 1.458 mm | 0.011 mm |
+
+Each meal includes 20 contact samples. [Development sample audit](../results/brain-feeding-2026-12-02/development-meals.json)
+
+The stricter runtime reproduced the 7.44 s meal in 21002 and converted a
+third earlier miss, seed 21001. Its first verified meal began at 9.16 s,
+with the tip no farther than 1.369 mm from the patch center and no higher than
+0.007 mm. The trajectory also matched the earlier run until foot contact.
+
+Use a new block of seeds, 22000–22011, to confirm feeding under the same
+30 s trial duration, arena range and matched interventions as the finding
+retest. Register the exact settings and source fingerprint before any of those
+trials. An active trial succeeds when the brain starts at least one meal and
+the labellum stays in the 1.5 mm sugar patch at a height of at most 0.06 mm for
+all twenty 20 ms samples of its 0.4 s feeding interval. Require at least 9 of
+12 active trials to meet that rule and a one-sided exact paired p-value below
+0.05 versus each of the odor-blind and yaw-output-disconnected arms. Foot
+contacts remain diagnostic. The model measures the feeding interval and its
+contact geometry. It does not simulate the volume of sugar taken up.
+
+Run the active arm first. If four completed active trials miss the criterion,
+the required nine meals are unreachable and the candidate fails without
+running the controls. A positive verdict requires every registered trial.
+Use `feeding-summary --registration ... --runs ...` to score this endpoint.
+[Frozen feeding protocol](../results/brain-feeding-2026-12-02/frozen-protocol.json)

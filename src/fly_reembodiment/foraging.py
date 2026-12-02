@@ -765,29 +765,31 @@ class BehaviourChooser:
         if signals.get("stop"):
             return (0.0, 0.0)
         forward = signals.get("forward", self.base_drive)
-        braked = self.brake is not None and self.brake.active
+        braked = (
+            self.brake is not None and self.brake.active and not signals.get("feeding_approach")
+        )
         if braked and self.brake.turn_factor is not None:
             # measured on-sugar slowing: the legs' common drive x factor, their difference
             # (the turn) x turn_factor, a side never below the walking floor
-            left, right = self._walk(signals, forward, 1.0)
+            left, right = self._walk(signals, forward, 1.0, braked)
             common, turn = (left + right) / 2, (left - right) / 2
             low = -self.max_reverse * forward
             k, kt = self.brake.factor, self.brake.turn_factor
             return tuple(min(1.5, max(low, common * k + s * turn * kt)) for s in (1, -1))
-        return self._walk(signals, forward, self.brake.factor if braked else 1.0)
+        return self._walk(signals, forward, self.brake.factor if braked else 1.0, braked)
 
-    def _walk(self, signals: dict, forward: float, k: float) -> tuple[float, float]:
+    def _walk(self, signals: dict, forward: float, k: float, braked: bool) -> tuple[float, float]:
         forward *= k
         if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
             from .motor import apply_turn_delta, reflected_turn_drive
 
-            if self.reflected_stride_turns and not (self.brake and self.brake.active):
+            if self.reflected_stride_turns and not braked:
                 return reflected_turn_drive(forward, signals["turn_delta"])
             drive = apply_turn_delta(
                 forward,
                 signals["turn_delta"],
                 self.max_reverse,
-                forward_only=self.forward_only_turns and not (self.brake and self.brake.active),
+                forward_only=self.forward_only_turns and not braked,
             )
         else:
             drive = turn_to_drive(signals["turn"], forward, self.max_reverse)
@@ -1148,6 +1150,28 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
     brain_mode = config.get("steering", "handmade") == "brain"
     wind_mode = config.get("navigation", "odor") == "wind" or tunnel_navigator(config)
     plume_mode = config.get("navigation", "odor") in ("wind", "plume", "tunnel")
+    tarsal_approach = None
+    if config.get("tarsal_feeding_approach"):
+        from .feeding import TarsalFeedingApproach
+
+        if not (
+            brain_mode
+            and not wind_mode
+            and config.get("eating_rule") == "brain"
+            and config.get("cx_model")
+            and config.get("motor_mapping") == "measured"
+            and config.get("reflected_stride_turns")
+            and config.get("lower_on_sugar")
+            and config.get("proboscis_anatomical_hinge")
+            and config.get("proboscis_leg_extension")
+            and not config.get("feeding_reach")
+            and not config.get("proboscis_head_aim")
+            and "fly_reembodiment.cx_model:factory" in config.get("extra_parts", ())
+        ):
+            raise ValueError(
+                "Tarsal feeding approach requires brain steering, CX, and physical feeding"
+            )
+        tarsal_approach = TarsalFeedingApproach()
     # The tunnel's random walker: the published model with its odor input set to 0.
     model_odor = 0.0 if config.get("tunnel_walker") == "random" else 1.0
     if brain_mode:
@@ -1276,6 +1300,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         mouth_aim = make_mouth_aim(config)
         if mouth_aim is not None:
             extra.append(mouth_aim)
+        if tarsal_approach is not None:
+            extra.append(tarsal_approach)
         ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser, *extra]) + [
             {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
             for p in world_ledger(config, plume_mode, wind_mode)
@@ -1300,6 +1326,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             groom_pending = 0.0
             last_signals = {}
             last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
+            pending_meal = None
             wind_to = (
                 math.radians(float(config["wind_to_deg"]))
                 if "wind_to_deg" in config
@@ -1336,6 +1363,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 pending, groom_pending = saved["pending"], saved["groom_pending"]
                 last_signals = saved["last_signals"]
                 last_mouth_on = saved.get("last_mouth_on")
+                tarsal_approach = saved.get("tarsal_approach")
+                pending_meal = saved.get("pending_meal")
                 initial, prior_loop_wall_s = saved["initial"], saved["loop_wall_s"]
                 plume, navigator, parts = saved["plume"], saved["navigator"], saved["parts"]
                 primary = parts.steering if brain_mode else parts.handmade
@@ -1351,6 +1380,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     body.show_food(target)
                 obs = body.observe()
                 food = foods[target]
+                what = food_tastant(food, config.get("tastant", "sugar"))
                 if plume is not None:
                     left = plume.concentration(obs.antenna_left_mm)
                     right = plume.concentration(obs.antenna_right_mm)
@@ -1382,6 +1412,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     or chooser.brake is not None
                     or leg_drive is not None
                     or mouth_aim is not None
+                    or tarsal_approach is not None
                     or config.get("record_feet_on_food")  # recorded only, changes nothing
                 ):
                     # Feet standing inside the food patch (the fly tastes with its feet).
@@ -1391,6 +1422,14 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     inside = np.hypot(feet[:, 0] - food.x_mm, feet[:, 1] - food.y_mm)
                     on = (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
                     feet_on = [FEET[i] for i in np.flatnonzero(on)]
+                if tarsal_approach is not None:
+                    tarsal_approach.feel(
+                        t,
+                        obs.position_mm,
+                        obs.yaw_rad,
+                        feet[on, :2],
+                        what in ("sugar", "both"),
+                    )
                 by_foot = leg_taste and bool(feet_on) and distance > config["reach_mm"]
                 if chooser.start_eating(
                     t, distance, feet_on if leg_taste else [], last_signals, last_mouth_on
@@ -1398,30 +1437,21 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     # Foot contact starting the meal is a stand-in: in the fly, leg sugar
                     # neurons stop walking and start feeding through the nerve cord, which
                     # the brain-only data lacks (runs/leg-taste-screen: LgAG -> MN9 = 0 Hz).
-                    found.append(
-                        {
-                            "food": target,
-                            "time_s": t,
-                            "distance_mm": distance,
-                            "by": "brain" if brain_eats else "foot" if by_foot else "head",
-                            "feet_on_food": feet_on,
-                        }
-                    )
+                    event = {
+                        "food": target,
+                        "time_s": t,
+                        "distance_mm": distance,
+                        "by": "brain" if brain_eats else "foot" if by_foot else "head",
+                        "feet_on_food": feet_on,
+                    }
+                    if tarsal_approach is None:
+                        found.append(event)
+                    else:
+                        pending_meal = event
                 eating = chooser.eating
-                chooser.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
-                lower = config.get("lower_on_sugar")
-                if lower and chooser.brake is not None:
-                    # Stand-in (owner decision 2026-11-30): a fly stopped on sugar lowers its
-                    # body (Thoma, Kobayashi, Tanimoto 2017 review; amount not published: set
-                    # so the extended mouth reaches the floor, head about 0.91 mm up as in a
-                    # feeding fly photographed side-on, McKellar et al. 2020 Fig 2A, rough).
-                    body.set_lowering(
-                        1.0 if chooser.brake.active else 0.0,
-                        float(lower["tibia_rad"]),
-                        float(lower.get("tau_s", 0.15)),
-                    )
+                chooser.feel(t, feet_on, what)
                 if leg_drive is not None:
-                    leg_drive.feel(t, feet_on, food_tastant(food, config.get("tastant", "sugar")))
+                    leg_drive.feel(t, feet_on, what)
                 if mouth_aim is not None:
                     from .physics import FEET
 
@@ -1429,7 +1459,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     mouth_aim.feel(
                         t,
                         spots,
-                        food_tastant(food, config.get("tastant", "sugar")),
+                        what,
                         head,
                         obs.yaw_rad,
                     )
@@ -1446,6 +1476,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     {
                         "feet_on_food": feet_on,
                         "walking_drive": 0.0 if groom_pending > 0 else sum(pending) / 2,
+                        "tarsal_feeding_bearing": (
+                            None if tarsal_approach is None else tarsal_approach.bearing
+                        ),
                     },
                 )
                 signals, rates = {}, {}
@@ -1453,20 +1486,45 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     stimulus = merge_stimuli(
                         [(s.name, s.stimulus(ctx)) for s in parts.senses], exclusive=("smell",)
                     )
+                    if tarsal_approach is not None:
+                        sweet_contact = ctx.extra["labellum_on_food"] and what in ("sugar", "both")
+                        tarsal_approach.taste(t, sweet_contact)
+                        if eating and not sweet_contact:
+                            eating = ctx.eating = False
+                            chooser.eating_until = pending_meal = None
                     rates = brain.step(dt, stimulus)
                     seen = ReadoutContext(t, dt, eating, brain.last_spike_counts)
                     signals = collect_signals(parts.readouts, rates, seen)
                     if parts.dust is not None:  # grooming wipes the dust off
                         parts.dust.clear(signals["groom"], dt)
+                holding = tarsal_approach is not None and tarsal_approach.holding(t)
+                approaching = tarsal_approach is not None and tarsal_approach.bearing is not None
+                if approaching:
+                    signals["feeding_approach"] = True
+                    signals["forward"] = tarsal_approach.forward
+                lower = config.get("lower_on_sugar")
+                if lower and chooser.brake is not None:
+                    # Stand-in (owner decision 2026-11-30): a fly stopped on sugar lowers its
+                    # body (Thoma, Kobayashi, Tanimoto 2017 review; amount not published: set
+                    # so the extended mouth reaches the floor, head about 0.91 mm up as in a
+                    # feeding fly photographed side-on, McKellar et al. 2020 Fig 2A, rough).
+                    body.set_lowering(
+                        float(chooser.brake.active or holding or approaching),
+                        float(lower["tibia_rad"]),
+                        float(lower.get("tau_s", 0.15)),
+                    )
                 if getattr(
                     body, "proboscis", False
                 ):  # the brain's motor neurons move the mouthpart
                     brain_ext = signals.get("proboscis", 0.0)
-                    body.set_proboscis(
+                    extension = (
                         leg_drive.extension(brain_ext) if leg_drive is not None else brain_ext
                     )
+                    if holding or approaching:
+                        extension = max(extension, leg_drive.level)
+                    body.set_proboscis(extension)
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
-                if eating:
+                if eating or holding:
                     decided, contrast = (0.0, 0.0), 0.0
                 elif navigator is not None:
                     decided, _ = navigator.drive(model_odor * (left + right) / 2, obs.yaw_rad, dt)
@@ -1516,6 +1574,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     row |= leg_drive.row()
                 if mouth_aim is not None:
                     row |= mouth_aim.row()
+                if tarsal_approach is not None:
+                    row |= tarsal_approach.row(t)
                 if plume is not None:
                     row |= {"wind_to_rad": wind_to, "puffs": np.round(plume.puffs, 3).tolist()}
                 if navigator is not None:
@@ -1535,6 +1595,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 meal_ended = eating and chooser.finish_eating(t, dt, signals)
                 if meal_ended:
                     last_signals = {}  # clear the previous meal's "eat" before another can start
+                    if tarsal_approach is not None:
+                        found.append(pending_meal)
+                        pending_meal = None
                 if meal_ended and (not config.get("keep_last_patch") or target + 1 < len(foods)):
                     target += 1
                     if last_mouth_on is not None:
@@ -1547,6 +1610,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         leg_drive.reset()
                     if mouth_aim is not None:
                         mouth_aim.reset()
+                    if tarsal_approach is not None:
+                        tarsal_approach.reset()
                     if target == len(foods):
                         break
                     if plume is not None:
@@ -1570,6 +1635,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         "groom_pending": groom_pending,
                         "last_signals": last_signals,
                         "last_mouth_on": last_mouth_on,
+                        "tarsal_approach": tarsal_approach,
+                        "pending_meal": pending_meal,
                         "initial": initial,
                         "loop_wall_s": loop_wall_s,
                         "plume": plume,
@@ -1607,6 +1674,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             "success_definition": "head within reach_mm of every food patch before max_duration_s",
             "all_found": distinct_foods_found == len(foods),
         }
+        if tarsal_approach is not None:
+            metrics |= {
+                "success_definition": "brain feeding with continuous physical labellar sugar contact",
+                "verified_meals": len(found),
+                "foods_eaten": distinct_foods_found,
+                "all_eaten": distinct_foods_found == len(foods),
+            }
         if parts.feeding_ids:
             metrics["feeding_spikes"] = {
                 state: sum(r["feeding_spikes"] for r in rows if r["eating"] == on)
