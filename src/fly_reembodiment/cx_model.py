@@ -174,6 +174,8 @@ class CxModel:
     pfl3_max_hz: float = 40.0  # hand-set
     pfl3_slope: float = 3.0  # hand-set
     pfl3_threshold: float = 0.5  # hand-set
+    pfl2_drive: bool = False  # optional population input based on Westeinde et al. Eq. 9
+    plume_return: bool = False  # optional locomotor-command odometry
     # Owner-approved, labelled stand-in (2026-11-28): the search after losing the smell uses
     # the published walking model's OFF pathway (Alvarez-Salvado et al. 2018, authors' fitted
     # filters, plume.WindNavigator): after odor loss, random turns become more frequent and
@@ -198,6 +200,7 @@ class CxModel:
     search_off_floor: float = 0.01
     base_drive: float = 0.43  # the loop's forward drive, scaled by the stand-in's slowing
     ring: RingAttractor = field(init=False, repr=False)
+    return_memory = None  # also covers checkpoints written before return memory was added
 
     def __post_init__(self):
         self.ring = RingAttractor(self.n)
@@ -209,6 +212,7 @@ class CxModel:
     def reset(self) -> None:
         self.ring.set_phase(0.0)
         self.odor_gate = 0.0
+        self.pfl2_hz = 0.0
         self.last = {}
         self.forward = self.base_drive
         self.search_goal, self.search_left_s = 0.0, 0.0
@@ -217,6 +221,11 @@ class CxModel:
             raise ValueError("search_mode must be hold, accumulate, saccade or pivot")
         self.search_error_deg = 0.0
         self.search = None
+        self.return_memory = None
+        if self.plume_return:
+            from .plume_return import PlumeReturn
+
+            self.return_memory = PlumeReturn()
         if self.search_standin:
             from .plume import WindNavigator
 
@@ -245,7 +254,14 @@ class CxModel:
         return max(0.0, left), max(0.0, right)
 
     def step(
-        self, dt: float, yaw_rate: float, d_left: float, d_right: float, odor_hz: float
+        self,
+        dt: float,
+        yaw_rate: float,
+        d_left: float,
+        d_right: float,
+        odor_hz: float,
+        *,
+        walking_drive: float = 0.0,
     ) -> tuple[float, float]:
         """Advance; returns the PFL3 rates (Hz) of the populations that turn the fly left
         and right."""
@@ -293,15 +309,22 @@ class CxModel:
                     goal = goal + self.goal_gain * np.cos(th - self.search_goal)
                     self.search_left_s -= dt
 
-        def pfl3(shift: float) -> float:
-            x = np.cos(th - (psi + shift)) + goal
-            return float(
-                np.mean(
-                    self.pfl3_max_hz / (1 + np.exp(-self.pfl3_slope * (x - self.pfl3_threshold)))
-                )
+        return_goal = None
+        if self.return_memory is not None:
+            return_goal = self.return_memory.step(
+                dt, psi, goal_phase, strength, self.odor_gate, walking_drive
             )
+            if return_goal is not None:
+                goal = self.goal_gain * np.cos(th - return_goal)
 
-        left, right = pfl3(math.pi / 2), pfl3(-math.pi / 2)
+        def response(shift: float, goal_input, scale: float = 1.0):
+            x = np.cos(th - (psi + shift)) + goal_input
+            return scale / (1 + np.exp(-self.pfl3_slope * (x - self.pfl3_threshold)))
+
+        left, right = (
+            float(np.mean(response(shift, goal, self.pfl3_max_hz)))
+            for shift in (math.pi / 2, -math.pi / 2)
+        )
         r1 = self.r1_rates(d_left, d_right)
         self.last = {
             "cx_phase_deg": round(math.degrees(psi), 1),
@@ -312,6 +335,16 @@ class CxModel:
             "cx_r1_hz": [round(r1[0], 2), round(r1[1], 2)],
             "cx_pfl3_hz": [round(left, 2), round(right, 2)],
         }
+        if self.return_memory is not None:
+            self.last["cx_plume_return_deg"] = (
+                None if return_goal is None else round(math.degrees(return_goal), 2)
+            )
+        if self.pfl2_drive:
+            # The heading input to PFL2 is antiphase (Westeinde et al. Eq. 9). Inject
+            # only the positive change from the no-goal population response.
+            increment = response(math.pi, goal) - response(math.pi, 0.0)
+            self.pfl2_hz = self.pfl3_max_hz * max(0.0, float(np.mean(increment)))
+            self.last["cx_pfl2_hz"] = round(self.pfl2_hz, 3)
         if self.search is not None:
             self.last |= {
                 "cx_search_off": round(self.search.off, 3),
@@ -392,6 +425,7 @@ class CxOutput:
     wind_full_hz: float = 80.0  # zone C/E rate at full deflection (senses.WindSense rate)
     name: str = "cx_output"
     provenance: Provenance = field(default_factory=lambda: PROVENANCE)
+    pfl2_ids: tuple = field(default=(), kw_only=True)
 
     def __post_init__(self):
         self._last_yaw = None
@@ -405,9 +439,14 @@ class CxOutput:
             )
         self._last_yaw = yaw
         d_left, d_right = antenna_displacement(self.inputs.jo, self.wind_full_hz)
-        left, right = self.model.step(ctx.dt, rate, d_left, d_right, self.inputs.odor_hz)
+        walking_drive = ctx.extra["walking_drive"] if self.model.plume_return else 0.0
+        left, right = self.model.step(
+            ctx.dt, rate, d_left, d_right, self.inputs.odor_hz, walking_drive=walking_drive
+        )
         out = dict.fromkeys(self.pfl3_turn_left_ids, left)
         out.update(dict.fromkeys(self.pfl3_turn_right_ids, right))
+        if self.pfl2_ids:
+            out.update(dict.fromkeys(self.pfl2_ids, self.model.pfl2_hz))
         return out
 
     def row(self) -> dict:
@@ -451,11 +490,31 @@ def factory(config: dict, dataset, circuit) -> list:
     model = CxModel(**(defaults | spec))
     inputs = CxInputs(model, jo_wind_ids(table), odor_ids)
     pfl3 = table[ct == "PFL3"]
+    pfl2_ids = tuple(sorted(table.index[ct == "PFL2"])) if model.pfl2_drive else ()
+    provenance = PROVENANCE
+    if model.pfl2_drive:
+        if not pfl2_ids:
+            raise ValueError("cx_model: no PFL2 neurons found")
+        provenance = Provenance(
+            PROVENANCE.kind,
+            PROVENANCE.what
+            + "; PFL2 receives a uniform population drive above the no-goal baseline "
+            "(Westeinde et al. Eq. 9 heading offset, hand-set sigmoid and rate scale)",
+            PROVENANCE.source,
+        )
+    if model.plume_return:
+        provenance = Provenance(
+            provenance.kind,
+            provenance.what + "; short crosswind return estimated from recent drive and heading",
+            provenance.source,
+        )
     output = CxOutput(
         model,
         inputs,
         sorted(pfl3.index[pfl3.side == "right"]),
         sorted(pfl3.index[pfl3.side == "left"]),
         float(config.get("wind_sense_hz", 80.0)),
+        provenance=provenance,
+        pfl2_ids=pfl2_ids,
     )
     return [inputs, output]

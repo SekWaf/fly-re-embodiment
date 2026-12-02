@@ -1,3 +1,5 @@
+import math
+
 import numpy as np
 import pytest
 
@@ -14,6 +16,33 @@ def test_flygym_body_advances_real_physics_and_returns_finite_motion():
         assert np.isfinite(after.position_mm).all()
         assert np.linalg.norm(np.array(after.position_mm) - before.position_mm) > 0.01
         assert after.upright_cosine > 0.5
+
+
+@pytest.mark.integration
+def test_flygym_body_applies_spawn_yaw_before_sensing():
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(render=False, spawn_yaw_deg=-120) as body:
+        obs = body.observe()
+        assert obs.time_s == 0.0
+        assert math.degrees(obs.yaw_rad) == pytest.approx(-120, abs=0.1)
+
+
+@pytest.mark.integration
+def test_reflected_strides_can_turn_with_little_translation():
+    from fly_reembodiment.physics import FlyGymBody
+    from fly_reembodiment.stride_geometry import fit_reflected_strides
+
+    with FlyGymBody() as calibration:
+        curves = fit_reflected_strides(calibration)
+    with FlyGymBody(seed=1700, reflected_stride_curves=curves) as body:
+        body.advance(0.45, (0.43, 0.43))
+        beginning = body.observe()
+        body.advance(0.75, (-0.43, 0.43))
+        end = body.observe()
+    assert math.degrees(math.remainder(end.yaw_rad - beginning.yaw_rad, math.tau)) > 70
+    assert math.dist(beginning.position_mm[:2], end.position_mm[:2]) < 2.0
+    assert end.upright_cosine > 0.95
 
 
 @pytest.mark.integration

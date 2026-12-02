@@ -83,6 +83,15 @@ def test_response_lags_the_neurons_by_about_150_ms():
     assert 0.10 <= half * DT <= 0.22
 
 
+def test_reflected_strides_use_only_the_measured_neural_turn():
+    chooser = BehaviourChooser(ReachEating(1.3, 0.4), 0.43, 0.4, reflected_stride_turns=True)
+    assert chooser.walk({"turn_delta": (-1.2, 0.0)}) == pytest.approx((-0.6, 0.6))
+    assert chooser.walk({"turn_delta": (0.0, -1.2)}) == pytest.approx((0.6, -0.6))
+    assert chooser.walk({"turn_delta": (0.0, 0.0)}) == (0.43, 0.43)
+    with pytest.raises(RuntimeError, match="exclusive neural steering"):
+        chooser.walk({"turn_delta": (0.0, 0.0), "search_turn": (30, 30, 0.5, 0.0)})
+
+
 def test_big_asymmetry_reaches_saccade_speeds_through_the_body_range():
     r = steer()
     signals = run(r, rates(DNa02L=90.0, DNa02R=0.0), 1.5)
@@ -121,6 +130,15 @@ def test_apply_turn_delta_limits():
     assert motor.apply_turn_delta(1.0, (-3.0, 0.0), 0.4)[0] == pytest.approx(-0.4)
     assert motor.apply_turn_delta(1.0, (0.0, 3.0), 0.4)[1] == 1.5
     assert motor.apply_turn_delta(0.5, (-3.0, 0.0), 0.4)[0] == pytest.approx(-0.2)
+
+
+def test_forward_only_turns_preserve_difference_until_saturation():
+    c = BehaviourChooser(ReachEating(1.3, 0.4), 0.43, 0.4, forward_only_turns=True)
+    assert c.walk({"turn_delta": (0.0, 0.0)}) == (0.43, 0.43)
+    assert c.walk({"turn_delta": (-0.2, 0.0)}) == pytest.approx((0.23, 0.43))
+    assert c.walk({"turn_delta": (-0.7, 0.0)}) == pytest.approx((0.0, 0.7))
+    assert c.walk({"turn_delta": (0.0, -0.7)}) == pytest.approx((0.7, 0.0))
+    assert c.walk({"turn_delta": (-3.0, 0.0)}) == (0.0, 1.5)
 
 
 def test_chooser_uses_turn_delta_and_stop():

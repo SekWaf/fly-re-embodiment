@@ -1,0 +1,157 @@
+# Brain-steered food finding benchmark
+
+Registered December 1, 2026, before running the confirmation conditions. Seeds 1800–1803
+are for diagnostics. Their results can guide changes and do not count in confirmation.
+
+## Confirmation
+
+- Use seeds 1900–1911 and the three matched arms in `scripts/brain_food_benchmark.py`.
+  The six spawn headings are −120°, −90°, −60°, +60°, +90°, and +120° relative to
+  upwind. Each is tested with sugar on both sides of the upwind axis. The sugar is
+  12 mm upwind and has a crosswind offset of 1.5 or 3 mm. Wind blows toward −X
+  independently of the food position. The sugar radius is 1.5 mm.
+- Run every arm for 30 simulated seconds at the same 20 ms sampling interval. Within
+  a seed the arena, plume generator, body and brain configuration are matched. The
+  last patch stays in the arena after a meal so early finds get the same trace length.
+  The odor-blind arm silences both antennae's odor inputs and keeps wind sensing. The
+  disconnected arm runs the same neural decoder and zeros its steering output before
+  the legs receive it.
+- The controller can use antenna signals and proprioception. The patch coordinates
+  determine odor generation, physical contact, and scoring. They cannot enter the
+  navigation or motor mapping. The existing odor-loss search uses the compass and
+  PFL3 stimulus path. Any direct search turn from the adapter to the legs is
+  disallowed in all three arms. Disclose reduced models and their parameters.
+- A find requires a foot inside the radius and at ground height at each of two
+  consecutive samples. Report first contact time for every trial. Report verified
+  mouth-contact meals separately using the existing continuous-contact scorer.
+- Require finds in at least 9 of 12 active runs and a one-sided exact paired
+  binomial p-value below 0.05 against each control, based on discordant pairs.
+  Both comparisons must pass. Report both pairs of discordant counts.
+- Freeze the active controller before the first confirmation run. Score every seed,
+  retaining misses. Record crashes or incomplete traces and rerun the same seed and
+  arm with the frozen settings. Treat the confirmation as pending until every
+  trace is complete. Require one code fingerprint across all confirmation traces.
+  Changes developed after examining confirmation results need a new set of seeds.
+
+## Pilot diagnostics
+
+The legacy mapping drove the inner side backward for large DNa requests. FlyGym
+switches the frequency sign of that side's three oscillators upon reversing it.
+Replaying the same first three seconds of stored commands in an empty arena
+showed higher cumulative yaw when excess inner-side reduction moved to the outer
+side without reversing the gait. The left-turn replay went from 36.86° to 143.12°
+and the right-turn replay went from 28.17° to 153.54°. The handoff records the raw
+traces and live pilots. This evaluates the body translation of a neural command.
+
+The optional `forward_only_turns` mapping keeps the sign of the measured
+DNa-derived drive difference and clips at the body's existing drive limit.
+Both the active and odor-blind arms use this mapping on their respective live
+neural outputs. The steering-disconnected arm supplies zero steering.
+
+In the two 60° development starts, both legacy runs missed in eight seconds.
+The new mapping gave foot contact at 5.62 s and 3.06 s. Disconnecting neural
+steering at the first of those starts gave no contact in the same eight-second
+window, with a closest antenna distance of 11.35 mm. These development seeds
+are excluded from the confirmation.
+
+The optional PFL2 diagnostic adds a population input to the existing compass
+adapter. It combines its existing odor and search goal with a head-direction
+component shifted by 180°, as in Westeinde et al. Eq. 9. It uses the adapter's
+existing sigmoid and rate scale. The added input is the positive increment over
+the heading-only population rate, applied uniformly to the 12 annotated PFL2
+neurons. This is an explicit modeling assumption. FlyWire v783 contains the
+PFL2→DNa03→DNa02 pathway described by the paper. The legs still get their yaw
+command from the live DNa readout. [Westeinde et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10881397/)
+
+## Frozen controller
+
+The confirmation uses the forward-only motor mapping and the optional PFL2
+population input. Registration records the executable source fingerprint and
+the 36 configurations. The initial angle to sugar ranges from 45.96° to 127.13°
+in absolute value. Each start has the same geometry across arms.
+
+```mermaid
+flowchart LR
+  World[Odor plume and wind] --> Senses[Antenna stimulus]
+  Senses --> Inputs[Live olfactory and wind neuron rates]
+  Inputs --> Compass[Compass adapter]
+  Body[FlyGym body] -->|Yaw proprioception| Compass
+  Compass --> CX[PFL2 and PFL3 stimulus]
+  CX --> Brain[Live FlyWire descending output]
+  Brain --> Motor[Measured DNa yaw decoder and leg allocation]
+  Motor --> Body
+```
+
+The stepping and bilateral allocation belong to the body adapter. The compass
+uses sensed wind, olfactory neural rates, and yaw proprioception. The walking-state
+background is the same disclosed synthetic input in all arms. The confirmation
+tests the modeled closed loop with these assumptions.
+
+## Completed wide-heading pilots
+
+| Seed | Start yaw | Motor correction | Motor correction with PFL2 |
+| --- | ---: | --- | --- |
+| 1802 | −105° | Missed in 15 s | First foot contact at 2.82 s |
+| 1803 | +105° | Missed in 15 s | First foot contact at 4.00 s |
+
+The odor-blind PFL2 pilot for seed 1802 missed in the same 15-second window.
+Neither PFL2 pilot produced a verified meal. These pilots motivated selecting
+the candidate and are excluded from its confirmation score.
+
+## Completed confirmation
+
+All 36 traces completed at the registered 30-second duration and source revision.
+The live-brain arm found sugar in 6 of 12 starts. Odor-blind found sugar in 2 of 12,
+and steering-disconnected found sugar in 0 of 12. Three live trials verified
+mouth contact. Neither control verified a meal.
+
+| Matched control | Finds only with live brain | Finds only in control | One-sided exact p |
+| --- | ---: | ---: | ---: |
+| Odor-blind | 4 | 0 | 0.0625 |
+| Steering-disconnected | 6 | 0 | 0.015625 |
+
+The steering comparison met the 0.05 cutoff. The odor comparison and the
+required 9-of-12 live finding rate fell short. The close of the frozen benchmark
+therefore records a failed reliability criterion. Per-seed records and the
+machine-readable summary are in `runs/brain-find-no-oracle/holdout/forward-only/pfl2/`.
+
+## Independent retest with odor-loss memory
+
+The retest uses seeds 21000–21011. Initial headings were 46.0°–127.1° from the
+sugar and the absolute wind direction rotated across starts. Each run has a
+30-second limit. A find requires two consecutive samples with a grounded foot
+on the sugar. Sustained mouth contact is counted separately.
+
+This candidate estimates which side it recently walked toward using compass
+heading and its own walking command. When the measured olfactory signal drops,
+it can request a short crosswind return through the modeled central complex.
+The live DNa readout supplies the turning command. The controller receives
+no target coordinates. The reflected gait changes how the body carries out
+turns with backward steps.
+
+The live arm completed 12 starts with **10 finds** and two trials with verified
+mouth contact. The median time among finds was 5.30 seconds. Seeds 21000 and
+21008 missed. Both 12-trial control arms are running. The final criterion
+requires a paired exact p-value below 0.05 against each control.
+
+The registration, all per-start results, and the startup-pose audit are under
+`runs/brain-find-no-oracle/return-confirmation/`. The test plan records the
+executable fingerprints and explains the deterministic startup replay for the
+trial whose first saved yaw had already changed after a 20 ms physics step.
+
+The normal project runner now supports the tested behavior through the
+`reflected_stride_turns` option and `cx_model.plume_return`. The headless
+`run_food_seeking` entry point reproduced all 110 samples of the first 2.2
+seconds of active seed 21003. That exact match includes 57 samples of backward
+drive, 28 samples with a plume-return goal, and the live brain and body state.
+For a live-arm run, take a configuration from the published registration and
+set `reflected_stride_turns` to `true` to select the integrated gait.
+The benchmark's `repeat` command loads a registered configuration and applies
+its specified intervention. The first 110 samples of steering-disconnected
+seed 21003 also matched the archived run field for field.
+
+```text
+uv run --frozen python scripts/brain_food_benchmark.py repeat --registration docs/results/brain-food-retest-2026-12-02/frozen-protocol.json --arm no-yaw --seed 21003 --output runs/repeated-no-yaw-21003
+```
+
+[Frozen retest registration](../results/brain-food-retest-2026-12-02/frozen-protocol.json)

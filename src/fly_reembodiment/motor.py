@@ -261,12 +261,29 @@ class MeasuredSteeringReadout:
         self._hist.clear()
 
 
-def apply_turn_delta(forward: float, delta: tuple, max_reverse: float) -> tuple[float, float]:
+def apply_turn_delta(
+    forward: float, delta: tuple, max_reverse: float, *, forward_only: bool = False
+) -> tuple[float, float]:
     """Left and right leg drive: the forward drive plus the DN-requested change, with a side's drive
     never below ``-max_reverse`` x forward (FlyGym reverses a side for a negative drive) or above
-    1.5 (the body's limit)."""
+    1.5 (the body's limit). Forward-only allocation moves any unachievable inner-leg reduction
+    to the other side to preserve the requested difference without reversing the leg oscillators.
+    """
+    if forward_only:
+        left, right = forward + delta[0], forward + delta[1]
+        offset = max(0.0, -min(left, right))
+        return min(1.5, left + offset), min(1.5, right + offset)
     low = -max_reverse * forward
     return tuple(min(1.5, max(low, forward + d)) for d in delta)
+
+
+def reflected_turn_drive(forward: float, delta: tuple) -> tuple[float, float]:
+    """Allocate the neural turn to opposed strides when the inner side must reverse."""
+    request = YAW_DEG_S_PER_DRIVE * (delta[1] - delta[0])
+    difference = abs(request) / YAW_DEG_S_PER_DRIVE
+    outer = max(forward, min(1.5, difference / 2))
+    inner = max(-1.5, outer - difference)
+    return (inner, outer) if request >= 0 else (outer, inner)
 
 
 @dataclass

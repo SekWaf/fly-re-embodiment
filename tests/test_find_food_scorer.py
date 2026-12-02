@@ -20,6 +20,117 @@ def fft(monkeypatch):
     return find_food_test
 
 
+@pytest.mark.parametrize("records_initial_yaw", [False, True])
+def test_benchmark_validates_controls_and_requires_consecutive_contact(
+    fft, tmp_path, records_initial_yaw
+):
+    import math
+
+    import brain_food_benchmark as benchmark
+
+    config = benchmark.settings("no-yaw", 1900, "forward-only")
+    config["max_duration_s"] = 0.08
+    manifest = {"status": "complete", "config": config | {"mode": "food_brain_steering"}}
+    manifest_path = tmp_path / "manifest.json"
+    initial_yaw = math.radians(config["spawn_yaw_deg"])
+    if records_initial_yaw:
+        manifest["initial_yaw_rad"] = initial_yaw
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    row = {
+        "eating": False,
+        "yaw_rad": initial_yaw + math.radians(1.05) if records_initial_yaw else initial_yaw,
+        "food_mm": config["foods_mm"][0],
+        "wind_to_rad": math.pi,
+        "decided_drive": [0.43, 0.43],
+        "distance_to_food_mm": 2.0,
+    }
+    feet = [["lf"], [], ["rf"], ["rf"]]
+    rows = [
+        row | {"input_time_s": 0.02 * i, "feet_on_food": contact} for i, contact in enumerate(feet)
+    ]
+    trace = tmp_path / "trace.jsonl"
+    trace.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    assert benchmark.score(tmp_path, config, "no-yaw")["contact_s"] == 0.04
+    if records_initial_yaw:
+        manifest["initial_yaw_rad"] = initial_yaw + math.radians(1.05)
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        with pytest.raises(ValueError, match="starting pose"):
+            benchmark.score(tmp_path, config, "no-yaw")
+        manifest["initial_yaw_rad"] = initial_yaw
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    rows[2]["decided_drive"] = [0.0, 1.0]
+    trace.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    with pytest.raises(ValueError, match="disconnected arm"):
+        benchmark.score(tmp_path, config, "no-yaw")
+
+
+def test_benchmark_cannot_start_holdout_on_changed_code(fft, tmp_path, monkeypatch):
+    import brain_food_benchmark as benchmark
+
+    monkeypatch.setattr(benchmark, "ROOT", tmp_path)
+    metadata = {"source": {"tree_sha256": "original-code"}}
+    monkeypatch.setattr(benchmark, "environment_metadata", lambda: metadata)
+    benchmark.freeze("forward-only")
+    with pytest.raises(FileExistsError, match="already registered"):
+        benchmark.freeze("forward-only", pfl2=True)
+    metadata["source"]["tree_sha256"] = "changed-code"
+    with pytest.raises(ValueError, match="frozen protocol"):
+        benchmark.run("active", 1900, 8.0, "forward-only")
+
+
+def test_benchmark_repeats_archived_trial_with_the_integrated_gait(fft, tmp_path, monkeypatch):
+    import brain_food_benchmark as benchmark
+
+    received = []
+    monkeypatch.setattr(benchmark, "run_config", lambda *args: received.append(args))
+    registration = tmp_path / "frozen.json"
+    registered = {
+        "benchmark_arm": "no-yaw",
+        "seed": 21003,
+        "diagnostic": "reflected_gait_with_plume_return",
+    }
+    registration.write_text(
+        json.dumps({"settings": {"no-yaw-21003": registered}}), encoding="utf-8"
+    )
+    output = tmp_path / "run"
+    benchmark.repeat_registered("no-yaw", 21003, registration, output)
+    assert received == [("no-yaw", registered | {"reflected_stride_turns": True}, output)]
+    with pytest.raises(ValueError, match="no matching active trial"):
+        benchmark.repeat_registered("active", 21003, registration, output)
+
+
+def test_benchmark_requires_both_matched_controls(fft, tmp_path, monkeypatch, capsys):
+    import brain_food_benchmark as benchmark
+
+    monkeypatch.setattr(benchmark, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        benchmark, "environment_metadata", lambda: {"source": {"tree_sha256": "test-code"}}
+    )
+    benchmark.freeze("forward-only")
+    capsys.readouterr()
+    incomplete = True
+
+    def score(folder, config, arm):
+        if incomplete and arm == "no-yaw" and config["seed"] == 1911:
+            raise FileNotFoundError(folder)
+        hit = config["seed"] < (1909 if arm == "active" else 1902)
+        return {"contact_s": 2.5 if hit else None, "code_sha256": "test-code"}
+
+    monkeypatch.setattr(benchmark, "score", score)
+    benchmark.summary("forward-only")
+    pending = json.loads(capsys.readouterr().out)
+    assert pending["pending"]["no-yaw"] == [1911]
+    assert "passed" not in pending
+
+    incomplete = False
+    benchmark.summary("forward-only")
+    complete = json.loads(capsys.readouterr().out)
+    assert complete["passed"] is True
+    assert complete["contacts"] == {"active": 9, "blind": 2, "no-yaw": 2}
+    for result in complete["paired"].values():
+        assert result == {"active_only": 7, "control_only": 0, "p_value": 1 / 128}
+
+
 def fake_run(fft, root: Path, arm: str, seed: int, ate: bool, **change) -> None:
     folder = root / f"{arm}{seed}"
     folder.mkdir(parents=True)
@@ -137,11 +248,13 @@ def test_confirmation_rejects_a_meal_with_only_a_brief_touch(fft, tmp_path):
                     "input_time_s": i * dt,
                     "eating": True,
                     "food_index": 0,
+                    "feet_on_food": ["lf"] if arm == "real15" and i == 1 else [],
                     "labellum_on_food": contact,
                     "labellum_distance_mm": 1.2,
                     "labellum_height_mm": 0.02 if contact else 0.09,
                 }
             )
+        rows.append({"input_time_s": (steps + 1) * dt, "eating": False, "food_index": 1, "feet_on_food": ["rf"]})
         path = tmp_path / f"{arm}{seed}" / "trace.jsonl"
         path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
 
@@ -149,3 +262,13 @@ def test_confirmation_rejects_a_meal_with_only_a_brief_touch(fft, tmp_path):
     assert out["real15"]["foods_found_total"] == 1
     assert out["blind15"]["foods_found_total"] == 0
     assert out["paired_smell_p"] == 0.5
+    assert out["real15"]["first_patch_foot_contact_s"] == {seed: dt}
+    assert out["blind15"]["first_patch_foot_contact_s"] == {seed: None}
+    assert out["paired_first_patch_foot_contact_p_exploratory"] == 0.5
+
+
+def test_viewer_can_load_confirmation_settings_without_changing_the_study(fft):
+    config = fft.config("real15", 1610, study="real-confirm")
+    assert fft.STUDY == "debug"
+    fft.use_study("real-confirm")
+    assert config == fft.config("real15", 1610)

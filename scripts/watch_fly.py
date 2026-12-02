@@ -12,6 +12,7 @@ neuron spikes and leg command drawn on top.
     uv run --frozen python scripts/watch_fly.py --scene walk     # body only, no brain
     uv run --frozen python scripts/watch_fly.py --scene food     # smell-guided food search
     uv run --frozen python scripts/watch_fly.py --scene food-brain  # the whole brain steers
+    uv run --frozen python scripts/watch_fly.py --scene brain-foraging  # verified real15 settings
     uv run --frozen python scripts/watch_fly.py --preview DIR    # no window: write stills
     uv run --frozen python scripts/watch_fly.py --replay runs/watch-...  # reopen, no recompute
 
@@ -1763,7 +1764,9 @@ class _NoLock:
 def main(argv=None) -> int:
     global SESSION
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--scene", choices=("touch", "walk", "food", "food-brain"), default="touch")
+    parser.add_argument(
+        "--scene", choices=("touch", "walk", "food", "food-brain", "brain-foraging"), default="touch"
+    )
     parser.add_argument("--mode", choices=experiment.MODES, default="connectome")
     parser.add_argument("--full-brain", action="store_true", help="All neurons; much slower")
     parser.add_argument("--speed", type=float, help="Replay speed, e.g. 0.2 for 0.2x")
@@ -2054,6 +2057,15 @@ def main(argv=None) -> int:
         config = tomllib.loads(Path("configs/grooming.toml").read_text(encoding="utf-8"))
         config.update(mode=args.mode, input_mode="probe", video=False)
         config["full_brain"] = args.full_brain
+    elif args.scene == "brain-foraging":
+        from find_food_test import config as food_test_config
+
+        # Seed 1610 reached the patch and completed a verified meal in the confirmation study.
+        seed = 1610 if args.seed is None else args.seed
+        config = food_test_config("real15", seed, study="real-confirm")
+        if args.duration is not None:
+            config["max_duration_s"] = args.duration
+        args.scene = "food"
     elif args.scene in ("food", "food-brain"):
         name = "food_brain" if args.scene == "food-brain" else "food"
         config = tomllib.loads(Path(f"configs/{name}.toml").read_text(encoding="utf-8"))

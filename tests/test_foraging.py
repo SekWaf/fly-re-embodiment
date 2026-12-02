@@ -1,3 +1,4 @@
+import json
 import math
 import tomllib
 from pathlib import Path
@@ -77,6 +78,21 @@ def test_fly_walks_to_a_food_patch_ahead_and_to_the_left(tmp_path):
     assert metrics["all_found"], metrics["found_events"]
     assert metrics["upright_fraction"] == 1.0
     assert metrics["neural_computation"] is False
+    manifest = json.loads((tmp_path / "run" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["initial_yaw_rad"] == pytest.approx(0.0, abs=math.radians(0.1))
+
+
+@pytest.mark.integration
+def test_food_trial_can_keep_its_last_patch_until_the_time_limit(tmp_path):
+    from fly_reembodiment.foraging import run_food_seeking
+
+    config = tomllib.loads((ROOT / "configs/food.toml").read_text(encoding="utf-8"))
+    config.update(foods_mm=[[1.0, 0.0]], max_duration_s=1.0, keep_last_patch=True)
+    metrics = run_food_seeking(config, tmp_path / "run")
+    assert metrics["all_found"]
+    assert metrics["foods_found"] == 1
+    assert metrics["found_events"][0]["time_s"] + config["eat_s"] < config["max_duration_s"]
+    assert metrics["simulated_s"] == config["max_duration_s"]
 
 
 class _StubBrain:

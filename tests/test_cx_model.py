@@ -65,6 +65,20 @@ def test_antenna_displacement_reads_push_minus_pull():
     assert antenna_displacement(rates, 80.0) == pytest.approx((0.5, -1.0))
 
 
+def test_pfl2_adds_bilateral_drive_when_facing_away_from_an_odor_goal():
+    m = CxModel(seed=3, pfl2_drive=True)
+    m.step(0.02, 0.0, *wind(180), 0.0)
+    assert m.pfl2_hz == 0
+    rates = {}
+    for bearing in (0, -120, 120, 180):
+        m.reset()
+        for _ in range(100):
+            m.step(0.02, 0.0, *wind(bearing), 12.0)
+        rates[bearing] = m.pfl2_hz
+    assert rates[0] < rates[120] < rates[180]
+    assert rates[-120] == pytest.approx(rates[120], abs=0.1)
+
+
 def test_ring_default_is_noorman_optimal_excitation():
     ring = RingAttractor(8)
     assert ring.je == pytest.approx(4.0) and ring.ji < 0

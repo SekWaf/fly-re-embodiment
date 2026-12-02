@@ -423,6 +423,21 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     foods = [FoodPatch(float(x), float(y), radius) for x, y in config["foods_mm"]]
     if not foods or not all(math.isfinite(v) for f in foods for v in (f.x_mm, f.y_mm)):
         raise ValueError("foods_mm must list at least one finite [x, y] position")
+    for key in ("spawn_yaw_deg", "wind_to_deg"):
+        if key in config and not math.isfinite(float(config[key])):
+            raise ValueError(f"{key} must be finite")
+    if config.get("forward_only_turns") and (
+        config.get("steering") != "brain" or config.get("motor_mapping") != "measured"
+    ):
+        raise ValueError("forward_only_turns requires the measured brain steering mapping")
+    if config.get("reflected_stride_turns") and (
+        config.get("steering") != "brain"
+        or config.get("motor_mapping") != "measured"
+        or config.get("forward_only_turns")
+    ):
+        raise ValueError(
+            "reflected_stride_turns requires measured brain steering and opposed drives"
+        )
     keys = ["coupling_s", "max_duration_s", "odor_length_mm", "reach_mm", "eat_s"]
     if config.get("navigation", "odor") not in ("odor", "wind", "plume", "tunnel"):
         raise ValueError("navigation must be odor, wind, plume or tunnel")
@@ -697,14 +712,24 @@ class BehaviourChooser:
     max_reverse: float
     eating_until: float | None = None
     brake: object | None = None  # feeding.LegSugarBrake (stand-in), or none
+    forward_only_turns: bool = False
+    reflected_stride_turns: bool = False
     name = "behaviour_chooser"
 
     @property
     def provenance(self) -> Provenance:
+        turn_mapping = (
+            "; while seeking, compensate for unavailable inner-leg drive by increasing "
+            "outer-leg drive without reversing either side"
+            if self.forward_only_turns
+            else ""
+        )
+        if self.reflected_stride_turns:
+            turn_mapping = "; opposed foot paths carry out the live neural turn command"
         return Provenance(
             "hand-made",
             "priority eat > groom > walk; forward = 'forward' signal or a fixed "
-            f"{self.base_drive:g}; turn -> left/right leg drive",
+            f"{self.base_drive:g}; turn -> left/right leg drive" + turn_mapping,
         )
 
     @property
@@ -731,6 +756,12 @@ class BehaviourChooser:
             self.brake.feel(t, feet_on, what)
 
     def walk(self, signals: dict) -> tuple[float, float]:
+        if self.reflected_stride_turns and (
+            "search_turn" in signals or "turn_delta" not in signals
+        ):
+            raise RuntimeError(
+                "Reflected-stride turns require an exclusive neural steering command"
+            )
         if signals.get("stop"):
             return (0.0, 0.0)
         forward = signals.get("forward", self.base_drive)
@@ -748,9 +779,16 @@ class BehaviourChooser:
     def _walk(self, signals: dict, forward: float, k: float) -> tuple[float, float]:
         forward *= k
         if "turn_delta" in signals:  # measured steering (motor.py): leg drives from the DNs
-            from .motor import apply_turn_delta
+            from .motor import apply_turn_delta, reflected_turn_drive
 
-            drive = apply_turn_delta(forward, signals["turn_delta"], self.max_reverse)
+            if self.reflected_stride_turns and not (self.brake and self.brake.active):
+                return reflected_turn_drive(forward, signals["turn_delta"])
+            drive = apply_turn_delta(
+                forward,
+                signals["turn_delta"],
+                self.max_reverse,
+                forward_only=self.forward_only_turns and not (self.brake and self.brake.active),
+            )
         else:
             drive = turn_to_drive(signals["turn"], forward, self.max_reverse)
         if "search_turn" in signals:  # cx_model search stand-in, search_mode "saccade"/"pivot"
@@ -1179,8 +1217,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             "wind tunnel after Alvarez-Salvado et al. 2018: steady wind, one odor pulse "
             "everywhere (plume.WindTunnel)"
             if config.get("navigation") == "tunnel"
-            else "puff plume carried by wind from the first food toward the start (hand-set "
-            "parameters, Farrell/PomPy-style); only the current food releases odor"
+            else "puff plume carried by wind "
+            + (
+                f"toward {float(config['wind_to_deg']):g} deg in world coordinates"
+                if "wind_to_deg" in config
+                else "from the first food toward the start"
+            )
+            + " (hand-set parameters, Farrell/PomPy-style); only the current food releases odor"
             if plume_mode
             else "static 1/(1+(d/L)^2) field per food patch; no plume physics"
             + (
@@ -1193,6 +1236,12 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         timing="sense at t; steering command applies to body [t+dt,t+2dt)",
     )
     dt = config["coupling_s"]
+    reflected_strides = None
+    if config.get("reflected_stride_turns"):
+        from .stride_geometry import fit_reflected_strides
+
+        with FlyGymBody() as calibration_body:
+            reflected_strides = fit_reflected_strides(calibration_body)
     recorder = RunRecorder(output, config)
     rows, found = [], []
     start = time.perf_counter()
@@ -1215,6 +1264,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             config["base_drive"],
             config["max_reverse"],
             brake=make_brake(config),
+            forward_only_turns=bool(config.get("forward_only_turns")),
+            reflected_stride_turns=bool(config.get("reflected_stride_turns")),
         )
         extra = [chooser.brake] if chooser.brake is not None else []
         from .proboscis import make_leg_drive, make_mouth_aim
@@ -1240,6 +1291,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             proboscis=bool(config.get("proboscis")),
             head_aim=mouth_aim is not None,
             anatomical_hinge=bool(config.get("proboscis_anatomical_hinge")),
+            spawn_yaw_deg=float(config.get("spawn_yaw_deg", 0.0)),
+            reflected_stride_curves=reflected_strides,
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)
@@ -1247,7 +1300,11 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             groom_pending = 0.0
             last_signals = {}
             last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
-            wind_to = wind_to_rad(foods)
+            wind_to = (
+                math.radians(float(config["wind_to_deg"]))
+                if "wind_to_deg" in config
+                else wind_to_rad(foods)
+            )
             leg_taste = bool(config.get("leg_taste")) and brain_mode
             plume = make_plume(config, foods[0], wind_to, 0) if plume_mode else None
             navigator = (
@@ -1386,7 +1443,10 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     (left, right),
                     plume.wind_from_rad if plume is not None else None,
                     eating,
-                    {"feet_on_food": feet_on},
+                    {
+                        "feet_on_food": feet_on,
+                        "walking_drive": 0.0 if groom_pending > 0 else sum(pending) / 2,
+                    },
                 )
                 signals, rates = {}, {}
                 if brain_mode:  # senses -> brain -> readouts, every step (also while eating)
@@ -1472,9 +1532,11 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 last_signals = signals
                 if "labellum_on_food" in ctx.extra:
                     last_mouth_on = bool(ctx.extra["labellum_on_food"])
-                if eating and chooser.finish_eating(t, dt, signals):
+                meal_ended = eating and chooser.finish_eating(t, dt, signals)
+                if meal_ended:
+                    last_signals = {}  # clear the previous meal's "eat" before another can start
+                if meal_ended and (not config.get("keep_last_patch") or target + 1 < len(foods)):
                     target += 1
-                    last_signals = {}  # the meal's "eat" must not start a meal at the next food
                     if last_mouth_on is not None:
                         last_mouth_on = False  # the mouth is not on the next food yet
                     for part in [*parts.all(), chooser.eat_rule]:
@@ -1526,13 +1588,14 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             final = body.observe()
         xy = np.array([initial.position_mm[:2]] + [r["position_mm"][:2] for r in rows])
         simulated = len(rows) * dt
+        distinct_foods_found = len({event["food"] for event in found})
         metrics = {
             "simulated_s": simulated,
             "setup_wall_s": setup_s,
             "loop_wall_s": loop_wall_s,
             "real_time_factor": simulated / loop_wall_s,
             "foods": len(foods),
-            "foods_found": len(found),
+            "foods_found": distinct_foods_found,
             "found_events": found,
             "path_length_mm": float(np.sum(np.linalg.norm(np.diff(xy, axis=0), axis=1))),
             "displacement_mm": (np.asarray(final.position_mm) - initial.position_mm).tolist(),
@@ -1542,7 +1605,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             ),
             "neural_computation": brain_mode,
             "success_definition": "head within reach_mm of every food patch before max_duration_s",
-            "all_found": len(found) == len(foods),
+            "all_found": distinct_foods_found == len(foods),
         }
         if parts.feeding_ids:
             metrics["feeding_spikes"] = {
@@ -1560,7 +1623,12 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             else "Food search - hand-made odor steering, no brain"
         )
         plot_trace(output / "diagnostics.png", rows, title)
-        recorder.finish(metrics, brain=brain.metadata if brain_mode else None, parts=ledger_rows)
+        recorder.finish(
+            metrics,
+            brain=brain.metadata if brain_mode else None,
+            parts=ledger_rows,
+            initial_yaw_rad=initial.yaw_rad,
+        )
         return metrics
     finally:
         for part in parts.all() if "parts" in locals() else []:

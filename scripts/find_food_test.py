@@ -103,9 +103,10 @@ LOWER_ON_SUGAR = {"tibia_rad": -0.15, "tau_s": 0.15}
 TOUCH_HEIGHT_MM = 0.06
 
 
-def config(arm: str, seed: int) -> dict:
+def config(arm: str, seed: int, *, study: str | None = None) -> dict:
     from feed_closed_test import config as loop_config
 
+    study = STUDY if study is None else study
     blind_real = arm == "blind15"
     if blind_real:
         arm = "real15"
@@ -177,9 +178,9 @@ def config(arm: str, seed: int) -> dict:
     if diag in ("real13", "real14", "real15"):  # real-short2/PLAN.md: mouth reaches the floor
         c["proboscis_anatomical_hinge"] = True
         c["proboscis_touch_height_mm"] = TOUCH_HEIGHT_MM
-    if STUDY in TURNED:
+    if study in TURNED:
         c["foods_mm"] = turned_foods(c["foods_mm"], seed)
-    if STUDY in (
+    if study in (
         "confirm2",
         "control2",
         "real-short",
@@ -189,7 +190,7 @@ def config(arm: str, seed: int) -> dict:
         *TURNED,
     ):  # real size
         c["food_radius_mm"] = 1.5
-    if STUDY in (
+    if study in (
         "confirm",
         "diag",
         "confirm2",
@@ -278,6 +279,7 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
 
 def arm_summary(root: Path, arm: str, seeds) -> dict:
     problems, found, first, mouth, feet = {}, [], {}, [], []
+    first_patch_foot_contact = {}
     for s in seeds:
         f = root / f"{arm}{s}"
         problem = check_run(f, arm, s)
@@ -289,13 +291,17 @@ def arm_summary(root: Path, arm: str, seeds) -> dict:
             meals = verified_meal_times(rows, config(arm, s))
             found.append(len(meals))
             first[s] = meals[0] if meals else None
+            first_patch_foot_contact[s] = next(
+                (r["input_time_s"] for r in rows if r.get("food_index") == 0 and r.get("feet_on_food")),
+                None,
+            )
         else:
             m = json.loads((f / "metrics.json").read_text("utf-8"))
             found.append(int(m.get("foods_found", 0)))
             first[s] = next((r["input_time_s"] for r in rows if r.get("eating")), None)
         mouth.append(any(r.get("labellum_on_food") for r in rows))
         feet.append(any(r.get("feet_on_food") for r in rows))
-    return {
+    report = {
         "complete": not problems,
         "trials": len(first),
         "problems": problems,
@@ -305,6 +311,9 @@ def arm_summary(root: Path, arm: str, seeds) -> dict:
         "foods_found_total": int(sum(found)),
         "first_meal_s": first,
     }
+    if STUDY == "real-confirm":
+        report["first_patch_foot_contact_s"] = first_patch_foot_contact
+    return report
 
 
 def judge(treatment: dict, control: dict, need: int = 4):
@@ -357,14 +366,14 @@ def judge_fisher(treatment: dict, control: dict, alpha: float = 0.05):
     return bool(fisher_exact([[a, n - a], [b, m - b]], alternative="greater")[1] < alpha)
 
 
-def paired_smell_p(treatment: dict, control: dict) -> float | None:
-    """One-sided exact test on complete pairs that disagree about verified feeding."""
+def paired_smell_p(treatment: dict, control: dict, *, event: str = "first_meal_s") -> float | None:
+    """One-sided exact test on complete pairs that disagree about the first recorded event."""
     if not (treatment["complete"] and control["complete"]):
         return None
     from scipy.stats import binomtest
 
-    treated = treatment["first_meal_s"]
-    blind = control["first_meal_s"]
+    treated = treatment[event]
+    blind = control[event]
     with_smell_only = sum(t is not None and blind[s] is None for s, t in treated.items())
     without_smell_only = sum(t is None and blind[s] is not None for s, t in treated.items())
     discordant = with_smell_only + without_smell_only
@@ -401,6 +410,9 @@ def summary(root: Path | None = None, seeds=None, arms=ARMS, write: bool = True)
         p = paired_smell_p(real, blind)
         out["paired_smell_p"] = p
         out["smell_improves_feeding"] = "incomplete" if p is None else p < 0.05
+        out["paired_first_patch_foot_contact_p_exploratory"] = paired_smell_p(
+            real, blind, event="first_patch_foot_contact_s"
+        )
     if write:
         (root / "summary.json").write_text(json.dumps(out, indent=1), "utf-8")
     print(json.dumps(out, indent=1))

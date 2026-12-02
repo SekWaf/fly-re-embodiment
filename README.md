@@ -150,6 +150,10 @@ across many shuffled topologies and stimulus strengths is still required.
 - [Measured session results](docs/RESULTS.md).
 - [Food seeking: hand-made baseline and first whole-brain attempt](docs/FOOD_SEEKING.md);
   `scripts/watch_fly.py` shows the touch, walking and food scenes in a 3D window.
+- Replay the fixed-heading food-seeking scene with `uv run --frozen python scripts/watch_fly.py --scene brain-foraging`.
+  The demo defaults to seed 1610, selected for its verified meal in the [fixed-heading study](docs/tracks/find-food-real-confirm-PLAN.md).
+  Use `--seed` to try another encounter and `--preview DIR` to compute and save stills offscreen.
+  The [matched benchmark](docs/tracks/brain-food-benchmark.md) defines the tests for reliability from varied headings.
 - [Hardware design, BOM, wiring and calibration](docs/HARDWARE.md).
 - [Single-leg prototype: CAD, actuator decision, bench and procurement](hardware/single_leg_v0/README.md).
 - `src/fly_reembodiment/interfaces.py`: replaceable typed boundaries.

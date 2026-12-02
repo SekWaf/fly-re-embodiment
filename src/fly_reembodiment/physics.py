@@ -3,6 +3,7 @@
 import math
 import os
 import sys
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -28,13 +29,16 @@ class FlyGymBody:
         proboscis: bool = False,
         head_aim: bool = False,
         anatomical_hinge: bool = False,
+        spawn_yaw_deg: float = 0.0,
+        reflected_stride_curves: dict | None = None,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
         ``proboscis`` adds the two movable proboscis joints (see proboscis.py); ``head_aim``
         (needs ``proboscis``) also lets the head turn and nod and the mouth swing sideways;
         ``anatomical_hinge`` (needs ``proboscis``) keeps the haustellum hinge where the anatomy
-        puts it (proboscis.py)."""
+        puts it (proboscis.py). ``reflected_stride_curves`` gives reverse steps their own
+        foot path while keeping gait phase advancing forward."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -50,6 +54,7 @@ class FlyGymBody:
             raise ValueError("head_aim needs proboscis = True")
         self.proboscis = proboscis
         self.head_aim = head_aim
+        self._reflected_stride_curves = reflected_stride_curves
         self._proboscis_extension = 0.0
         self._aim = {}
         # Lowering the body (stand-in, owner decision 2026-11-30): every tibia flexed by
@@ -91,10 +96,11 @@ class FlyGymBody:
                 group=3,
             )
             self._food_names.append(name)
+        half_yaw = math.radians(spawn_yaw_deg) / 2
         world.add_fly(
             self.fly,
             [0, 0, 0.8],
-            Rotation3D("quat", [1, 0, 0, 0]),
+            Rotation3D("quat", [math.cos(half_yaw), 0, 0, math.sin(half_yaw)]),
             bodysegs_with_ground_contact=ContactBodiesPreset.TIBIA_TARSUS_ONLY,
             add_ground_contact_sensors=False,
         )
@@ -368,9 +374,14 @@ class FlyGymBody:
         steps = round(duration_s / self.timestep)
         if not math.isclose(steps * self.timestep, duration_s, rel_tol=0, abs_tol=1e-10):
             raise ValueError("duration_s must be an integer multiple of the physics timestep")
+        step = self.controller.step
+        if self._reflected_stride_curves is not None:
+            from .stride_geometry import reflected_stride_step
+
+            step = partial(reflected_stride_step, self.controller, self._reflected_stride_curves)
         for _ in range(steps):
             obs = HybridControllerObservation.from_sim(self.sim, self.fly.name)
-            action = self.controller.step(drive_array, obs)
+            action = step(drive_array, obs)
             self._apply(action)
             self.sim.step()
             self._steps += 1
