@@ -313,3 +313,32 @@ All three conditions use the same layout and random seed within a pair.
 Development trials and the earlier miss are excluded. Record three
 preselected active confirmation layouts, in ascending seed order, and
 report the outcome for every trial alongside the replays.
+
+#### Confirmation results
+
+All 36 trials completed their 30-second traces under the frozen protocol.
+
+| Condition | Both servings finished | Active-only wins | Control-only wins | One-sided paired exact p |
+| --- | ---: | ---: | ---: | ---: |
+| Active | 9/12 | — | — | — |
+| Odor blind | 3/12 | 6 | 0 | 0.015625 |
+| Neural yaw disconnected | 0/12 | 9 | 0 | 0.001953125 |
+
+The active arm met the registered pass rule. Its successful trials finished
+the second serving between 12.00 and 23.92 s, with a median of 14.14 s.
+One of the three active misses finished the first serving. The other two
+made no foot contact with the first patch. The measured starting headings
+were 49.01–132.51° from the first serving's bearing.
+
+The trace audit checked all 54,000 samples. The recorded walking drive
+followed the logged motor command, local feeding guidance updated only on
+foot contact, and turns matched the neural yaw readout to its logged
+precision. Both odor inputs were zero throughout the odor-blind trials.
+Left and right drive were equal throughout the disconnected-yaw trials.
+
+The preselected replay seeds are 23100, 23101, and 23102. They show one
+serving finished, both servings finished, and no servings finished,
+respectively. The spike maps and body paths come from the same trials as
+the scores. The compound-eye display is a reconstructed replay view.
+[Frozen protocol](../results/brain-sequential-feeding-2026-12-03/frozen-protocol.json)
+· [Per-trial scores and paired comparisons](../results/brain-sequential-feeding-2026-12-03/final-summary.json)
