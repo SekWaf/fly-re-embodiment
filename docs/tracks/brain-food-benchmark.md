@@ -261,14 +261,25 @@ size of each serving in verified feeding intervals. For example, `4` requires
 four uninterrupted 0.4 s bouts. An interrupted bout leaves the balance alone.
 The patch keeps its contact footprint as the serving thins. At zero, the
 patch stops supplying mouth and foot taste and emitting new odor puffs.
-Existing puffs disperse and the run continues to its time limit after the
-last serving. The archived benchmark retains its registered open-ended patch.
+After the last serving, its remaining puffs disperse and the run continues
+to its time limit. The archived benchmark retains its registered open-ended patch.
+
+For sequential servings, list their positions in order in `foods_mm`. Only
+the current patch provides sugar and releases odor. When its last verified
+bout ends, the next listed patch and its odor plume replace the depleted
+patch on the next coupling sample. A single-position list yields one serving.
 
 The `brain` layout in `scripts/watch_fly.py` shows recorded whole-brain spikes
 and both compound-eye views when available. On a smell-only trial, the eye
 pane is labeled **Replay view** because it shows the reconstructed view from
 the fly's eyes. The video reads the serving balance from the simulation trace.
 
-The three 30-second replay runs used four verified bouts per serving. Seed
+The three original 30-second replays each used one serving of four verified bouts. Seed
 22004 finished at 5.90 s, 22010 at 11.00 s, and 22006 at 19.96 s. All three
 traces showed zero sugar contact and zero feeding after depletion.
+
+A separate 30-second demonstration repeated seed 22004 with a second
+serving at `[-19, 8]` mm. The fly depleted the first serving and the second
+appeared at full size at 5.90 s. The fly passed within 2.19 mm of the second
+serving with its antennae. It made no foot contact and the second serving
+remained full at the end of the trial.

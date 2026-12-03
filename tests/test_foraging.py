@@ -95,7 +95,8 @@ def test_food_trial_can_keep_its_last_patch_until_the_time_limit(tmp_path):
     assert metrics["simulated_s"] == config["max_duration_s"]
 
 
-def test_portion_only_depletes_on_complete_meals_and_then_stops_taste(tmp_path, monkeypatch):
+@pytest.mark.parametrize("next_patch", [None, [6, 0]], ids=["empty", "next-patch"])
+def test_portion_only_advances_on_complete_meals(tmp_path, monkeypatch, next_patch):
     import numpy as np
 
     from fly_reembodiment import foraging, physics, stride_geometry
@@ -168,9 +169,12 @@ def test_portion_only_depletes_on_complete_meals_and_then_stops_taste(tmp_path, 
     )
     monkeypatch.setattr(foraging, "plot_trace", lambda *args: None)
     config = tomllib.loads((ROOT / "configs/food_brain.toml").read_text(encoding="utf-8"))
+    foods = [[0, 0]]
+    if next_patch is not None:
+        foods.append(next_patch)
     config.update(
         max_duration_s=1.3,
-        foods_mm=[[0, 0]],
+        foods_mm=foods,
         food_meals_per_patch=2,
         tarsal_feeding_approach=True,
         eating_rule="brain",
@@ -195,13 +199,22 @@ def test_portion_only_depletes_on_complete_meals_and_then_stops_taste(tmp_path, 
     rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
     assert len(calibrated) == len(recorded) == 1 and calibrated[0] is not recorded[0]
     assert rows[5]["food_remaining_fraction"] == 1 and not rows[5]["eating"]
-    empty = next(i for i, row in enumerate(rows) if row["food_remaining_fraction"] == 0)
-    assert metrics["all_eaten"] and metrics["verified_meals"] == 2 and len(rows) == 65
+    empty = next(i for i, row in enumerate(rows) if row["food_patches_finished"] == 1)
+    assert rows[empty - 1]["food_remaining_fraction"] == 0.5
+    assert {r["food_index"] for r in rows[:empty]} == {0}
+    assert metrics["verified_meals"] == 2 and len(rows) == 65
+    assert metrics["all_eaten"] is (next_patch is None)
+    assert metrics["food_bouts_remaining"] == ([0] if next_patch is None else [0, 2])
     assert all(
-        not (r["labellum_on_food"] or r["feet_on_food"] or r["eating"] or any(r["odor"]))
+        not (r["labellum_on_food"] or r["feet_on_food"] or r["eating"])
         for r in rows[empty:]
     )
     assert all(not r["spike_counts"]["feed"] for r in rows[empty:])
+    if next_patch is None:
+        assert all(r["food_remaining_fraction"] == 0 and not any(r["odor"]) for r in rows[empty:])
+    else:
+        assert all(r["food_index"] == 1 and r["food_mm"] == next_patch for r in rows[empty:])
+        assert all(r["food_remaining_fraction"] == 1 and any(r["odor"]) for r in rows[empty:])
 
 
 class _StubBrain:
