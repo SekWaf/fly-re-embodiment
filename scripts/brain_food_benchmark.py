@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import random
 import subprocess
 import sys
 from contextlib import ExitStack
@@ -21,6 +22,12 @@ from fly_reembodiment.recording import environment_metadata, write_json
 ARMS = ("active", "blind", "no-yaw")
 MOTOR_MODES = ("legacy", "forward-only")
 ROOT = Path("runs/brain-find-no-oracle")
+FEEDING_TEMPLATE = (
+    Path(__file__).resolve().parents[1]
+    / "docs/results/brain-feeding-2026-12-02/frozen-protocol.json"
+)
+SEQUENCE_DEVELOPMENT = range(23000, 23004)
+SEQUENCE_CONFIRMATION = range(23100, 23112)
 PILOT = {1800: (-60, 1.5), 1801: (60, -1.5), 1802: (-105, -3), 1803: (105, 3)}
 HEADINGS = (-120, -90, -60, 60, 90, 120)
 OFFSETS = (-3, -1.5, 1.5, 3)
@@ -152,13 +159,90 @@ def repeat_registered(arm, seed, registration, output):
     if config is None or config["benchmark_arm"] != arm or config["seed"] != seed:
         raise ValueError(f"The registration has no matching {arm} trial for seed {seed}")
     if (
-        frozen.get("endpoint") == "eat"
+        frozen.get("endpoint") in ("eat", "eat-both")
         and environment_metadata()["source"]["tree_sha256"] != frozen["code_sha256"]
     ):
         raise ValueError("Confirmation code differs from the frozen feeding protocol")
     if config.get("diagnostic") == "reflected_gait_with_plume_return":
         config["reflected_stride_turns"] = True
     run_config(arm, config, output)
+
+
+def sequential_settings(template, seed):
+    """Draw an arena before seeing any fly trajectory, in a shared steady wind."""
+    rng = random.Random(seed)
+    wind = rng.uniform(0, 360)
+    dx, dy = math.cos(math.radians(wind)), math.sin(math.radians(wind))
+
+    def point(upwind, across):
+        return [round(-upwind * dx - across * dy, 8), round(-upwind * dy + across * dx, 8)]
+
+    along = rng.uniform(10, 13)
+    across = rng.choice((-1, 1)) * rng.uniform(1, 2.5)
+    first = point(along, across)
+    second = point(along + rng.uniform(7, 10), across + rng.uniform(-2.5, 2.5))
+    first_bearing = math.degrees(math.atan2(first[1], first[0]))
+    heading = first_bearing + rng.choice((-1, 1)) * rng.uniform(45, 135)
+    return template | {
+        "seed": seed,
+        "foods_mm": [first, second],
+        "food_meals_per_patch": 4,
+        "spawn_yaw_deg": round((heading + 180) % 360 - 180, 8),
+        "wind_to_deg": round(wind, 8),
+    }
+
+
+def freeze_sequence(registration, *, development=False):
+    if registration.exists():
+        raise FileExistsError(f"The sequence protocol is already registered at {registration}")
+    template = json.loads(FEEDING_TEMPLATE.read_text(encoding="utf-8"))["settings"]["active-22004"]
+    seeds = list(SEQUENCE_DEVELOPMENT if development else SEQUENCE_CONFIRMATION)
+    configs = {}
+    for seed in seeds:
+        active = sequential_settings(template, seed)
+        for arm in ARMS:
+            config = active | {"benchmark_arm": arm}
+            if arm == "blind":
+                config["odor_blind"] = True
+            configs[f"{arm}-{seed}"] = config
+    registration.parent.mkdir(parents=True, exist_ok=True)
+    write_json(registration, {
+        "endpoint": "eat-both",
+        "development": development,
+        "seeds": seeds,
+        "minimum_active_meals": math.ceil(0.75 * len(seeds)),
+        "code_sha256": environment_metadata()["source"]["tree_sha256"],
+        "settings": configs,
+    })
+
+
+def serving_times(rows, config, verified_meals):
+    """Check the active source and serving balance against verified contact intervals."""
+    dt = config["coupling_s"]
+    meal_steps = round(config["eat_s"] / dt)
+    portion = config["food_meals_per_patch"]
+    foods = config["foods_mm"]
+    ends = {round(onset / dt) + meal_steps for onset in verified_meals}
+    balances = [portion] * len(foods)
+    finished = [None] * len(foods)
+    target = 0
+    for i, row in enumerate(rows):
+        if (
+            row["food_index"] != target
+            or row["food_mm"] != foods[target]
+            or row["food_remaining_fraction"] != balances[target] / portion
+            or row["food_patches_finished"] != balances.count(0)
+            or (balances[target] == 0 and (row["eating"] or row["feet_on_food"] or row["labellum_on_food"]))
+        ):
+            raise ValueError(f"Food state disagrees with verified serving balance at sample {i}")
+        if i + 1 in ends:
+            if balances[target] < 1:
+                raise ValueError(f"Verified feeding after depletion at sample {i}")
+            balances[target] -= 1
+            if balances[target] == 0:
+                finished[target] = (i + 1) * dt
+                target = min(target + 1, len(foods) - 1)
+    return finished, balances
 
 
 def score(folder, config, arm):
@@ -183,10 +267,12 @@ def score(folder, config, arm):
     yaw_error = math.remainder(initial_yaw - math.radians(config["spawn_yaw_deg"]), math.tau)
     if abs(math.degrees(yaw_error)) > 1 or any(
         not math.isclose(row["wind_to_rad"], math.radians(config["wind_to_deg"]))
-        or row["food_mm"] != config["foods_mm"][0]
         for row in rows
     ):
         raise ValueError(f"Arena or starting pose differs from the protocol: {folder}")
+    finite = config.get("food_meals_per_patch") is not None
+    if not finite and any(row["food_mm"] != config["foods_mm"][0] for row in rows):
+        raise ValueError(f"Food position differs from the single-patch protocol: {folder}")
     if arm == "blind" and any(any(row["odor"]) for row in rows):
         raise ValueError(f"Odor reached the odor-blind fly: {folder}")
     if arm == "no-yaw" and any(a != b for row in rows for a, b in (row["decided_drive"],)):
@@ -201,12 +287,18 @@ def score(folder, config, arm):
         and len(verified_meals) != manifest["metrics"]["verified_meals"]
     ):
         raise ValueError(f"Runtime meal count disagrees with the contact audit: {folder}")
-    return {
+    result = {
         "contact_s": contact,
         "meals_s": verified_meals,
         "closest_antenna_mm": min(row["distance_to_food_mm"] for row in rows),
         "code_sha256": manifest.get("environment", {}).get("source", {}).get("tree_sha256"),
     }
+    if finite:
+        times, balances = serving_times(rows, config, verified_meals)
+        if balances != manifest["metrics"]["food_bouts_remaining"]:
+            raise ValueError(f"Serving balance disagrees with the manifest: {folder}")
+        result["servings_finished_s"] = times
+    return result
 
 
 def comparison(active, control):
@@ -223,7 +315,8 @@ def comparison(active, control):
 
 def feeding_summary(registration, root):
     frozen = json.loads(registration.read_text(encoding="utf-8"))
-    if frozen["endpoint"] != "eat":
+    endpoint = frozen["endpoint"]
+    if endpoint not in ("eat", "eat-both"):
         raise ValueError("The frozen protocol must specify verified eating as its endpoint")
     configs = frozen["settings"]
     seeds = frozen["seeds"]
@@ -252,6 +345,12 @@ def feeding_summary(registration, root):
             or any(active.get(key) != value for key, value in limits.items())
         ):
             raise ValueError(f"Trial {seed} does not meet the physical feeding protocol")
+        if endpoint == "eat-both" and (
+            len(active["foods_mm"]) != 2
+            or active.get("food_meals_per_patch") != 4
+            or not active.get("tarsal_feeding_approach")
+        ):
+            raise ValueError(f"Trial {seed} must use two finite servings and contact-based feeding")
         for arm in ARMS[1:]:
             control = active | {"benchmark_arm": arm}
             if arm == "blind":
@@ -273,9 +372,14 @@ def feeding_summary(registration, root):
             if result["code_sha256"] != frozen["code_sha256"]:
                 raise ValueError(f"Run code fingerprint differs from the feeding protocol: {name}")
             results[arm][seed] = result
-    report = {"endpoint": "eat", "results": results, "pending": pending}
+    report = {"endpoint": endpoint, "results": results, "pending": pending}
     if not any(pending.values()):
-        ate = {arm: [bool(results[arm][seed]["meals_s"]) for seed in seeds] for arm in ARMS}
+        def met_endpoint(result):
+            if endpoint == "eat-both":
+                return all(t is not None for t in result["servings_finished_s"])
+            return bool(result["meals_s"])
+
+        ate = {arm: [met_endpoint(results[arm][seed]) for seed in seeds] for arm in ARMS}
         counts = {arm: sum(outcomes) for arm, outcomes in ate.items()}
         paired = {arm: comparison(ate["active"], ate[arm]) for arm in ARMS[1:]}
         report.update(
@@ -366,6 +470,9 @@ def main():
     )
     feeding.add_argument("--registration", type=Path, required=True)
     feeding.add_argument("--runs", type=Path, required=True)
+    sequence = sub.add_parser("sequential-freeze", help="Register matched two-serving layouts")
+    sequence.add_argument("--registration", type=Path, required=True)
+    sequence.add_argument("--development", action="store_true")
     batch_cmd = sub.add_parser("batch")
     batch_cmd.add_argument("--worker", choices=(0, 1), type=int, required=True)
     for command in (sub.add_parser("freeze"), batch_cmd, sub.add_parser("summary")):
@@ -383,6 +490,8 @@ def main():
         batch(args.motor, args.worker, pfl2=args.pfl2)
     elif args.command == "feeding-summary":
         print(json.dumps(feeding_summary(args.registration, args.runs), indent=2))
+    elif args.command == "sequential-freeze":
+        freeze_sequence(args.registration, development=args.development)
     else:
         summary(args.motor, pfl2=args.pfl2)
 

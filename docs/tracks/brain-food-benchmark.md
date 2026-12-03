@@ -283,3 +283,27 @@ serving at `[-19, 8]` mm. The fly depleted the first serving and the second
 appeared at full size at 5.90 s. The fly passed within 2.19 mm of the second
 serving with its antennae. It made no foot contact and the second serving
 remained full at the end of the trial.
+
+### Repeated-feeding validation
+
+The one-sample odor-loss bug is covered by a regression that presents a
+loss before enough lateral motion can be measured and checks that the next
+sample can still trigger recovery. Pending losses expire when the recent
+track ages out, or clear when odor returns.
+
+The repeated-feeding study uses two four-bout servings in each 30-second
+trial. Both must be depleted through verified brain-triggered mouth contact.
+The arena generator draws a mean wind direction, first-patch offset, and
+second-patch offset before running the fly. The first source is 10–13 mm
+upwind of the starting origin. The second is another 7–10 mm upstream, with
+an independent crosswind offset of up to 2.5 mm. The initial body heading is
+45–135° from the first patch's bearing. These results apply to this arena
+family and the specified trial duration.
+
+The registered confirmation rule is at least 9 of 12 active trials with
+both servings depleted and a one-sided paired exact p-value below 0.05
+against each matched control, odor blindness and disconnected neural yaw.
+All three conditions use the same layout and random seed within a pair.
+Development trials and the earlier miss are excluded. Record three
+preselected active confirmation layouts, in ascending seed order, and
+report the outcome for every trial alongside the replays.

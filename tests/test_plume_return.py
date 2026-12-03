@@ -29,6 +29,25 @@ def test_return_requires_a_previous_odor_encounter_and_expires():
     assert goal is None
 
 
+def test_return_retries_when_the_loss_sample_has_too_little_crosswind_travel():
+    memory = PlumeReturn()
+    for _ in range(25):
+        assert memory.step(0.02, 0, 0, 1, 0.6, 0.4) is None
+    assert memory.step(0.02, math.pi / 2, 0, 1, 0.05, 0.4) is None
+    assert memory.step(0.02, math.pi / 2, 0, 1, 0.05, 0.4) == pytest.approx(-math.pi / 2)
+
+
+@pytest.mark.parametrize("reacquired", [False, True])
+def test_return_clears_a_loss_after_the_track_ages_out_or_odor_returns(reacquired):
+    memory = PlumeReturn()
+    memory.step(0.02, 0, 0, 1, 0.6, 0.4)
+    assert memory.step(0.02, 0, 0, 1, 0.05, 0.4) is None
+    for _ in range(2 if reacquired else 26):
+        assert memory.step(0.02, 0, 0, 1, 0.6 if reacquired else 0.05, 0.4) is None
+    # A middle-band reading neither re-arms recovery nor counts as a fresh loss.
+    assert memory.step(0.02, math.pi / 2, 0, 1, 0.2, 1) is None
+
+
 def test_return_goal_only_changes_pfl_input_after_odor_loss():
     baseline = CxModel(seed=5, pfl2_drive=True)
     candidate = CxModel(seed=5, pfl2_drive=True, plume_return=True)
