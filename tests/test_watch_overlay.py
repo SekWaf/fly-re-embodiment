@@ -21,3 +21,17 @@ def test_long_header_moves_its_last_lines_instead_of_being_cut():
 
 def test_short_header_stays_whole():
     assert watch_fly.split_overlay(["a", "b"]) == (["a", "b"], [])
+
+
+def test_finite_portion_overlay_uses_recorded_depletion():
+    session = watch_fly.Session(
+        "food",
+        {"foods_mm": [[1, 0]], "coupling_s": 0.02, "max_duration_s": 30, "eat_s": 0.4},
+        window=False,
+    )
+    session.rows = [
+        {"food_remaining_fraction": 0.75, "food_patches_finished": 0, "eating": True},
+        {"food_remaining_fraction": 0, "food_patches_finished": 1, "eating": False},
+    ]
+    assert session.what_now(0.0, 0)[:2] == ("EATING", "75% of this serving left")
+    assert session.what_now(0.02, 1)[:2] == ("SUGAR FINISHED", "0% of the serving left")

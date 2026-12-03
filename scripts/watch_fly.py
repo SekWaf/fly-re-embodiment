@@ -891,11 +891,19 @@ class Session:
         return found
 
     def food_panel(self, t: float, k: int, row: dict | None):
-        found = {i: s for i, s in self.found_times().items() if s <= t}
-        done = len(found) == len(self.foods) and t >= max(found.values()) + self.config["eat_s"]
+        finite = row is not None and "food_remaining_fraction" in row
+        found = {} if finite else {i: s for i, s in self.found_times().items() if s <= t}
+        count = row["food_patches_finished"] if finite else len(found)
+        done = count == len(self.foods) and (
+            finite
+            or (
+                not self.config.get("keep_last_patch")
+                and t >= max(found.values()) + self.config["eat_s"]
+            )
+        )
         labels = [
             "Simulated time",
-            "Food found",
+            "Servings finished" if finite else "Food found",
             "Distance to food",
             "Smell stronger on",
             "Steering drive L / R",
@@ -906,7 +914,7 @@ class Session:
         side = "left" if contrast > 0 else "right"
         values = [
             f"{t:.2f} s",
-            f"{len(found)} of {len(self.foods)}" + ("  - ALL EATEN" if done else ""),
+            f"{count} of {len(self.foods)}" + ("  - ALL EATEN" if done else ""),
             "EATING" if row["eating"] else f"{row['distance_to_food_mm']:.1f} mm",
             "-" if row["eating"] else f"{side} by {abs(contrast) * 100:.1f}%",
             f"{row['drive'][0]:.2f} / {row['drive'][1]:.2f}",
@@ -917,7 +925,8 @@ class Session:
 
     def eye_marks(self) -> list[tuple[float, float, float]]:
         """Food marks for the eyes, as the run itself adds them when sight is on."""
-        return [(x, y, foraging.FoodPatch(x, y).radius_mm) for x, y in self.foods]
+        radius = float(self.config.get("food_radius_mm", foraging.FoodPatch.radius_mm))
+        return [(x, y, radius) for x, y in self.foods]
 
     def bind_eyes(self, body, show_food: bool):
         """Draw the fly's-eye pictures from ``body``'s compound eyes (FlyGym: 721 lenses
@@ -940,11 +949,18 @@ class Session:
         key = int(t / EYE_STEP_S + 1e-9)
         if key not in self.eye_cache:
             k = self.row_index(t)
-            if self.eye_show_food and k >= 0:
-                self.eye_body.show_food(self.rows[k]["food_index"])
             lock = self.viewer.lock() if self.viewer is not None else _NoLock()
             with lock:
-                readout = self.eye_body.ommatidia()
+                if self.eye_show_food and k >= 0:
+                    row = self.rows[k]
+                    self.eye_body.show_food(
+                        row["food_index"] if row.get("food_remaining_fraction", 1.0) > 0 else None
+                    )
+                try:
+                    readout = self.eye_body.ommatidia()
+                finally:
+                    if self.eye_show_food:
+                        self.eye_body.show_food(None)
             # Each lens is one type; the other type's channel reads 0.
             self.eye_cache[key] = np.asarray(readout).max(axis=2)
         return self.eye_cache[key]
@@ -1123,17 +1139,11 @@ class Session:
             geom.emission = 1.0
             scn.ngeom += 1
 
-    def brain_layout(self, pw: int, ph: int):
-        """Every simulated neuron's pixel in a pw x ph picture of the brain seen from
-        behind (fly's left on the left, top of the head up), from the FlyWire
-        annotation table's position for each neuron; plus the outline of the whole
-        brain and of labelled regions, drawn whether or not they are active."""
-        if getattr(self, "_brain_layout", None) and self._brain_layout[0] == (pw, ph):
-            return self._brain_layout[1]
-        import pandas as pd
-        from scipy.ndimage import binary_erosion, binary_fill_holes, gaussian_filter
-
+    def brain_table(self):
+        """Load FlyWire positions and anatomical labels for the recorded neurons."""
         if getattr(self, "_brain_table", None) is None:
+            import pandas as pd
+
             columns = ["root_id", "pos_x", "pos_y", "super_class", "cell_class", "side"]
             table = pd.read_csv(BRAIN_TABLE, sep="\t", usecols=columns, dtype=str)
             table = table.drop_duplicates("root_id")
@@ -1141,7 +1151,15 @@ class Session:
             table = table.set_index("root_id").reindex(self.brain_ids)
             table[["pos_x", "pos_y"]] = table[["pos_x", "pos_y"]].astype(float)
             self._brain_table = table
-        table = self._brain_table
+        return self._brain_table
+
+    def brain_layout(self, pw: int, ph: int):
+        """Project the recorded brain onto the anatomical view from behind."""
+        if getattr(self, "_brain_layout", None) and self._brain_layout[0] == (pw, ph):
+            return self._brain_layout[1]
+        from scipy.ndimage import binary_erosion, binary_fill_holes, gaussian_filter
+
+        table = self.brain_table()
         x, y = table.pos_x.to_numpy(), table.pos_y.to_numpy()
         known = np.isfinite(x) & np.isfinite(y)
         x0, x1 = np.nanpercentile(x, [0.05, 99.95])
@@ -1249,10 +1267,10 @@ class Session:
             if window is None:
                 continue
             idx, counts = window
-            keep = layout["known"][idx]
-            idx, counts = idx[keep], counts[keep]
             if age == 0:
                 firing_now = len(idx)
+            keep = layout["known"][idx]
+            idx, counts = idx[keep], counts[keep]
             weight = math.exp(-age / glow * 2.0)
             np.add.at(activity, (layout["row"][idx], layout["col"][idx]), counts * weight)
         lit = 1 - np.exp(-gaussian_filter(activity, 0.7) * 2.5)
@@ -1297,10 +1315,20 @@ class Session:
         """(headline, detail line, colour) for the viewer: what the fly is doing now."""
         row = self.rows[k] if k >= 0 else None
         total = len(self.foods)
-        found = self.found_times()
         if row is None:
             return "STARTING", f"{total} food patches", (200, 200, 200)
-        done = len(found) == total and t >= max(found.values()) + self.config["eat_s"]
+        remaining = row.get("food_remaining_fraction")
+        if remaining is not None:
+            if row["food_patches_finished"] == total:
+                return "SUGAR FINISHED", "0% of the serving left", (120, 220, 140)
+            if row["eating"]:
+                return "EATING", f"{remaining:.0%} of this serving left", (120, 220, 140)
+        found = self.found_times() if remaining is None else {}
+        done = (
+            not self.config.get("keep_last_patch")
+            and len(found) == total
+            and t >= max(found.values()) + self.config["eat_s"]
+        )
         number = f"food {row['food_index'] + 1} of {total}"
         if done:
             return "ALL FOOD EATEN", f"{total} of {total} found", (120, 220, 140)
@@ -1375,13 +1403,18 @@ class Session:
         )
         row = self.rows[k] if k >= 0 else None
         if row is not None:
-            same = [r for r in self.rows if r["food_index"] == row["food_index"]]
-            start = max(r["distance_to_food_mm"] for r in same[:25])
-            near = (
-                1.0
-                if row["eating"]
-                else float(np.clip(1.0 - row["distance_to_food_mm"] / max(start, 1.0), 0.0, 1.0))
-            )
+            if "food_remaining_fraction" in row:
+                near = row["food_remaining_fraction"]
+            else:
+                same = [r for r in self.rows if r["food_index"] == row["food_index"]]
+                start = max(r["distance_to_food_mm"] for r in same[:25])
+                near = (
+                    1.0
+                    if row["eating"]
+                    else float(
+                        np.clip(1.0 - row["distance_to_food_mm"] / max(start, 1.0), 0.0, 1.0)
+                    )
+                )
             if near > 0:
                 end = margin + pad + max(bar_h, round(bar_w * near))
                 draw.rounded_rectangle((margin + pad, y, end, y + bar_h), bar_h // 2, color)
@@ -1404,37 +1437,45 @@ class Session:
         return layer
 
     def hud_corner_pictures(self, layer, draw, t, width, height, margin, pad, panel):
-        """Small brain picture (bottom right) and, if sight is on, eye pictures (bottom
-        left)."""
+        """Recorded brain activity and the compound-eye views, when available."""
         from PIL import Image
 
         font_px = max(12, round(height * 0.030))
-        _, bold = self.fonts(font_px)
+        font, bold = self.fonts(font_px)
         if self.brain_ids is not None and self.brain_windows:
             pw = round(width * 0.21)
             ph = round(pw / 2.05)
-            raster, _ = self.brain_raster(t, pw, ph, self.brain_layout(pw, ph))
-            w, h = pw + 2 * pad, ph + 2 * pad + font_px + 6
+            raster, firing = self.brain_raster(t, pw, ph, self.brain_layout(pw, ph))
+            w, h = pw + 2 * pad, ph + 2 * pad + 2 * font_px + 8
             left, top = width - margin - w, height - margin - h
             draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
             self._hud_boxes.append((left, top, left + w, top + h))
             draw.text((left + pad, top + pad * 0.7), "Brain activity", font=bold, fill=(255,) * 3)
-            layer.paste(raster.convert("RGBA"), (left + pad, top + pad + font_px + 2))
-        if self.eye_body is not None and "vision" in self.config.get("senses", ["smell"]):
+            draw.text(
+                (left + pad, top + pad + font_px),
+                f"{firing:,} neurons firing",
+                font=font,
+                fill=(255, 205, 70),
+            )
+            layer.paste(raster.convert("RGBA"), (left + pad, top + pad + 2 * font_px + 4))
+        if self.eye_body is not None:
             lenses = self.eye_lenses(t)
             inside = self.eye_ids >= 0
             eh = round(height * 0.17)
             ew = round(eh * 450 / 512)
-            w, h = 2 * ew + 3 * pad, eh + 2 * pad + font_px + 6
+            w, h = 2 * ew + 3 * pad, eh + 2 * pad + 2 * font_px + 6
             left, top = margin, height - margin - h
             draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
             self._hud_boxes.append((left, top, left + w, top + h))
             draw.text(
                 (left + pad, top + pad * 0.7),
-                "What the eyes see (L | R)",
+                "Compound eyes (L | R)",
                 font=bold,
                 fill=(255,) * 3,
             )
+            sight = "vision" in self.config.get("senses", ["smell"])
+            tag = "Brain input" if sight else "Replay view"
+            draw.text((left + pad, top + pad + font_px), tag, font=font, fill=(200, 211, 220))
             for slot, e in enumerate((0, 1)):
                 gray = lenses[e][np.maximum(self.eye_ids, 0)]
                 rgb = np.where(
@@ -1442,7 +1483,8 @@ class Session:
                 )
                 eye = Image.fromarray(rgb.astype(np.uint8)).resize((ew, eh), Image.BOX)
                 layer.paste(
-                    eye.convert("RGBA"), (left + pad + slot * (ew + pad), top + pad + font_px + 2)
+                    eye.convert("RGBA"),
+                    (left + pad + slot * (ew + pad), top + pad + 2 * font_px + 2),
                 )
 
     def compose_hud(self, frame: np.ndarray, t: float) -> np.ndarray:
@@ -1508,6 +1550,7 @@ class Session:
         if k < 0:
             return
         row = self.rows[k]
+        remaining = row.get("food_remaining_fraction")
         eye = np.eye(3).ravel()
 
         def add(kind, size, pos, rgba, emission=0.0):
@@ -1528,12 +1571,14 @@ class Session:
         )
         points.append(tuple(self.data.xpos[self.thorax_id, :2]))
         capsule = mujoco.mjtGeom.mjGEOM_CAPSULE
+        trail_width = 0.035 if remaining is not None else 0.07
+        trail_opacity = 0.45 if remaining is not None else 0.9
         for a, b in itertools.pairwise(points):
             if math.dist(a, b) < 1e-6:
                 continue
-            geom = add(capsule, (0, 0, 0), (0, 0, 0), (*COLORS["path"], 0.9))
+            geom = add(capsule, (0, 0, 0), (0, 0, 0), (*COLORS["path"], trail_opacity))
             if geom is not None:
-                mujoco.mjv_connector(geom, capsule, 0.07, [*a, 0.03], [*b, 0.03])
+                mujoco.mjv_connector(geom, capsule, trail_width, [*a, 0.03], [*b, 0.03])
         # Dust on the antennae: white specks around the head, as many as the dust level.
         dust = row.get("dust", 0.0)
         if dust > 0:
@@ -1545,14 +1590,17 @@ class Session:
             for _ in range(round(14 * dust)):
                 offset = rng.normal(0.0, 0.28, 3) * (1.0, 1.0, 0.5)
                 add(mujoco.mjtGeom.mjGEOM_SPHERE, (0.028, 0, 0), centre + offset, (1, 1, 1, 0.95))
-        # The current food patch with its smell, shrinking while it is being eaten.
-        found = self.found_times()
+        # Finite servings use the simulation's recorded balance.
         index = row["food_index"]
-        scale = 1.0
-        if index in found and t >= found[index]:
-            scale = 1.0 - (t - found[index]) / self.config["eat_s"]
-            if scale <= 0:
-                return
+        scale = 1.0 if remaining is None else remaining
+        if remaining is None and not (
+            self.config.get("keep_last_patch") and index == len(self.foods) - 1
+        ):
+            found = self.found_times()
+            if index in found and t >= found[index]:
+                scale = 1.0 - (t - found[index]) / self.config["eat_s"]
+                if scale <= 0:
+                    return
         x, y = self.foods[index]
         cloud = self.config.get("odor_cloud_radius_mm")
         if self.has_plume:
@@ -1576,9 +1624,11 @@ class Session:
             for px, py, r2 in row.get("puffs", []):
                 radius = math.sqrt(r2)
                 alpha = min(0.4, r0 * r0 / r2)
+                if remaining is not None:
+                    alpha *= 0.22  # keep the labellum visible in serving close-ups
                 puff = (radius, radius, 0.6 * radius)
                 add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, puff, (px, py, 0.6), (*COLORS["food"], alpha))
-        elif cloud:
+        elif cloud and scale > 0:
             # The smell cloud the antennae sample, as a yellow haze: nested translucent
             # domes at the radii where the smell falls to 1/3, 1/8 and 1/20 of the
             # centre's (odor_intensity with the run's settings).
@@ -1586,11 +1636,23 @@ class Session:
             for radius, alpha in zip(levels, (0.07, 0.09, 0.12), strict=True):
                 dome = (radius, radius, min(1.6, 0.35 * radius))
                 add(mujoco.mjtGeom.mjGEOM_ELLIPSOID, dome, (x, y, 0.0), (*COLORS["food"], alpha))
-        else:
+        elif scale > 0:
             for radius, alpha in ((7.0, 0.06), (4.0, 0.09), (2.0, 0.13)):
                 disc = (radius, 0, 0.004)
                 add(mujoco.mjtGeom.mjGEOM_CYLINDER, disc, (x, y, 0.01), (*COLORS["food"], alpha))
-        r = foraging.FoodPatch(x, y).radius_mm * max(scale, 0.05)
+        radius = self.config.get("food_radius_mm", foraging.FoodPatch.radius_mm)
+        if remaining is not None:
+            if remaining > 0:
+                # The model consumes a thin serving at a fixed contact footprint.
+                half = 0.025 * remaining
+                add(
+                    mujoco.mjtGeom.mjGEOM_CYLINDER,
+                    (radius, half, 0),
+                    (x, y, half + 0.004),
+                    (0.93, 0.65, 0.22, 0.3 + 0.7 * remaining),
+                )
+            return
+        r = radius * max(scale, 0.05)
         if self.config.get("odor_cloud_radius_mm") or self.has_plume:
             # A banana slice, as in Eon Systems' demo: yellow rim, cream flesh, seeds.
             disc = mujoco.mjtGeom.mjGEOM_CYLINDER
@@ -1765,7 +1827,9 @@ def main(argv=None) -> int:
     global SESSION
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--scene", choices=("touch", "walk", "food", "food-brain", "brain-foraging"), default="touch"
+        "--scene",
+        choices=("touch", "walk", "food", "food-brain", "brain-foraging"),
+        default="touch",
     )
     parser.add_argument("--mode", choices=experiment.MODES, default="connectome")
     parser.add_argument("--full-brain", action="store_true", help="All neurons; much slower")
@@ -1971,7 +2035,7 @@ def main(argv=None) -> int:
         help="what is drawn over the scene (default: brain for --video of a food run, "
         "else detail): detail = every text, chart and picture (for analysis); minimal = a title, what the fly is doing now, which food, "
         "how far, and the time, in big readable cards; brain = minimal plus a small live "
-        "brain picture (and the eyes when sight is on)",
+        "brain picture and an available compound-eye view",
     )
     parser.add_argument(
         "--camera",
@@ -2167,7 +2231,8 @@ def main(argv=None) -> int:
     set_look(SESSION, args)
     if args.speed:
         SESSION.speed = args.speed
-    physics.FlyGymBody = WatchedBody  # experiment/cli import it from physics at call time
+    if args.scene != "food":
+        physics.FlyGymBody = WatchedBody  # experiment/cli import it from physics at call time
     if SESSION.scene == "food" and SESSION.mode == "brain":
         from fly_reembodiment.brain import fast as fast_engine
 
@@ -2245,7 +2310,9 @@ def main(argv=None) -> int:
         if args.scene == "touch":
             metrics = experiment.run_experiment(config, output, args.dataset.expanduser())
         elif args.scene == "food":
-            metrics = foraging.run_food_seeking(config, output, args.dataset.expanduser())
+            metrics = foraging.run_food_seeking(
+                config, output, args.dataset.expanduser(), body_factory=WatchedBody
+            )
         else:
             metrics = cli.run_baseline(config, output)
     except WindowClosed:
@@ -2325,6 +2392,9 @@ def replay_saved(
     if speed:
         SESSION.speed = speed
     SESSION.follow = follow
+    if not clean and SESSION.layout != "minimal" and SESSION.brain_ids is not None:
+        # Initialize the annotation dependencies before the offscreen OpenGL context.
+        SESSION.brain_table()
     eyes = eye_view and SESSION.scene == "food" and SESSION.layout != "minimal"
     marks = SESSION.eye_marks() if eyes else None
     with PLAIN_BODY(

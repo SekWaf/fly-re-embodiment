@@ -253,3 +253,22 @@ seeds 22001 and 22008 missed the patch entirely. The odor-blind successes
 were seeds 22009 and 22011, which also succeeded in the active arm. Both
 odor-blind trials had zero odor input throughout their traces.
 [All scored trials and verified meal onsets](../results/brain-feeding-2026-12-02/final-summary.json)
+
+### Finite servings and replay displays
+
+Use `food_meals_per_patch` in a physical-feeding configuration to set the
+size of each serving in verified feeding intervals. For example, `4` requires
+four uninterrupted 0.4 s bouts. An interrupted bout leaves the balance alone.
+The patch keeps its contact footprint as the serving thins. At zero, the
+patch stops supplying mouth and foot taste and emitting new odor puffs.
+Existing puffs disperse and the run continues to its time limit after the
+last serving. The archived benchmark retains its registered open-ended patch.
+
+The `brain` layout in `scripts/watch_fly.py` shows recorded whole-brain spikes
+and both compound-eye views when available. On a smell-only trial, the eye
+pane is labeled **Replay view** because it shows the reconstructed view from
+the fly's eyes. The video reads the serving balance from the simulation trace.
+
+The three 30-second replay runs used four verified bouts per serving. Seed
+22004 finished at 5.90 s, 22010 at 11.00 s, and 22006 at 19.96 s. All three
+traces showed zero sugar contact and zero feeding after depletion.

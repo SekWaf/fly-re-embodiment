@@ -413,6 +413,11 @@ def make_handmade(config: dict) -> BilateralOdorSteering:
 
 
 def validate_food_config(config: dict) -> list[FoodPatch]:
+    portion = config.get("food_meals_per_patch")
+    if portion is not None and (
+        type(portion) is not int or portion < 1 or not config.get("tarsal_feeding_approach")
+    ):
+        raise ValueError("food_meals_per_patch requires a positive integer and physical feeding")
     radius = float(config.get("food_radius_mm", FoodPatch.radius_mm))  # opt-in; default 0.8
     if not (math.isfinite(radius) and radius > 0):
         raise ValueError("food_radius_mm must be finite and positive")
@@ -1142,11 +1147,15 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
     return rows
 
 
-def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET):
+def run_food_seeking(
+    config: dict, output: Path, dataset: Path = DEFAULT_DATASET, *, body_factory=None
+):
     """Walk to each food patch in turn; the next patch appears once one is eaten."""
     from .physics import FlyGymBody
 
     foods = validate_food_config(config)
+    portion = config.get("food_meals_per_patch")
+    remaining = None if portion is None else [portion] * len(foods)
     brain_mode = config.get("steering", "handmade") == "brain"
     wind_mode = config.get("navigation", "odor") == "wind" or tunnel_navigator(config)
     plume_mode = config.get("navigation", "odor") in ("wind", "plume", "tunnel")
@@ -1309,7 +1318,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
         write_json(output / "parts.json", ledger_rows)
         eyes = parts.needs_eyes
         marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if eyes else None
-        with FlyGymBody(
+        with (body_factory or FlyGymBody)(
             seed=config["seed"],
             render=config["video"],
             vision=eyes,
@@ -1355,6 +1364,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
 
                 saved = load_checkpoint(config["resume_from"], config)
                 first, rows, found = saved["next_index"], saved["rows"], saved["found"]
+                if remaining is not None:
+                    for event in found:
+                        remaining[event["food"]] -= 1
                 for row in rows:
                     recorder.append(row)
                 target, chooser = saved["target"], saved["chooser"]
@@ -1376,12 +1388,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
             loop_start = time.perf_counter()
             for idx in range(first, round(config["max_duration_s"] / dt)):
                 t = idx * dt
+                available = remaining is None or remaining[target] > 0
                 if marks:
-                    body.show_food(target)
+                    body.show_food(target if available else None)
                 obs = body.observe()
                 food = foods[target]
                 what = food_tastant(food, config.get("tastant", "sugar"))
-                if plume is not None:
+                if plume is not None and (available or isinstance(plume, PuffPlume)):
                     left = plume.concentration(obs.antenna_left_mm)
                     right = plume.concentration(obs.antenna_right_mm)
                     if config.get("same_odor_both_antennae"):  # control: no side information
@@ -1396,7 +1409,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         # left/right ratio kept (what gain control would do; not a model part)
                         k = cap / ((left + right) / 2)
                         left, right = left * k, right * k
-                else:
+                elif available:
                     cloud = (config.get("odor_cloud_radius_mm"), config.get("odor_cloud_edge_mm"))
                     left = odor_intensity(
                         obs.antenna_left_mm, food, config["odor_length_mm"], *cloud
@@ -1404,6 +1417,8 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     right = odor_intensity(
                         obs.antenna_right_mm, food, config["odor_length_mm"], *cloud
                     )
+                else:
+                    left = right = 0.0
                 head = np.mean([obs.antenna_left_mm, obs.antenna_right_mm], axis=0)
                 distance = math.dist(head[:2], (food.x_mm, food.y_mm))
                 feet_on = []
@@ -1420,7 +1435,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
 
                     feet = body.feet_mm()
                     inside = np.hypot(feet[:, 0] - food.x_mm, feet[:, 1] - food.y_mm)
-                    on = (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
+                    on = available & (inside <= food.radius_mm) & (feet[:, 2] <= FOOT_GROUND_MM)
                     feet_on = [FEET[i] for i in np.flatnonzero(on)]
                 if tarsal_approach is not None:
                     tarsal_approach.feel(
@@ -1431,7 +1446,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                         what in ("sugar", "both"),
                     )
                 by_foot = leg_taste and bool(feet_on) and distance > config["reach_mm"]
-                if chooser.start_eating(
+                if available and chooser.start_eating(
                     t, distance, feet_on if leg_taste else [], last_signals, last_mouth_on
                 ):
                     # Foot contact starting the meal is a stand-in: in the fly, leg sugar
@@ -1475,6 +1490,7 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     eating,
                     {
                         "feet_on_food": feet_on,
+                        "food_available": available,
                         "walking_drive": 0.0 if groom_pending > 0 else sum(pending) / 2,
                         "tarsal_feeding_bearing": (
                             None if tarsal_approach is None else tarsal_approach.bearing
@@ -1576,6 +1592,9 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     row |= mouth_aim.row()
                 if tarsal_approach is not None:
                     row |= tarsal_approach.row(t)
+                if remaining is not None:
+                    row["food_remaining_fraction"] = remaining[target] / portion
+                    row["food_patches_finished"] = remaining.count(0)
                 if plume is not None:
                     row |= {"wind_to_rad": wind_to, "puffs": np.round(plume.puffs, 3).tolist()}
                 if navigator is not None:
@@ -1598,7 +1617,16 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                     if tarsal_approach is not None:
                         found.append(pending_meal)
                         pending_meal = None
-                if meal_ended and (not config.get("keep_last_patch") or target + 1 < len(foods)):
+                    if remaining is not None:
+                        remaining[target] -= 1
+                        if remaining[target] == 0 and isinstance(plume, PuffPlume):
+                            plume.release_hz = 0
+                advance_patch = (
+                    not config.get("keep_last_patch") or target + 1 < len(foods)
+                    if remaining is None
+                    else remaining[target] == 0 and target + 1 < len(foods)
+                )
+                if meal_ended and advance_patch:
                     target += 1
                     if last_mouth_on is not None:
                         last_mouth_on = False  # the mouth is not on the next food yet
@@ -1680,6 +1708,13 @@ def run_food_seeking(config: dict, output: Path, dataset: Path = DEFAULT_DATASET
                 "verified_meals": len(found),
                 "foods_eaten": distinct_foods_found,
                 "all_eaten": distinct_foods_found == len(foods),
+            }
+        if remaining is not None:
+            metrics |= {
+                "success_definition": "deplete each serving through verified, brain-triggered feeding",
+                "food_bouts_remaining": remaining,
+                "foods_eaten": remaining.count(0),
+                "all_eaten": not any(remaining),
             }
         if parts.feeding_ids:
             metrics["feeding_spikes"] = {

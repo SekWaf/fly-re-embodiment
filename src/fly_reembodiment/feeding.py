@@ -150,7 +150,7 @@ class LabellumTasteSense:
         return inside
 
     def stimulus(self, ctx: StepContext) -> dict:
-        self.on = self.contact(ctx)
+        self.on = self.contact(ctx) and ctx.extra.get("food_available", True)
         ctx.extra["labellum_on_food"] = self.on
         if not self.on:
             return {}

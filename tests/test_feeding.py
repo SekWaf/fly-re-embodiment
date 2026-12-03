@@ -62,6 +62,14 @@ def test_taste_ids_do_not_clash_with_smell_when_merged():
         merge_stimuli([("smell", {"s": 1.0}), ("taste", rates)], exclusive=("smell",))
 
 
+def test_depleted_patch_gives_no_taste_even_under_the_mouth():
+    sense = LabellumTasteSense(["s"], ["b"])
+    ctx = _ctx(_Body(0, 0), FoodPatch(0, 0), extra={"food_available": False})
+    assert sense.stimulus(ctx) == {}
+    assert ctx.extra["labellum_on_food"] is False
+    assert sense.row()["labellum_distance_mm"] == 0
+
+
 def test_feeding_approach_uses_only_sweet_contact_and_remembers_it():
     approach = TarsalFeedingApproach()
     contacts = np.array([[0.9, -1.1], [1.1, -0.9]])

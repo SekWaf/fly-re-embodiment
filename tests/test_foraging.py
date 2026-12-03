@@ -95,6 +95,115 @@ def test_food_trial_can_keep_its_last_patch_until_the_time_limit(tmp_path):
     assert metrics["simulated_s"] == config["max_duration_s"]
 
 
+def test_portion_only_depletes_on_complete_meals_and_then_stops_taste(tmp_path, monkeypatch):
+    import numpy as np
+
+    from fly_reembodiment import foraging, physics, stride_geometry
+    from fly_reembodiment.feeding import FeedingReadout, LabellumTasteSense
+    from fly_reembodiment.interfaces import Observation
+    from fly_reembodiment.motor import MeasuredSteeringReadout
+
+    class StillBody:
+        proboscis = True
+        lowering = time = 0.0
+
+        def __init__(self, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def observe(self):
+            return Observation(
+                self.time,
+                (0, 0, 1),
+                0,
+                1,
+                antenna_left_mm=(0, 0, 1),
+                antenna_right_mm=(0, 0, 1),
+            )
+
+        def feet_mm(self):
+            return np.zeros((6, 3))
+
+        def labellum_tip_mm(self):
+            return 0, 0, 0.2 if math.isclose(self.time, 0.1) else 0.02
+
+        def set_proboscis(self, extension):
+            pass
+
+        def set_lowering(self, level, pitch, tau):
+            pass
+
+        def advance(self, dt, drive):
+            self.time += dt
+
+    class TasteBrain:
+        def __init__(self):
+            self.readout_ids = ["feed"]
+            self.metadata = {}
+
+        def step(self, dt, stimulus):
+            self.last_spike_counts = {"feed": int("sugar" in stimulus)}
+            return {}
+
+    sides = {"left": [], "right": []}
+    steering = MeasuredSteeringReadout(sides, {"DNa01": sides, "DNa02": sides})
+    parts = foraging.Parts(
+        senses=[LabellumTasteSense(["sugar"], ["bitter"], touch_height_mm=0.06)],
+        readouts=[steering, FeedingReadout(["feed"], 1)],
+        steering=steering,
+    )
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(physics, "FlyGymBody", StillBody)
+    calibrated = []
+    recorded = []
+    monkeypatch.setattr(stride_geometry, "fit_reflected_strides", calibrated.append)
+    monkeypatch.setattr(foraging, "make_parts", lambda *args: parts)
+    monkeypatch.setattr(
+        foraging, "make_brain", lambda *args, **kwargs: (TasteBrain(), {"steering_ids": sides})
+    )
+    monkeypatch.setattr(foraging, "plot_trace", lambda *args: None)
+    config = tomllib.loads((ROOT / "configs/food_brain.toml").read_text(encoding="utf-8"))
+    config.update(
+        max_duration_s=1.3,
+        foods_mm=[[0, 0]],
+        food_meals_per_patch=2,
+        tarsal_feeding_approach=True,
+        eating_rule="brain",
+        cx_model={"search_standin": True},
+        extra_parts=["fly_reembodiment.cx_model:factory"],
+        motor_mapping="measured",
+        reflected_stride_turns=True,
+        proboscis=True,
+        proboscis_anatomical_hinge=True,
+        leg_sugar_brake={"factor": 0.2, "hold_s": 0.5},
+        lower_on_sugar={"tibia_rad": -0.15},
+        proboscis_leg_extension={"level": 1.0, "hold_s": 0.5},
+    )
+    output = tmp_path / "finite"
+
+    def recording_body(**kwargs):
+        body = StillBody(**kwargs)
+        recorded.append(body)
+        return body
+
+    metrics = foraging.run_food_seeking(config, output, body_factory=recording_body)
+    rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
+    assert len(calibrated) == len(recorded) == 1 and calibrated[0] is not recorded[0]
+    assert rows[5]["food_remaining_fraction"] == 1 and not rows[5]["eating"]
+    empty = next(i for i, row in enumerate(rows) if row["food_remaining_fraction"] == 0)
+    assert metrics["all_eaten"] and metrics["verified_meals"] == 2 and len(rows) == 65
+    assert all(
+        not (r["labellum_on_food"] or r["feet_on_food"] or r["eating"] or any(r["odor"]))
+        for r in rows[empty:]
+    )
+    assert all(not r["spike_counts"]["feed"] for r in rows[empty:])
+
+
 class _StubBrain:
     """Synthetic stand-in for FlyWireBrain in unit tests only; not biological data."""
 
