@@ -291,6 +291,12 @@ loss before enough lateral motion can be measured and checks that the next
 sample can still trigger recovery. Pending losses expire when the recent
 track ages out, or clear when odor returns.
 
+On the previous seed 22004 miss, the fixed controller reproduced the first
+519 samples. At 10.38 s it requested the first recovery turn. The fly
+touched the second serving with a foot at 11.10 s and finished it at 16.70 s,
+with four verified bouts at each serving. This was a matched diagnostic on
+the known failure layout.
+
 The repeated-feeding study uses two four-bout servings in each 30-second
 trial. Both must be depleted through verified brain-triggered mouth contact.
 The arena generator draws a mean wind direction, first-patch offset, and
