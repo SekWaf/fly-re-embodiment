@@ -1,0 +1,3274 @@
+{
+  "endpoint": "eat-both",
+  "development": false,
+  "seeds": [
+    23100,
+    23101,
+    23102,
+    23103,
+    23104,
+    23105,
+    23106,
+    23107,
+    23108,
+    23109,
+    23110,
+    23111
+  ],
+  "minimum_active_meals": 9,
+  "code_sha256": "e239471ea75396dc0684a4a3e011cc3ed145d3fb332ffe4ebda2d4d5913aee78",
+  "settings": {
+    "active-23100": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23100,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -10.80059194,
+          -3.21648954
+        ],
+        [
+          -18.17981572,
+          -8.4027741
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 28.5991042,
+      "spawn_yaw_deg": -51.42311737,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23100": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23100,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -10.80059194,
+          -3.21648954
+        ],
+        [
+          -18.17981572,
+          -8.4027741
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 28.5991042,
+      "spawn_yaw_deg": -51.42311737,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23100": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23100,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -10.80059194,
+          -3.21648954
+        ],
+        [
+          -18.17981572,
+          -8.4027741
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 28.5991042,
+      "spawn_yaw_deg": -51.42311737,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23101": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23101,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          12.04558525,
+          0.31056269
+        ],
+        [
+          21.05047319,
+          0.99226025
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 171.40521954,
+      "spawn_yaw_deg": -72.84870611,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23101": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23101,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          12.04558525,
+          0.31056269
+        ],
+        [
+          21.05047319,
+          0.99226025
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 171.40521954,
+      "spawn_yaw_deg": -72.84870611,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23101": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23101,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          12.04558525,
+          0.31056269
+        ],
+        [
+          21.05047319,
+          0.99226025
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 171.40521954,
+      "spawn_yaw_deg": -72.84870611,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23102": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23102,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -9.95887011,
+          -4.41506655
+        ],
+        [
+          -18.62592694,
+          -5.97130117
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 16.45303226,
+      "spawn_yaw_deg": 127.22238904,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23102": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23102,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -9.95887011,
+          -4.41506655
+        ],
+        [
+          -18.62592694,
+          -5.97130117
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 16.45303226,
+      "spawn_yaw_deg": 127.22238904,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23102": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23102,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -9.95887011,
+          -4.41506655
+        ],
+        [
+          -18.62592694,
+          -5.97130117
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 16.45303226,
+      "spawn_yaw_deg": 127.22238904,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23103": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23103,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          0.87856783,
+          -12.59918005
+        ],
+        [
+          1.11126976,
+          -20.62750186
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 101.48644457,
+      "spawn_yaw_deg": 152.76093029,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23103": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23103,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          0.87856783,
+          -12.59918005
+        ],
+        [
+          1.11126976,
+          -20.62750186
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 101.48644457,
+      "spawn_yaw_deg": 152.76093029,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23103": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23103,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          0.87856783,
+          -12.59918005
+        ],
+        [
+          1.11126976,
+          -20.62750186
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 101.48644457,
+      "spawn_yaw_deg": 152.76093029,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23104": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23104,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          7.13987916,
+          7.31059558
+        ],
+        [
+          15.48011121,
+          12.83297686
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 214.94903066,
+      "spawn_yaw_deg": 115.13461751,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23104": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23104,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          7.13987916,
+          7.31059558
+        ],
+        [
+          15.48011121,
+          12.83297686
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 214.94903066,
+      "spawn_yaw_deg": 115.13461751,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23104": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23104,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          7.13987916,
+          7.31059558
+        ],
+        [
+          15.48011121,
+          12.83297686
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 214.94903066,
+      "spawn_yaw_deg": 115.13461751,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23105": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23105,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.98114256,
+          -11.66805839
+        ],
+        [
+          4.5075096,
+          -19.080683
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 114.09473478,
+      "spawn_yaw_deg": 159.609919,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23105": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23105,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.98114256,
+          -11.66805839
+        ],
+        [
+          4.5075096,
+          -19.080683
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 114.09473478,
+      "spawn_yaw_deg": 159.609919,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23105": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23105,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.98114256,
+          -11.66805839
+        ],
+        [
+          4.5075096,
+          -19.080683
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 114.09473478,
+      "spawn_yaw_deg": 159.609919,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23106": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23106,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -4.55814457,
+          11.62742674
+        ],
+        [
+          -8.83694836,
+          19.82650414
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 299.6989839,
+      "spawn_yaw_deg": -7.77814395,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23106": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23106,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -4.55814457,
+          11.62742674
+        ],
+        [
+          -8.83694836,
+          19.82650414
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 299.6989839,
+      "spawn_yaw_deg": -7.77814395,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23106": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23106,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -4.55814457,
+          11.62742674
+        ],
+        [
+          -8.83694836,
+          19.82650414
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 299.6989839,
+      "spawn_yaw_deg": -7.77814395,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23107": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23107,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -0.23646891,
+          -10.79551026
+        ],
+        [
+          -3.94590559,
+          -18.60444612
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 79.1197623,
+      "spawn_yaw_deg": -140.25993238,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23107": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23107,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -0.23646891,
+          -10.79551026
+        ],
+        [
+          -3.94590559,
+          -18.60444612
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 79.1197623,
+      "spawn_yaw_deg": -140.25993238,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23107": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23107,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -0.23646891,
+          -10.79551026
+        ],
+        [
+          -3.94590559,
+          -18.60444612
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 79.1197623,
+      "spawn_yaw_deg": -140.25993238,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23108": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23108,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.2471664,
+          11.93937156
+        ],
+        [
+          1.39030279,
+          19.67757058
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 268.69710287,
+      "spawn_yaw_deg": -11.0858092,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23108": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23108,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.2471664,
+          11.93937156
+        ],
+        [
+          1.39030279,
+          19.67757058
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 268.69710287,
+      "spawn_yaw_deg": -11.0858092,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23108": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23108,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          2.2471664,
+          11.93937156
+        ],
+        [
+          1.39030279,
+          19.67757058
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 268.69710287,
+      "spawn_yaw_deg": -11.0858092,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23109": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23109,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          10.42402014,
+          -3.83358159
+        ],
+        [
+          19.56129892,
+          -6.53207645
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 172.05421707,
+      "spawn_yaw_deg": 112.31460475,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23109": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23109,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          10.42402014,
+          -3.83358159
+        ],
+        [
+          19.56129892,
+          -6.53207645
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 172.05421707,
+      "spawn_yaw_deg": 112.31460475,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23109": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23109,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          10.42402014,
+          -3.83358159
+        ],
+        [
+          19.56129892,
+          -6.53207645
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 172.05421707,
+      "spawn_yaw_deg": 112.31460475,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23110": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23110,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -12.7259552,
+          -0.58552312
+        ],
+        [
+          -19.61090559,
+          -2.34313525
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 11.03083921,
+      "spawn_yaw_deg": 131.82894348,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23110": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23110,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -12.7259552,
+          -0.58552312
+        ],
+        [
+          -19.61090559,
+          -2.34313525
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 11.03083921,
+      "spawn_yaw_deg": 131.82894348,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23110": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23110,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -12.7259552,
+          -0.58552312
+        ],
+        [
+          -19.61090559,
+          -2.34313525
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 11.03083921,
+      "spawn_yaw_deg": 131.82894348,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "active-23111": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23111,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -8.67446224,
+          6.8090228
+        ],
+        [
+          -15.62189246,
+          9.56974937
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 328.60766612,
+      "spawn_yaw_deg": -128.72326763,
+      "keep_last_patch": true,
+      "benchmark_arm": "active",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    },
+    "blind-23111": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23111,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -8.67446224,
+          6.8090228
+        ],
+        [
+          -15.62189246,
+          9.56974937
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 328.60766612,
+      "spawn_yaw_deg": -128.72326763,
+      "keep_last_patch": true,
+      "benchmark_arm": "blind",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4,
+      "odor_blind": true
+    },
+    "no-yaw-23111": {
+      "steering": "brain",
+      "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+      "codegen_target": "numpy",
+      "seed": 23111,
+      "video": false,
+      "coupling_s": 0.02,
+      "max_duration_s": 30.0,
+      "odor_length_mm": 2.0,
+      "rate_max_hz": 150.0,
+      "steer_scale_hz": 20.0,
+      "steer_tau_s": 0.3,
+      "base_drive": 0.43,
+      "max_reverse": 0.4,
+      "reach_mm": 1.3,
+      "eat_s": 0.4,
+      "foods_mm": [
+        [
+          -8.67446224,
+          6.8090228
+        ],
+        [
+          -15.62189246,
+          9.56974937
+        ]
+      ],
+      "senses": [
+        "smell"
+      ],
+      "senses_manifest": "configs/circuits/senses_v783.json",
+      "vision_rate_max_hz": 50.0,
+      "taste_rate_hz": 100.0,
+      "engine": "fast",
+      "brain_balance": true,
+      "ipsi_boost": 1.4,
+      "antennal_lobe": "measured",
+      "receptor_factor": 1.0,
+      "drop_one_sided": true,
+      "navigation": "plume",
+      "dn_drive_hz": 400.0,
+      "encoder": "hill",
+      "encoder_ec50": 0.2,
+      "eating_rule": "brain",
+      "tastant": "sugar",
+      "wind_sense_hz": 80.0,
+      "motor_mapping": "measured",
+      "extra_parts": [
+        "fly_reembodiment.cx_model:factory"
+      ],
+      "cx_model": {
+        "search_standin": true,
+        "search_mode": "accumulate",
+        "pfl2_drive": true,
+        "plume_return": true
+      },
+      "leg_sugar_brake": {
+        "factor": 0.15,
+        "hold_s": 0.5,
+        "stop_s": {
+          "median": 2.84,
+          "sigma": 0.95,
+          "min": 1.0
+        }
+      },
+      "proboscis": true,
+      "proboscis_leg_extension": {
+        "level": 1.0,
+        "hold_s": 0.5
+      },
+      "orn_model": "measured",
+      "orn_spontaneous_hz": 8.0,
+      "al_gap_total": 4,
+      "al_feedback_scale": 0.3,
+      "lower_on_sugar": {
+        "tibia_rad": -0.15,
+        "tau_s": 0.15
+      },
+      "proboscis_anatomical_hinge": true,
+      "proboscis_touch_height_mm": 0.06,
+      "food_radius_mm": 1.5,
+      "record_feet_on_food": true,
+      "wind_to_deg": 328.60766612,
+      "spawn_yaw_deg": -128.72326763,
+      "keep_last_patch": true,
+      "benchmark_arm": "no-yaw",
+      "forward_only_turns": false,
+      "reflected_stride_turns": true,
+      "tarsal_feeding_approach": true,
+      "food_meals_per_patch": 4
+    }
+  }
+}
