@@ -406,10 +406,9 @@ class Session:
                 self.apply_camera(viewer.cam, t)
             else:
                 self.aim(viewer.cam, width, height, line_px)
+        pictures, arrows = self.panels(t, viewer.cam, width, height, line_px)
         if friendly:
-            pictures, arrows = self.hud_pictures(t, width, height), []
-        else:
-            pictures, arrows = self.panels(t, viewer.cam, width, height, line_px)
+            pictures = self.hud_pictures(t, width, height) + pictures
         with viewer.lock():
             viewer.user_scn.ngeom = 0
             self.add_geoms(viewer.user_scn, t)
@@ -971,16 +970,20 @@ class Session:
         font_px = max(11, round(height * 0.017))
         pad, line = font_px // 2 + 2, font_px + 4
         fixed = 2 * pad + 5 * line  # title, names, front marks, two note lines
-        top_text = round(self.top_lines * line_px) + 12
-        bottom_text = round(self.bottom_lines * line_px) + 12
+        if self.friendly:
+            top_text, bottom_text = round(0.025 * height), 0
+        else:
+            top_text = round(self.top_lines * line_px) + 12
+            bottom_text = round(self.bottom_lines * line_px) + 12
         room = height - top_text - bottom_text - fixed - round(0.20 * height)
-        eye_h = int(np.clip(room, 0.10 * height, 0.16 * height))
+        max_eye_height = 0.12 if self.friendly else 0.16
+        eye_h = int(np.clip(room, 0.10 * height, max_eye_height * height))
         eye_w = round(eye_h * 450 / 512)  # FlyGym's eye picture is 512 x 450
         gap = round(font_px * 1.5)
         font, bold = self.fonts(font_px)
         texts = [
             bold.getlength("WHAT EACH EYE SEES"),
-            font.getlength("Not wired to the brain in this run."),
+            font.getlength("Replay view. Vision was disabled."),
             2 * bold.getlength("RIGHT EYE") + gap,
             2 * eye_w + gap,
         ]
@@ -1021,13 +1024,14 @@ class Session:
         """Pictures drawn over the scene, as [(rect, image)], and the arrows from each eye
         picture to its eye, as [(tail, tip, width_mm, rgb)] in world coordinates.
         ``line_px``: line spacing of the overlay text (top and bottom boxes)."""
-        if getattr(self, "clean", False):
+        if getattr(self, "clean", False) or self.layout == "minimal":
             return [], []
         pictures, arrows = [], []
-        brain = self.brain_picture(t, width, height)
-        if brain is not None:
-            bottom = round(self.bottom_lines * line_px) + 12
-            pictures.append((mujoco.MjrRect(8, bottom, *brain.size), np.asarray(brain)))
+        if self.layout == "detail":
+            brain = self.brain_picture(t, width, height)
+            if brain is not None:
+                bottom = round(self.bottom_lines * line_px) + 12
+                pictures.append((mujoco.MjrRect(8, bottom, *brain.size), np.asarray(brain)))
         if self.eye_body is not None:
             eyes = self.eye_pictures(t, cam, width, height, line_px)
             if eyes is not None:
@@ -1049,8 +1053,6 @@ class Session:
         """Both eyes' lens pictures in one panel under the top text, each with an arrow
         down to its own eye. The pictures are ordered as the eyes appear on screen, so
         the arrows never cross."""
-        from PIL import Image, ImageDraw
-
         head, forward, up, right = (np.zeros(3) for _ in range(4))
         mujoco.mjv_cameraFrame(head, forward, up, right, self.data, cam)
         tan_v = math.tan(math.radians(self.model.vis.global_.fovy) / 2)
@@ -1072,6 +1074,25 @@ class Session:
             return None  # an eye is behind or right at the camera
         slot = self.eye_slot(width, height, line_px)
         left, bottom, w, h = slot["rect"]
+        panel, tails = self.eye_panel(t, slot, screen)
+        arrows = []
+        for tail_x, e in tails:
+            ex, ey, ez = screen[e]
+            z = ez - 0.4  # just in front of the eye, so the head does not hide the arrow
+            px_mm = 2 * tan_v * z / height  # one pixel at that depth, in mm
+            tail = to_world(left + tail_x, bottom, z)
+            tip = to_world(ex, ey, z)
+            length = float(np.linalg.norm(tip - tail))
+            if length > 12 * px_mm:
+                tip = tip + (tail - tip) * (6 * px_mm / length)  # stop just short of the eye
+                arrows.append((tail, tip, 2.6 * px_mm, COLORS[("left", "right")[e]]))
+        return (mujoco.MjrRect(left, bottom, w, h), np.asarray(panel)), arrows
+
+    def eye_panel(self, t: float, slot: dict, screen):
+        """Draw the labeled lenses and return the source of each arrow in panel pixels."""
+        from PIL import Image, ImageDraw
+
+        _, _, w, h = slot["rect"]
         eye_w, eye_h = slot["eye"]
         pad, line, gap = slot["pad"], slot["line"], slot["gap"]
         font, bold = self.fonts(slot["font_px"])
@@ -1105,22 +1126,32 @@ class Session:
         sight = "vision" in self.config.get("senses", ["smell"])
         notes = (
             "721 lenses per eye.",
-            "Sight on: this goes to the brain." if sight else "Not wired to the brain in this run.",
+            "Sight on: this goes to the brain." if sight else "Replay view. Vision was disabled.",
         )
         for i, note in enumerate(notes):
             draw.text((pad, h - pad - (2 - i) * line + 3), note, font=font, fill=(255, 196, 110))
-        arrows = []
-        for tail_x, e in tails:
-            ex, ey, ez = screen[e]
-            z = ez - 0.4  # just in front of the eye, so the head does not hide the arrow
-            px_mm = 2 * tan_v * z / height  # one pixel at that depth, in mm
-            tail = to_world(left + tail_x, bottom, z)
-            tip = to_world(ex, ey, z)
-            length = float(np.linalg.norm(tip - tail))
-            if length > 12 * px_mm:
-                tip = tip + (tail - tip) * (6 * px_mm / length)  # stop just short of the eye
-                arrows.append((tail, tip, 2.6 * px_mm, colors[e]))
-        return (mujoco.MjrRect(left, bottom, w, h), np.asarray(panel)), arrows
+        return panel, tails
+
+    def replay_eye_overlay(self, t: float, scene, width: int, height: int, line_px: float):
+        """Project the eye anchors with the camera that renders the replay frame."""
+        cam = mujoco.mjv_averageCamera(*scene.camera)
+        right = np.cross(cam.forward, cam.up)
+        offset = self.data.cam_xpos[self.eye_cam_ids] - cam.pos
+        depth = offset @ cam.forward
+        if np.any(depth <= cam.frustum_near):
+            return None
+        vertical_span = cam.frustum_top - cam.frustum_bottom
+        scale = 1 if cam.orthographic else cam.frustum_near / depth
+        x = ((offset @ right) * scale - cam.frustum_center) * height / vertical_span + width / 2
+        y = height * (cam.frustum_top - (offset @ cam.up) * scale) / vertical_span
+        screen = list(zip(x, y, depth, strict=True))
+        slot = self.eye_slot(width, height, line_px)
+        left, bottom, _, h = slot["rect"]
+        panel, tails = self.eye_panel(t, slot, screen)
+        return panel, (left, height - bottom - h), [
+            ((left + tail_x, height - bottom), (x[e], y[e]), COLORS[("left", "right")[e]])
+            for tail_x, e in tails
+        ]
 
     def add_arrows(self, scn, arrows):
         for tail, tip, width_mm, rgb in arrows:
@@ -1350,9 +1381,8 @@ class Session:
 
     def hud_layer(self, t: float, width: int, height: int):
         """The viewer's overlay as a transparent full-size picture: a title and what the
-        fly is doing (top left), the time (top right), and, in the "brain" layout, small
-        pictures of the brain (and of the eyes when sight is on) in the bottom corners.
-        Everything sits in the corners, inside one margin, away from the fly."""
+        fly is doing (top left), the time (top right), and, in the "brain" layout,
+        the recorded whole-brain picture (bottom right)."""
         from PIL import Image, ImageDraw
 
         layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -1376,26 +1406,40 @@ class Session:
         title = self.title or (
             "Simulated fly searching for food" + (", steered by its brain" if brain else "")
         )
+        title_font, headline_font, detail_font = f_small_bold, f_big, f_mid
+        if self.layout == "brain" and self.eye_body is not None:
+            eye_left = self.eye_slot(width, height, 0)["rect"][0]
+            text_room = eye_left - 2 * margin - 2 * pad
+
+            def fit(text, font, available, bold):
+                length = font.getlength(text)
+                if length <= available or available <= 0:
+                    return font
+                return self.fonts(max(1, int(font.size * available / length)))[bold]
+
+            title_font = fit(title, title_font, text_room, 1)
+            headline_font = fit(headline, headline_font, text_room - big, 1)
+            detail_font = fit(detail, detail_font, text_room, 0)
         w = round(
             max(
-                f_small_bold.getlength(title),
-                f_big.getlength(headline) + big,
-                f_mid.getlength(detail),
+                title_font.getlength(title),
+                headline_font.getlength(headline) + big,
+                detail_font.getlength(detail),
             )
             + 2 * pad
         )
         h = 2 * pad + small + big + mid + 2 * round(0.012 * height) + round(0.014 * height)
         card(margin, margin, w, h)
         y = margin + pad
-        draw.text((margin + pad, y), title, font=f_small_bold, fill=(200, 205, 215))
+        draw.text((margin + pad, y), title, font=title_font, fill=(200, 205, 215))
         y += small + round(0.012 * height)
         dot = round(big * 0.42)
         draw.ellipse(
             (margin + pad, y + big * 0.30, margin + pad + dot, y + big * 0.30 + dot), fill=color
         )
-        draw.text((margin + pad + dot + big * 0.3, y), headline, font=f_big, fill=color)
+        draw.text((margin + pad + dot + big * 0.3, y), headline, font=headline_font, fill=color)
         y += big + round(0.012 * height)
-        draw.text((margin + pad, y), detail, font=f_mid, fill=(240, 240, 245))
+        draw.text((margin + pad, y), detail, font=detail_font, fill=(240, 240, 245))
         y += mid + round(0.014 * height)
         bar_w, bar_h = w - 2 * pad, max(4, round(0.008 * height))
         draw.rounded_rectangle(
@@ -1432,67 +1476,36 @@ class Session:
             font=f_mid,
             fill=(170, 175, 190),
         )
-        if self.layout == "brain":
-            self.hud_corner_pictures(layer, draw, t, width, height, margin, pad, panel)
+        brain_picture = self.brain_picture(t, width, height) if self.layout == "brain" else None
+        if brain_picture is not None:
+            w, h = brain_picture.size
+            left, top = width - margin - w, height - margin - h
+            self._hud_boxes.append((left, top, left + w, top + h))
+            layer.paste(brain_picture, (left, top))
         return layer
 
-    def hud_corner_pictures(self, layer, draw, t, width, height, margin, pad, panel):
-        """Recorded brain activity and the compound-eye views, when available."""
-        from PIL import Image
-
-        font_px = max(12, round(height * 0.030))
-        font, bold = self.fonts(font_px)
-        if self.brain_ids is not None and self.brain_windows:
-            pw = round(width * 0.21)
-            ph = round(pw / 2.05)
-            raster, firing = self.brain_raster(t, pw, ph, self.brain_layout(pw, ph))
-            w, h = pw + 2 * pad, ph + 2 * pad + 2 * font_px + 8
-            left, top = width - margin - w, height - margin - h
-            draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
-            self._hud_boxes.append((left, top, left + w, top + h))
-            draw.text((left + pad, top + pad * 0.7), "Brain activity", font=bold, fill=(255,) * 3)
-            draw.text(
-                (left + pad, top + pad + font_px),
-                f"{firing:,} neurons firing",
-                font=font,
-                fill=(255, 205, 70),
-            )
-            layer.paste(raster.convert("RGBA"), (left + pad, top + pad + 2 * font_px + 4))
-        if self.eye_body is not None:
-            lenses = self.eye_lenses(t)
-            inside = self.eye_ids >= 0
-            eh = round(height * 0.17)
-            ew = round(eh * 450 / 512)
-            w, h = 2 * ew + 3 * pad, eh + 2 * pad + 2 * font_px + 6
-            left, top = margin, height - margin - h
-            draw.rounded_rectangle((left, top, left + w, top + h), round(0.012 * height), panel)
-            self._hud_boxes.append((left, top, left + w, top + h))
-            draw.text(
-                (left + pad, top + pad * 0.7),
-                "Compound eyes (L | R)",
-                font=bold,
-                fill=(255,) * 3,
-            )
-            sight = "vision" in self.config.get("senses", ["smell"])
-            tag = "Brain input" if sight else "Replay view"
-            draw.text((left + pad, top + pad + font_px), tag, font=font, fill=(200, 211, 220))
-            for slot, e in enumerate((0, 1)):
-                gray = lenses[e][np.maximum(self.eye_ids, 0)]
-                rgb = np.where(
-                    inside[..., None], (gray[..., None] * 255).clip(0, 255), (22, 24, 30)
-                )
-                eye = Image.fromarray(rgb.astype(np.uint8)).resize((ew, eh), Image.BOX)
-                layer.paste(
-                    eye.convert("RGBA"),
-                    (left + pad + slot * (ew + pad), top + pad + 2 * font_px + 2),
-                )
-
-    def compose_hud(self, frame: np.ndarray, t: float) -> np.ndarray:
+    def compose_hud(self, frame: np.ndarray, t: float, eye_overlay=None) -> np.ndarray:
         """``frame`` (height x width x 3, top row first) with the viewer overlay blended on."""
-        from PIL import Image
+        from PIL import Image, ImageDraw
 
         height, width = frame.shape[:2]
         base = Image.fromarray(frame).convert("RGBA")
+        if eye_overlay is not None:
+            picture, position, arrows = eye_overlay
+            draw = ImageDraw.Draw(base)
+            for source, target, color in arrows:
+                tail, tip = np.asarray(source), np.asarray(target)
+                length = np.linalg.norm(tip - tail)
+                if length <= 16:
+                    continue
+                along = (tip - tail) / length
+                side = np.array([-along[1], along[0]])
+                tip -= 5 * along
+                neck = tip - 9 * along
+                rgb = tuple(round(channel * 255) for channel in color)
+                draw.line([tuple(tail), tuple(neck)], fill=rgb, width=2)
+                draw.polygon([tuple(tip), tuple(neck + 4 * side), tuple(neck - 4 * side)], fill=rgb)
+            base.paste(picture, position)
         base.alpha_composite(self.hud_layer(t, width, height))
         return np.asarray(base.convert("RGB"))
 
@@ -1686,6 +1699,7 @@ class Session:
         rect = mujoco.MjrRect(0, 0, width, height)
         detail = not self.friendly and not getattr(self, "clean", False)
         texts = figures = pictures = arrows = []
+        eye_overlay = None
         line_px = renderer._mjr_context.charHeight * LINE_SPACING
         if detail:
             texts, figures = self.overlay(t, width, height)
@@ -1693,9 +1707,12 @@ class Session:
             self.apply_camera(cam, t)
         else:
             self.aim(cam, width, height, line_px)
-        if detail:  # before the main renderer takes the GL context: the eyes render with theirs
-            pictures, arrows = self.panels(t, cam, width, height, line_px)
         renderer.update_scene(self.data, cam)
+        # The eye views use their own GL context, before the main renderer takes its context.
+        if detail:
+            pictures, arrows = self.panels(t, cam, width, height, line_px)
+        elif self.layout == "brain" and self.eye_body is not None and not getattr(self, "clean", False):
+            eye_overlay = self.replay_eye_overlay(t, renderer.scene, width, height, line_px)
         self.add_geoms(renderer.scene, t)
         self.add_arrows(renderer.scene, arrows)
         ctx = renderer._mjr_context
@@ -1706,12 +1723,12 @@ class Session:
                 mujoco.mjr_overlay(font, grid, rect, left, right, ctx)
             for fig_rect, fig in figures:
                 mujoco.mjr_figure(fig_rect, fig, ctx)
-            _draw_pictures(pictures, ctx)
+        _draw_pictures(pictures, ctx)
         rgb = np.empty((height, width, 3), dtype=np.uint8)
         mujoco.mjr_readPixels(rgb, None, rect, ctx)
         frame = np.flipud(rgb)
         if self.friendly and not getattr(self, "clean", False):
-            frame = self.compose_hud(np.ascontiguousarray(frame), t)
+            frame = self.compose_hud(np.ascontiguousarray(frame), t, eye_overlay)
         return frame
 
     def render_stills(
@@ -2035,7 +2052,7 @@ def main(argv=None) -> int:
         help="what is drawn over the scene (default: brain for --video of a food run, "
         "else detail): detail = every text, chart and picture (for analysis); minimal = a title, what the fly is doing now, which food, "
         "how far, and the time, in big readable cards; brain = minimal plus a small live "
-        "brain picture and an available compound-eye view",
+        "brain picture and labeled compound-eye views above the fly",
     )
     parser.add_argument(
         "--camera",

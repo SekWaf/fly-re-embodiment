@@ -11,7 +11,7 @@ Clips (14 s each): `runs/video-variants/A-minimal-chase.mp4`, `B-brain-chase-int
 
 **A. Clean chase.** Fly and food fill the picture. Top left: one small card with a title, what the fly is doing now (SEEKING FOOD / GROOMING / EATING), which food and how many mm away, and a thin progress bar. Top right: the time. The camera sits behind and above the fly, looks toward the current food, pulls back when the food is far, comes in closer when it eats or grooms, and swings smoothly when the target food changes.
 
-**B. Chase + small brain, opening overhead shot (★ default).** Same as A, plus a small live brain picture in the bottom right corner (the eye pictures appear bottom left only when sight is on). The video opens with a slow overhead view of fly and food that glides down into the chase view in 3.5 s.
+**B. Chase + brain, opening overhead shot (★ default).** Same as A, plus a whole-brain activity map in the bottom right. Outlines of inactive areas stay visible. Labeled compound-eye views sit above the fly, with a matching arrow to each eye. When vision was disabled, the eye panel labels the views as reconstructed from replay. The default camera opens overhead and glides down into the chase view in 3.5 s.
 
 **C. Side view.** Same cards as A. The camera is lower and to the side of the line between fly and food, so you see the fly's body and legs more and the floor less. Wider and busier motion; a strip of horizon shows at the top.
 
@@ -22,7 +22,7 @@ Clips (14 s each): `runs/video-variants/A-minimal-chase.mp4`, `B-brain-chase-int
 **Honest gaps.**
 - Fixed (v2): while the fly eats, the camera now looks ahead and turns toward the next food, so the next food is in frame at 5.6 s. Stepping the whole 30 s at 1 frame per second (`runs/video-variants/final-grid-1fps.png`), nothing was cut off or overlapping.
 - Fly and current food are inside the picture in nearly all windows; turn limited to 50 degrees per second.
-- Eye corner checked on the sight run (`runs/video-variants/sight-stills/`): two small eye pictures bottom left, brain bottom right.
+- The earlier corner layout is archived in `runs/video-variants/sight-stills/`. The replay layout places the eye views above the fly with arrows, per the owner's November 27 instructions.
 - Title is neutral ("Simulated fly searching for food, steered by its brain"); change with `--title`.
 - Not tried in the live window; only offscreen stills and MP4.
 
