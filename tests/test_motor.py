@@ -92,6 +92,18 @@ def test_reflected_strides_use_only_the_measured_neural_turn():
         chooser.walk({"turn_delta": (0.0, 0.0), "search_turn": (30, 30, 0.5, 0.0)})
 
 
+@pytest.mark.parametrize("delta", [(-1.2, 0), (0, -1.2), (-2.8, 0), (-8, 0), (0, 0)])
+def test_contact_approach_preserves_forward_without_changing_neural_yaw(delta):
+    chooser = BehaviourChooser(ReachEating(1.3, 0.4), 0.43, 0.4, reflected_stride_turns=True)
+    signals = {"turn_delta": delta, "forward": 0.25}
+    baseline = chooser.walk(signals)
+    left, right = chooser.walk(signals | {"feeding_approach": True})
+    difference = baseline[1] - baseline[0]
+    assert right - left == pytest.approx(difference)
+    assert (left + right) / 2 == pytest.approx(min(0.25, 1.5 - abs(difference) / 2))
+    assert max(abs(left), abs(right)) <= 1.5
+
+
 def test_big_asymmetry_reaches_saccade_speeds_through_the_body_range():
     r = steer()
     signals = run(r, rates(DNa02L=90.0, DNa02R=0.0), 1.5)

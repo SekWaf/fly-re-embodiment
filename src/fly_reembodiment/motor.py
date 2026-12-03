@@ -277,12 +277,18 @@ def apply_turn_delta(
     return tuple(min(1.5, max(low, forward + d)) for d in delta)
 
 
-def reflected_turn_drive(forward: float, delta: tuple) -> tuple[float, float]:
-    """Allocate the neural turn to opposed strides when the inner side must reverse."""
+def reflected_turn_drive(
+    forward: float, delta: tuple, *, preserve_forward: bool = False
+) -> tuple[float, float]:
+    """Allocate a neural turn to opposed strides and optionally keep the common drive."""
     request = YAW_DEG_S_PER_DRIVE * (delta[1] - delta[0])
     difference = abs(request) / YAW_DEG_S_PER_DRIVE
     outer = max(forward, min(1.5, difference / 2))
     inner = max(-1.5, outer - difference)
+    if preserve_forward:
+        half_difference = (outer - inner) / 2
+        common = min(forward, 1.5 - half_difference)
+        outer, inner = common + half_difference, common - half_difference
     return (inner, outer) if request >= 0 else (outer, inner)
 
 

@@ -789,7 +789,11 @@ class BehaviourChooser:
             from .motor import apply_turn_delta, reflected_turn_drive
 
             if self.reflected_stride_turns and not braked:
-                return reflected_turn_drive(forward, signals["turn_delta"])
+                return reflected_turn_drive(
+                    forward,
+                    signals["turn_delta"],
+                    preserve_forward=signals.get("feeding_approach", False),
+                )
             drive = apply_turn_delta(
                 forward,
                 signals["turn_delta"],
