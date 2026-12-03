@@ -175,7 +175,7 @@ class CxModel:
     pfl3_slope: float = 3.0  # hand-set
     pfl3_threshold: float = 0.5  # hand-set
     pfl2_drive: bool = False  # optional population input based on Westeinde et al. Eq. 9
-    plume_return: bool = False  # optional locomotor-command odometry
+    plume_return: bool | str = False  # True for crosswind, "odor-contact" for the last sensed point
     # Owner-approved, labelled stand-in (2026-11-28): the search after losing the smell uses
     # the published walking model's OFF pathway (Alvarez-Salvado et al. 2018, authors' fitted
     # filters, plume.WindNavigator): after odor loss, random turns become more frequent and
@@ -223,9 +223,14 @@ class CxModel:
         self.search = None
         self.return_memory = None
         if self.plume_return:
-            from .plume_return import PlumeReturn
+            from .plume_return import OdorContactReturn, PlumeReturn
 
-            self.return_memory = PlumeReturn()
+            if self.plume_return == "odor-contact":
+                self.return_memory = OdorContactReturn()
+            elif self.plume_return is True:
+                self.return_memory = PlumeReturn()
+            else:
+                raise ValueError("plume_return must be a boolean or 'odor-contact'")
         if self.search_standin:
             from .plume import WindNavigator
 
@@ -512,9 +517,14 @@ def factory(config: dict, dataset, circuit) -> list:
             PROVENANCE.source,
         )
     if model.plume_return:
+        behavior = (
+            "return to last scented point estimated from walking drive and heading"
+            if model.plume_return == "odor-contact"
+            else "short crosswind return estimated from recent drive and heading"
+        )
         provenance = Provenance(
             provenance.kind,
-            provenance.what + "; short crosswind return estimated from recent drive and heading",
+            provenance.what + "; " + behavior,
             provenance.source,
         )
     output = CxOutput(

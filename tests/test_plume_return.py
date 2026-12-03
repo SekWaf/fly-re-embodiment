@@ -3,7 +3,7 @@ import math
 import pytest
 
 from fly_reembodiment.cx_model import CxModel
-from fly_reembodiment.plume_return import PlumeReturn
+from fly_reembodiment.plume_return import OdorContactReturn, PlumeReturn
 
 
 @pytest.mark.parametrize("sign", [-1, 1])
@@ -66,6 +66,32 @@ def test_return_goal_only_changes_pfl_input_after_odor_loss():
             break
     else:
         pytest.fail("The sustained loss did not activate the return goal")
+
+
+def test_odor_contact_return_uses_only_motion_after_sensing_odor():
+    memory = OdorContactReturn()
+    for _ in range(25):
+        assert memory.step(0.02, math.pi / 2, 0, 1, 0, 0.4) is None
+    assert memory.step(0.02, 0, 0, 1, 0.6, 0.4) is None
+    assert memory.step(0.02, 0, 0, 1, 0.05, 0.4) is None
+    turning_goal = memory.step(0.02, 0, 0, 1, 0.05, 0.4)
+    assert abs(turning_goal) == pytest.approx(math.pi / 2)
+    assert memory.step(0.02, math.pi, 0, 1, 0.05, 0) == pytest.approx(math.pi)
+    assert memory.step(0.02, math.pi, 0, 1, 0.05, 0.4) is None
+    assert memory.step(0.02, 0, 0, 1, 0.05, 0.4) is None
+
+
+def test_odor_contact_return_ends_after_reacquisition_or_deadline():
+    for reacquire in (False, True):
+        memory = OdorContactReturn()
+        assert memory.step(0.02, 0, 0, 1, 0.6, 0.4) is None
+        assert memory.step(0.02, 0, 0, 1, 0.05, 0.8) is not None
+        if reacquire:
+            assert memory.step(0.02, 0, 0, 1, 0.6, 0.4) is None
+        else:
+            for _ in range(101):
+                goal = memory.step(0.02, 0, 0, 1, 0.05, 0.8)
+            assert goal is None
 
 
 def test_cx_model_can_continue_without_saved_return_memory():
