@@ -193,7 +193,7 @@ class VisionSense:
     def provenance(self) -> Provenance:
         if self.lamina_contrast_only:
             return Provenance(
-                "hand-made", "Mapped L1/L2 cells respond to local dark contrast with no tonic drive",
+                "hand-made", "Mapped lamina cells respond to local dark contrast with no tonic drive",
                 "https://doi.org/10.1038/s41586-025-08746-0",
             )
         what = (

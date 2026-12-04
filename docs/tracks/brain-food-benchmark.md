@@ -1251,6 +1251,31 @@ slice. The PFG-only whole-fly development trial also finished its six
 seconds with zero physical mouth contacts and zero meals. The fly's
 closest antenna distance remained 10.50 mm from the food center.
 
+The opt-in `--include-l3` map adds 892 annotated right-eye L3 columns
+and 863 inferred left-eye columns while preserving all 3,534 original
+L1/L2 assignments. The inference chooses the annotated same-eye Tm9
+column with a majority of an L3 cell's outgoing synapses to Tm9. It
+matched 877 of 887 eligible right-eye annotations exactly. L3 connects
+to the dark-edge motion pathway through Tm9. This is a spatial mapping
+check. It supplies no evidence for a physiological firing rate.
+[L3 and the OFF-motion pathway](https://pmc.ncbi.nlm.nih.gov/articles/PMC4031294/)
+
+In a replay of the same 11 physical frames with L3 enabled, the L3
+cells fired 3,844 times in the isolated graph. The projection, central relay and
+walking-command groups remained silent. L3-only input produced two
+Tm9 spikes and no T5 spikes. Uniform illumination produced zero spikes.
+Both sensor configurations use the same instantaneous contrast encoder,
+including the L3 approximation. These results leave visual motion and
+luminance adaptation unresolved.
+
+The combined slow-PFG and FB6A/D active body trial also finished six
+seconds with zero mouth contacts and zero meals. Its trace recorded
+six DNg97 spikes, ten DNg100 spikes, and zero hDeltaK or PFG spikes.
+The largest negative weighted input totals to DNg100 came from DNge129
+and GNG031. The totals are presynaptic counts weighted by signed contacts
+and omit timing and integration. The matching blind trial was still
+running when these results were recorded.
+
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
 50°/s in either direction after the first 0.2 s. Neither midleg

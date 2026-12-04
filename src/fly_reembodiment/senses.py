@@ -19,8 +19,8 @@ spike rates is hand-made and stated here:
     ``lamina_rest_hz * clip(1 + lamina_gain * (B_eye - B) / B_eye, 0, 2)``: B is the
     brightness it sees (its R1-6 inputs' ommatidia, weighted by synapses), B_eye the eye's
     mean. Rest rate and gain are hand-set.
-  - Native MaleCNS uses assigned L1/L2 columns and the positive part of the same dark
-    contrast. Its approximation maps uniform illumination to zero drive.
+  - Native MaleCNS uses mapped lamina columns and the positive part of the same
+    dark contrast. Its approximation maps uniform illumination to zero drive.
 * Taste: while the fly is on food, every sugar and water taste neuron is driven
   at ``taste_rate_hz``; otherwise they receive no input.
 """
@@ -90,14 +90,21 @@ class ExtraSenses:
                     [0 if self.lamina[i][0] == "left" else 1 for i in self._lam_ids]
                 )
                 count = len(self.ommatidium_band)
-                self._lam_w = np.zeros((len(self._lam_ids), count))
-                for row, i in enumerate(self._lam_ids):
-                    for o, w in self.lamina[i][1]:
-                        self._lam_w[row, int(o)] += float(w)
-                total = self._lam_w.sum(1, keepdims=True)
-                if (total <= 0).any():
-                    raise ValueError("Every lamina cell needs at least one ommatidium")
-                self._lam_w /= total
+                facets = [self.lamina[i][1] for i in self._lam_ids]
+                self._lam_facet = None
+                if facets and all(len(f) == 1 and 0 < float(f[0][1]) < math.inf for f in facets):
+                    self._lam_facet = np.array([int(f[0][0]) for f in facets])
+                    if (self._lam_facet >= count).any() or (self._lam_facet < -count).any():
+                        raise IndexError("Lamina ommatidium index is outside the eye")
+                else:
+                    self._lam_w = np.zeros((len(self._lam_ids), count))
+                    for row, points in enumerate(facets):
+                        for o, w in points:
+                            self._lam_w[row, int(o)] += float(w)
+                    total = self._lam_w.sum(1, keepdims=True)
+                    if (total <= 0).any():
+                        raise ValueError("Every lamina cell needs at least one ommatidium")
+                    self._lam_w /= total
 
     @property
     def vision(self) -> bool:
@@ -121,7 +128,12 @@ class ExtraSenses:
             ]
             if self.lamina is not None:
                 eye_mean = brightness.mean(axis=1)
-                seen = (self._lam_w * brightness[self._lam_eye]).sum(1)
+                facets = getattr(self, "_lam_facet", None)
+                seen = (
+                    brightness[self._lam_eye, facets]
+                    if facets is not None
+                    else (self._lam_w * brightness[self._lam_eye]).sum(1)
+                )
                 ref = eye_mean[self._lam_eye]
                 contrast = np.divide(ref - seen, ref, out=np.zeros_like(seen), where=ref > 0)
                 baseline = 0.0 if self.lamina_contrast_only else 1.0

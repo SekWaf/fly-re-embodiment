@@ -1143,6 +1143,19 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             assigned = table.loc[table.type.isin(("L1", "L2"))].dropna(
                 subset=["assignedOlHex1", "assignedOlHex2"]
             )
+            l3_mapping = maps.get("l3_mapping")
+            if l3_mapping is not None:
+                l3 = table.loc[table.type.eq("L3")]
+                known_l3 = l3.dropna(subset=["assignedOlHex1", "assignedOlHex2"]).index
+                inferred = set(l3_mapping["inferred_ids"])
+                if (
+                    l3_mapping.get("connection_sha256") != malecns.FILES[malecns.CONNECTIONS]
+                    or not inferred.issubset(l3.index.difference(known_l3))
+                    or not inferred.issubset(lamina or {})
+                ):
+                    raise ValueError("Native L3 vision requires columns from the pinned connections")
+                allowed = assigned.index.union(known_l3).union(list(inferred))
+                assigned = table.loc[allowed]
             if (
                 maps.get("annotation_sha256") != malecns.FILES[malecns.ANNOTATIONS]
                 or not lamina
@@ -1154,7 +1167,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 or manifest["vision"].get("ocellar_ids")
                 or any(band for side in manifest["vision"]["eye_ids"].values() for band in side)
             ):
-                raise ValueError("Native vision requires mapped L1/L2 cells from the pinned eyes")
+                raise ValueError("Native vision requires mapped lamina cells from the pinned eyes")
         parts.senses.append(
             VisionSense(
                 manifest,
@@ -1424,7 +1437,7 @@ def run_food_seeking(
         labels["feeding_rule"] = "MN11D/V pump output and sustained physical labellar contact"
         if "vision" in labels["senses"]:
             labels["vision_encoding"] = (
-                "Mapped MaleCNS L1/L2 at lamina_rest_hz x clipped local dark contrast "
+                "Mapped MaleCNS lamina at lamina_rest_hz x clipped local dark contrast "
                 "scaled by lamina_gain, without tonic drive"
             )
     if wind_mode:
