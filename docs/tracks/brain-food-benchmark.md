@@ -3031,3 +3031,30 @@ at both the intermediate and motor layers gave 38/77. The result
 shows inhibition acting at several stages in the simulated circuit
 and provides no physiological basis for deleting those pathways.
 No disconnection was used in the live fly or in the benchmark.
+
+#### Short-term weakening of selected inhibitory pathways
+
+An exact recurrent replay of the causal seed 24405 diagnostic
+reproduced all 150 recorded windows and their spike times, with
+maximum sampled state error of 1.71 × 10⁻¹³ mV. The test modified
+36 inhibitory edges with recorded arrivals. These edges ran from
+GNG093 to the Bract and candidate premotor cells and from GNG130
+and GNG180 to MN9 and MN4a. Each source's first spike retained full
+efficacy, subsequent spikes depleted a resource by 10% or 25%, and
+the resource recovered exponentially over 0.10 or 0.50 s. The
+largest perturbation was also tested separately at each layer.
+For comparison, each edge received the same total inhibitory
+impulse under a constant attenuation. Zero depletion reproduced
+the baseline spike and sampled state arrays exactly.
+
+At the strongest setting, the recorded inhibitory impulses fell
+to 15%, 13% and 30% of baseline for the three source types. The
+dynamic replay gave 12 and 5 Bract I and II spikes, up from zero,
+while the matched constant reduction gave 14 and 3. GNG159 stayed
+silent in every condition. MN9 and MN4a remained at 9 and 8 spikes
+in every dynamic condition. The largest constant reduction gave
+10 and 8. Short-term weakening along these pathways was insufficient
+to recover extension-motor activity in this trace. The resource
+parameters were sensitivity probes without direct calibration for
+these synapses. No parameters were changed in the live controller,
+and the replay measured no physical feeding outcome.
