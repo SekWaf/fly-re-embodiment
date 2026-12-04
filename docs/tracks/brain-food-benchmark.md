@@ -1173,6 +1173,13 @@ The live filling motor output, aspiration and swallowing were zero.
 This run had no duration-matched collision control, so the contribution
 of the floor collider to contact duration is still unknown.
 
+Across those 15 qualifying windows, MN11D fired 127 times and MN11V
+40 times. Both recorded MN12V bindings and all four MN12D cells stayed
+silent. The highest sampled MN12D voltage was −57.90 mV, against the
+−45 mV model threshold. MNx01, GNG099 and GNG001 contributed the three
+largest negative weight-by-spike totals to MN12D in the wet windows.
+These tallies identify candidate inputs and omit membrane integration.
+
 #### Search from outside tarsal reach
 
 The native L1/L2 vision active pilot on development seed 24411 finished
@@ -1590,7 +1597,17 @@ differences of 19.78 and 17.92 Hz in L1 and L2, respectively. The
 mean absolute differences across facets and time were 0.00019 and
 0.00239 Hz. This tests the sensory encoder and shows that the filter
 attenuates most of the static signal, including much of the visible
-food signal. The matched whole-CNS trial tests the downstream effect.
+food signal.
+
+The matched whole-CNS development trials replayed the same 24411 spawn
+for one second with the same source fingerprint. The temporal encoder
+elicited two DNg100 spikes and a peak normalized forward command of
+0.041. The static encoder elicited zero DNg100 spikes and zero forward
+command. Both flies displaced less than 0.07 mm and stayed over
+10.50 mm from the food by the closest antenna measurement. Both scored
+zero mouth contacts and zero meals. The brief comparison identifies an
+effect on motor recruitment at this start without establishing search
+or feeding performance.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
