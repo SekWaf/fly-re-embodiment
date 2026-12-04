@@ -3213,5 +3213,62 @@ The two MN6 labellar extensor cells were also silent throughout
 both causal wind traces. The earlier recorded body emitted eight
 MN6 spikes, all before its first wet window, during 1.96–2.34 s.
 This gives a specific additional recruitment discrepancy at the
-mouth. The current geometry has lobe spreading actuators and no
-independent elongation actuator for MN6.
+mouth. The current geometry has lobe spreading actuators. It has no
+independent sagittal labellar actuator for MN6.
+
+#### MN6 recruitment and labellar pitch
+
+The published anatomical drawing shows MN6-driven labellar
+extension as a sagittal rotation at the distal labellar joint.
+In the published activation example, a visible labellar feature
+moved approximately 9–10 pixels forward and four pixels down
+relative to a stationary eye in the camera projection. Most of the
+observed movement had occurred by 0.12 s after stimulus onset.
+This single movie provides neither a reliable three-dimensional
+joint angle nor a motor-rate transfer curve. [McKellar et al., Figure 9 and Video 19](https://doi.org/10.7554/eLife.54978)
+
+A fixed-pose geometry assay reconstructed the recorded labellar
+surfaces and inlet sites for all 150 windows in each of the older
+and causal body traces. It then added sagittal rotation at the lobe
+roots without changing the recorded leg, head, mouth extensor or
+abduction commands. The causal trace had zero exterior contact
+even when both lobes were allowed to rotate synchronously through
+the −45° to +45° sensitivity grid. In the older trace the grid
+increased exterior-contact witnesses from eight to eleven and
+gave zero inlet witnesses. Driving pitch from the earlier MN6
+spikes with the stock per-cell rate and activation assumption gave
+seven or eight exterior witnesses depending on the rotation sign,
+with zero inlet witnesses. These poses cannot establish continuous
+contact or ingestion.
+
+Separate observation-only runs with the archived source for each
+trial reproduced all 150 original body, neural and oral-probe
+windows. Both trials finished with zero verified servings. The exact
+two-cell MN6 replays matched both recordings with sampled state
+error at most 1.42 × 10⁻¹⁴ mV. Before 2.34 s, the causal replay
+produced zero MN6 spikes and the earlier replay produced three and
+five in the two cells. Substituting the earlier recorded excitatory
+inputs into the causal slice produced four and five spikes. Swapping
+the inhibitory inputs alone produced one and zero. Substituting just
+the excitation from DNge080, GNG226 and GNG108 recovered three and
+five. Among those groups, GNG226 alone produced one and two, and
+the other two individually produced none.
+
+The shared-parent contact audit places GNG108 as the largest measured
+excitatory input to GNG226 during 1.96–2.34 s. Contact counts weighted
+by observed spikes were 1,675 and 1,871 for the two cells in the
+earlier recording and 257 and 175 in the causal recording. This audit
+uses published anatomical contacts and observed activity. It leaves
+GNG226 membrane dynamics unmeasured.
+
+Exact Roundup (GNG108) replays for the same recordings matched the
+sampled states within 1.42 × 10⁻¹⁴ mV. Roundup fired six spikes in
+the causal replay before 2.34 s and 33 in the earlier replay.
+Transferring earlier external excitation produced 37 spikes and
+transferring inhibition produced nine. Transferring DNge059
+excitation alone produced 23. DNge059, GNG169 and DNge042 together
+produced 26. The earlier activity from the monitored tarsal relay
+groups alone preserved six spikes. The replay identifies upstream
+excitation contributing to the silent extensor response in this
+seed. The live controller, scoring and held-out trials were untouched.
+[MaleCNS GNG226](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/GNG226.html)
