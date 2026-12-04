@@ -984,6 +984,13 @@ one boundary, but zero filling or emptying spikes in bins with
 contact at both boundaries. This check measures the order of
 recorded motor spikes independently of the chamber assumptions.
 
+For live logs, the timing check now uses each window's recorded start
+and end geometry. Legacy logs use the next sample's contact reading to
+bound the current window. A change of serving clears unfinished pairs
+even when both samples show wet contact. The earlier ablation still
+has zero filling or emptying spikes in two-edge wet windows after the
+alignment correction.
+
 Paired electrophysiology places MN12V at the start of the normal
 cycle, followed by MN12D, MN11V and MN11D. Supplementary Fig. 5b
 identifies MaleCNS cell 10047 as MN12V. The v1.0 atlas labels it
@@ -1170,8 +1177,6 @@ samples, from 1.80 s to 2.10 s, for 0.30 s of continuous contact. The
 mouth lifted through the 0.06 mm clearance limit while its distal point
 was still 0.685 mm horizontally from the center of the 1.5 mm patch.
 The live filling motor output, aspiration and swallowing were zero.
-This run had no duration-matched collision control, so the contribution
-of the floor collider to contact duration is still unknown.
 
 Across those 15 qualifying windows, MN11D fired 127 times and MN11V
 40 times. Both recorded MN12V bindings and all four MN12D cells stayed
@@ -1179,6 +1184,46 @@ silent. The highest sampled MN12D voltage was −57.90 mV, against the
 −45 mV model threshold. MNx01, GNG099 and GNG001 contributed the three
 largest negative weight-by-spike totals to MN12D in the wet windows.
 These tallies identify candidate inputs and omit membrane integration.
+
+The three-second matched comparison kept the bristle sensor enabled
+and changed only the floor collider. Both runs used the same source
+fingerprint. The collider arm exactly reproduced the archived body and
+pump traces, including its 15 consecutive wet windows and zero intake.
+The mesh collider first changed body position at 1.74 s.
+Bristle rates and neural spikes first differed at 1.76 s. The no-collider
+control held 19 consecutive wet windows from 1.80 s to 2.18 s. One
+MN12D spike occurred at 2.0951 s, 15.1 ms into an expansion-only window.
+The 20 ms chamber model credited 0.220 chamber volumes and emptied the
+liquid at 2.66 s after the mouth had lifted. The applied effort covers
+the full window, so the volume is a model estimate. There was no
+fill-to-empty pair during uninterrupted contact and no qualifying meal.
+
+#### Inner labellar sensory pathway
+
+A real fly opens its labellar lobes following bristle contact, which
+exposes inner taste pegs. MN7 drives labellar abduction. The current
+body has one rigid distal mesh and no lobe-opening articulation. Neither
+of the three-second development settings recorded MN7 or MN8 spikes
+during the wet windows. [Labellar touch experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)
+[Labellar motor experiments](https://doi.org/10.7554/eLife.54978)
+
+An isolated 829-cell signed circuit used external taste and bristle
+rates reconstructed from the three-second archived floor-collider
+trial. The MaleCNS release identifies 10 `dorsal_tpGRN` and 49
+`claw_tpGRN` cells with verified labial-nerve entry. A further claw cell
+has no assigned entry nerve and received no input. Driving both groups
+with a diagnostic 30 Hz pulse in the 15 wet windows produced 9–15 MN12D
+spikes across four repeats, compared with 1–4 without peg drive. It
+produced zero spikes in the leading MN12V cell. At 60 Hz, MN12V fired
+1–2 spikes in all four repeats, after the first MN12D and MN11D spikes.
+MN11V stayed silent. The intact graph has one direct signed contact
+from the mapped peg cells to GNG174. Direct isolated GNG174 stimulation
+did recruit the leading motor. The pulse rates are unmeasured, and
+the tested circuit failed to reproduce the natural pump sequence.
+Experiments with yeast-responsive taste pegs found effects specific to
+yeast, so their rates cannot be inferred from external sucrose receptor
+responses. [Taste-peg physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812714/)
+[Pump sequence measurements](https://doi.org/10.1038/s41593-026-02412-y)
 
 #### Search from outside tarsal reach
 

@@ -17,19 +17,45 @@ def read_rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
+def wet_at_both_edges(trace, index, end_time):
+    """Use the logged end geometry or the next contiguous legacy observation."""
+    row = trace[index]
+    if "mouth_wet" in row.get("pharynx", {}):
+        return row["pharynx"]["mouth_wet"]
+    if index + 1 == len(trace):
+        return False
+    following = trace[index + 1]
+    return (
+        row["labellum_on_food"]
+        and following["labellum_on_food"]
+        and row.get("food_index") == following.get("food_index")
+        and math.isclose(end_time, following["input_time_s"], rel_tol=0, abs_tol=1e-9)
+    )
+
+
 def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
-    """Measure motor order where consecutive samples both record physical mouth contact."""
+    """Measure motor order in continuous two-edge contact with one serving."""
     motor_types = (*fill_motors, *EMPTY_MOTORS)
     if not any("spike_offsets_ms" in step["groups"]["MN12D"] for step in motors):
         return None
     totals = dict.fromkeys(motor_types, 0)
     wet_totals = dict.fromkeys(motor_types, 0)
     delays = dict.fromkeys(EMPTY_MOTORS)
-    previous_wet = False
+    previous_source = None
+    previous_end = None
     last_fill = None
-    for row, step in zip(trace, motors, strict=True):
-        wet = previous_wet and row["labellum_on_food"]
-        previous_wet = row["labellum_on_food"]
+    for i, (row, step) in enumerate(zip(trace, motors, strict=True)):
+        start = step["input_time_s"]
+        if not math.isclose(start, row["input_time_s"], rel_tol=0, abs_tol=1e-9):
+            raise ValueError("Contact and motor samples have different times")
+        end = start + step["duration_s"]
+        source = row.get("food_index")
+        wet = wet_at_both_edges(trace, i, end)
+        if not wet or source != previous_source or previous_end is None or not math.isclose(
+            previous_end, start, rel_tol=0, abs_tol=1e-9
+        ):
+            last_fill = None
+        previous_source, previous_end = source, end
         events = []
         for kind in motor_types:
             group = step["groups"][kind]
@@ -46,8 +72,6 @@ def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
                     events.extend(
                         (step["input_time_s"] * 1000 + offset, kind) for offset in offsets
                     )
-        if not wet:
-            last_fill = None
         for time_ms, kind in sorted(events):
             if kind in fill_motors:
                 last_fill = time_ms
@@ -86,7 +110,8 @@ def replay(folder, *, include_published_leading=False):
             raise ValueError("Contact and motor samples have different times")
         groups = record["groups"]
         dt = record["duration_s"]
-        wet = observation["labellum_on_food"]
+        pharynx = observation.get("pharynx", {})
+        wet = pharynx.get("mouth_wet", observation["labellum_on_food"])
         fill = any(any(groups[kind]["spikes"]) for kind in fill_motors)
         empty = any(any(groups[kind]["spikes"]) for kind in EMPTY_MOTORS)
         wet_samples += wet

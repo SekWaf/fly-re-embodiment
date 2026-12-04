@@ -56,8 +56,11 @@ def test_recorded_spike_order_does_not_cross_a_contact_gap(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
     spike_timing = importlib.import_module("analyze_pharyngeal_transport").spike_timing
     motor_types = ("MN12D", "MN11V", "MN11D")
-    trace = [{"labellum_on_food": wet} for wet in (True, True, True, False, True, True)]
-    events = ({"MN12D": [2]}, {"MN12D": [3]}, {"MN11V": [4]}, {}, {}, {"MN11D": [2]})
+    trace = [
+        {"labellum_on_food": wet, "input_time_s": i * 0.02}
+        for i, wet in enumerate((True, True, True, False, True, True))
+    ]
+    events = ({"MN12D": [2]}, {"MN11V": [4]}, {"MN12D": [3]}, {}, {"MN11D": [2]}, {"MN11D": [2]})
     motors = [
         {
             "input_time_s": i * 0.02,
@@ -71,7 +74,38 @@ def test_recorded_spike_order_does_not_cross_a_contact_gap(monkeypatch):
     ]
     timing = spike_timing(trace, motors)
     assert timing["spikes_between_wet_samples"] == dict.fromkeys(motor_types, 1)
-    assert timing["shortest_fill_to_empty_delay_ms"] == {"MN11V": 21.0, "MN11D": None}
+    assert timing["shortest_fill_to_empty_delay_ms"] == {"MN11V": 22.0, "MN11D": None}
+
+
+def test_live_timing_uses_end_geometry_and_preserves_serving_identity(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    spike_timing = importlib.import_module("analyze_pharyngeal_transport").spike_timing
+    motor_types = ("MN12D", "MN11V", "MN11D")
+    trace, motors = [], []
+    cases = (
+        (0, True, "MN12D"),
+        (1, True, "MN11D"),
+        (1, False, "MN12D"),
+        (1, True, "MN11D"),
+        (1, True, "MN12D"),
+        (1, True, "MN11V"),
+    )
+    for i, (serving, wet, spiking) in enumerate(cases):
+        trace.append({
+            "input_time_s": i * 0.02,
+            "food_index": serving,
+            "labellum_on_food": True,
+            "pharynx": {"mouth_wet": wet},
+        })
+        groups = {
+            kind: {"spikes": [int(kind == spiking)], "spike_offsets_ms": [[2] if kind == spiking else []]}
+            for kind in motor_types
+        }
+        motors.append({"input_time_s": i * 0.02, "duration_s": 0.02, "groups": groups})
+
+    timing = spike_timing(trace, motors)
+    assert timing["spikes_between_wet_samples"] == {"MN12D": 2, "MN11V": 1, "MN11D": 2}
+    assert timing["shortest_fill_to_empty_delay_ms"] == {"MN11V": 20.0, "MN11D": None}
 
 
 def test_transport_replay_uses_published_leading_motor_when_requested(tmp_path, monkeypatch):
@@ -79,7 +113,7 @@ def test_transport_replay_uses_published_leading_motor_when_requested(tmp_path, 
     replay = importlib.import_module("analyze_pharyngeal_transport").replay
     (tmp_path / "manifest.json").write_text('{"config": {}}', encoding="utf-8")
     traces, motors = [], []
-    for i, spiking in enumerate((None, "MN12V_published", "MN11D")):
+    for i, spiking in enumerate((None, "MN12V_published", "MN11D", None)):
         traces.append({"input_time_s": i * 0.02, "labellum_on_food": True})
         groups = {}
         for kind in ("MN12D", "MN12V_published", "MN11V", "MN11D"):
