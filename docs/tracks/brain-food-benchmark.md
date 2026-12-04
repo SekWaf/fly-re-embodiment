@@ -1517,6 +1517,35 @@ Foxglove and 20 across Bluebell after first taste. This tests the
 sensitivity of those cells to the recorded inhibition. It does not
 identify which upstream input should change in the live model.
 
+With the same arrivals held fixed, removing the recorded GNG093
+inhibition changed Fdg's two spikes to 18. Removing SMP604 inhibition
+produced seven Foxglove spikes, and removing both SMP604 and v2LN37
+produced 11. Bluebell stayed silent in each single- or two-source
+omission among those groups. These are effects of the recorded arrivals
+on the selected cells, with all presynaptic spike trains held constant.
+
+A separate 15-group replay used newly computed spikes for connections
+within the selected feeding cells and held the rest of the brain to its
+recorded inputs. With intact weights it reproduced those cells' exact
+spikes and matched their membrane and synapse states within
+1.42 × 10⁻¹³ model units. Increasing the 105 direct LB3b/c excitatory
+connections by 1.3–1.4 as a sensitivity check raised Quasimodo from 12
+to 16 spikes and Clavicle from five to eight or ten. Fdg still fired
+twice, and Foxglove, Bluebell, GNG174, MN12V, MN12D, MN11D and MN11V
+stayed silent after taste. Even a twofold gain left those groups
+unchanged. The calcium measurements motivate testing a sweet-terminal
+gain but do not provide a calibrated synaptic multiplier. This partial
+replay cannot assess pathways through cells outside the selected set.
+[Sweet-terminal calcium measurements](https://www.barnealab.com/_files/ugd/71272d_5118afb0c32c402880741d5e50b75c42.pdf#page=9)
+
+An atlas search found two predicted excitatory GNG197 cells linking
+LB3b/c to Bluebell. They receive 156 and 143 sweet contacts and make 47
+and 42 contacts onto the respective Bluebell cells. Both GNG197 cells
+and the strongest shared ANXXX462b relay were silent after first taste.
+The two mapped GNG170 relays into GNG174 were also silent. The recorded
+GNG132 relay to Foxglove fired five times. These counts identify where
+to measure the indirect pathways in a future capture.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
@@ -1747,6 +1776,20 @@ samples. Replaying the same recorded brain commands through the
 stationary curve yielded eight mouth-touch samples and four intervals
 with contact at both endpoints, up from zero. The replay had no live
 feedback to the brain and did not test swallowing.
+
+The matched three-second live comparison on the same development seed
+preserved the first 110 trace rows exactly. Its first change was the
+bilateral leg command after the live yaw request. First taste came at
+2.34 s with the curve and 2.38 s in the reference. The live run matched
+the replay's eight surface touches and four wet intervals. The longest
+continuous streak verified by that check was 40 ms, against the 400 ms
+per-bout requirement. Fdg fired six spikes after taste, compared with
+two, and Foxglove fired four, up from zero. Bluebell, GNG174 and the
+recorded pump motor groups remained silent. An independent transport
+audit reconstructed the calibrated yaw from the recorded brain spikes
+and verified zero inlet-wet windows, aspiration, swallowing and bouts.
+The near-food setup tests contact and transport. It provides no measure
+of search reliability.
 
 #### A missing recurrent path for sustained walking
 
