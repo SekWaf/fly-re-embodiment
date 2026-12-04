@@ -2688,6 +2688,15 @@ therefore provides a diagnostic for lower leg loading with most of
 the existing actuator response intact. The comparison held every
 movement command fixed and used no food.
 
+The matched three-second live 24411 test then changed adhesion from
+40 to 10 µN after normal warmup. The source, scene and first brain
+output matched the archived 40 µN trace. The lower-adhesion fly
+recorded no spikes in either forward-readout group and zero applied
+forward windows, compared with four spikes per group and 82 forward
+windows at stock. Closest approach worsened from 10.04 to 10.33 mm.
+Neither arm touched the food or fed. This closes the lower-adhesion
+change as a foraging repair on the tested seed.
+
 The pinned atlas identifies twelve SNpp53 trochanteral campaniform
 afferents, two per leg. Their 129 direct edges to the leg motor pool
 include ten contacts onto the right foreleg tibia flexor `810098`.
@@ -2700,3 +2709,68 @@ voltage of −49.25 mV. The result measures recruitment in a reduced
 graph and leaves closed-loop load feedback untested. No stimulated
 trial enters the foraging benchmark.
 [Trochanter load afferents and motor targets](https://doi.org/10.1016/j.cell.2020.12.013)
+
+#### Coverage of the modeled wind input
+
+The pinned MaleCNS graph has 51,746 versus 9,795 outgoing contacts
+from annotated left versus right JO-C, and 276,123 versus 126,799 from
+JO-E. Forty-nine of the 95 unassigned right Johnston's organ cells
+have no outgoing edge in the released graph. All 95 account for 3,422
+outgoing contacts in total. Most of the contact deficit therefore
+cannot be repaired by assigning zones to the existing untyped rows.
+An exploratory two-view connectivity classifier proposed two right
+JO-E candidates at settings that made no accepted C/E errors on
+known rows. Those candidates account for only 722 contacts. The
+independent FlyWire v783 export has near-equal JO-E totals, 26,321
+versus 25,949, and its JO-C totals favor the right. The same gross
+left skew is absent from that export. Export totals differ in scale
+and coverage. The comparison does not specify a physiological rate
+correction for MaleCNS, and no inferred receptors were enabled.
+
+#### Live test of causal oral motor timing
+
+In the three-second near-food development trace for seed 24405, changing
+the oral and neck commands to take effect in the next 20 ms coupling
+window reduced boundary-certified wet samples from four to zero. A
+foot still touched sugar in all 150 samples. The first observed body
+separation occurred in the 0.04 s input window, when the earlier trace applied a 0.090 rad
+neck command that the causal trace had yet to apply. Odor and wind
+samples first differed at 0.06 s. The first recorded neural-count
+difference was at 0.42 s and the first applied leg-drive difference
+at 0.90 s. The causal trace had zero labellar sweet-afferent spikes,
+zero fill or empty motor spikes and zero verified bouts. Its minimum
+logged labellar height was 0.195 mm, versus 0.048 mm in the earlier
+trace. The independent transport audit reproduced zero intake and
+zero swallowed volume in both arms.
+
+From 1.96 s until 2.04 s, both forefeet were still on sugar in both
+traces and the earlier controller began a larger extension-motor
+burst. At 2.04 s the causal fly lost left forefoot contact and kept
+right contact, while the earlier fly retained both. In crossed body
+replays, the causal oral command sequence produced zero wet windows
+with the earlier walking sequence. The earlier oral sequence, delayed
+one window and applied with the causal walking sequence, produced nine
+windows wet at both ends. The two unchanged command sequences exactly
+reproduced their archived body and mouth geometry. This isolates weaker
+oral recruitment as the immediate limitation in this seed. The crossed
+replays are fixed-input mechanical probes.
+
+An isolated replay of exact incoming events reproduced the MN9 and
+MN4a spikes and sampled states in both archives. Before the earlier
+fly's first taste, there were 33/36 spikes in the earlier trace versus
+9/8 in the causal trace. Replacing only the older excitatory spike
+trains in the causal replay produced 32/53, while replacing only older
+inhibitory trains produced 7/8. Among the single-group corrections,
+DNge080 had the largest effect at 22/39. Replacing DNge080, DNge062,
+DNge059, GNG108 and GNG120 together gave 31/53. These fixed-input
+diagnostics point to reduced premotor excitation before taste. They
+do not specify a rate boost or any change to the live controller.
+
+The articulated-mouth confirmation audit now independently replays
+credited contacts at the body physics cadence. It fails a result if
+the labellum leaves the sugar within an otherwise wet twenty-millisecond
+window, or if a window relied on uninterrupted liquid inlet contact for
+filling but the inlet is interrupted. The audit requires the replay to
+match the recorded body and mouth geometry. On the earlier development
+trace it independently matched 125 body windows and confirmed all four
+reported wet windows at 0.1 ms. This was still short of a verified bout.

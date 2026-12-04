@@ -252,6 +252,27 @@ def test_physical_confirmation_requires_live_transport_and_both_matched_controls
     report = transport.audit_confirmation_transport(registration, tmp_path)
     assert report["passed"] is True
 
+    for config in settings.values():
+        config.update(native_labellar_surface_contact=True, native_labellar_inlet=True)
+    registration.write_text(json.dumps({
+        "seeds": seeds, "endpoint": "eat-both", "minimum_active_meals": 9, "settings": settings,
+    }), encoding="utf-8")
+
+    def physics_audit(folder, bouts):
+        assert all(bout["transport_verified"] for bout in bouts)
+        return {
+            "interrupted_surface_windows_s": [5.0] if folder.name == f"active-{seeds[0]}" else [],
+            "interrupted_inlet_fill_windows_s": [],
+        }
+
+    monkeypatch.setattr(transport, "audit_contact_physics", physics_audit)
+    report = transport.audit_confirmation_transport(registration, tmp_path)
+    assert report["physically_verified_trials"]["active"] == 8
+    assert report["physical_outcomes"]["active"][seeds[0]]["contact_at_physics_cadence"] == {
+        "interrupted_surface_windows_s": [5.0], "interrupted_inlet_fill_windows_s": [],
+    }
+    assert report["passed"] is False
+
     registered["results"]["no-yaw"].pop(seeds[-1])
     registered["pending"]["no-yaw"].append(seeds[-1])
     report = transport.audit_confirmation_transport(registration, tmp_path)

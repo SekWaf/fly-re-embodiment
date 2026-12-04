@@ -5,6 +5,7 @@ import json
 import math
 from itertools import pairwise
 from pathlib import Path
+from unittest.mock import patch
 
 from fly_reembodiment.mouth_geometry import labellar_surface_wet
 from fly_reembodiment.pharynx import (
@@ -371,6 +372,111 @@ def audit_live(folder):
     }
 
 
+def audit_contact_physics(folder, bouts=None):
+    """Replay scored labellar contact at every native physics step from the recorded commands."""
+    import numpy as np
+
+    from fly_reembodiment.physics import FlyGymBody
+    from fly_reembodiment.stride_geometry import fit_reflected_strides
+
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    cfg = manifest["config"]
+    rows = read_rows(folder / "trace.jsonl")
+    if (
+        manifest["status"] != "complete" or not cfg.get("neural_control")
+        or not cfg.get("native_labellar_inlet") or not cfg.get("native_labellar_surface_contact")
+        or not rows or len(rows) != round(cfg["max_duration_s"] / cfg["coupling_s"])
+    ):
+        raise ValueError("Physics contact audit requires a complete native trial with articulated surface and inlet geometry")
+    dt = cfg["coupling_s"]
+    if bouts is None:
+        surface_windows = {i for i, row in enumerate(rows) if row["pharynx"]["mouth_wet"]}
+    else:
+        duration = round(cfg["eat_s"] / dt)
+        surface_windows = {
+            i for bout in bouts if bout["transport_verified"]
+            for i in range(round(bout["start_s"] / dt), round(bout["start_s"] / dt) + duration)
+        }
+    inlet_windows = {
+        i for i, row in enumerate(rows) if row["pharynx"]["inlet_wet"] and row["pharynx"]["fill_effort"]
+    }
+    checked = surface_windows | inlet_windows
+    output = {
+        "surface_windows_checked": len(surface_windows),
+        "inlet_fill_windows_checked": len(inlet_windows),
+        "interrupted_surface_windows_s": [],
+        "interrupted_inlet_fill_windows_s": [],
+        "replayed_body_windows": 0,
+    }
+    if not checked:
+        return output
+    if not all(0 <= i < len(rows) for i in checked):
+        raise ValueError("Scored contact extends beyond the recorded body trace")
+    radius, height = cfg["food_radius_mm"], cfg["proboscis_touch_height_mm"]
+    causal = cfg.get("native_motor_timing") == "next_window"
+    pitch = bool(cfg.get("neural_neck_pitch"))
+    reflected = None
+    if cfg.get("reflected_stride_turns"):
+        with FlyGymBody() as calibration:
+            reflected = fit_reflected_strides(calibration)
+    with FlyGymBody(
+        seed=cfg["seed"], proboscis=True, head_aim=pitch,
+        anatomical_hinge=bool(cfg.get("proboscis_anatomical_hinge")),
+        spawn_yaw_deg=cfg.get("spawn_yaw_deg", 0.0), reflected_stride_curves=reflected,
+        labellar_floor_contact=bool(cfg.get("native_labellar_floor_contact")), labellar_abduction=True,
+    ) as body:
+        original_step = body.sim.step
+        previous_extension = 0.0
+        for i, row in enumerate(rows[:max(checked) + 1]):
+            logged = row["pharynx"]
+            surfaces = body.labellar_contact_geometry()
+            inlet = body.labellar_inlet_geometry()
+            if surfaces != logged["labellar_surfaces_mm"]["start"] or inlet != logged["inlet_geometry_mm"]["start"]:
+                raise ValueError(f"Physics replay differs from the starting labellar geometry at sample {i}")
+            command = row["neural_motor"]["proboscis"]
+            body.set_proboscis(previous_extension if causal else command)
+            previous_extension = command
+            if pitch:
+                body.set_aim(0.0, row["applied_neck_pitch_rad"], 0.0)
+            body.set_labellar_abduction(row["labella"]["motor_activation"])
+            food = row["food_mm"]
+            uninterrupted_surface = i in checked and labellar_surface_wet(surfaces, food, radius, height)
+            uninterrupted_inlet = (
+                uninterrupted_surface and i in inlet_windows and inlet_contacts_liquid(inlet, food, radius, height)
+            )
+
+            def inspect_step(center=food, check_inlet=i in inlet_windows):
+                nonlocal uninterrupted_surface, uninterrupted_inlet
+                original_step()
+                if uninterrupted_surface:
+                    uninterrupted_surface = labellar_surface_wet(body.labellar_contact_geometry(), center, radius, height)
+                if check_inlet and uninterrupted_inlet:
+                    uninterrupted_inlet = uninterrupted_surface and inlet_contacts_liquid(
+                        body.labellar_inlet_geometry(), center, radius, height,
+                    )
+
+            if i in checked:
+                with patch.object(body.sim, "step", inspect_step):
+                    body.advance(dt, tuple(row["drive"]))
+            else:
+                body.advance(dt, tuple(row["drive"]))
+            seen = body.observe()
+            if (
+                not np.allclose(seen.position_mm, row["position_mm"], rtol=0.0, atol=1e-8)
+                or not math.isclose(seen.yaw_rad, row["yaw_rad"], rel_tol=0.0, abs_tol=1e-8)
+                or body.labellar_contact_geometry() != logged["labellar_surfaces_mm"]["end"]
+                or body.labellar_inlet_geometry() != logged["inlet_geometry_mm"]["end"]
+            ):
+                raise ValueError(f"Physics replay differs from the recorded trajectory or mouth geometry at sample {i}")
+            if i in surface_windows and not uninterrupted_surface:
+                output["interrupted_surface_windows_s"].append(row["input_time_s"])
+            if i in inlet_windows and not uninterrupted_inlet:
+                output["interrupted_inlet_fill_windows_s"].append(row["input_time_s"])
+            output["replayed_body_windows"] += 1
+        output["physics_step_s"] = body.timestep
+    return output
+
+
 def audit_confirmation_transport(registration, root):
     """Cross-check the held-out native benchmark against source-attributed swallowing."""
     from brain_food_benchmark import ARMS, NATIVE_CONFIRMATION, comparison, feeding_summary
@@ -405,15 +511,24 @@ def audit_confirmation_transport(registration, root):
             for bout in physical["bouts"]:
                 if bout["transport_verified"]:
                     per_serving[bout["serving"]] += 1
-            portion = frozen["settings"][label]["food_meals_per_patch"]
+            config = frozen["settings"][label]
+            portion = config["food_meals_per_patch"]
+            credited = all(time is not None for time in trial["servings_finished_s"]) and per_serving == [portion, portion]
+            continuity = None
+            if credited and config.get("native_labellar_surface_contact") and config.get("native_labellar_inlet"):
+                try:
+                    continuity = audit_contact_physics(root / label, physical["bouts"])
+                except (KeyError, ValueError, FileNotFoundError) as exc:
+                    problems[label] = str(exc)
+                    continue
+                credited = not (continuity["interrupted_surface_windows_s"] or continuity["interrupted_inlet_fill_windows_s"])
             outcomes[arm][seed] = {
-                "both_servings_physically_verified": (
-                    all(time is not None for time in trial["servings_finished_s"])
-                    and per_serving == [portion, portion]
-                ),
+                "both_servings_physically_verified": credited,
                 "transport_verified_bouts_by_serving": per_serving,
                 "swallowed_by_serving": physical["swallowed_by_serving"],
             }
+            if continuity is not None:
+                outcomes[arm][seed]["contact_at_physics_cadence"] = continuity
 
     report = {
         "registered_benchmark_passed": registered.get("passed"),
@@ -447,6 +562,7 @@ def main():
     parser.add_argument("folders", nargs="+", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit-live", action="store_true", help="Audit live transport by serving.")
+    mode.add_argument("--audit-contact-physics", action="store_true", help="Replay contact between reported samples.")
     mode.add_argument(
         "--audit-confirmation", metavar="REGISTRATION", type=Path,
         help="Audit physical ingestion across one registered native confirmation run directory.",
@@ -462,7 +578,7 @@ def main():
     )
     args = parser.parse_args()
     if args.spike_activation_ms and (
-        args.audit_live or args.audit_confirmation
+        args.audit_live or args.audit_contact_physics or args.audit_confirmation
         or any(not math.isfinite(value) or value <= 0 for value in args.spike_activation_ms)
     ):
         parser.error("Spike activation durations must be positive, finite and used only in offline replay")
@@ -472,12 +588,13 @@ def main():
         print(json.dumps(audit_confirmation_transport(args.audit_confirmation, args.folders[0]), indent=2))
         return
     for folder in args.folders:
-        result = (
-            audit_live(folder)
-            if args.audit_live
-            else replay(folder, include_published_leading=args.include_published_leading,
-                        spike_activation_s=[value / 1000 for value in args.spike_activation_ms])
-        )
+        if args.audit_contact_physics:
+            result = audit_contact_physics(folder)
+        elif args.audit_live:
+            result = audit_live(folder)
+        else:
+            result = replay(folder, include_published_leading=args.include_published_leading,
+                            spike_activation_s=[value / 1000 for value in args.spike_activation_ms])
         print(json.dumps({"trial": folder.name, **result}))
 
 
