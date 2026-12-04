@@ -476,6 +476,9 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
     ):
         raise ValueError("native_pharyngeal_transport requires MaleCNS and 20 ms coupling")
+    pump_timing = config.get("native_pharyngeal_spike_timing", False)
+    if type(pump_timing) is not bool or (pump_timing and not config.get("native_pharyngeal_transport")):
+        raise ValueError("native_pharyngeal_spike_timing requires live pharyngeal transport and a boolean setting")
     stretch_hz = config.get("native_pharyngeal_stretch_hz")
     if stretch_hz is not None and (
         not config.get("native_pharyngeal_transport")
@@ -1330,7 +1333,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         if config.get("native_pharyngeal_transport"):
             from .brain.malecns import pharyngeal_fill_ids
 
-            parts.readouts.append(PharyngealMotorReadout(pharyngeal_fill_ids(table), tuple(pump_ids)))
+            parts.readouts.append(PharyngealMotorReadout(
+                pharyngeal_fill_ids(table), tuple(pump_ids),
+                spike_timing=config.get("native_pharyngeal_spike_timing", False),
+            ))
         if config.get("native_labellar_abduction"):
             from .brain.malecns import labellar_abductor_ids
 
@@ -1558,6 +1564,8 @@ def run_food_seeking(
                 "doi:10.7554/eLife.88614. Filling requires contact at both ends of the body step. "
                 "Volumes are in chamber displacements."
             )
+        if config.get("native_pharyngeal_spike_timing"):
+            labels["pharyngeal_spike_timing"] = "20 ms pump muscle pulses start at recorded neural spike offsets."
         if config.get("native_labellar_inlet"):
             labels["pharyngeal_inlet"] = (
                 "Suction requires a wetted labellar opening at both step edges. Each serving "
@@ -1618,6 +1626,7 @@ def run_food_seeking(
         config.pop("native_motor_timing")
         config["timing"] = STEERING_TIMING
     causal_motors = config.get("native_motor_timing") == "next_window"
+    timed_pump = config.get("native_pharyngeal_spike_timing", False)
     dt = config["coupling_s"]
     reflected_strides = None
     if config.get("reflected_stride_turns"):
@@ -1708,6 +1717,7 @@ def run_food_seeking(
             feeding_rest = {
                 "proboscis": 0.0, "labellar_abduction": (0.0, 0.0), "neck_pitch_rad": 0.0,
                 "pharyngeal_fill": False, "pharyngeal_empty": False,
+                "pharyngeal_spike_offsets_s": ((), ()),
             }
             last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
             pending_meal = None
@@ -1899,7 +1909,8 @@ def run_food_seeking(
                     if replay is not None:
                         replay.record_brain(brain)
                     seen = ReadoutContext(
-                        t, dt, eating and not neural_control, brain.last_spike_counts
+                        t, dt, eating and not neural_control, brain.last_spike_counts,
+                        brain.last_spike_times_s if timed_pump else {},
                     )
                     signals = collect_signals(parts.readouts, rates, seen)
                     if neural_control and eating and not signals["eat"]:
@@ -2000,33 +2011,46 @@ def run_food_seeking(
                     end_lobes = body.labellar_contact_geometry() if labellum.articulated_contact else None
                     end_contact, end_distance, end_height = labellum.physical_contact(body, food, lobes=end_lobes)
                     wet = ctx.extra["labellum_on_food"] and end_contact
-                    pump_effort = {
-                        "fill_effort": feeding_motors["pharyngeal_fill"],
-                        "empty_effort": feeding_motors["pharyngeal_empty"],
-                    }
+                    fill = feeding_motors["pharyngeal_fill"]
+                    empty = feeding_motors["pharyngeal_empty"]
                     transport = {}
+                    efforts = [(dt, fill, empty)]
+                    if timed_pump:
+                        fill_offsets, empty_offsets = feeding_motors["pharyngeal_spike_offsets_s"]
+                        efforts = pharynx.spike_efforts(
+                            dt, fill_offsets_s=fill_offsets, empty_offsets_s=empty_offsets, activation_s=dt,
+                        )
+                        transport = {"motor_spikes_s": brain.last_spike_times_s,
+                                     "fill_active": any(filling for _, filling, _ in efforts)}
                     if labellar_inlet:
                         inlet_end = body.labellar_inlet_geometry()
                         inlet_wet = wet and all(
                             inlet_contacts_liquid(pose, (food.x_mm, food.y_mm), food.radius_mm, labellum.touch_height_mm)
                             for pose in (inlet_start, inlet_end)
                         )
-                        swallowed, from_serving = pharynx.advance_for_serving(
-                            dt, **pump_effort, mouth_wet=inlet_wet, serving=target,
-                        )
+                        swallowed = from_serving = 0.0
+                        for duration, filling, emptying in efforts:
+                            delivered, credited = pharynx.advance_for_serving(
+                                duration, fill_effort=filling, empty_effort=emptying,
+                                mouth_wet=inlet_wet, serving=target,
+                            )
+                            swallowed += delivered
+                            from_serving += credited
                         bout_start = None
                         if eating and pending_meal is not None:
                             bout_start = pending_meal["time_s"]
                             pending_meal["wet_windows"] += wet
                             pending_meal["swallowed_from_serving"] += from_serving
-                        transport = {
+                        transport |= {
                             "inlet_geometry_mm": {"start": inlet_start, "end": inlet_end},
                             "inlet_wet": inlet_wet,
                             "swallowed_from_serving": from_serving,
                             "bout_start_s": bout_start,
                         }
                     else:
-                        swallowed = pharynx.advance(dt, **pump_effort, mouth_wet=wet)
+                        swallowed = sum(pharynx.advance(duration, fill_effort=filling,
+                                                       empty_effort=emptying, mouth_wet=wet)
+                                        for duration, filling, emptying in efforts)
                     row["pharynx"] = {
                         "contact_geometry_mm": {
                             "start_distance": labellum.distance_mm,
@@ -2035,7 +2059,8 @@ def run_food_seeking(
                             "end_height": end_height,
                         },
                         "mouth_wet": wet,
-                        **pump_effort,
+                        "fill_effort": fill,
+                        "empty_effort": empty,
                         "chamber": pharynx.chamber,
                         "liquid_in_chamber": pharynx.liquid_in_chamber,
                         "swallowed": swallowed,
@@ -2242,6 +2267,9 @@ def run_food_seeking(
                 "fill_time_s": pharynx.fill_time_s,
                 "empty_time_s": pharynx.empty_time_s,
             }
+            if timed_pump:
+                native_readout["pharyngeal_motors"]["spike_step_s"] = brain.dt_s
+                native_readout["pharyngeal_motors"]["activation_s"] = dt
         recorder.finish(
             metrics,
             brain=brain.metadata if brain_mode else None,

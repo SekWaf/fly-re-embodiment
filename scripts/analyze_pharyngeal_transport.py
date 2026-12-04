@@ -197,6 +197,21 @@ def timed_transport(trace, motors, fill_motors, activations_s):
             for activation, pump in pumps.items()]
 
 
+def live_motor_offsets(trace, counts, motor_groups, dt, spike_step, index):
+    times = trace.get("motor_spikes_s", {})
+    if set(times) != {cell for group in motor_groups for cell in group}:
+        raise ValueError(f"Missing pharyngeal motor spike times at sample {index}")
+    for cell, offsets in times.items():
+        if (
+            not isinstance(offsets, list) or len(offsets) != counts[cell]
+            or any(type(x) not in (int, float) or not 0 <= x < dt for x in offsets)
+            or any(right <= left for left, right in pairwise(offsets))
+            or any(not math.isclose(x / spike_step, round(x / spike_step), rel_tol=0, abs_tol=1e-9) for x in offsets)
+        ):
+            raise ValueError(f"Invalid pharyngeal motor spike times at sample {index} for {cell}")
+    return tuple(tuple(sorted({offset for cell in group for offset in times[cell]})) for group in motor_groups)
+
+
 def audit_live(folder):
     """Independently reconstruct transport and attribute swallowed liquid to its source."""
     from brain_food_benchmark import audit_neural_motor, serving_times
@@ -247,6 +262,10 @@ def audit_live(folder):
     surface_contact = cfg.get("native_labellar_surface_contact", False)
     previous_effort = False, False
     causal_feeding = cfg.get("native_motor_timing") == "next_window"
+    timed_pump = cfg.get("native_pharyngeal_spike_timing", False)
+    previous_offsets = (), ()
+    if timed_pump and (groups.get("spike_step_s") != 0.0001 or groups.get("activation_s") != dt):
+        raise ValueError("Invalid live pharyngeal spike step or pulse duration")
     for i, row in enumerate(rows):
         if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
@@ -316,9 +335,32 @@ def audit_live(folder):
             ):
                 raise ValueError(f"Pharyngeal stretch disagrees with the starting chamber volume at sample {i}")
 
-        liquid_before = pump.liquid_in_chamber
-        aspirated_before = pump.aspirated
-        swallowed = pump.advance(dt, fill_effort=fill, empty_effort=empty, mouth_wet=inlet_wet)
+        efforts = [(dt, fill, empty)]
+        if timed_pump:
+            requested_offsets = live_motor_offsets(trace, counts, (fill_ids, empty_ids), dt, groups["spike_step_s"], i)
+            fill_offsets, empty_offsets = previous_offsets if causal_feeding else requested_offsets
+            previous_offsets = requested_offsets
+            efforts = pump.spike_efforts(dt, fill_offsets_s=fill_offsets, empty_offsets_s=empty_offsets,
+                                         activation_s=groups["activation_s"])
+            if trace.get("fill_active") is not any(filling for _, filling, _ in efforts):
+                raise ValueError(f"Pharyngeal muscle activity disagrees with spike timing at sample {i}")
+        swallowed = 0.0
+        delivered = [0.0] * len(foods)
+        for duration, filling, emptying in efforts:
+            liquid_before = pump.liquid_in_chamber
+            aspirated_before = pump.aspirated
+            expelled = pump.advance(duration, fill_effort=filling, empty_effort=emptying, mouth_wet=inlet_wet)
+            swallowed += expelled
+            drawn = pump.aspirated - aspirated_before
+            inventory[source] += drawn
+            intake[source] += drawn
+            # Compression expels the same fraction of every source present in the mixed chamber.
+            if expelled:
+                fraction = expelled / liquid_before
+                for serving, amount in enumerate(inventory):
+                    out = amount * fraction
+                    delivered[serving] += out
+                    inventory[serving] -= out
         for key, value in (
             ("chamber", pump.chamber),
             ("liquid_in_chamber", pump.liquid_in_chamber),
@@ -326,17 +368,10 @@ def audit_live(folder):
         ):
             if not math.isclose(trace[key], value, rel_tol=0, abs_tol=1e-12):
                 raise ValueError(f"Live pharyngeal {key} disagrees with replay at sample {i}")
-        drawn = pump.aspirated - aspirated_before
-        inventory[source] += drawn
-        intake[source] += drawn
-        # Compression expels the same fraction of fluid from each source in the mixed chamber.
-        fraction = swallowed / liquid_before if swallowed else 0.0
-        delivered = [amount * fraction for amount in inventory]
         if physical_inlet and not math.isclose(
             trace["swallowed_from_serving"], delivered[source], rel_tol=0, abs_tol=1e-12,
         ):
             raise ValueError(f"Swallow source disagrees with conserved chamber volume at sample {i}")
-        inventory = [amount - out for amount, out in zip(inventory, delivered, strict=True)]
         deliveries.append(delivered)
         wet_steps.append(wet)
 
@@ -398,7 +433,8 @@ def audit_contact_physics(folder, bouts=None):
             for i in range(round(bout["start_s"] / dt), round(bout["start_s"] / dt) + duration)
         }
     inlet_windows = {
-        i for i, row in enumerate(rows) if row["pharynx"]["inlet_wet"] and row["pharynx"]["fill_effort"]
+        i for i, row in enumerate(rows)
+        if row["pharynx"]["inlet_wet"] and row["pharynx"].get("fill_active", row["pharynx"]["fill_effort"])
     }
     checked = surface_windows | inlet_windows
     output = {

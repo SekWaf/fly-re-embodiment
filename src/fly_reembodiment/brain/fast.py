@@ -105,6 +105,8 @@ def _run(
     gj_indptr,
     gj_nbr,
     gj_c,
+    spike_time_columns,
+    recorded_spikes,
 ):
     n = v.shape[0]
     has_gj = gj_nbr.shape[0] > 0
@@ -139,6 +141,10 @@ def _run(
                     last_spike[i] = step
                     eligible_tick[i] = step + refractory_ticks[i]
                     counts[i] += 1
+                    if recorded_spikes.shape[1]:
+                        column = spike_time_columns[i]
+                        if column >= 0:
+                            recorded_spikes[step - t0, column] = True
                 elif abs(u) < SNAP_MV and abs(gi) < SNAP_MV:
                     v[i] = V0
                     g[i] = 0.0
@@ -396,6 +402,17 @@ class FastBrain:
         self.metadata["gap_junctions"] = []
         self.last_spike_counts = dict.fromkeys(self.readout_ids, 0)
         self.last_all_counts = np.zeros(n, dtype=np.int64)
+        self.last_spike_times_s = dict.fromkeys(getattr(self, "_spike_time_ids", ()), ())
+
+    def watch_spike_times(self, ids):
+        """Record spike times within each step for the selected neurons."""
+        ids = tuple(dict.fromkeys(ids))
+        self._validate_ids(ids, self._index)
+        columns = np.full(len(self.neuron_ids), -1, dtype=np.int32)
+        columns[[self._index[cell] for cell in ids]] = np.arange(len(ids), dtype=np.int32)
+        self._spike_time_ids = ids
+        self._spike_time_columns = columns
+        self.last_spike_times_s = dict.fromkeys(ids, ())
 
     _STATE_ARRAYS = (
         "_v",
@@ -427,6 +444,7 @@ class FastBrain:
             "t": self._t,
             "seed": self._seed,
             "last_spike_counts": dict(self.last_spike_counts),
+            "last_spike_times_s": dict(self.last_spike_times_s),
             "rng": _helperlib.rnd_get_state(_helperlib.rnd_get_np_state_ptr()),
             "weights_sha256": hashlib.sha256(self._w).hexdigest(),
         }
@@ -443,6 +461,8 @@ class FastBrain:
             setattr(self, name, state[name].copy())
         self._t, self._seed = int(state["t"]), int(state["seed"])
         self.last_spike_counts = dict(state["last_spike_counts"])
+        self.last_spike_times_s = {cell: tuple(state.get("last_spike_times_s", {}).get(cell, ()))
+                                  for cell in getattr(self, "_spike_time_ids", ())}
         _helperlib.rnd_set_state(_helperlib.rnd_get_np_state_ptr(), state["rng"])
 
     def step(self, duration_s, stimulus_rates_hz):
@@ -462,6 +482,11 @@ class FastBrain:
         stim_idx = np.flatnonzero(rates > 0)
         forced = self._drive_w >= FORCED_MV - 1e-9
         rfc = np.where((rates > 0) & forced, 0, REFRACTORY_STEPS).astype(np.int64)
+        time_ids = getattr(self, "_spike_time_ids", ())
+        time_columns = getattr(self, "_spike_time_columns", None)
+        if time_columns is None:
+            time_columns = np.empty(0, dtype=np.int32)
+        recorded_spikes = np.zeros((round(ticks), len(time_ids)), dtype=np.bool_)
         before = self._counts.copy()
         _run(
             round(ticks),
@@ -493,6 +518,8 @@ class FastBrain:
             self._gj_indptr,
             self._gj_nbr,
             self._gj_c,
+            time_columns,
+            recorded_spikes,
         )
         self._t += round(ticks)
         counts = self._counts - before
@@ -500,6 +527,10 @@ class FastBrain:
         self.last_spike_counts = dict(
             zip(self.readout_ids, counts[self._readout_idx].tolist(), strict=True)
         )
+        self.last_spike_times_s = {
+            cell: tuple((np.flatnonzero(recorded_spikes[:, column]) * self.dt_s).tolist())
+            for column, cell in enumerate(time_ids)
+        }
         return {value: c / duration_s for value, c in self.last_spike_counts.items()}
 
     def silence(self, ids):

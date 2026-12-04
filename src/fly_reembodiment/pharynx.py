@@ -79,13 +79,16 @@ class PharyngealMotorReadout:
 
     fill_ids: tuple[str, ...]
     empty_ids: tuple[str, ...]
+    spike_timing: bool = False
     name = "pharyngeal_motors"
-    provenance = Provenance(
-        "brain",
-        "MN12 spike presence drives expansion and MN11 spike presence drives compression "
-        "for one 20 ms window at unit effort",
-        "doi:10.7554/eLife.88614 (muscle actions); window effort is a model assumption",
-    )
+
+    @property
+    def provenance(self):
+        timing = "for 20 ms after each spike" if self.spike_timing else "for the full 20 ms spike window"
+        return Provenance(
+            "brain", f"MN12 activity drives expansion and MN11 activity drives compression {timing} at unit effort",
+            "doi:10.7554/eLife.88614 (muscle actions); pulse length and effort are model assumptions",
+        )
 
     def __post_init__(self):
         if not self.fill_ids or not self.empty_ids or set(self.fill_ids) & set(self.empty_ids):
@@ -95,11 +98,21 @@ class PharyngealMotorReadout:
     def readout_ids(self) -> list[str]:
         return [*self.fill_ids, *self.empty_ids]
 
+    def attach(self, brain, _body):
+        if self.spike_timing:
+            brain.watch_spike_times(self.readout_ids)
+
     def read(self, _rates, ctx):
-        return {
+        signals = {
             "pharyngeal_fill": any(ctx.spike_counts.get(cell, 0) > 0 for cell in self.fill_ids),
             "pharyngeal_empty": any(ctx.spike_counts.get(cell, 0) > 0 for cell in self.empty_ids),
         }
+        if self.spike_timing:
+            signals["pharyngeal_spike_offsets_s"] = tuple(
+                tuple(sorted({offset for cell in group for offset in ctx.spike_times_s[cell]}))
+                for group in (self.fill_ids, self.empty_ids)
+            )
+        return signals
 
     def row(self):
         return {}
@@ -168,8 +181,8 @@ class CibarialPump:
             self._liquid_by_serving[serving] = self._liquid_by_serving.get(serving, 0.0) + drawn
         return swallowed, swallowed_current
 
-    def advance_spikes(self, dt, *, fill_offsets_s, empty_offsets_s, activation_s, mouth_wet):
-        """Apply causal, saturating muscle pulses and carry their tails into the next step."""
+    def spike_efforts(self, dt, *, fill_offsets_s, empty_offsets_s, activation_s):
+        """Return successive (duration, fill, empty) efforts and carry pulse tails forward."""
         if not all(math.isfinite(value) and value > 0 for value in (dt, activation_s)):
             raise ValueError("Pump step and motor activation must be positive and finite")
         phases = []
@@ -184,11 +197,18 @@ class CibarialPump:
         boundaries = {0.0, dt}
         for phase in phases:
             boundaries.update(edge for interval in phase for edge in interval if 0 < edge < dt)
-        swallowed = 0.0
+        efforts = []
         for start, stop in pairwise(sorted(boundaries)):
             fill, empty = (any(on <= start < off for on, off in phase) for phase in phases)
-            swallowed += self.advance(stop - start, fill_effort=fill, empty_effort=empty, mouth_wet=mouth_wet)
+            efforts.append((stop - start, fill, empty))
         self._fill_active_s, self._empty_active_s = (
             max((off - dt for _, off in phase if off > dt), default=0.0) for phase in phases
         )
-        return swallowed
+        return efforts
+
+    def advance_spikes(self, dt, *, fill_offsets_s, empty_offsets_s, activation_s, mouth_wet):
+        """Apply elapsed muscle effort without advancing over a future motor spike."""
+        efforts = self.spike_efforts(dt, fill_offsets_s=fill_offsets_s, empty_offsets_s=empty_offsets_s,
+                                    activation_s=activation_s)
+        return sum(self.advance(duration, fill_effort=fill, empty_effort=empty, mouth_wet=mouth_wet)
+                   for duration, fill, empty in efforts)

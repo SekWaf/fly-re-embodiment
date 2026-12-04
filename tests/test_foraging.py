@@ -277,7 +277,8 @@ def test_malecns_applies_configured_depression_to_simulated_olfactory_receptors(
 
 
 @pytest.mark.parametrize(
-    "transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow", "inlet_surfaces"),
+    "transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow", "inlet_surfaces",
+                  "inlet_timed"),
 )
 def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     tmp_path, monkeypatch, transport
@@ -301,6 +302,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     use_transport = transport != "off"
     use_inlet = transport.startswith("inlet_")
     use_surfaces = transport == "inlet_surfaces"
+    timed = transport == "inlet_timed"
 
     class Body:
         proboscis = True
@@ -364,6 +366,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             self.time += dt
 
     class Brain:
+        dt_s = 0.0001
+
         def __init__(self):
             self.readout_ids = ["extend", "pump", "walk", "neck_left", "neck_right"]
             if use_transport:
@@ -372,6 +376,9 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
                 self.readout_ids.extend(("mn7_left", "mn7_right"))
             self.metadata = {}
             self.stimuli = []
+
+        def watch_spike_times(self, ids):
+            self.watched = ids
 
         def step(self, dt, stimulus):
             self.stimuli.append(stimulus)
@@ -389,6 +396,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
                 self.last_spike_counts["fill"] = int(sugar and fill)
             if use_inlet:
                 self.last_spike_counts["mn7_left"] = int(sugar and sample == 1)
+            if timed:
+                self.last_spike_times_s = {cell: (0.015,) * self.last_spike_counts[cell] for cell in self.watched}
             return {"walk": self.last_spike_counts["walk"] / dt}
 
     config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
@@ -433,9 +442,11 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             connectome="malecns-v1.0", native_pharyngeal_transport=True,
             native_pharyngeal_stretch_hz=60.0,
         )
+        if timed:
+            config["native_pharyngeal_spike_timing"] = True
         monkeypatch.setattr(malecns, "annotations", lambda _: None)
         monkeypatch.setattr(malecns, "circuit", lambda _: {"steering_ids": sides})
-        parts.readouts.append(PharyngealMotorReadout(("fill",), ("pump",)))
+        parts.readouts.append(PharyngealMotorReadout(("fill",), ("pump",), spike_timing=timed))
         parts.senses.append(PharyngealStretchSense(("stretch",), 60.0))
     if use_inlet:
         config.update(native_labellar_abduction=True, native_labellar_inlet=True)
@@ -509,6 +520,18 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             expected = 60.0 * previous["pharynx"]["chamber"]
             assert row["pharyngeal_stretch_rate_hz"] == stimulus.get("stretch", 0) == expected
         evidence = audit_live(output)
+        if timed:
+            assert rows[0]["pharynx"]["motor_spikes_s"]["fill"] == [0.015]
+            assert rows[0]["pharynx"]["chamber"] == 0
+            assert rows[1]["pharynx"]["chamber"] == pytest.approx(0.005 / 0.091)
+            assert rows[4]["pharynx"]["fill_active"] is True
+            assert rows[4]["pharynx"]["fill_effort"] is False
+            times = rows[0]["pharynx"]["motor_spikes_s"]
+            times["fill"] = [0.01501]
+            (output / "trace.jsonl").write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+            with pytest.raises(ValueError, match="Invalid pharyngeal motor spike times"):
+                audit_live(output)
+            times["fill"] = [0.015]
         assert evidence["swallowed_by_serving"] == pytest.approx(
             [metrics["pharyngeal_transport_chambers"]["swallowed"], 0]
         )

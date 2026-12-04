@@ -3813,3 +3813,22 @@ expansion were available the entire time. Continuous exterior contact
 peaked at 64.9 ms. The timed motor control does not overcome those
 geometry limits. No synthetic spikes were supplied to an embodied
 trial or counted toward a bout.
+
+The development option `native_pharyngeal_spike_timing` takes exact
+MN12/MN11 spike offsets from the 0.1 ms FastBrain clock. In a native
+next-window run, each offset is preserved relative to the command's
+body window. Muscle activity starts at that offset and can continue
+into the next window. The saturation rule, nominal 20 ms duration,
+and chamber stroke times are unchanged. This is a timing correction
+with an assumed pulse duration. It remains opt-in pending a matched
+embodied comparison.
+
+The option continues to gate intake on the measured inlet geometry.
+The independent audit matches each recorded motor's timestamps to
+its spike count, reconstructs the muscle pulses, and tracks mixed
+liquid by serving through every expansion and compression segment.
+The physics-cadence audit includes windows where a filling muscle
+remains active from an earlier spike. A controlled end-to-end test
+checks a 15 ms motor offset, transport across a window boundary,
+and rejection of a timestamp between neural ticks. The original
+archived 20 ms traces still reproduce their measured transport.

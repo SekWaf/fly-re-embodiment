@@ -73,6 +73,7 @@ class ReadoutContext:
     dt: float
     eating: bool
     spike_counts: Mapping[str, int]
+    spike_times_s: Mapping[str, tuple[float, ...]] = field(default_factory=dict)
 
 
 class Sense(Protocol):

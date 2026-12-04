@@ -74,11 +74,24 @@ def test_compact_brain_graph_matches_dense_order_weights_and_checkpoints(tmp_pat
     expected_sha = hashlib.sha256(dense._w.tobytes()).hexdigest()
     assert initial["weights_sha256"] == expected_sha
     stimulus = {"10": 250.0, "30": 100.0}
+    sparse.watch_spike_times(["10", "20"])
     sparse.step(0.08, stimulus)
     dense.set_state(initial)
     dense.step(0.08, stimulus)
     np.testing.assert_array_equal(sparse.last_all_counts, dense.last_all_counts)
     np.testing.assert_array_equal(sparse._v, dense._v)
+    assert sparse.last_spike_times_s["10"]
+    for cell, times in sparse.last_spike_times_s.items():
+        assert times == tuple(sorted(set(times)))
+        assert len(times) == dense.last_spike_counts[cell]
+        assert all(0 <= offset < 0.08 for offset in times)
+
+    saved = sparse.get_state()
+    dense.watch_spike_times(["10", "20"])
+    dense.set_state(saved)
+    assert dense.last_spike_times_s == sparse.last_spike_times_s
+    sparse.reset()
+    assert sparse.last_spike_times_s == {"10": (), "20": ()}
 
 
 @pytest.mark.parametrize(("physical", "commit", "expected"), [(25, 13, 13), (13, 25, 13)])
