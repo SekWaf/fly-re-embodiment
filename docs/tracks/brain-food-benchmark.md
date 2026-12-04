@@ -2998,3 +2998,36 @@ inlets and odor inputs from the recorded spikes and leg commands.
 It verified a peak extension command of 0.074, a minimum tip
 height of 0.4181 mm and no sampled contact. The default timing
 and registered benchmark stay in use.
+
+#### Tarsal taste relay recruitment
+
+The published Figure 7A groups a cholinergic premotor relay as
+Sink and Synch. Calibrating its drawn output widths against the
+figure legend estimates 173, 57 and 90 contacts to Roundup, MN9
+and Foxglove. GNG159 in the pinned atlas has 184, 60 and 93 such
+contacts and receives contacts from both AN01B004 and Bract II.
+It is the closest anatomical match among the tested types. The
+earlier DNg61 intervention covered the original Sink candidate,
+which lacks the two reported inputs in the pinned atlas. The
+figure supports GNG159 as a candidate without supplying body IDs.
+[Published taste circuit](https://doi.org/10.1016/j.cell.2026.08.016)
+
+Both archived near-food trials had silent Bract I, Bract II and
+GNG159 through the first 2.34 s, despite 198 and 235 AN01B004
+spikes. A new observation-only capture reproduced all 150
+original body and neural samples. Its exact recurrent slice
+reproduced spike times and state to within 1.71 × 10⁻¹³ model
+units. Causal reference counts over 3 s were 206 for AN01B004,
+263 for AN05B106, zero for both Bract groups and GNG159, and six
+for Roundup.
+
+With the input outside this recorded slice held fixed, removing
+GNG093 inhibition onto the Bract and premotor candidates gave
+two GNG159 spikes. MN9/MN4a changed from 9/8 to 9/10. Removing
+all inhibition onto those intermediate cells gave 66 GNG159 and
+57 Roundup spikes, while MN9/MN4a reached only 15/11. Removing
+inhibition at the extension motors alone gave 13/52. Removing it
+at both the intermediate and motor layers gave 38/77. The result
+shows inhibition acting at several stages in the simulated circuit
+and provides no physiological basis for deleting those pathways.
+No disconnection was used in the live fly or in the benchmark.
