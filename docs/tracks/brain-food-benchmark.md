@@ -1842,6 +1842,32 @@ ISN input in the intact brain and a rate for four hours of deprivation
 remain unresolved.
 [Fed and 24-hour ISN firing measurements](https://escholarship.org/content/qt74p1n6f4/qt74p1n6f4_noSplash_e78f88142ad1e1061e42fc0cf0efa0b2.pdf#page=18)
 
+Tsao et al. found that blocking each of five mushroom-body output
+types reduced vinegar-source seeking in males deprived of food for
+24 hours. The pinned MaleCNS types are MBON02, MBON11, MBON12, MBON13
+and MBON14. The study also measured starvation-dependent changes in
+yeast-evoked calcium responses in those cells. Its authors observed
+different effects across cell types and odor dilutions, with similar
+responses in their presynaptic Kenyon-cell compartments. The live
+development test scales only existing excitatory Kenyon contacts to
+those five types. The rough calcium ratios define sensitivity
+settings for the model. The strength of those synaptic effects for
+vinegar and four hours of deprivation remains unknown.
+[Vinegar seeking and yeast-odor physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC5910021/#fig4) ·
+[Mushroom-body cell names](https://elifesciences.org/articles/04577/figures)
+
+The observation-only run reproduced all 150 physical and neural
+trace windows of the three-second calibrated development trial.
+The recurrent replay covered 32 cells and held inputs from the
+rest of the brain to their recorded spikes. It reproduced every
+intact spike. Scaling the Kenyon-cell inputs increased MBON11
+from zero to 16 spikes and MBON14 from 29 to 200. The reduced
+gains silenced MBON02's one spike. MBON12 and MBON13 were
+silent in every comparison. The recorded relays to walking and
+the walking and steering outputs retained their original spikes
+within this slice. The intact brain can propagate the changed
+signals through additional routes, including mushroom-body feedback.
+
 The existing 199°/s gain was originally measured on steady turns
 after forward walking. It overpredicts weak opposed-stride turns
 from rest. At bilateral drive differences of 0.20 and 0.30, measured
