@@ -1164,6 +1164,15 @@ during the wet windows. The filling motors and the recorded MN7 and MN8
 cells were silent during those windows. Both arms used the reference
 collision settings.
 
+The three-second follow-up enabled both the bristles and the mouth-floor
+collision. Live audit found 15 consecutive qualifying two-edge mouth
+samples, from 1.80 s to 2.10 s, for 0.30 s of continuous contact. The
+mouth lifted through the 0.06 mm clearance limit while its distal point
+was still 0.685 mm horizontally from the center of the 1.5 mm patch.
+The live filling motor output, aspiration and swallowing were zero.
+This run had no duration-matched collision control, so the contribution
+of the floor collider to contact duration is still unknown.
+
 #### Search from outside tarsal reach
 
 The native L1/L2 vision active pilot on development seed 24411 finished
@@ -1491,6 +1500,27 @@ One second of reconstructed odor and wind produced no GNG316, DNge129,
 or walking-command spikes in that slice. The whole-CNS source of the
 GNG316 activity still needs to be identified.
 
+The full-CNS replay of the first 0.30 s of odor-intact development seed
+24411 reproduced the archived per-cell 20 ms spike counts exactly in
+the monitored groups. Each arm started from identical brain state and
+replayed the same archived pose. The following counts show how the
+reconstructed sensory streams affected those groups.
+
+| Replayed input | GNG316 | DNge129 | GNG031 | DNg97 | DNg100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Recorded odor and wind | 3 | 8 | 0 | 0 | 0 |
+| Recorded odor alone | 0 | 1 | 0 | 0 | 3 |
+| Recorded wind and resting odor-receptor rates | 23 | 31 | 36 | 0 | 0 |
+| Resting odor-receptor rates alone | 2 | 5 | 0 | 2 | 4 |
+
+In a separate dose sweep from the same starting state, multiplying the
+wind-coded rates by 0.25, 0.50 or 0.75 yielded 6, 9 and 33 DNge129
+spikes and 4, 2 and 2 DNg100 spikes, respectively. This establishes
+brain sensitivity to the modeled wind stream at this pose. Absolute
+wind-receptor rates are still uncalibrated, and the replay supplies no
+closed-loop walking result. The native confirmation settings remain
+unchanged.
+
 The optic slice was instrumented to measure voltage as well as spikes.
 The physical eye replay produced a maximum T5 sample-end rise of 2.85 mV
 and at least one sample-end rise over 1 mV in 289 T5 cells. The highest
@@ -1539,6 +1569,28 @@ trajectory. The peak food-only changes were 40% and 45% of the
 strongest body-motion changes respectively. These comparisons use
 normalized input-model units. They show a spatially localized food
 signal mixed with larger background changes.
+
+The opt-in `native_lamina_temporal` encoder uses the high-luminance L1
+and L2 brief-flash voltage recordings from Pang et al. It subtracts
+the preflash baseline, interpolates to 20 ms, and removes the extra
+quarter interval of the 25 ms flash with causal deconvolution. The
+separate light and dark kernels share each cell type's peak positive
+dark response as the normalization. When the eye map includes L3, the
+encoder uses the published 80 ms L3 model time constant. The input for
+each mapped cell comes from its own rendered facet and eye. The encoder
+initializes at the first frame's steady state and rectifies voltage to
+model input rates. [Flash recordings](https://doi.org/10.5061/dryad.ngf1vhj4c)
+[Response arrays](https://github.com/ClandininLab/L1L2-recurrent-feedback/tree/main/computational-model/data)
+[L3 model](https://pmc.ncbi.nlm.nih.gov/articles/PMC3806040/)
+
+In the 300-frame odor-intact eye replay, the filter reduced the mean
+modeled L1 and L2 input from about 10 Hz each to 0.0065 and 0.086 Hz.
+Showing the same frames with and without food yielded localized peak
+differences of 19.78 and 17.92 Hz in L1 and L2, respectively. The
+mean absolute differences across facets and time were 0.00019 and
+0.00239 Hz. This tests the sensory encoder and shows that the filter
+attenuates most of the static signal, including much of the visible
+food signal. The matched whole-CNS trial tests the downstream effect.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed

@@ -21,16 +21,22 @@ spike rates is hand-made and stated here:
     mean. Rest rate and gain are hand-set.
   - Native MaleCNS uses mapped lamina columns and the positive part of the same
     dark contrast. Its approximation maps uniform illumination to zero drive.
+    The temporal option filters each mapped facet using a lamina-specific response.
 * Taste: while the fly is on food, every sugar and water taste neuron is driven
   at ``taste_rate_hz``; otherwise they receive no input.
 """
 
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
 SENSES = ("smell", "vision", "taste")
+LAMINA_FLASH_FILTERS = (
+    Path(__file__).resolve().parents[2] / "configs/circuits/native_lamina_flash_filters.json"
+)
 
 
 def validate_senses(senses) -> tuple[str, ...]:
@@ -54,6 +60,53 @@ def ommatidium_bands(id_map: np.ndarray, bands: int) -> np.ndarray:
     return band
 
 
+class LaminaTemporalFilter:
+    """Causal local-contrast filters for the mapped native L1, L2 and L3 cells."""
+
+    def __init__(self, types: tuple[str, ...]):
+        if not types or set(types) - {"L1", "L2", "L3"}:
+            raise ValueError("Temporal lamina needs mapped L1, L2 or L3 cells")
+        data = json.loads(LAMINA_FLASH_FILTERS.read_text(encoding="utf-8"))
+        self.dt_s = float(data["sampling_s"])
+        self.size = len(types)
+        kinds = np.asarray(types)
+        self._channels = [
+            (np.flatnonzero(kinds == name), np.array(bank["dark"]), np.array(bank["light"]))
+            for name, bank in data["kernels"].items()
+            if name in types
+        ]
+        self._lags = np.arange(max((len(dark) for _, dark, _ in self._channels), default=1))
+        self._l3 = np.flatnonzero(kinds == "L3")
+        self._l3_alpha = -math.expm1(-self.dt_s / float(data["l3_tau_s"]))
+        self._history = None
+        self._l3_level = None
+        self._head = 0
+
+    def step(self, contrast: np.ndarray, dt_s: float | None) -> np.ndarray:
+        if dt_s is None or not math.isclose(dt_s, self.dt_s, rel_tol=0, abs_tol=1e-10):
+            raise ValueError("Temporal lamina requires 20 ms coupling")
+        sample = np.clip(contrast, -1.0, 1.0)
+        if sample.shape != (self.size,):
+            raise ValueError("Temporal lamina contrast must match the mapped cells")
+        if self._history is None:
+            self._history = np.tile(sample, (len(self._lags), 1))
+            self._l3_level = sample[self._l3].copy()
+        self._history[self._head] = sample
+        lagged = (self._head - self._lags) % len(self._lags)
+        self._head = (self._head + 1) % len(self._lags)
+
+        response = np.empty(self.size)
+        for ids, dark, light in self._channels:
+            values = self._history[np.ix_(lagged[: len(dark)], ids)]
+            response[ids] = (
+                np.einsum("k,ki->i", dark, np.maximum(values, 0.0))
+                + np.einsum("k,ki->i", light, np.maximum(-values, 0.0))
+            )
+        self._l3_level += self._l3_alpha * (sample[self._l3] - self._l3_level)
+        response[self._l3] = self._l3_level
+        return response
+
+
 @dataclass
 class ExtraSenses:
     manifest: dict
@@ -68,6 +121,7 @@ class ExtraSenses:
     lamina_rest_hz: float = 30.0
     lamina_gain: float = 1.0
     lamina_contrast_only: bool = False
+    lamina_temporal_types: tuple[str, ...] = ()
 
     def __post_init__(self):
         self.senses = validate_senses(self.senses)
@@ -86,6 +140,10 @@ class ExtraSenses:
                 self._map_omm = np.array([int(self.eye_map[i][1]) for i in self._map_ids])
             if self.lamina is not None:
                 self._lam_ids = list(self.lamina)
+                if self.lamina_temporal_types:
+                    if len(self.lamina_temporal_types) != len(self._lam_ids):
+                        raise ValueError("Temporal lamina types must align with the mapped cells")
+                    self._lamina_temporal = LaminaTemporalFilter(self.lamina_temporal_types)
                 self._lam_eye = np.array(
                     [0 if self.lamina[i][0] == "left" else 1 for i in self._lam_ids]
                 )
@@ -114,7 +172,9 @@ class ExtraSenses:
     def taste(self) -> bool:
         return "taste" in self.senses
 
-    def encode(self, readouts: np.ndarray | None, eating: bool) -> dict[str, float]:
+    def encode(
+        self, readouts: np.ndarray | None, eating: bool, *, dt_s: float | None = None
+    ) -> dict[str, float]:
         """Poisson rates for this coupling window. ``readouts``: (2 eyes, 721, 2)."""
         rates: dict[str, float] = {}
         if self.vision:
@@ -136,6 +196,8 @@ class ExtraSenses:
                 )
                 ref = eye_mean[self._lam_eye]
                 contrast = np.divide(ref - seen, ref, out=np.zeros_like(seen), where=ref > 0)
+                if self.lamina_temporal_types:
+                    contrast = self._lamina_temporal.step(contrast, dt_s)
                 baseline = 0.0 if self.lamina_contrast_only else 1.0
                 values = self.lamina_rest_hz * np.clip(
                     baseline + self.lamina_gain * contrast, 0, 1 + baseline

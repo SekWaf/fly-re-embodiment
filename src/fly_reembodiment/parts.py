@@ -174,6 +174,7 @@ class VisionSense:
     encoder: ExtraSenses | None = None
     name: str = "vision"
     needs_eyes = True
+    lamina_temporal_types: tuple[str, ...] = ()
 
     def attach(self, brain, body) -> None:
         bands = ommatidium_bands(body.sim.retina.ommatidia_id_map, self.manifest["vision"]["bands"])
@@ -187,10 +188,18 @@ class VisionSense:
             lamina_rest_hz=self.lamina_rest_hz,
             lamina_gain=self.lamina_gain,
             lamina_contrast_only=self.lamina_contrast_only,
+            lamina_temporal_types=self.lamina_temporal_types,
         )
 
     @property
     def provenance(self) -> Provenance:
+        if self.lamina_temporal_types:
+            return Provenance(
+                "hand-made",
+                "Mapped L1/L2 cells receive rectified local contrast filtered by measured flash "
+                "responses, and L3 receives sustained contrast with a modeled 80 ms time constant",
+                "Pang et al., Dryad 10.5061/dryad.ngf1vhj4c; Tuthill et al., Cell 2013, Figure 7F",
+            )
         if self.lamina_contrast_only:
             return Provenance(
                 "hand-made", "Mapped lamina cells respond to local dark contrast with no tonic drive",
@@ -206,7 +215,7 @@ class VisionSense:
         return Provenance("hand-made", what)
 
     def stimulus(self, ctx: StepContext) -> dict:
-        return self.encoder.encode(ctx.body.ommatidia(), ctx.eating)
+        return self.encoder.encode(ctx.body.ommatidia(), ctx.eating, dt_s=ctx.dt)
 
     def row(self) -> dict:
         return {"eye_light": self.encoder.eye_light}

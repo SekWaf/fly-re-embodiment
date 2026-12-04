@@ -4,7 +4,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fly_reembodiment.senses import ExtraSenses, ommatidium_bands, validate_senses
+from fly_reembodiment.senses import (
+    ExtraSenses,
+    LaminaTemporalFilter,
+    ommatidium_bands,
+    validate_senses,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -84,6 +89,44 @@ def test_native_lamina_is_silent_for_uniform_light_and_local_to_one_eye():
     rates = senses.encode(readouts, eating=False)
     assert rates["A"] == 30.0
     assert rates["B"] == 0.0
+
+
+def test_temporal_lamina_preserves_polarity_kinetics_and_sustained_l3():
+    trace = LaminaTemporalFilter(("L1", "L2", "L3", "L1"))
+    neutral = np.zeros(4)
+    assert np.allclose(trace.step(neutral, 0.02), neutral)
+    change = np.array([1.0, 1.0, 1.0, -1.0])
+    first = trace.step(change, 0.02)
+    assert first[:2] == pytest.approx([1.0, 1.0])
+    assert 0 < first[2] < 1 and first[3] < 0
+    second = trace.step(change, 0.02)
+    assert second[0] != pytest.approx(second[1])
+    assert second[2] > first[2]
+    for _ in range(30):
+        last = trace.step(change, 0.02)
+    assert last[0] < 0 and last[1] < 0 and last[2] == pytest.approx(1.0, abs=0.001)
+    assert np.allclose(LaminaTemporalFilter(("L1", "L2")).step(np.zeros(2), 0.02), 0)
+    with pytest.raises(ValueError, match="20 ms"):
+        trace.step(change, 0.01)
+
+
+def test_temporal_encoder_uses_motion_in_the_mapped_eye_only():
+    senses = ExtraSenses(
+        MANIFEST,
+        ("smell", "vision"),
+        np.array([0, 1]),
+        lamina={"A": ["left", [[0, 1]]], "B": ["right", [[0, 1]]]},
+        lamina_contrast_only=True,
+        lamina_temporal_types=("L1", "L1"),
+    )
+    readouts = np.ones((2, 2, 2))
+    assert not any(senses.encode(readouts, eating=False, dt_s=0.02).values())
+    readouts[0, 0] = 0
+    rates = senses.encode(readouts, eating=False, dt_s=0.02)
+    assert rates["A"] == pytest.approx(30.0)
+    assert rates["B"] == 0.0
+    rates = senses.encode(readouts, eating=False, dt_s=0.02)
+    assert rates["A"] == 0.0
 
 
 def test_real_lamina_map_gives_l1_to_l3_their_own_eye():

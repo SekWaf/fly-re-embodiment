@@ -445,6 +445,11 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
+    if config.get("native_lamina_temporal") and (
+        not male_cns or "vision" not in senses or config.get("eye_encoder") != "lamina"
+        or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
+    ):
+        raise ValueError("native_lamina_temporal requires MaleCNS lamina vision and 20 ms coupling")
     if config.get("native_pharyngeal_transport") and (
         not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
     ):
@@ -1199,6 +1204,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 lamina_rest_hz=config.get("lamina_rest_hz", 30.0),
                 lamina_gain=config.get("lamina_gain", 1.0),
                 lamina_contrast_only=bool(native_lamina),
+                lamina_temporal_types=(
+                    tuple(table.loc[list(lamina), "type"])
+                    if config.get("native_lamina_temporal") else ()
+                ),
             )
         )
     if config.get("eating_rule", "reach") == "brain":
@@ -1481,8 +1490,10 @@ def run_food_seeking(
             )
         if "vision" in labels["senses"]:
             labels["vision_encoding"] = (
-                "Mapped MaleCNS lamina at lamina_rest_hz x clipped local dark contrast "
-                "scaled by lamina_gain, without tonic drive"
+                "Mapped MaleCNS lamina with cell-type temporal filters and clipped contrast rates"
+                if config.get("native_lamina_temporal")
+                else "Mapped MaleCNS lamina at lamina_rest_hz x clipped local dark contrast "
+                     "scaled by lamina_gain, without tonic drive"
             )
     if wind_mode:
         labels |= {
