@@ -460,6 +460,7 @@ def audit_contact_physics(folder, bouts=None):
         anatomical_hinge=bool(cfg.get("proboscis_anatomical_hinge")),
         spawn_yaw_deg=cfg.get("spawn_yaw_deg", 0.0), reflected_stride_curves=reflected,
         labellar_floor_contact=bool(cfg.get("native_labellar_floor_contact")), labellar_abduction=True,
+        labellar_inertial_partition=bool(cfg.get("native_labellar_inertial_partition")),
     ) as body:
         original_step = body.sim.step
         previous_extension = 0.0

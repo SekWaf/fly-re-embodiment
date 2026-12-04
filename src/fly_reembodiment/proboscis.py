@@ -200,6 +200,59 @@ def _add_labellar_lobes(fly) -> None:
         motor.set_to_position(kp=0.001, dampratio=1.0)
 
 
+def partition_labellar_inertia(model, data, fly_name: str) -> None:
+    """Transfer the lobe mass from the original mouth mesh to its new joints.
+
+    The stock haustellum already includes the labellar tissue. Preserve its
+    closed-pose mass, first moment, and inertia tensor while allowing the
+    lobes to move independently. Use the compiled lobe masses, which may be
+    greater than their declared geom masses due to the compiler mass floor.
+    """
+    import mujoco
+
+    def rotation(quaternion):
+        matrix = np.empty(9)
+        mujoco.mju_quat2Mat(matrix, quaternion)
+        return matrix.reshape(3, 3)
+
+    def parallel_axis(offset):
+        return (offset @ offset) * np.eye(3) - np.outer(offset, offset)
+
+    parent = model.body(f"{fly_name}/c_haustellum")
+    mass = float(parent.mass[0])
+    center = parent.ipos.copy()
+    axes = rotation(parent.iquat)
+    residual_mass = mass
+    residual_moment = mass * center
+    residual_tensor = (axes * parent.inertia) @ axes.T + mass * parallel_axis(center)
+    for name in LABELLAR_LOBES:
+        lobe = model.body(f"{fly_name}/{name}")
+        geom = model.geom(f"{fly_name}/{name}")
+        lobe_mass = float(lobe.mass[0])
+        frame = rotation(lobe.quat)
+        center = lobe.pos + frame @ lobe.ipos
+        radii_squared = geom.size**2
+        lobe.inertia[:] = lobe_mass / 5.0 * (radii_squared.sum() - radii_squared)
+        axes = frame @ rotation(lobe.iquat)
+        residual_mass -= lobe_mass
+        residual_moment -= lobe_mass * center
+        residual_tensor -= (axes * lobe.inertia) @ axes.T + lobe_mass * parallel_axis(center)
+
+    if residual_mass <= 0:
+        raise ValueError("Labellar lobes exceed the original mouth mass")
+    center = residual_moment / residual_mass
+    moments, axes = np.linalg.eigh(residual_tensor - residual_mass * parallel_axis(center))
+    if moments[0] <= 0 or moments[2] > moments[0] + moments[1]:
+        raise ValueError("Labellar lobes leave an invalid residual mouth inertia")
+    if np.linalg.det(axes) < 0:
+        axes[:, 0] *= -1
+    parent.mass[0] = residual_mass
+    parent.ipos[:] = center
+    parent.inertia[:] = moments
+    mujoco.mju_mat2Quat(parent.iquat, np.ascontiguousarray(axes.ravel()))
+    mujoco.mj_setConst(model, data)
+
+
 def _add_joint_membrane(fly) -> None:
     """A drawn-only sphere at the haustellum hinge, in the proboscis' own material."""
     import mujoco

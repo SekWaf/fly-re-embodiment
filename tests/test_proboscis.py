@@ -206,6 +206,50 @@ def test_native_mn7_spikes_open_the_ipsilateral_labellar_hinge():
 
 
 @pytest.mark.integration
+def test_articulated_labella_partition_the_original_mouth_inertia():
+    import mujoco
+
+    from fly_reembodiment.physics import FlyGymBody
+
+    def composite(body, names):
+        model, data = body.sim.mj_model, body.sim.mj_data
+        parent = model.body("fly/c_haustellum").id
+        local = data.xmat[parent].reshape(3, 3).T
+        mass = 0.0
+        moment = np.zeros(3)
+        inertia = np.zeros((3, 3))
+        for name in names:
+            index = model.body(f"fly/{name}").id
+            part_mass = model.body_mass[index]
+            offset = local @ (data.xipos[index] - data.xpos[parent])
+            frame = local @ data.ximat[index].reshape(3, 3)
+            mass += part_mass
+            moment += part_mass * offset
+            inertia += (frame * model.body_inertia[index]) @ frame.T
+            inertia += part_mass * ((offset @ offset) * np.eye(3) - np.outer(offset, offset))
+        return mass, moment, inertia
+
+    with FlyGymBody(proboscis=True, anatomical_hinge=True) as body:
+        stock = composite(body, ("c_haustellum",))
+    with FlyGymBody(
+        proboscis=True, anatomical_hinge=True, labellar_abduction=True, labellar_inertial_partition=True,
+    ) as body:
+        model, data = body.sim.mj_model, body.sim.mj_data
+        for name in pb.LABELLAR_LOBES:
+            data.qpos[model.joint(f"fly/{name}_hinge").qposadr[0]] = 0.0
+        mujoco.mj_forward(model, data)
+        partitioned = composite(body, ("c_haustellum", *pb.LABELLAR_LOBES))
+        for observed, expected in zip(partitioned, stock, strict=True):
+            np.testing.assert_allclose(observed, expected, rtol=1e-11, atol=1e-18)
+        body.advance(0.12, (0.0, 0.0))
+        body.set_labellar_abduction((0.65, 0.0))
+        body.advance(0.04, (0.0, 0.0))
+        left, right = body.labellar_pose()["angles_rad"]
+        assert left > 0.1 and left > abs(right)
+        assert data.ctrl[model.actuator("fly/labellar_right_motor").id] == 0.0
+
+
+@pytest.mark.integration
 def test_labellar_floor_contact_uses_the_haustellum_geom():
     import mujoco
 

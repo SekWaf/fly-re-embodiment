@@ -493,6 +493,9 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"
     ):
         raise ValueError("native_labellar_abduction requires MaleCNS with a brain-driven proboscis")
+    inertial_partition = config.get("native_labellar_inertial_partition", False)
+    if type(inertial_partition) is not bool or (inertial_partition and not config.get("native_labellar_abduction")):
+        raise ValueError("native_labellar_inertial_partition requires moving labella and a boolean setting")
     if config.get("native_labellar_inlet") and not (
         config.get("native_labellar_abduction") and config.get("native_pharyngeal_transport")
     ):
@@ -1450,6 +1453,12 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
                 "Haustellum mesh collides with the flat substrate using FlyGym contacts"
             )
         )
+    if config.get("native_labellar_inertial_partition"):
+        rows.append(Provenance(
+            "hand-made", "Split the bundled haustellum mass and inertia between the parent and articulated "
+            "lobes, preserving the total rigid-pose mass, center of mass and inertia. Lobe shapes are approximations.",
+            "FlyGym NeuroMechFly haustellum asset",
+        ))
     return rows
 
 
@@ -1695,6 +1704,8 @@ def run_food_seeking(
         labellar_inlet = bool(config.get("native_labellar_inlet"))
         if labellar_abduction:
             mouth_options["labellar_abduction"] = True
+        if config.get("native_labellar_inertial_partition"):
+            mouth_options["labellar_inertial_partition"] = True
         with (body_factory or FlyGymBody)(
             seed=config["seed"],
             render=config["video"],

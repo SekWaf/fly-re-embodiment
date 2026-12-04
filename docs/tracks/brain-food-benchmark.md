@@ -3936,3 +3936,58 @@ by less than 0.00001 in the simulator's plume units, and the first bristle
 signal difference comes later, at 2.16 s. The opening failure in the
 fixed-motor replay and the failure to reach the food in the live
 articulated run both remain before sequential feeding can be verified.
+
+#### Conserving the original mouth inertia during articulation
+
+A crossed replay applied the two complete 24405 motor recordings to four
+body variants, changing distal articulation and mouth–floor collision
+independently. It reproduced both original bodies. The point-mouth motor
+recording brought the articulated lobes into liquid at sampled boundaries
+from 1.76 to 2.52 s with the floor collider, and to 2.54 s without it.
+The motor recording from the live articulated trial had no contact
+windows in any of the four bodies. The colliders made no mouth contact
+during startup settling. The loss of contact in the live trial follows
+the changed neural commands and cannot be reproduced by toggling the
+floor collider alone under fixed motor output.
+
+On the articulated body with the collider, swapping in only the
+point-run proboscis-extension commands restored the 1.76–2.52 s
+sampled contact interval. Swapping only the neck, stride, or lobe
+commands did not restore contact. Swapping both neck and extension
+gave two shorter contact intervals. This isolates the shared extension
+drive as the critical difference in those recorded commands.
+
+The bundled mesh already supplies the haustellum's mass and inertia. The
+articulated model kept those properties on the parent and added two lobe
+bodies. FlyGym's compiler clamped each lobe's specified mass from
+`3e-7` to `1e-6` in model units, while keeping the inertia calculated
+for the smaller mass. The two clamped masses increased the combined mouth
+mass by 24.7%. Recomputing coherent lobe inertias alone gave nearly the
+same initial antenna displacement as the original articulated body.
+Partitioning those masses and inertias from the parent retained the
+original total mass, center of mass, and inertia tensor when the lobes
+are closed. This reduced the settled antenna displacement relative to
+the point-mouth body from 0.83 µm to 0.0017 µm in this development layout.
+
+`native_labellar_inertial_partition` selects this body correction in the
+live simulation, transport audit, and interactive replay. The lobe
+dimensions are still approximations. The option does not use food
+coordinates or modify neural, motor, contact, or intake rules. A body
+test independently sums the inertias in the parent coordinate frame and
+verifies that the lobes still move when actuated. The option is opt-in
+and is absent from the frozen confirmation settings.
+
+In the live matched development trial, the partitioned body recorded
+39 wet mouth windows versus zero before the correction. The independent
+0.1 ms replay reproduced all 150 poses and measured an uninterrupted
+exterior-contact interval from 1.7522 to 2.2390 s (0.4868 s). The prior
+point-mouth recording and the corrected live run also matched in the
+pump probe through 1.74 s. The corrected run emitted two MN12D filling
+spikes late in the trial and no leading MN12V spikes. Its last opening
+spikes were in the 2.58 s window, all on the left. All 40 ms of actual
+filling effort coincided with contact at projected groove locations.
+The signed opening was nonpositive throughout that overlap. There
+was no exposed wetted inlet, aspiration, swallowing, or verified bout.
+The independent watcher matched all 59 recorded pump spikes. This
+restores sustained physical exterior contact in one near-food
+development layout. The native two-serving benchmark remains pending.

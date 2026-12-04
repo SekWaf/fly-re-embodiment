@@ -34,6 +34,7 @@ class FlyGymBody:
         reflected_stride_curves: dict | None = None,
         labellar_floor_contact: bool = False,
         labellar_abduction: bool = False,
+        labellar_inertial_partition: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
@@ -43,7 +44,8 @@ class FlyGymBody:
         puts it (proboscis.py). ``reflected_stride_curves`` gives reverse steps their own
         foot path while keeping gait phase advancing forward. ``labellar_floor_contact``
         lets the mouth collide with the flat substrate. ``labellar_abduction``
-        adds two independent hinges at the distal mouth."""
+        adds two independent hinges at the distal mouth. The inertial partition
+        redistributes the original mouth inertia across those hinges."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -59,6 +61,8 @@ class FlyGymBody:
             raise ValueError("head_aim needs proboscis = True")
         if (labellar_floor_contact or labellar_abduction) and not proboscis:
             raise ValueError("Labellar movement and contact require proboscis = True")
+        if labellar_inertial_partition and not labellar_abduction:
+            raise ValueError("The labellar inertial partition requires moving labella")
         self.proboscis = proboscis
         self.head_aim = head_aim
         self._reflected_stride_curves = reflected_stride_curves
@@ -136,6 +140,10 @@ class FlyGymBody:
         self.sim = Simulation(world)
         import mujoco
 
+        if labellar_inertial_partition:
+            from .proboscis import partition_labellar_inertia
+
+            partition_labellar_inertia(self.sim.mj_model, self.sim.mj_data, self.fly.name)
         if labellar_abduction:
             model = self.sim.mj_model
             names = [f"{self.fly.name}/{name}" for name in LABELLAR_LOBES]

@@ -2469,6 +2469,7 @@ def replay_saved(
         anatomical_hinge=bool(SESSION.config.get("proboscis_anatomical_hinge")),
         labellar_floor_contact=bool(SESSION.config.get("native_labellar_floor_contact")),
         labellar_abduction=bool(SESSION.config.get("native_labellar_abduction")),
+        labellar_inertial_partition=bool(SESSION.config.get("native_labellar_inertial_partition")),
     ) as body:
         SESSION.bind(body)
         if body.sim.mj_data.qpos.size != SESSION.frames[0][1].size:
