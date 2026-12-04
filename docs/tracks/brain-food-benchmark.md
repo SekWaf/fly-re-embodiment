@@ -1273,8 +1273,47 @@ seconds with zero mouth contacts and zero meals. Its trace recorded
 six DNg97 spikes, ten DNg100 spikes, and zero hDeltaK or PFG spikes.
 The largest negative weighted input totals to DNg100 came from DNge129
 and GNG031. The totals are presynaptic counts weighted by signed contacts
-and omit timing and integration. The matching blind trial was still
-running when these results were recorded.
+and omit timing and integration. The matching blind trial also finished
+six seconds with no physical mouth contacts, no verified feeding, and
+no DNg97 or DNg100 spikes. DNge129 contributed to DNg100 in 227 of 300
+samples in the active trial and 215 of 300 samples in the blind trial.
+This is the G129 halting-pathway cell identified by the FlyBase annotation.
+The input responsible for its sustained recruitment remains unresolved.
+[Halting circuit](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)
+
+The optic slice was instrumented to measure voltage as well as spikes.
+The physical eye replay produced a maximum T5 sample-end rise of 2.85 mV
+and at least one sample-end rise over 1 mV in 289 T5 cells. The highest
+sample-end rise for either moving grating was 4.14 mV, below the model's
+7 mV rest-to-threshold difference. Average rectified voltage showed little
+separation between opposing motions by T5 subtype. Uniform illumination
+gave zero spikes and zero voltage change.
+
+A passive reference calculation used the published model's visual
+input filters and ten-compartment geometry, with implicit Euler in
+place of the authors' NEURON solver. The steady voltage ranges for
+opposing 1 Hz gratings were 1.84 and 3.37 mV with graded Tm2 and Tm9
+inputs. That comparison measures a modeled voltage response.
+[Graded T5 model](https://pmc.ncbi.nlm.nih.gov/articles/PMC8371135/)
+
+An independent frequency-domain calculation retained 9,434 native
+lamina-to-medulla connections and 116,403 excitatory contacts from
+Tm1, Tm2 and Tm9 into 6,719 T5 cells. With shared timing, the two
+directions gave identical input modulation magnitudes. With the
+published distinct temporal filters at 4 Hz, the median signed
+preference index was −0.026 and −0.038 for left and right T5a, and
++0.028 and +0.038 for T5b, on the anterior axis. The calculation
+measures excitatory input modulation and omits CT1 inhibition and
+Tm4. It has no embodied motor output or feeding score.
+[Temporal filter implementation](https://github.com/silieslab/RamosTraslosheros_Silies_2021/tree/e2f9196d7adee26a15719d1295f9beff337a4433)
+
+A separate time-domain replay applied the same filters causally at
+10 ms intervals through those signed lamina and medulla connections
+and added a passive 20 ms T5 membrane. It reproduced the frequency
+calculation to within 4.8 × 10⁻¹⁶ in the median direction index.
+Uniform input produced zero output. The result identifies a direction
+signal carried by the native anatomy when cell types have distinct
+temporal responses. The model was evaluated offline.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
