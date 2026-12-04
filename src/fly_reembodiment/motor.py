@@ -373,6 +373,7 @@ class WalkingCommandReadout:
     filtered: float = 0.0
     forward: float = 1.0
     name: str = "speed"
+    actuator_curve: dict | None = None
 
     def __post_init__(self):
         if not self.ids or not (math.isfinite(self.rest_hz) and self.rest_hz >= 0):
@@ -383,6 +384,18 @@ class WalkingCommandReadout:
             raise ValueError("floor must lie between 0 and ceiling, at most 1.5")
         self.filtered = self.rest_hz
         self.forward = self.base_drive
+
+    @classmethod
+    def for_native(cls, ids, config, what="walking-command neurons"):
+        """Start at rest with no motor floor or non-neural drive."""
+        span = float(config.get("speed_span_hz", 25.0))
+        readout = cls(
+            ids, span, span, config["base_drive"], 0.0,
+            float(config.get("speed_ceiling", 1.5)), float(config.get("speed_tau_s", 0.2)), what,
+            actuator_curve=config.get("native_forward_curve"),
+        )
+        readout.filtered = readout.forward = 0.0
+        return readout
 
     @property
     def readout_ids(self) -> list:
@@ -404,13 +417,34 @@ class WalkingCommandReadout:
         self.filtered += -math.expm1(-ctx.dt / self.tau_s) * (mean - self.filtered)
         gain = 1.0 + (self.filtered - self.rest_hz) / self.span_hz
         self.forward = self.base_drive * min(self.ceiling, max(self.floor, gain))
-        return {"forward": self.forward}
+        request = self.forward
+        if self.actuator_curve is not None:
+            drives = self.actuator_curve["actuator_drive"]
+            speeds = self.actuator_curve["speed_mm_s"]
+            if 0.0 < request < drives[-1]:
+                request = float(np.interp(speeds[-1] * request / drives[-1], speeds, drives))
+        return {"forward": request}
 
     def row(self) -> dict:
         return {"forward_drive": round(self.forward, 3), "command_hz": round(self.filtered, 2)}
 
     def reset(self) -> None:
         self.filtered, self.forward = self.rest_hz, self.base_drive
+
+
+def validate_forward_curve(curve: dict) -> None:
+    """Require a finite, invertible body calibration starting at true rest."""
+    if not isinstance(curve, dict) or set(curve) != {"actuator_drive", "speed_mm_s"}:
+        raise ValueError("A native forward curve needs paired speeds and actuator drives")
+    drives, speeds = curve["actuator_drive"], curve["speed_mm_s"]
+    if (
+        not isinstance(drives, (list, tuple)) or not isinstance(speeds, (list, tuple))
+        or len(drives) != len(speeds) or len(drives) < 2
+        or any(type(v) not in (float, int) or not math.isfinite(v) for v in (*drives, *speeds))
+        or drives[0] != 0 or speeds[0] != 0 or drives[-1] > 1.5
+        or any(a >= b for values in (drives, speeds) for a, b in pairwise(values))
+    ):
+        raise ValueError("Native forward calibration needs strictly increasing pairs starting at zero")
 
 
 @dataclass

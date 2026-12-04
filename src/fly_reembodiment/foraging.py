@@ -26,7 +26,7 @@ import numpy as np
 
 from .control import GroomingDecoder
 from .interfaces import MotorCommand
-from .motor import DNA01_GAIN, DNA02_GAIN, validate_stationary_yaw_curve
+from .motor import DNA01_GAIN, DNA02_GAIN, validate_forward_curve, validate_stationary_yaw_curve
 from .parts import (
     DustSense,
     FeedingMonitor,
@@ -589,6 +589,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         if not neural_control or not config.get("reflected_stride_turns"):
             raise ValueError("A stationary yaw curve requires native steering with reflected strides")
         validate_stationary_yaw_curve(config["native_stationary_yaw_curve"])
+    if "native_forward_curve" in config:
+        if not neural_control or not config.get("reflected_stride_turns"):
+            raise ValueError("A forward curve requires native walking with reflected strides")
+        validate_forward_curve(config["native_forward_curve"])
     keys = ["coupling_s", "max_duration_s", "odor_length_mm", "reach_mm", "eat_s"]
     if config.get("navigation", "odor") not in ("odor", "wind", "plume", "tunnel"):
         raise ValueError("navigation must be odor, wind, plume or tunnel")
@@ -1153,20 +1157,19 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                     float(config.get("command_drive_mv", 2.0)),
                 )
             )
-        neural_control = config.get("neural_control", False)
-        span = float(config.get("speed_span_hz", 25.0))
-        parts.speed = WalkingCommandReadout(
-            command,
-            span if neural_control else float(config["command_rest_hz"]),
-            span,
-            config["base_drive"],
-            0.0 if neural_control else float(config.get("speed_floor", 0.3)),
-            float(config.get("speed_ceiling", 1.5)),
-            float(config.get("speed_tau_s", 0.2)),
-            what,
-        )
-        if neural_control:
-            parts.speed.filtered = parts.speed.forward = 0.0
+        if config.get("neural_control"):
+            parts.speed = WalkingCommandReadout.for_native(command, config, what)
+        else:
+            parts.speed = WalkingCommandReadout(
+                command,
+                float(config["command_rest_hz"]),
+                float(config.get("speed_span_hz", 25.0)),
+                config["base_drive"],
+                float(config.get("speed_floor", 0.3)),
+                float(config.get("speed_ceiling", 1.5)),
+                float(config.get("speed_tau_s", 0.2)),
+                what,
+            )
     if config.get("direct_stim"):
         from .motor import DirectStimulus
 
@@ -1525,6 +1528,8 @@ def run_food_seeking(
         labels["forward_drive"] = (
             "filtered spike rate of the bound walking-command neurons scaled to bilateral drive"
         )
+        if config.get("native_forward_curve"):
+            labels["forward_drive"] += ". Weak requests use the inverse of food-free body measurements."
         if config.get("native_stationary_yaw_curve"):
             labels["stationary_turn"] = (
                 "Inverse of the no-food paired yaw measurements when live forward drive is zero. "
@@ -2189,11 +2194,11 @@ def run_food_seeking(
                 "window_s": pump.window_s,
                 "threshold": pump.threshold,
             }
-            if config.get("native_stationary_yaw_curve"):
-                native_readout["steering_readout"] = {
-                    "steering_ids": parts.steering.steering_ids,
-                    "motor_ids": parts.steering.ids,
-                }
+            native_readout["speed_readout"] = {"ids": parts.speed.readout_ids}
+            native_readout["steering_readout"] = {
+                "steering_ids": parts.steering.steering_ids,
+                "motor_ids": parts.steering.ids,
+            }
         if pharynx is not None:
             muscles = next(part for part in parts.readouts if part.name == "pharyngeal_motors")
             native_readout["pharyngeal_motors"] = {

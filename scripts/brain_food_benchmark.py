@@ -22,6 +22,7 @@ from fly_reembodiment.motor import (
     DNA01_GAIN,
     DNA02_GAIN,
     MeasuredSteeringReadout,
+    WalkingCommandReadout,
     apply_turn_delta,
     reflected_turn_drive,
 )
@@ -274,7 +275,7 @@ def serving_times(rows, config, verified_meals):
     return finished, balances
 
 
-def audit_neural_motor(rows, config, pump, steering=None):
+def audit_neural_motor(rows, config, pump, steering=None, speed=None):
     """Recompute actuator requests and feeding output from the recorded brain trace."""
     previous = [0.0, 0.0]
     neck = config.get("neural_neck_pitch", False)
@@ -285,12 +286,13 @@ def audit_neural_motor(rows, config, pump, steering=None):
         raise ValueError("Missing or invalid native pump readout binding")
     pump_ids = set(pump["ids"])
     dt = config["coupling_s"]
+    context = SimpleNamespace(dt=dt)
     recent = deque(maxlen=max(1, round(pump["window_s"] / dt)))
     curve = config.get("native_stationary_yaw_curve")
     yaw = None
-    if curve is not None:
-        if steering is None:
-            raise ValueError("Missing native steering readout binding for the stationary yaw curve")
+    if curve is not None and steering is None:
+        raise ValueError("Missing native steering readout binding for the stationary yaw curve")
+    if steering is not None:
         yaw = MeasuredSteeringReadout(
             steering["steering_ids"], steering["motor_ids"], config["max_reverse"],
             float(config.get("dna02_gain", DNA02_GAIN)), float(config.get("dna01_gain", DNA01_GAIN)),
@@ -298,8 +300,19 @@ def audit_neural_motor(rows, config, pump, steering=None):
             float(config.get("steer_lean", 0.0)),
         )
         yaw_ids = yaw.readout_ids
-        context = SimpleNamespace(dt=dt)
         yaw_disconnected = config.get("benchmark_arm") == "no-yaw"
+    walking = None
+    if config.get("native_forward_curve") is not None and speed is None:
+        raise ValueError("Missing native walking readout binding for the forward curve")
+    if speed is not None:
+        walking_ids = speed.get("ids") if isinstance(speed, dict) else None
+        if (
+            not isinstance(walking_ids, list) or not walking_ids
+            or any(not isinstance(cell, str) or not cell for cell in walking_ids)
+            or len(set(walking_ids)) != len(walking_ids)
+        ):
+            raise ValueError("Missing or invalid native walking readout binding")
+        walking = WalkingCommandReadout.for_native(walking_ids, config)
     for i, row in enumerate(rows):
         signals = row.get("neural_motor", {})
         if set(signals) != required:
@@ -307,6 +320,12 @@ def audit_neural_motor(rows, config, pump, steering=None):
         counts = row.get("spike_counts", {})
         if not pump_ids.issubset(counts):
             raise ValueError(f"Missing pump spike counts at sample {i}")
+        if walking is not None:
+            if any(type(counts.get(cell)) is not int or counts[cell] < 0 for cell in walking_ids):
+                raise ValueError(f"Missing or invalid walking spike counts at sample {i}")
+            rates = {cell: counts[cell] / dt for cell in walking_ids}
+            if walking.read(rates, context)["forward"] != signals["forward"]:
+                raise ValueError(f"Native forward request disagrees with the walking spikes at sample {i}")
         if yaw is not None:
             if any(type(counts.get(cell)) is not int or counts[cell] < 0 for cell in yaw_ids):
                 raise ValueError(f"Missing or invalid steering spike counts at sample {i}")
@@ -377,7 +396,11 @@ def score(folder, config, arm):
         raise ValueError(f"The disconnected arm sent a turning command: {folder}")
     if config.get("neural_control"):
         foraging.validate_food_config(config)
-        audit_neural_motor(rows, config, manifest.get("pump_readout"), manifest.get("steering_readout"))
+        steering = manifest.get("steering_readout")
+        speed = manifest.get("speed_readout")
+        if config.get("seed") in NATIVE_CONFIRMATION and (steering is None or speed is None):
+            raise ValueError(f"Native confirmation is missing steering or walking bindings: {folder}")
+        audit_neural_motor(rows, config, manifest.get("pump_readout"), steering, speed)
     contact = next(
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,

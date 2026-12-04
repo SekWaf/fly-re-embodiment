@@ -1482,7 +1482,7 @@ for Fdg (12617 and 14321), GNG458 for Foxglove (26344 and 520884),
 and DNg60 for Bluebell (11374 and 188947). The pinned atlas predicts
 acetylcholine for Fdg and GABA for Foxglove and Bluebell. Fdg makes
 185 contacts onto Foxglove and 25 onto Bluebell. Foxglove makes 2,070
-contacts onto oDN1 (DNg100) and 101 onto BDN2 (DNg97). Bluebell makes
+contacts onto BDN2 (DNg100) and 101 onto oDN1 (DNg97). Bluebell makes
 162 onto BDN2, 69 onto DNa02, and 10 onto DNa01. These routes are already
 present in the simulation's graph. The feeding study reports that these
 walk-inhibitory neurons operate during feeding, with a separate motor
@@ -1731,8 +1731,44 @@ mapping linearizes this weak-drive response from rest to the 2.617 mm/s
 reference and leaves zero drive and higher commands intact. It reads
 the existing pooled live output and applies no position or odor input
 to the motor mapping. The exact curve is recorded in both new matched
-development manifests. Their behavioral comparison is pending.
+development manifests. Both six-second archives are incomplete. In
+their shared 3.2 s prefix the active fly moved 0.474 mm and the
+odor-blind fly moved 0.049 mm. Neither touched food. The incomplete
+prefix comparison gives no complete trial score.
 [Activation study and source data](https://doi.org/10.1038/s41586-024-07854-7)
+
+The same inverse is available in the native readout as
+`native_forward_curve`. Its two arrays pair food-free ground speeds
+with measured bilateral body commands. It accepts strictly increasing
+pairs from zero, preserves zero and requests at or above the measured
+anchor, and uses only the live walking-neuron spike history. The
+production manifest records the bound walking and steering IDs. The
+scorer reconstructs forward and yaw requests from those recorded
+spikes, including the forward filter's state across samples. A new
+native confirmation run requires both bindings. The native mapping
+reproduced every recorded command in the incomplete 160- and
+261-sample calibration archives.
+
+Replaying the first 150 live samples of a new sensory development arm
+without food also reproduced every body pose and leg request under the
+reference mapping. Applying the forward inverse to the same four
+recorded walking cells' spike trains raised peak forward request from
+0.0614 to 0.1036 and net planar displacement from 0.203 to 0.360 mm.
+This measures the body response to a short recorded burst. Odor
+navigation still needs a live closed-loop validation.
+
+A matched three-second development pair on seed 24411 compared the
+broad DoOR input with a profile that retained odor responses for the
+six glomeruli reported at low vinegar concentration. The filtered
+profile kept other receptor groups at their resting rate. Both arms
+started 10.90 mm from the first patch and 66.61° off its bearing and
+used the same presynaptic draw rule. The six-group and broad arms
+produced, respectively, three and seven spikes in DNg97/DNg100 and
+moved 0.173 and 0.289 mm along the initial food bearing. Neither
+reached or ate the food. The published glomerular pattern guides the
+comparison. The simulated plume concentrations were not calibrated
+to its ppm measurements.
+[Vinegar glomerular responses](https://doi.org/10.1038/nature07983)
 
 The existing 199°/s gain was originally measured on steady turns
 after forward walking. It overpredicts weak opposed-stride turns

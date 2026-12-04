@@ -357,16 +357,17 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
                 "extend": int(sugar),
                 "pump": int(sugar and compress),
                 "neck_left": int(sugar),
+                "walk": 1,
             }
             if use_transport:
                 fill = sample == 24 if carryover else sample <= 3 and transport != "inlet_no_swallow"
                 self.last_spike_counts["fill"] = int(sugar and fill)
-            return {"walk": 25.0}
+            return {"walk": self.last_spike_counts["walk"] / dt}
 
+    config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
     sides = {"left": [], "right": []}
     steering = MeasuredSteeringReadout(sides, {"DNa01": sides, "DNa02": sides})
-    speed = WalkingCommandReadout(["walk"], 25.0, floor=0.0)
-    speed.filtered = speed.forward = 0.0
+    speed = WalkingCommandReadout.for_native(["walk"], config)
     parts = foraging.Parts(
         senses=[
             LabellumTasteSense(["sugar"], ["bitter"], touch_height_mm=0.06, articulated_contact=use_surfaces),
@@ -389,7 +390,6 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         foraging, "make_brain", lambda *args, **kw: (brain, {"steering_ids": sides})
     )
     monkeypatch.setattr(foraging, "plot_trace", lambda *args: None)
-    config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
     config.update(
         navigation="odor",
         neural_neck_pitch=True,
@@ -421,6 +421,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
     manifest = json.loads((output / "manifest.json").read_text())
     assert manifest["pump_readout"] == {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    assert manifest["speed_readout"] == {"ids": ["walk"]}
     if transport in {"inlet_closed", "inlet_no_swallow"}:
         monkeypatch.syspath_prepend(str(ROOT / "scripts"))
         from analyze_pharyngeal_transport import audit_live

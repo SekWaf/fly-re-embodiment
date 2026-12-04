@@ -219,7 +219,9 @@ def audit_live(folder):
         or (groups["fill_time_s"], groups["empty_time_s"]) != (FILL_TIME_S, EMPTY_TIME_S)
     ):
         raise ValueError("Invalid pharyngeal motor binding or stroke times")
-    audit_neural_motor(rows, cfg, manifest["pump_readout"], manifest.get("steering_readout"))
+    audit_neural_motor(
+        rows, cfg, manifest["pump_readout"], manifest.get("steering_readout"), manifest.get("speed_readout"),
+    )
     meals = verified_meal_times(rows, cfg)
     if len(meals) != manifest["metrics"]["verified_meals"]:
         raise ValueError("Recorded meals disagree with the original contact-and-motor audit")

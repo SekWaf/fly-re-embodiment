@@ -1,4 +1,5 @@
 import importlib
+import math
 from pathlib import Path
 
 import pytest
@@ -95,6 +96,42 @@ def test_stationary_curve_audit_checks_neural_turn_source_and_applied_drive(sequ
         benchmark.audit_neural_motor([pivot | {"decided_drive": [0, 0]}], config, pump, binding)
     disconnected = pivot | {"neural_motor": pivot["neural_motor"] | {"turn_delta": [0, 0]}, "decided_drive": [0, 0]}
     benchmark.audit_neural_motor([disconnected], config | {"benchmark_arm": "no-yaw"}, pump, binding)
+
+
+def test_forward_curve_audit_checks_walking_spikes_and_keeps_state(sequence):
+    benchmark = importlib.import_module("brain_food_benchmark")
+    config = {
+        "base_drive": 0.43, "coupling_s": 0.02, "reflected_stride_turns": True,
+        "native_forward_curve": {"speed_mm_s": [0, 2, 4], "actuator_drive": [0, 0.15, 0.3]},
+    }
+    speed = {"ids": ["walking"]}
+    pump = {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    dt = config["coupling_s"]
+    blend = -math.expm1(-dt / 0.2)
+    first_rate = blend / dt
+    decay_rate = (1 - blend) * first_rate
+    commands = [0.15 * 4 * config["base_drive"] * v / (2 * 0.3 * 25) for v in (first_rate, decay_rate)]
+    reference = benchmark.WalkingCommandReadout.for_native(speed["ids"], config)
+    context = benchmark.SimpleNamespace(dt=dt)
+    rows = []
+    drive = [0.0, 0.0]
+    for count, command in zip((1, 0), commands, strict=True):
+        measured = reference.read({"walking": count / dt}, context)["forward"]
+        assert measured == pytest.approx(command)
+        rows.append({
+            "neural_motor": {"forward": measured, "turn_delta": [0, 0], "proboscis": 0, "eat": False},
+            "spike_counts": {"walking": count, "pump": 0}, "proboscis_extension": 0,
+            "drive": drive, "decided_drive": [measured, measured], "labellum_on_food": False, "eating": False,
+        })
+        drive = [measured, measured]
+    benchmark.audit_neural_motor(rows, config, pump, speed=speed)
+    with pytest.raises(ValueError, match="disagrees with the walking spikes at sample 1"):
+        benchmark.audit_neural_motor(
+            [rows[0], rows[1] | {"neural_motor": rows[1]["neural_motor"] | {"forward": 0}}],
+            config, pump, speed=speed,
+        )
+    with pytest.raises(ValueError, match="Missing native walking readout"):
+        benchmark.audit_neural_motor(rows, config, pump)
 
 
 def test_native_feeding_counts_uninterrupted_neural_pumping(sequence):
