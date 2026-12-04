@@ -165,6 +165,7 @@ class Session:
         # Whole-brain activity: neuron IDs, then per coupling window the indices of the
         # neurons that spiked and how often (fast engine only; read, never changed).
         self.brain_ids: np.ndarray | None = None
+        self.brain_dataset: Path | None = None
         self.resume_t: float | None = None  # continuing a saved run from this time
         self.brain_windows: dict[int, tuple[np.ndarray, np.ndarray]] = {}
         if scene == "food":
@@ -301,6 +302,11 @@ class Session:
             return
         windows = sorted(self.brain_windows)
         sizes = [len(self.brain_windows[k][0]) for k in windows]
+        anatomy = {}
+        if self.config.get("connectome") == "malecns-v1.0":
+            table = self.brain_table()
+            anatomy = {name: table[name].to_numpy(dtype=float) for name in ("pos_x", "pos_y")}
+            anatomy.update({name: table[name].to_numpy(dtype=str) for name in ("super_class", "cell_class", "side")})
         np.savez_compressed(
             output / "brain_activity.npz",
             neuron_ids=self.brain_ids,
@@ -309,6 +315,7 @@ class Session:
             index=np.concatenate([self.brain_windows[k][0] for k in windows]),
             counts=np.concatenate([self.brain_windows[k][1] for k in windows]),
             window_s=self.dt,
+            **anatomy,
         )
 
     def load_brain(self, folder: Path):
@@ -317,6 +324,11 @@ class Session:
             return
         saved = np.load(path)
         self.brain_ids = saved["neuron_ids"]
+        if "pos_x" in saved:
+            import pandas as pd
+
+            columns = ("pos_x", "pos_y", "super_class", "cell_class", "side")
+            self._brain_table = pd.DataFrame({name: saved[name] for name in columns}, index=self.brain_ids)
         offsets, index, counts = saved["offsets"], saved["index"], saved["counts"]
         for j, k in enumerate(saved["windows"]):
             a, b = offsets[j], offsets[j + 1]
@@ -1171,16 +1183,38 @@ class Session:
             scn.ngeom += 1
 
     def brain_table(self):
-        """Load FlyWire positions and anatomical labels for the recorded neurons."""
+        """Load positions and anatomical labels in the recorded connectome's ID space."""
         if getattr(self, "_brain_table", None) is None:
             import pandas as pd
 
-            columns = ["root_id", "pos_x", "pos_y", "super_class", "cell_class", "side"]
-            table = pd.read_csv(BRAIN_TABLE, sep="\t", usecols=columns, dtype=str)
-            table = table.drop_duplicates("root_id")
-            table["root_id"] = table["root_id"].astype(np.int64)
-            table = table.set_index("root_id").reindex(self.brain_ids)
-            table[["pos_x", "pos_y"]] = table[["pos_x", "pos_y"]].astype(float)
+            if self.config.get("connectome") == "malecns-v1.0":
+                from fly_reembodiment.brain import malecns
+
+                if self.brain_dataset is None or not (self.brain_dataset / malecns.ANNOTATIONS).is_file():
+                    raise ValueError("MaleCNS replay needs its embedded coordinates or the MaleCNS --dataset directory")
+                annotations = malecns.annotations(self.brain_dataset).rename(index=int).reindex(self.brain_ids)
+                superclass = annotations.superclass.fillna("")
+                brain = superclass.str.startswith(("cb_", "ol_")) | superclass.isin(
+                    ("descending_neuron", "visual_projection")
+                )
+                soma = annotations.loc[brain, "somaLocation"].dropna()
+                if soma.empty:
+                    raise ValueError("No recorded neuron IDs match MaleCNS brain somata")
+                coords = np.stack(soma.to_numpy()).astype(float)
+                table = pd.DataFrame(index=self.brain_ids)
+                # MaleCNS places the left somata at larger x in EM coordinates.
+                table["pos_x"] = pd.Series(-coords[:, 0], index=soma.index)
+                table["pos_y"] = pd.Series(coords[:, 1], index=soma.index)
+                table["super_class"] = superclass.replace({"ol_intrinsic": "optic", "ol_sensory": "optic"})
+                table["cell_class"] = annotations["class"].fillna("")
+                table["side"] = annotations.somaSide.map(malecns.SIDES).fillna("")
+            else:
+                columns = ["root_id", "pos_x", "pos_y", "super_class", "cell_class", "side"]
+                table = pd.read_csv(BRAIN_TABLE, sep="\t", usecols=columns, dtype=str)
+                table = table.drop_duplicates("root_id")
+                table["root_id"] = table["root_id"].astype(np.int64)
+                table = table.set_index("root_id").reindex(self.brain_ids)
+                table[["pos_x", "pos_y"]] = table[["pos_x", "pos_y"]].astype(float)
             self._brain_table = table
         return self._brain_table
 
@@ -1193,10 +1227,12 @@ class Session:
         table = self.brain_table()
         x, y = table.pos_x.to_numpy(), table.pos_y.to_numpy()
         known = np.isfinite(x) & np.isfinite(y)
-        x0, x1 = np.nanpercentile(x, [0.05, 99.95])
-        y0, y1 = np.nanpercentile(y, [0.05, 99.95])
-        col = np.clip((np.nan_to_num(x) - x0) / (x1 - x0) * (pw - 1), 0, pw - 1).astype(int)
-        row = np.clip((np.nan_to_num(y) - y0) / (y1 - y0) * (ph - 1), 0, ph - 1).astype(int)
+        if not known.any():
+            raise ValueError("No recorded neuron IDs match the brain coordinates")
+        x0, x1 = np.percentile(x[known], [0.05, 99.95])
+        y0, y1 = np.percentile(y[known], [0.05, 99.95])
+        col = np.clip((np.nan_to_num(x) - x0) / (x1 - x0 or 1.0) * (pw - 1), 0, pw - 1).astype(int)
+        row = np.clip((np.nan_to_num(y) - y0) / (y1 - y0 or 1.0) * (ph - 1), 0, ph - 1).astype(int)
 
         def density(mask):
             d = np.zeros((ph, pw))
@@ -1257,9 +1293,13 @@ class Session:
         pad, line = font_px // 2 + 2, font_px + 4
         panel = Image.new("RGB", (pw + 2 * pad, ph + 2 * line + 2 * pad + 2), (22, 24, 30))
         draw = ImageDraw.Draw(panel)
+        if self.config.get("connectome") == "malecns-v1.0":
+            heading = f"MALE CNS, LIVE: {np.count_nonzero(layout['known']):,} mapped brain somata"
+        else:
+            heading = f"WHOLE BRAIN, LIVE: {len(self.brain_ids):,} neurons, seen from behind"
         draw.text(
             (pad, pad),
-            f"WHOLE BRAIN, LIVE: {len(self.brain_ids):,} neurons, seen from behind",
+            heading,
             font=bold,
             fill=(255, 255, 255),
         )
@@ -1298,9 +1338,11 @@ class Session:
             if window is None:
                 continue
             idx, counts = window
-            if age == 0:
-                firing_now = len(idx)
             keep = layout["known"][idx]
+            if age == 0:
+                firing_now = (
+                    np.count_nonzero(keep) if self.config.get("connectome") == "malecns-v1.0" else len(idx)
+                )
             idx, counts = idx[keep], counts[keep]
             weight = math.exp(-age / glow * 2.0)
             np.add.at(activity, (layout["row"][idx], layout["col"][idx]), counts * weight)
@@ -2241,6 +2283,7 @@ def main(argv=None) -> int:
         config["video"] = False
     live = wants_live_window(args)
     SESSION = Session(args.scene, config, window=live)
+    SESSION.brain_dataset = args.dataset.expanduser()
     if previous is not None:
         SESSION.preload(previous)
     SESSION.follow = args.follow
@@ -2406,6 +2449,7 @@ def replay_saved(
     SESSION, wall_s = Session.load(folder, window=preview is None and video is None)
     if look is not None:
         set_look(SESSION, look)
+        SESSION.brain_dataset = look.dataset.expanduser()
     if speed:
         SESSION.speed = speed
     SESSION.follow = follow
@@ -2420,12 +2464,13 @@ def replay_saved(
         vision=eyes,
         food_marks=marks,
         proboscis=bool(SESSION.config.get("proboscis")),  # saved poses include its joints
+        head_aim=bool(SESSION.config.get("neural_neck_pitch") or SESSION.config.get("proboscis_head_aim")),
         anatomical_hinge=bool(SESSION.config.get("proboscis_anatomical_hinge")),
     ) as body:
         SESSION.bind(body)
+        if body.sim.mj_data.qpos.size != SESSION.frames[0][1].size:
+            raise RuntimeError("Replay body joint count differs from the recorded pose")
         if eyes:
-            if body.sim.mj_data.qpos.size != SESSION.frames[0][1].size:
-                raise RuntimeError("Eye cameras changed the body's joints; replay would not fit")
             SESSION.bind_eyes(body, show_food=True)
         SESSION.compute_wall_s = wall_s
         SESSION.frame_times = np.array([t for t, _ in SESSION.frames])

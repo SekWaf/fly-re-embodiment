@@ -3,6 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 from PIL import Image
 
@@ -75,3 +76,34 @@ def test_brain_replay_composites_eye_panel_above_its_two_eye_anchors(monkeypatch
         np.any(np.all(frame[250:355] == np.round(np.array(color) * 255), axis=2))
         for _, _, color in arrows
     )
+
+
+def test_malecns_activity_replay_saves_aligned_brain_coordinates(tmp_path, monkeypatch):
+    from fly_reembodiment.brain import malecns
+
+    config = {"foods_mm": [[1, 0]], "coupling_s": 0.02, "max_duration_s": 30, "connectome": "malecns-v1.0"}
+    annotations = pd.DataFrame(
+        {"somaLocation": [np.array([50, 15, 2]), np.array([10, 5, 3]), np.array([30, 80, 90])],
+         "superclass": ["ol_intrinsic", "ol_intrinsic", "vnc_intrinsic"],
+         "class": ["visual", "visual", None], "somaSide": ["L", "R", "L"]},
+        index=["41", "42", "43"],
+    )
+    (tmp_path / malecns.ANNOTATIONS).touch()
+    monkeypatch.setattr(malecns, "annotations", lambda dataset: annotations)
+    recording = watch_fly.Session("food", config, window=False)
+    recording.brain_dataset = tmp_path
+    recording.brain_ids = np.array([42, 43, 41])
+    recording.brain_windows[0] = (np.array([1, 2], dtype=np.int32), np.array([1, 5], dtype=np.uint16))
+    recording.save_brain(tmp_path)
+
+    replay = watch_fly.Session("food", config, window=False)
+    replay.rows = [{}]
+    replay.load_brain(tmp_path)
+    layout = replay.brain_layout(92, 44)
+    assert replay.brain_table().index.tolist() == [42, 43, 41]
+    assert layout["known"].tolist() == [True, False, True]
+    assert layout["col"][2] < layout["col"][0]
+    assert layout["edge"].any()
+    image, firing_now = replay.brain_raster(0.0, 92, 44, layout)
+    assert firing_now == 1
+    assert np.any(np.asarray(image)[..., 0] > 200)
