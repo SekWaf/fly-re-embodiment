@@ -325,8 +325,9 @@ class WindOnAntennae:
     def provenance(self) -> Provenance:
         return Provenance(
             "hand-made",
-            "wind bearing -> zone C/E rates (cosine shape and rate hand-set)",
-            "Yorozu et al. 2009 (four directions)",
+            f"Wind bearing drives zone C/E around a {self.encoder.axis_deg:g} degree antennal axis. "
+            "The cosine projection and full-scale receptor rate are model assumptions.",
+            "Yorozu et al. 2009 (zone directions), Suver et al. 2019 (resting arista angle)",
         )
 
     def stimulus(self, ctx: StepContext) -> dict:

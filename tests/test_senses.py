@@ -232,6 +232,30 @@ def test_wind_sense_matches_yorozu_four_directions():
     assert stim["Cleft"] > 0 and stim["Eright"] > 0 and stim["Cright"] == stim["Eleft"] == 0
 
 
+def test_native_measured_wind_axis_changes_antennal_projection():
+    import math
+    from pathlib import Path
+
+    import pandas as pd
+
+    from fly_reembodiment.foraging import make_wind_sense
+
+    annotations = pd.DataFrame({"cell_type": ["JO-CA1", "JO-ED1"] * 2,
+                                "side": ["left", "left", "right", "right"]},
+                               index=["Cleft", "Eleft", "Cright", "Eright"])
+    config = {"wind_sense_hz": 100.0}
+    reference = make_wind_sense(config, Path(), annotations)
+    measured = make_wind_sense(config | {"native_measured_wind_axis": True}, Path(), annotations)
+    bearing = math.radians(120)
+    old = reference.stimulus(bearing, yaw_rad=0.0)
+    new = measured.stimulus(bearing, yaw_rad=0.0)
+    mirror = measured.stimulus(-bearing, yaw_rad=0.0)
+    assert old["Eright"] > 0 and old["Cright"] == 0
+    assert new["Cright"] > 0 and new["Eright"] == 0
+    assert math.isclose(new["Cleft"], -100 * math.cos(math.radians(142)))
+    assert mirror["Cleft"] == new["Cright"] and mirror["Cright"] == new["Cleft"]
+
+
 def test_merge_rates_keeps_the_highest_rate():
     from fly_reembodiment.senses import merge_rates
 

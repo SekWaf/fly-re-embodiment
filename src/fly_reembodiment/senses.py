@@ -238,6 +238,7 @@ class ExtraSenses:
 # Johnston's organ wind zones (Yorozu et al. 2009 Nature, PMC2755041, Fig. 4): frontal
 # wind excites zone E on both antennae, wind from behind zone C; wind from the side
 # excites zone C on the windward antenna and zone E on the other one.
+MEASURED_WIND_AXIS_DEG = 22.0  # Normal to the resting arista, Suver et al. 2019, Figure 2.
 JO_WIND_ZONES = {
     "C": ("JO-CA1", "JO-CA2", "JO-CL", "JO-CM"),
     "E": (
@@ -269,8 +270,8 @@ class WindSense:
     """Wind felt by the antennae, as Johnston's organ zone C/E rates (hand-made encoder).
 
     ``bearing`` = direction the wind comes from relative to the heading (radians, + =
-    from the left). Each antenna has a preferred axis 45 degrees to the other side
-    (left -45, right +45 degrees), so ``s = cos(bearing - axis)``: zone E fires at
+    from the left). Each antenna has a preferred axis toward the other side, with
+    opposite signs on the left and right. For ``s = cos(bearing - axis)``, zone E fires at
     ``rate_hz * max(0, s)``, zone C at ``rate_hz * max(0, -s)``. This reproduces the four
     directions Yorozu et al. 2009 report (front: E both; behind: C both; from the left:
     C left and E right); the cosine shape between them and the rate are hand-set.
@@ -279,17 +280,21 @@ class WindSense:
     ids: dict
     rate_hz: float = 110.0
     last_hz: dict = field(default_factory=dict)
+    axis_deg: float = 45.0
 
     def __post_init__(self):
         if not (math.isfinite(self.rate_hz) and self.rate_hz >= 0):
             raise ValueError("wind rate must be finite and nonnegative")
+        if not (math.isfinite(self.axis_deg) and 0 < self.axis_deg < 90):
+            raise ValueError("wind axis must be finite and between 0 and 90 degrees")
         for key in (("C", "left"), ("C", "right"), ("E", "left"), ("E", "right")):
             if not self.ids.get(key):
                 raise ValueError(f"no Johnston's organ zone {key[0]} neurons on the {key[1]}")
 
     def rates(self, bearing_rad: float) -> dict:
         out = {}
-        for side, axis in (("left", -math.pi / 4), ("right", math.pi / 4)):
+        offset = math.radians(self.axis_deg)
+        for side, axis in (("left", -offset), ("right", offset)):
             s = math.cos(bearing_rad - axis)
             out["E", side] = self.rate_hz * max(0.0, s)
             out["C", side] = self.rate_hz * max(0.0, -s)

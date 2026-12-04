@@ -60,7 +60,7 @@ from .pipeline import (
 )
 from .plume import PuffPlume, WindNavigator, WindTunnel
 from .recording import RunRecorder, plot_trace, write_json
-from .senses import WindSense, jo_wind_ids, validate_senses
+from .senses import MEASURED_WIND_AXIS_DEG, WindSense, jo_wind_ids, validate_senses
 
 DEFAULT_DATASET = Path.home() / ".cache/fly-reembodiment/data/flywire-v783"
 CHECKPOINT_VERSION = 2  # 2026-11-28: parts-based loop; version 1 runs continue on commit 13c9c6c
@@ -450,6 +450,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
+    if config.get("native_measured_wind_axis"):
+        wind_rate = config.get("wind_sense_hz", 0.0)
+        if not male_cns or type(wind_rate) not in (int, float) or not math.isfinite(wind_rate) or wind_rate <= 0.0:
+            raise ValueError("native_measured_wind_axis requires MaleCNS and active wind receptors")
     if config.get("native_lamina_temporal") and (
         not male_cns or "vision" not in senses or config.get("eye_encoder") != "lamina"
         or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
@@ -745,6 +749,8 @@ def make_wind_sense(config: dict, dataset: Path, annotations=None) -> WindSense 
     from .brain import antennal_lobe
 
     table = antennal_lobe.load_annotations(dataset) if annotations is None else annotations
+    if config.get("native_measured_wind_axis"):
+        return WindSense(jo_wind_ids(table), rate, axis_deg=MEASURED_WIND_AXIS_DEG)
     return WindSense(jo_wind_ids(table), rate)
 
 

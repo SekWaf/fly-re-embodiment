@@ -737,6 +737,26 @@ for the interpolated relative response gave 71 extension spikes versus
 does not calibrate the conversion from calcium to spikes.
 [Wind-receptor measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755041/)
 
+The opt-in `native_measured_wind_axis` uses the approximately 22° normal
+to the resting arista measured by Suver et al. instead of the original
+45° model angle. It keeps the existing cosine projection, airflow and
+full-scale receptor rate. The replay rebuilt the original zone rates in
+all 150 samples of both 24412 vision traces. At the first sample, the
+22° axis reduced right zone E from 31.59 to 6.62 Hz and left zone C from
+57.49 to 40.58 Hz. In 22 temporal and 19 instantaneous samples, the
+active right-side group switched from E to C. The other side’s active
+group remained the same in these traces.
+
+In the pinned MaleCNS graph, the right pIP1 relay receives 521 contacts
+from right zone E and has 65 cholinergic contacts onto the right GNG127
+walking inhibitor. Over the same archived temporal trace, the measured
+axis reduced the mean presynaptic rate weighted by the 521 contacts from
+19,888 to 8,225 contact-Hz. That calculation predicts reduced input to
+pIP1 without predicting its spikes or the fly’s behavior. The two
+embodied development arms use identical seed, wind field, initial pose
+and matched random draws for the other sensory inputs. Neither arm uses
+a held-out layout. [Antennal displacement measurements](https://doi.org/10.1016/j.neuron.2019.03.012)
+
 #### Cervical motor recordings and physical calibration
 
 Both 24407 physical trials were repeated with every MaleCNS cell
@@ -1224,6 +1244,14 @@ stretch signal followed that intake at 2.10 s and peaked at 13.19 Hz for
 the assumed 60 Hz full-scale rate. The modeled liquid remained in the
 chamber. Recorded swallowing, verified bouts and depleted servings were
 all zero. The matched no-feedback arm is still pending.
+
+In the reduced stretch-feedback circuit, holding the background sensory
+draws fixed yielded some swallowing in three of four repeats at the
+exploratory 60 Hz full-scale setting, versus zero of four without
+stretch. No emptying motor fired during wet contact in that arm. The
+three positive volumes were delivered after the mouth detached. One
+repeat had a leading MN12V spike during wet contact. These data support
+testing a role in pump dynamics and provide no verified meal.
 
 An isolated 723-cell feedforward and recurrent circuit tested internal
 sweet taste using only liquid already drawn by live MN12 output. Eight
