@@ -1868,6 +1868,39 @@ the walking and steering outputs retained their original spikes
 within this slice. The intact brain can propagate the changed
 signals through additional routes, including mushroom-body feedback.
 
+In the matched whole-brain run, changing 16,766 excitatory
+Kenyon-cell connection rows increased MBON11 from zero to nine
+spikes and MBON14 from 29 to 158. GNG316 fell from 364 to six
+spikes and DNge129 from 463 to 179. Peak proboscis extension
+rose from 0.683 to 0.888 and the absolute net turn increased
+from 8.69° to 18.79°. Both bound forward types were silent,
+compared with eight spikes between them in the reference.
+The fly moved 0.388 mm along the initial bearing to food,
+compared with 0.470 mm in the reference.
+The closest antenna distances were 9.977 and 10.040 mm,
+respectively. Both trials had zero mouth contact and zero
+meals. The first modified spike window preceded the first
+motor and pose changes. All 150 forward and yaw commands
+were independently reconstructed from the recorded output.
+MBON14 first diverged at 0.02 s and DNge129 at 0.12 s,
+before the first mouth motor and pose differences at 0.14 s.
+GNG316 first diverged at 0.20 s, after odor readings had
+started to differ, so the later relay change can include
+body feedback.
+
+The same terminal-gain profile was then tested in the matched
+within-reach development layout, which supplies tarsal taste
+from the start. Compared with the intact arm, it reduced
+peak extension from 0.927 to 0.713 and reduced the sampled
+mouth contacts from eight to zero. The independent transport
+audit found four wet inlet intervals in the intact arm and
+zero in the intervention. Neither arm drew or swallowed
+any liquid. The first position difference was in the same
+sample as a change in the recorded labellar motor command.
+These two matched comparisons show different effects on
+extension during search and at the patch, and neither
+produced feeding.
+
 The existing 199°/s gain was originally measured on steady turns
 after forward walking. It overpredicts weak opposed-stride turns
 from rest. At bilateral drive differences of 0.20 and 0.30, measured
