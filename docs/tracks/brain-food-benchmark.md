@@ -3691,3 +3691,15 @@ the same scales left 255 and 185 Hz. These results motivate measuring
 the response to odor withdrawal in the whole CNS using the original
 settings and the historical 0.3 feedback setting. No local connections
 were removed from the embodied controller.
+
+The first two whole-CNS withdrawal assays delivered the same archived
+odor receptor rates to 2,226 receptors for 0.8 s. They removed external
+stimulus entirely for the following 1.8 s and preserved neural state.
+In the stock arm, lLN1_bc and lLN2F_b averaged 294 and 235 Hz per cell
+in the last half-second. The 0.3 chemical feedback arm reduced these
+to 210 and 106 Hz. Both retained substantial local activity without
+external input, and both had zero DM1 spikes in that final window.
+Neither assay produced forward readout activity during the stimulus.
+The chemical scale cannot resolve the recurrent activity by itself.
+The historical FlyWire physiology setup also had electrical coupling,
+which the chemical-only comparison omitted.
