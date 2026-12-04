@@ -1033,6 +1033,18 @@ near-contact comparison is queued to record it under native input
 and test its published transmitter assignment.
 [Extended Data Fig. 5](https://doi.org/10.1038/s41593-026-02412-y)
 
+The two-second 24405 control with the extra leading-motor readout
+completed and reproduced the archived pose, commands, mouth geometry
+and serving state at all 100 samples. Both leading cells and MN12D
+stayed silent throughout the run. The seven mouth-contact samples
+contained seven MN11D and two MN11V spikes. The longest uninterrupted
+sequence was six samples, spanning 0.10 s between its first and last
+samples. No meal was verified. The leading cells received zero logged
+GNG174 excitation, and their largest negative input totals during
+contact came from GNG116 and GNG099. These input totals weight spikes
+by synaptic strength and omit membrane integration. The matched arm
+restoring the published leading-cell transmitter remains queued.
+
 #### Search from outside tarsal reach
 
 The sequential layout sampler generated fresh development seed 24411
@@ -1314,6 +1326,21 @@ calculation to within 4.8 × 10⁻¹⁶ in the median direction index.
 Uniform input produced zero output. The result identifies a direction
 signal carried by the native anatomy when cell types have distinct
 temporal responses. The model was evaluated offline.
+
+The two recorded search trajectories were then replayed with a separate
+offscreen eye renderer. Positions and heading matched the original
+trace at every sample. Showing and hiding the food at each unchanged
+pose isolated its effect on the retinal image. The food changed
+at least one left-eye facet in all 300 samples of each replay. Ten
+active-arm facets and nine blind-arm facets exceeded a 5% luminance
+change at some point. No right-eye facet crossed that threshold.
+The causal graded replay estimated that the mean absolute food-only
+change across 6,718 connected T5 cells was 2.1% of the visual change
+from the moving body in the active trajectory and 1.6% in the blind
+trajectory. The peak food-only changes were 40% and 45% of the
+strongest body-motion changes respectively. These comparisons use
+normalized input-model units. They show a spatially localized food
+signal mixed with larger background changes.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
