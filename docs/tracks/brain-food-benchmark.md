@@ -3884,3 +3884,55 @@ period was 129.5 µm stock, 129.2 µm with the tapered fit and 121.2 µm
 with the full stance fit. Their longest exterior contacts were 64.9,
 66.6 and 63.2 ms respectively. All three recorded four separate
 contact episodes. These changes do not sustain contact on the archived pivot.
+
+#### Liquid contact at the labellar grooves during filling
+
+Six projected groove paths per lobe were traced from the ventral micrograph
+in atlas Figure 27b. The scale bar gives projected straight lengths of
+43.8–73.2 µm. The bilateral layout was fit to the current approximate
+ellipsoid surfaces and checked at the 0.1 ms physics timestep in the
+recorded-motor replay with the mouth floor collider. The longest continuous
+interval with groove contact was 0.4168 s. At least one sampled
+groove was in contact with liquid for all 59.9 ms of recorded filling effort.
+[Adult fly anatomy, Figure 27](https://doi.org/10.1093/genetics/iyae129)
+
+The maximum signed opening during simultaneous groove contact and filling was
+1.51 µm. With the model's 5 µm exposure threshold, the replay transported zero
+liquid. An upper-bound sensitivity test assuming instantaneous fluid access
+through any wetted groove at any positive opening gave 0.248 chamber volumes
+aspirated and 0.091 swallowed. The projection supplies approximate locations.
+Actual groove depth, exposure clearance, and hydraulic conductance remain
+unmeasured. Neither sensitivity setting supplies a verified meal or changes
+the live controller.
+
+All 14 recorded MN7 abductor spikes were on the left. In this replay the last
+abductor spike was recorded in the 2.10–2.12 s window and filling effort
+first reached the body at 2.3271 s. In the published 200 fps example, the
+labella visibly start to spread 10 ms after contact and are spread by 20 ms.
+The timing difference motivates checking whether contact feedback in the
+live articulated body recruits the opening muscles during filling.
+[Measured contact-evoked labellar spreading, Figure S1](https://doi.org/10.1126/sciadv.aaw5141)
+
+The follow-up on development seed 24405 enabled the articulated lobes,
+their floor collision and their physical inlet on the otherwise matched
+three-second timed-pump run. The live loop finished with no wet mouth or
+inlet windows, no active filling windows, no intake, and zero bouts. The
+independent watcher matched both recorded pump spikes across all 150
+samples. A body replay matched all 150 poses and reconstructed zero
+surface, inlet or groove contact across 30,000 physics steps. The live
+brain emitted eight left and zero right MN7 spikes, with the last in
+the 1.58 s window. The earlier point-contact run recorded 12 positive
+bristle input windows on each side. In the articulated run neither side received
+bristle input, and the reported minimum mouth height was 0.133 mm versus
+0.021 mm in the point-mouth run. These heights use each mode's own
+geometry measure. The first recorded spike-count difference appeared at
+0.88 s and the first applied stride difference at 0.96 s. The two body
+trajectories have already diverged when the older point-mouth run reaches
+food. The result identifies a closed-loop approach and contact failure
+upstream of the dry inlet. This development configuration changes all
+three articulated-mouth features together and does not isolate which
+change initiates the divergence. The initial sensed odor already differs
+by less than 0.00001 in the simulator's plume units, and the first bristle
+signal difference comes later, at 2.16 s. The opening failure in the
+fixed-motor replay and the failure to reach the food in the live
+articulated run both remain before sequential feeding can be verified.
