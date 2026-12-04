@@ -3101,3 +3101,60 @@ included tactile input left the eight groups' spike totals unchanged,
 including 206 AN01B004 and 9/8 MN9/MN4a spikes. The result applies
 to the recorded direct route into this slice. It leaves pathways
 through other central relays unresolved. [BANC annotation dataset](https://doi.org/10.7910/DVN/7WTH1N)
+
+#### Joint-specific mouth commands constrained by measured angles
+
+Published mean bars give approximately 86° of rostrum protraction
+and 23° of haustellum extension during MN9 activation from rest.
+MN4 activation from rest moved the haustellum by approximately 17°.
+Natural feeding in the matched tethered control moved the haustellum by
+about 100°. With MN4 or MN9 individually silenced, feeding produced
+about 8° or −1° of haustellum movement, respectively. These are
+different experimental conditions, with normalized changes from
+each animal's own starting pose. They constrain the endpoint
+effects and leave the rate-to-angle curve and the interaction
+between simultaneous motor inputs unidentified.
+[McKellar et al., Figures 7 and 8](https://doi.org/10.7554/eLife.54978)
+
+We replayed both causal seed 24405 wind recordings using those
+isolated and silencing effects as alternative endpoint ratios.
+MN9 and MN4a commands updated from the preceding 20 ms of recorded
+spikes and retained the activation filters. The experimental arms used independent filters with
+either the stock saturation rate per group or the same stock rate
+per recorded motor cell. Haustellum coupling used the product or
+overlap of the two activation levels, mapped to the existing joint
+travel. Head, legs and labellar abduction kept their recorded
+inputs. The mouth model has no separate MN6 elongation actuator.
+
+The stock replay exactly matched all 150 body and geometry windows
+per recording. Each arm tested actual labellar surface and joint
+inlet contact at every 0.1 ms physics step. In the causal reference
+the best sampled tip height changed from 0.195 to 0.184 mm. In the
+head-plane recording the best change was from 0.402 to 0.398 mm.
+Both stock arms and all eight experimental replays had zero
+physical oral contacts. Independently decoding these two groups
+under the tested mappings was insufficient. The registered
+controller and confirmation trials did not use these commands.
+
+A static geometry check then sampled the two joint angles across
+the existing travel in 5% increments, with the recorded body, head
+and lobe poses fixed. For both the pooled and independent joint
+grids, 137 of 150 poses admitted exterior surface contact without
+floor penetration. Only two admitted both surface and inlet
+contact. The recorded aperture exceeded the development model's
+5 µm opening threshold in four sampled end-of-window poses. At
+the two inlet-reachable poses, 1.72 and 1.76 s, the pooled sweep
+needed 90% and 95% extension. Applied live extension was 6.6%
+and 5.9%; it peaked at 69.4% about half a second later, when the
+mouth had no inlet-reachable pose on the tested grid.
+
+An additional exact replay sampled the aperture every 0.1 ms.
+It exceeded the opening threshold in eight intervals, the longest
+20.2 ms, with a peak gap of 9.10 µm. No interval touched liquid.
+The left MN7 pair emitted 40 spikes and the right pair emitted
+zero. These observations separate two timing requirements. The
+mouth needs enough extension for exterior contact and an open
+inlet that reaches liquid during a live pump stroke. Sharing the
+same leg, head and lobe outputs left both requirements unmet in
+the body tests. The static witnesses supply no duration or feeding
+credit.
