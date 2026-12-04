@@ -1198,6 +1198,14 @@ liquid at 2.66 s after the mouth had lifted. The applied effort covers
 the full window, so the volume is a model estimate. There was no
 fill-to-empty pair during uninterrupted contact and no qualifying meal.
 
+The published MN12V cell received no logged excitation from GNG174 in
+either matched arm, before or during wet contact. Its highest sampled
+voltage during wet contact was −52.76 mV without the collider and
+−60.77 mV with it, both below the model's −52 mV resting potential.
+GNG099 supplied the largest logged negative weight-by-spike total
+during wet contact in both arms. This measurement identifies candidate
+inhibition while leaving its timing relative to excitation unresolved.
+
 #### Inner labellar sensory pathway
 
 A real fly opens its labellar lobes following bristle contact, which
@@ -1653,6 +1661,14 @@ command. Both flies displaced less than 0.07 mm and stayed over
 zero mouth contacts and zero meals. The brief comparison identifies an
 effect on motor recruitment at this start without establishing search
 or feeding performance.
+
+On fresh development seed 24412, the temporal arm started with a heading
+120.86° from the first patch bearing and completed 150 samples over three
+seconds. Horizontal displacement was 0.103 mm, the closest recorded
+antenna distance from the food was 12.20 mm, and there were zero mouth
+contacts or meals. The instantaneous arm is pending. This observation
+shows that the filtered input alone did not produce a search trajectory
+from this spawn.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
