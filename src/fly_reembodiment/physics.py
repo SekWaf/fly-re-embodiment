@@ -324,6 +324,20 @@ class FlyGymBody:
             "lateral_axis": data.xmat[self._haustellum_body].reshape(3, 3)[:, 1].tolist(),
         }
 
+    def labellar_contact_geometry(self) -> list[dict]:
+        """World ellipsoids of the two labellar surfaces, in millimeters."""
+        if self._labellar_actuators is None:
+            raise RuntimeError("The body has no labellar hinges")
+        data = self.sim.mj_data
+        geoms = self._labellar_geoms
+        centers = data.geom_xpos[geoms]
+        rotations = data.geom_xmat[geoms].reshape(2, 3, 3)
+        sizes = self.sim.mj_model.geom_size[geoms]
+        return [
+            {"center_mm": center.tolist(), "axes_mm": (rotation * size).tolist()}
+            for center, rotation, size in zip(centers, rotations, sizes, strict=True)
+        ]
+
     def set_aim(self, head_yaw: float, head_pitch: float, mouth_yaw: float) -> None:
         """Command the head's turn and nod and the mouth's sideways swing (rad, joint frames;
         clipped to the flybody ranges), applied from the next step. Needs ``head_aim``."""

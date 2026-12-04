@@ -248,6 +248,7 @@ def check_run(folder: Path, arm: str, seed: int) -> str | None:
 
 def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
     """A brain meal counts only with recorded mouth contact through its full feeding interval."""
+    from fly_reembodiment.mouth_geometry import labellar_surface_wet
     from fly_reembodiment.pharynx import MIN_VERIFIED_SWALLOW
 
     dt = settings["coupling_s"]
@@ -256,6 +257,7 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
     height = settings["proboscis_touch_height_mm"]
     native = settings.get("neural_control", False)
     physical_inlet = settings.get("native_labellar_inlet", False)
+    surface_contact = settings.get("native_labellar_surface_contact", False)
     verified = []
     consumed_until = 0
     for index, onset in enumerate(rows):
@@ -274,12 +276,17 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
                 or math.fsum(step["swallowed_from_serving"] for step in transport) <= MIN_VERIFIED_SWALLOW
             ):
                 continue
+        if surface_contact and not all(
+            labellar_surface_wet(row["pharynx"]["labellar_surfaces_mm"][edge], row["food_mm"], radius, height)
+            for row in meal for edge in ("start", "end")
+        ):
+            continue
         if all(
             row.get("eating")
             and row.get("food_index") == onset["food_index"]
             and row.get("labellum_on_food") is True
-            and row.get("labellum_distance_mm", math.inf) <= radius
-            and row.get("labellum_height_mm", math.inf) <= height
+            and (surface_contact or (row.get("labellum_distance_mm", math.inf) <= radius
+                                     and row.get("labellum_height_mm", math.inf) <= height))
             and (not native or row.get("neural_motor", {}).get("eat") is True)
             and math.isclose(
                 row["input_time_s"],

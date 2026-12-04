@@ -6,6 +6,7 @@ import pytest
 from fly_reembodiment import proboscis as pb
 from fly_reembodiment.feeding import LabellumTasteSense
 from fly_reembodiment.foraging import FoodPatch, validate_food_config
+from fly_reembodiment.mouth_geometry import labellar_surface_wet
 from fly_reembodiment.pipeline import ReadoutContext, StepContext
 
 
@@ -16,6 +17,19 @@ def _read(part, spikes_per_step, steps, dt=0.02):
         ctx = ReadoutContext(k * dt, dt, False, {ids[0]: spikes_per_step})
         out = part.read({}, ctx)["proboscis"]
     return out
+
+
+def test_surface_contact_includes_the_side_of_a_lobe_at_the_patch_edge():
+    axes = np.diag([0.1, 0.1, 0.1]).tolist()
+    lobes = [
+        {"center_mm": [0.15, 0, 0.1], "axes_mm": axes},
+        {"center_mm": [2, 0, 0.1], "axes_mm": axes},
+    ]
+    # The lowest point of each lobe is outside the footprint. The first lobe's
+    # lower cap nevertheless intersects the deeper film at the patch edge.
+    assert not labellar_surface_wet(lobes, (0, 0), 0.1, 0.01)
+    assert labellar_surface_wet(lobes, (0, 0), 0.1, 0.02)
+    assert not labellar_surface_wet(lobes, (0, 0), 0.01, 0.2)
 
 
 def test_extension_follows_motor_neuron_spikes_and_springs_back():
@@ -183,6 +197,9 @@ def test_native_mn7_spikes_open_the_ipsilateral_labellar_hinge():
                 left, right = pose["angles_rad"]
                 assert left > 0.35 and abs(right) < 0.04
                 assert np.linalg.norm(np.diff(pose["inner_surface_mm"], axis=0)) > resting_aperture + 0.02
+                surfaces = body.labellar_contact_geometry()
+                heights = [lobe["center_mm"][2] - np.linalg.norm(lobe["axes_mm"][2]) for lobe in surfaces]
+                assert heights == pytest.approx(body.labellar_ground_clearance_mm())
         returned = body.labellar_pose()
         assert all(abs(angle) < 0.04 for angle in returned["angles_rad"])
         assert np.linalg.norm(np.diff(returned["inner_surface_mm"], axis=0)) < 0.005

@@ -1424,6 +1424,16 @@ At those times the signed opening was −0.00013 and 0.00121 mm, below the
 disagreement between the legacy tip proxy and the physical surface.
 They show neither sustained contact nor simultaneous open intake.
 
+`native_labellar_surface_contact` replaces that point proxy with the
+two moving ellipsoids in the live taste and intake path. The exterior
+contact condition is intersection of either lobe with the same circular
+film used for transport. This includes contact at the patch edge where
+the lobe's lowest point can sit outside the food. The trace records the
+world-space lobe geometry at both ends of a sample and both scorers
+recompute surface contact from it. A continuous feeding bout still
+requires live feeding output and positive swallow from the active
+serving. The aperture and pump models are independent of this change.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668

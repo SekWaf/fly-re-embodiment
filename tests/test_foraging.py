@@ -251,7 +251,9 @@ def test_labellar_bristles_require_native_movable_mouth_and_valid_dose():
     assert validate_food_config(native | floor_contact)
 
 
-@pytest.mark.parametrize("transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow"))
+@pytest.mark.parametrize(
+    "transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow", "inlet_surfaces"),
+)
 def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     tmp_path, monkeypatch, transport
 ):
@@ -273,6 +275,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     carryover = transport == "carryover"
     use_transport = transport != "off"
     use_inlet = transport.startswith("inlet_")
+    use_surfaces = transport == "inlet_surfaces"
 
     class Body:
         proboscis = True
@@ -300,7 +303,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         def labellum_tip_mm(self):
             if carryover and self.time > 0.485:
                 return (5, 0, 0.02)
-            return (0, 0, 0.02)
+            return (0, 0, 0.091 if use_surfaces else 0.02)
 
         def feet_mm(self):
             return np.array([[0, 0, 0.02], *([[0, 3, 0.02]] * 5)])
@@ -318,8 +321,16 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
 
         def labellar_inlet_geometry(self):
             x, y, z = self.labellum_tip_mm()
+            if use_surfaces:
+                z = 0.055
             half_gap = 0.0 if transport == "inlet_closed" else 0.015
             return {"edges_mm": [[x, y + half_gap, z], [x, y - half_gap, z]], "lateral_axis": [0, 1, 0]}
+
+        def labellar_contact_geometry(self):
+            return [
+                {"center_mm": [0, y, 0.10], "axes_mm": [[0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.05]]}
+                for y in (-0.05, 0.05)
+            ]
 
         def labellar_pose(self):
             return {"angles_rad": [0.0, 0.0], "inner_surface_mm": self.labellar_inlet_geometry()["edges_mm"]}
@@ -358,7 +369,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     speed.filtered = speed.forward = 0.0
     parts = foraging.Parts(
         senses=[
-            LabellumTasteSense(["sugar"], ["bitter"], touch_height_mm=0.06),
+            LabellumTasteSense(["sugar"], ["bitter"], touch_height_mm=0.06, articulated_contact=use_surfaces),
             LegSweetReceptors({"lf": ["left_foot"], "rf": ["right_foot"]}, 50.0),
         ],
         readouts=[
@@ -402,6 +413,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     if use_inlet:
         config.update(native_labellar_abduction=True, native_labellar_inlet=True)
         parts.readouts.append(LabellarAbductionReadout((("mn7_left",), ("mn7_right",))))
+    if use_surfaces:
+        config.update(native_labellar_surface_contact=True)
 
     output = tmp_path / "run"
     metrics = foraging.run_food_seeking(config, output, body_factory=Body)
@@ -457,6 +470,21 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         assert metrics["pharyngeal_transport_chambers"]["swallowed"] > 0
         assert not rows[handoff]["pharynx"]["mouth_wet"]
         assert evidence["transport_verified_bouts"] == 1
+        if use_surfaces:
+            from find_food_test import verified_meal_times
+
+            assert all(row["labellum_height_mm"] > 0.06 for row in rows)
+            assert brain.stimuli[0]["sugar"] > 0 and "sugar" not in brain.stimuli[handoff]
+            assert verified_meal_times(rows, config) == [rows[handoff - 20]["input_time_s"]]
+            for lobe in rows[4]["pharynx"]["labellar_surfaces_mm"]["end"]:
+                lobe["center_mm"][2] = 0.3
+            assert verified_meal_times(rows, config) == []
+            (output / "trace.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+            )
+            with pytest.raises(ValueError, match="Recorded meals disagree"):
+                audit_live(output)
+            return
         if use_inlet:
             sample = next(row["pharynx"] for row in rows if row["pharynx"]["swallowed_from_serving"] > 0)
             sample["swallowed_from_serving"] += 0.01

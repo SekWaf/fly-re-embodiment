@@ -483,6 +483,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         config.get("native_labellar_abduction") and config.get("native_pharyngeal_transport")
     ):
         raise ValueError("native_labellar_inlet requires moving labella and live pharyngeal transport")
+    if config.get("native_labellar_surface_contact") and not config.get("native_labellar_inlet"):
+        raise ValueError("native_labellar_surface_contact requires live labellar intake")
     bristles = config.get("native_labellar_bristles")
     if bristles is not None:
         if not (male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"):
@@ -1267,6 +1269,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 sugar_hz=LABELLAR_L8_RATE_HZ if measured_sucrose else SUGAR_RATE_HZ,
                 sugar_rate_source=SUCROSE_RECORDING if measured_sucrose else None,
                 tastant=config.get("tastant", "sugar"),
+                articulated_contact=bool(config.get("native_labellar_surface_contact")),
                 touch_height_mm=float(config.get("proboscis_touch_height_mm", 0.7))
                 if config.get("proboscis")
                 else None,
@@ -1532,6 +1535,11 @@ def run_food_seeking(
             labels["pharyngeal_inlet"] = (
                 "Suction requires a wetted labellar opening at both step edges. Each serving "
                 "depletes only after verified contact and liquid swallowed from that serving."
+            )
+        if config.get("native_labellar_surface_contact"):
+            labels["labellar_contact"] = (
+                "Liquid touches either articulated lobe within the physical food film. "
+                "Surface contact drives labellar taste and is required across both step edges for feeding."
             )
         if "vision" in labels["senses"]:
             labels["vision_encoding"] = (
@@ -1942,7 +1950,8 @@ def run_food_seeking(
                 if labellar_abduction:
                     row["labella"] = {**body.labellar_pose(), "motor_activation": signals["labellar_abduction"]}
                 if pharynx is not None:
-                    end_contact, end_distance, end_height = labellum.physical_contact(body, food)
+                    end_lobes = body.labellar_contact_geometry() if labellum.articulated_contact else None
+                    end_contact, end_distance, end_height = labellum.physical_contact(body, food, lobes=end_lobes)
                     wet = ctx.extra["labellum_on_food"] and end_contact
                     pump_effort = {
                         "fill_effort": signals["pharyngeal_fill"], "empty_effort": signals["pharyngeal_empty"],
@@ -1984,6 +1993,10 @@ def run_food_seeking(
                         "swallowed": swallowed,
                         **transport,
                     }
+                    if labellum.articulated_contact:
+                        row["pharynx"]["labellar_surfaces_mm"] = {
+                            "start": labellum.contact_geometry_mm, "end": end_lobes,
+                        }
                 if neural_control:
                     row["proboscis_extension"] = round(body.proboscis_extension, 4)
                     row["neural_motor"] = {

@@ -6,6 +6,7 @@ import math
 from itertools import pairwise
 from pathlib import Path
 
+from fly_reembodiment.mouth_geometry import labellar_surface_wet
 from fly_reembodiment.pharynx import (
     EMPTY_TIME_S,
     FILL_TIME_S,
@@ -235,10 +236,12 @@ def audit_live(folder):
     wet_steps = []
     previous_source = previous_end = None
     previous_inlet = None
+    previous_surfaces = None
     radius = cfg["food_radius_mm"]
     max_height = cfg["proboscis_touch_height_mm"]
     stretch_hz = cfg.get("native_pharyngeal_stretch_hz")
     physical_inlet = cfg.get("native_labellar_inlet", False)
+    surface_contact = cfg.get("native_labellar_surface_contact", False)
     for i, row in enumerate(rows):
         if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
@@ -257,8 +260,20 @@ def audit_live(folder):
         ):
             raise ValueError(f"Invalid mouth geometry at sample {i}")
         available = row.get("food_remaining_fraction", 1.0) > 0
-        start_wet = available and start_d <= radius and start_z <= max_height
-        wet = start_wet and end_d <= radius and end_z <= max_height
+        if surface_contact:
+            surfaces = trace["labellar_surfaces_mm"]
+            if previous_surfaces is not None and surfaces["start"] != previous_surfaces:
+                raise ValueError(f"Discontinuous labellar surface geometry at sample {i}")
+            previous_surfaces = surfaces["end"]
+            start_touches, end_touches = (
+                labellar_surface_wet(surfaces[edge], foods[source], radius, max_height)
+                for edge in ("start", "end")
+            )
+        else:
+            start_touches = start_d <= radius and start_z <= max_height
+            end_touches = end_d <= radius and end_z <= max_height
+        start_wet = available and start_touches
+        wet = start_wet and end_touches
         if row["labellum_on_food"] is not start_wet or trace["mouth_wet"] is not wet:
             raise ValueError(f"Mouth contact disagrees with the live geometry at sample {i}")
         if source == previous_source and any(

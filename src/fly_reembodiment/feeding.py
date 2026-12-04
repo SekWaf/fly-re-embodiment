@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .mouth_geometry import labellar_surface_wet
 from .pipeline import Provenance, StepContext
 
 MANIFEST = Path(__file__).resolve().parents[2] / "configs/circuits/feeding_v783.json"
@@ -174,6 +175,8 @@ class LabellumTasteSense:
     head_distance_mm: float = math.nan
     name: str = "labellum_taste"
     sugar_rate_source: str | None = None
+    articulated_contact: bool = False
+    contact_geometry_mm: list[dict] | None = field(default=None, init=False)
     provenance: Provenance = field(
         default=Provenance(
             "hand-made",
@@ -188,6 +191,11 @@ class LabellumTasteSense:
         for value in (self.sugar_hz, self.bitter_hz, self.margin_mm):
             if not (math.isfinite(value) and value >= 0):
                 raise ValueError("taste rates and margin must be finite and nonnegative")
+        if self.articulated_contact and (
+            self.touch_height_mm is None or not math.isfinite(self.touch_height_mm)
+            or self.touch_height_mm <= 0 or self.margin_mm or self.head_reach_mm is not None
+        ):
+            raise ValueError("Articulated taste needs a positive liquid height with strict surface contact")
         if self.sugar_rate_source:
             self.provenance = Provenance(
                 "measured",
@@ -210,17 +218,27 @@ class LabellumTasteSense:
                 "2013 (sugar rate order)",
             )
 
-    def physical_contact(self, body, food) -> tuple[bool, float, float]:
+    def physical_contact(self, body, food, *, lobes=None) -> tuple[bool, float, float]:
         tip = labellum_mm(body)
         distance = math.hypot(tip[0] - food.x_mm, tip[1] - food.y_mm)
         height = float(tip[2])
+        if self.articulated_contact:
+            if lobes is None:
+                lobes = body.labellar_contact_geometry()
+            return (
+                labellar_surface_wet(lobes, (food.x_mm, food.y_mm), food.radius_mm, self.touch_height_mm),
+                distance, height,
+            )
         inside = distance <= food.radius_mm + self.margin_mm
         if self.touch_height_mm is not None and getattr(body, "proboscis", False):
             inside = inside and height <= self.touch_height_mm
         return inside, distance, height
 
     def contact(self, ctx: StepContext) -> bool:
-        inside, self.distance_mm, self.tip_height_mm = self.physical_contact(ctx.body, ctx.food)
+        self.contact_geometry_mm = ctx.body.labellar_contact_geometry() if self.articulated_contact else None
+        inside, self.distance_mm, self.tip_height_mm = self.physical_contact(
+            ctx.body, ctx.food, lobes=self.contact_geometry_mm,
+        )
         movable = getattr(ctx.body, "proboscis", False)
         self.head_distance_mm = math.nan
         if self.head_reach_mm is not None and movable:
@@ -256,6 +274,7 @@ class LabellumTasteSense:
 
     def reset(self) -> None:
         self.on = False
+        self.contact_geometry_mm = None
 
 
 @dataclass
