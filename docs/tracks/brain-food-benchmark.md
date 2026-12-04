@@ -940,6 +940,18 @@ ENS2, aPhM1 and aPhM2b. It does not identify a complete set of cells
 for a specific mechanical stimulus.
 [Pharyngeal sensory connectomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13545389/)
 
+A membrane-state diagnostic reproduced all 100 trace rows of the
+instrumented control without changing the controller. MN12D emitted
+zero spikes, including all seven physically contacted samples. Its
+highest sampled end-window voltage was −52.11 mV, and −52.90 mV in
+the contacted windows. The emptying groups emitted 253 spikes overall.
+The largest negative weight-by-spike totals at contact came from
+GNG099, GNG116 and MNx01. GNG116 has 375 annotated GABAergic synapses
+onto MN12D, versus 32 onto MN11D and 2 onto MN11V. The totals rank
+candidate sources and omit delays and integration. A matched
+near-contact ablation of those three negative projections onto MN12D
+tests their combined effect. It is excluded from the benchmark.
+
 #### Search from outside tarsal reach
 
 The sequential layout sampler generated fresh development seed 24411
@@ -974,6 +986,30 @@ of that trace. This replays recorded spikes to check the motor
 binding. It cannot measure the resulting path. A matched embodied
 trial with the two-group readout was started separately.
 [Descending walking-command experiments](https://doi.org/10.1038/s41586-024-07854-7)
+
+The completed six-second reference and four-hour hunger trials both
+had zero mouth contacts and scored bouts. Hunger yielded 179 nonzero
+forward samples, with peak drive 0.03544. Closest antenna-to-source
+distances were 10.4861 mm in the reference and 10.4983 mm with hunger.
+Both started at approximately 10.5275 mm.
+
+An independent body calibration used the same ground and gait without
+food. Over two seconds, fixed symmetric drives of 0, 0.03544, 0.17914,
+and 0.43 produced planar displacements of 0.055, 0.104, 3.863, and
+11.676 mm, respectively. The measured motor output in the hunger trial
+therefore stayed near the resting body's response, even at its peak.
+The higher constant setting shows the body can translate when given
+enough drive. The calibration uses a prescribed input to characterize
+the actuator and contributes no benchmark evidence.
+
+A six-second no-food replay preserved the recorded yaw, head and
+proboscis commands and changed only which archived cell IDs supply the
+forward decoder. The reference matched all 300 recorded commands and
+positions, and ended 0.012 mm from its start. The oDN1/BDN2 readout
+yielded peak drive 0.179 and moved 0.326 mm, primarily along its
+initial heading. The transient pulses have a much smaller effect than
+holding 0.179 for two seconds. This replay measured the body response
+with fixed neural input. The separate live two-group trial is ongoing.
 
 #### Foreleg proprioception candidate
 
