@@ -3622,3 +3622,72 @@ brought the rate from 160 Hz in the first window to 89 Hz in the last.
 These are source attribution probes with other inputs held fixed. They
 identify multiple local sources of sustained excitation and leave the
 underlying synaptic kinetics to be verified.
+
+#### Recurrent replay of the local odor circuit
+
+An observation-only repeat of seed 24411 recorded all 150 matching
+windows for 57 cells. The recurrent replay recomputed activity within
+the selected circuit across 1,597 internal connections. All original
+spikes matched with a maximum sampled-state error of 5.69 × 10⁻¹³ mV.
+With all boundary arrivals removed at 0.75 s, every recorded group
+was silent after 1 s even while internal connections stayed active.
+The circuit as sampled requires input from outside the recorded set.
+
+The published receptor-to-local-neuron fit uses 25% depression per
+spike with a 1.566 s recovery. Applying it to mapped receptor inputs
+reduced the last half-second contact-weighted inhibitory rate from
+265 to 236 Hz. Transferring the same kinetics to the selected local
+excitatory-to-inhibitory connections reduced it to 30 Hz. That transfer
+is an assumption. Substituting equal-integral 25 or 100 ms inhibition
+between recorded inhibitory cells instead left the final rate at about
+164 Hz. These are time-constant sensitivities based on the measured
+direction of the effect. The published inhibitory traces do not give
+those constants for the named cell types.
+[Measured local-neuron inputs](https://doi.org/10.1523/JNEUROSCI.3887-15.2016)
+
+No combined replay sustained an intermediate projection response.
+Adding the receptor currents fit to pharmacological data and the local
+depression gave 175 Hz mean DM1 firing in the first half-second and zero
+thereafter. Using currents fit to odor responses instead gave
+403, 372, 370 and 145 Hz, then zero in the last two windows. A
+depression model that reduces local inhibitory firing can still
+distort timing in the relay. The lower local firing rate by itself
+does not establish a candidate for live navigation.
+
+In the archived recording, lLN1_bc supplied the largest excitatory
+input from outside the 57-cell set to lLN2T_a and to each of the four
+recorded lLN2X types.
+Restricting internal excitatory pair strengths to a conservative
+3 mV upper envelope for a four-spike approximation of the published
+100 ms stimulation did
+not reduce the late inhibitory rate in the smaller circuit. The
+recorded contacts are from a different fly, and the paired recordings
+include electrical coupling. Running existing antennal-lobe feedback
+scales of 0.6 and 0.3 in the reduced chemical circuit left 241 and
+198 Hz at the end. The earlier FlyWire physiology assay also included
+electrical coupling. Those settings cannot establish a behavioral pass
+under the current native controller.
+[Paired local neuron recordings](https://doi.org/10.1016/j.neuron.2010.08.025)
+[MaleCNS lLN1_bc connections](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/lLN1_bc.html)
+
+Expanding the recording to 99 cells included lLN1_bc and four additional
+upstream populations. The new capture again matched all 150 archived
+windows. The replay matched every spike and voltage within 6.56 × 10⁻¹²
+mV over 5,150 recurrent connections. In this larger circuit, removing
+every boundary arrival at 0.75 s left the contact-weighted inhibitory
+rate at 227–240 Hz throughout the final two seconds. Stopping internal
+arrivals as well silenced the circuit. This establishes that the
+expanded simulated circuit can sustain high local firing after its
+incoming activity has stopped.
+
+In the isolated circuit, removing excitatory lLN1_bc output at 0.75 s
+stopped sustained firing. Removing only connections within that cell
+type left 211 Hz in the final half-second. The excitatory path includes
+other local types, so filtering lLN1_bc connections to itself did not
+break it. The conservative 3 mV pair ceiling left 171 Hz. The existing
+0.6 and 0.3 feedback scales left 168 and 30 Hz respectively after
+boundary input was removed. With the original inputs still present,
+the same scales left 255 and 185 Hz. These results motivate measuring
+the response to odor withdrawal in the whole CNS using the original
+settings and the historical 0.3 feedback setting. No local connections
+were removed from the embodied controller.
