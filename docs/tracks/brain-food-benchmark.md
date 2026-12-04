@@ -2560,7 +2560,44 @@ and DNg100 produced nine and ten spikes respectively. The last
 spike in each group occurred in the 6.66 s input window. From 10 to
 30 s the applied forward component never exceeded 0.00001 drive,
 while the bilateral turn difference did in 594 of 1,000 windows.
-The frozen-source matched odor-blind development arm is running.
+The frozen-source matched odor-blind development arm also finished
+with neither mouth contact nor consumption. A projection of each
+measured displacement onto the midpoint body heading shows that
+18.42 of the active fly's 18.66 mm of planar travel from 10 to 30 s
+occurred during pivot commands. Its signed forward displacement
+summed to −1.19 mm during those pivot windows. The blind fly covered
+12.61 of 13.38 mm during pivots. Total path length substantially
+overstates forward travel in both traces.
+
+#### Reverse commands and gait direction changes
+
+The reflected-stride adapter can switch which path it uses in one
+0.1 ms physics step even while the CPG amplitude is still decaying.
+A body-only replay first reproduced the archived poses and yaw exactly.
+Over six archived seconds, the largest joint target change at a
+direction switch was 0.0709 rad. Applying the existing gait amplitude
+response separately to the forward and reflected components reduced
+the largest switch change to 0.00153 rad. Signed forward displacement
+changed from 0.921 to 0.907 mm and yaw from 11.14° to 11.10°. In the
+current three-second wide and near-food reference traces, switch jumps
+were already below 0.00033 rad and both pose trajectories changed
+negligibly. The replay supports keeping the current stride adapter
+while investigating the missing forward command.
+
+The four identified moonwalker descending neurons (MDNs) produced
+240 spikes in the current wide-heading thorax-frame trial and 392 in
+the head-plane trial over three seconds. All four first spiked at
+0.08 s. Their 200 ms peak rates ranged from 55 to 70 Hz in the
+thorax-frame trial and 60 to 90 Hz in the head-plane trial. In live
+flies, MDNs help implement backward walking. The present body receives
+forward and steering commands but has no actuator binding for MDN.
+The pinned atlas lists 463 MDN contacts to the two identified LBL40
+cells, plus connections to AN00A006 and DNg64, which provide signed
+inhibitory input to the measured forward cells. The activity and
+anatomy establish a candidate cause of forward suppression. They leave
+the effect on forward output and the corresponding backward gait
+unverified.
+[Backward motor circuit](https://doi.org/10.1038/s41467-020-19936-x)
 
 #### Spike-frequency adaptation in recorded circuits
 
@@ -2865,6 +2902,19 @@ from 9/8 to 2/0 spikes and raised the minimum tip height from 0.195 to
 0.402 mm. Both arms retained at least one foot on sugar throughout.
 Both had zero sustained oral contact, zero pump spikes and zero verified
 meals. The head-plane option remains a development perturbation.
+
+A second matched three-second comparison started 66.6° off the food
+bearing on development seed 24411. Both runs used the current causal
+motor timing and identical inputs other than `native_head_frame_wind`.
+The thorax-frame reference recorded zero DNg97/DNg100 spikes. The
+head-plane run recorded three DNg97 and four DNg100 spikes, producing
+28 nonzero forward-command windows. Closest antenna approach changed
+from 10.109 to 10.055 mm and net yaw from 14.26° to 10.33°. Neither fly
+made foot contact or ate. The archived run used for the initial layout
+had earlier oral actuator timing. The earlier timing changed physical
+pose at 0.04 s and recorded spikes at 0.46 s, so the archive is outside
+this matched comparison. The current result gives no reason to change
+the default wind encoder.
 
 A static search at the verified physical poses varied existing oral
 joint angles while preserving the rest of the body. Candidate poses
