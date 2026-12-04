@@ -1152,6 +1152,18 @@ smallest sampled distal-mesh clearance changed from −21.2 to +0.97 µm.
 The solver recorded mouth contact in four windows. Its deepest reported
 substep overlap was 0.092 µm. These are open-loop body mechanics results.
 
+In matched two-second whole-CNS runs on 24405, enabling the bristle input
+extended continuous two-edge mouth contact from five to ten windows. The
+active run held contact from 1.80 s through the cutoff at 2.00 s. The
+disabled control lost contact at 1.90 s. Both had the same code fingerprint,
+and the input was the sole settings difference. The first neural difference
+occurred at 1.76 s and the first motor and body differences at 1.78 s.
+Live audit verified 100 samples and zero aspiration, swallowing and meals
+in each arm. With the sensor enabled, the bristle cells fired 456 times
+during the wet windows. The filling motors and the recorded MN7 and MN8
+cells were silent during those windows. Both arms used the reference
+collision settings.
+
 #### Search from outside tarsal reach
 
 The native L1/L2 vision active pilot on development seed 24411 finished
@@ -1181,10 +1193,11 @@ the Bolt candidates produced 4–13 DNg97 and 19–28 DNg100 spikes. These
 off-body comparisons test circuit recruitment. Live activity is being
 recorded in a short matched development trial.
 
-Expanding the replay to the full modeled antennal lobe and its archived
-gain settings produced 256–271 Bolt-candidate spikes in six seconds
-with odor and wind. The basal-odor comparison with replayed wind
-produced 232–280 spikes. All nine sensory runs had zero DNg97 and
+Expanding the replay to the full modeled antennal lobe produced 256–271
+Bolt-candidate spikes in six seconds with odor and wind. The earlier
+diagnostic reset restored source weights after calibration, so those
+figures describe the source weights. The basal-odor comparison with
+replayed wind produced 232–280 spikes. All nine sensory runs had zero DNg97 and
 DNg100 spikes. In the combined condition, their highest voltages at
 the ends of sampled windows were −51.99 and −51.89 mV. The generic
 spike threshold is −45 mV. The direct 10 Hz Bolt diagnostic generated
@@ -1456,6 +1469,27 @@ samples in the active trial and 215 of 300 samples in the blind trial.
 This is the G129 halting-pathway cell identified by the FlyBase annotation.
 The input responsible for its sustained recruitment remains unresolved.
 [Halting circuit](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)
+
+In both later one-second whole-CNS observations, GNG316 supplied the
+largest recorded positive weighted input to DNge129. MaleCNS has four
+neuron-pair connections here with 883 cholinergic contacts in total.
+The odor-enabled trace recorded its first DNge129 spike before the first
+GNG316 spike. The relay can contribute to ongoing inhibition while the
+first DNge129 spike has another source. The two archives have different
+code fingerprints. [GNG316 atlas](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/GNG316.html)
+
+In a signed 512-neuron slice, reproducing the archived GNG316 spike counts
+in two plausible within-window timings generated 54–64 DNge129 spikes
+from the odor-enabled recording and 102–107 from the odor-blind one.
+With identical diagnostic visual pulses, DNg100 fired 88 times in the
+reference. Its count fell to 61–62 or 39–45 when the corresponding
+GNG316 recording was added. Omitting only the four relay connections in
+the isolated diagnostic returned the counts to 79–88. The link omission
+was confined to the slice. In a separate 6,190-neuron replay, the archived
+antennal-lobe and hunger gains were applied after each diagnostic reset.
+One second of reconstructed odor and wind produced no GNG316, DNge129,
+or walking-command spikes in that slice. The whole-CNS source of the
+GNG316 activity still needs to be identified.
 
 The optic slice was instrumented to measure voltage as well as spikes.
 The physical eye replay produced a maximum T5 sample-end rise of 2.85 mV
