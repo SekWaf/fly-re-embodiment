@@ -3739,3 +3739,40 @@ antenna distance rose from 10.109 to 10.426 mm. Neither trial had foot
 contact, mouth contact, or a finished serving. Under the whole body's
 sensory inputs, the odor projection response persisted without recruiting
 the forward readout. The combined setting remains a development probe.
+
+#### From the lateral horn to descending walking commands
+
+Kim et al. found that silencing PD2a1/b1 impaired sustained upwind
+walking at lower stimulus intensity, while silencing PV5a1 impaired
+the transient upwind surge after a stimulus increase. The published
+assay establishes these roles in upwind movement and leaves the route
+to particular walking command neurons open.
+[Published perturbations and paired recordings](https://doi.org/10.1016/j.cub.2025.05.051)
+
+The pinned MaleCNS graph contains 1,195 simple three-edge routes from
+these lateral horn neurons to DNg97 or DNg100 with at least five
+contacts per edge and known modeled signs. It contains no one- or
+two-edge routes meeting that floor. The native runtime graph retains
+all 1,195 routes. The five-contact floor defines the recorded slice.
+Weaker contacts and longer paths remain outside this route selection.
+
+An observation-only recording matched the first 75 windows of the
+stock wide-start development trial. The recurrent replay monitored 185
+cells, including the 152 route intermediates. It recomputed 3,820
+connections among the monitored cells and used recorded DM1 spikes and
+the original inputs from outside the slice. The stock replay matched
+every spike and sampled states within 9.19 × 10⁻¹² mV.
+
+The measured target-specific synaptic kinetics increased PV5a1 output
+from two to 109 spikes with equal integrated projection input, or to 45
+spikes when scaled by donor contact counts. The same two comparisons
+changed PD2a1/b1 from 217 to 184 or 54 spikes, respectively. Neither
+walking group fired in either case or in the contact-scaled variants
+applied to one family at a time. The equal-integral comparison altered
+DNg97 sampled voltage by up to 2.99 mV in absolute terms, but its peak
+sampled voltage was unchanged. In the strongest all-excitatory route
+from PD2a1 to DNg97, CRE011 and LAL081 produced 39 and two spikes.
+The two LAL081 spikes supplied 2.2% of the recorded excitatory impulse
+into that DNg97 cell. The measured timing of these odor inputs alone
+does not recruit the forward commands in this recurrent slice. Its
+boundary inputs are fixed and the result supplies no behavioral credit.
