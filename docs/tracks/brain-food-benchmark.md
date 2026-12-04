@@ -3776,3 +3776,40 @@ The two LAL081 spikes supplied 2.2% of the recorded excitatory impulse
 into that DNg97 cell. The measured timing of these odor inputs alone
 does not recruit the forward commands in this recurrent slice. Its
 boundary inputs are fixed and the result supplies no behavioral credit.
+
+#### Chamber transport with published motor timing
+
+Sui et al.'s Fig. 1e data record one motor neuron at a time with
+synchronized films of the cibarial chamber. Reanalysis used their
+recording windows and event detection thresholds. Fourteen recordings
+cover the four pump motor classes. For a mechanical positive control,
+one representative cycle per recording was chosen by proximity to that
+recording's median period, spike count and phases. Cycle timing was
+aligned to observed chamber minima. Combining the four classes across
+recordings gave 128 synthetic four-motor inputs. They are phase-aligned
+composites from different flies. They are not simultaneous four-neuron
+recordings. Each composite was replayed for three cycles at four offsets
+relative to the current 20 ms control boundary.
+[Published feeding recordings](https://doi.org/10.1038/s41593-026-02412-y)
+· [Authors' Fig. 1e data](https://github.com/Junjie-Yi/Motoneurons-generate-motor-sequences-via-a-feedforward-disinhibition-cascade/tree/c2f846ffcaf32f5f4ad215262ac877fbb69b5fc0/fig1e)
+
+With a continuously wet inlet, the stock 20 ms spike-presence model
+swallowed liquid in 440 of 512 replays. Across the four bin offsets the
+counts ranged from 102 to 120 of 128. Keeping individual spike times,
+then applying the existing offline episode model with assumed 10, 20,
+and 40 ms muscle pulses, gave 512, 496, and 492 positive wet replays.
+All corresponding dry controls aspirated and swallowed zero. Chamber
+liquid plus cumulative swallowed volume equaled cumulative aspiration
+in every replay. These tests show that the chamber can transport liquid
+and that the coarse time bins can erase transport in some phase patterns.
+The pulse durations were sensitivity settings. No duration was fitted
+to the recorded chamber motion or enabled in the live controller.
+
+Separately, reconstructing the archived near-food geometry at the
+physics timestep verified two open, wet inlet intervals of 1.8 and 2.0
+ms. With the model's 91 ms full-power fill time, the 3.8 ms total inlet
+exposure bounds aspiration at 0.0418 chamber volumes even if maximum
+expansion were available the entire time. Continuous exterior contact
+peaked at 64.9 ms. The timed motor control does not overcome those
+geometry limits. No synthetic spikes were supplied to an embodied
+trial or counted toward a bout.
