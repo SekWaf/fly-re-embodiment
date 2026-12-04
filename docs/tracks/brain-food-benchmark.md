@@ -3991,3 +3991,65 @@ was no exposed wetted inlet, aspiration, swallowing, or verified bout.
 The independent watcher matched all 59 recorded pump spikes. This
 restores sustained physical exterior contact in one near-food
 development layout. The native two-serving benchmark remains pending.
+
+#### Neural inputs during sustained mouth contact
+
+An observation-only repeat of the partitioned 24405 trial reproduced
+all 150 archived trajectory and pump samples. A recurrent replay of
+the recorded arrivals reconstructed every spike in the monitored
+subcircuit, with maximum sampled state error of 2.84 × 10⁻¹⁴.
+Across the first 0.4868 s of physical mouth contact, the left and right
+bristle groups fired 310 and 211 spikes. Neither side's MN7 labellar
+openers fired in time to actuate within that interval. The recorded
+bristle arrivals delivered 823.9 units of summed excitatory weight to
+the two left MN7 cells and 17.9 to the two right cells. These sums
+measure received spikes weighted by the model synapses.
+
+In the local replay, omitting direct GNG054 and GNG462 inhibition into
+MN7 produced ten left opener spikes in the first contact interval.
+Omitting all direct MN7 inhibition produced 22 left spikes across the
+same interval. The right cells stayed silent in both cases. Removing
+direct inhibition from the GNG472 opener input or the GNG174 pump
+input also left those groups silent during contact. Omitting all direct
+inhibition from the filling motors recovered three early MN12D spikes.
+Both leading MN12V cells remained silent. These sensitivity tests
+change only the recorded subcircuit and supply no behavioral credit.
+
+The pinned atlas contains 202 direct ipsilateral `BM_Taste` contacts
+onto the left MN7 pair and five onto the right pair. Every one of those
+205 contacts is represented in the loaded graph. The only untyped
+right `MxLbN` input onto right MN7 supplies one additional loaded
+contact. This checks the local loader for the observed side difference.
+Physiology reports direct bristle excitation of a bilateral opener
+pair. The comparison leaves differences in anatomical coverage,
+cell matching, and physiological synapse strength unresolved.
+[Bristle-to-motor physiology, Figure 6](https://doi.org/10.1126/sciadv.aaw5141)
+
+Digitizing the solid fitted response in Zhou et al. Fig. 1F gives
+approximately 142 Hz at the 10 µm deflection where the model sensor
+currently saturates. The comparison uses a rounded 140 Hz input
+instead of the original assumed 60 Hz. The remainder of the sensor
+model still uses the normalized mechanotransduction current shape in
+Fig. 2E and a 25 µm virtual reach. This calibrates one effective
+firing-rate parameter in a development trial. [Bristle measurements](https://doi.org/10.1126/sciadv.aaw5141)
+
+The two development manifests differ only in the bristle rate. The
+body trajectories first differ at 1.96 s, after the sensory and
+spike records first differ at 1.90 s. Observed bristle spikes from
+1.76 through the 2.20 s input window increased from 521 to 1,473. Both
+conditions emitted two MN12D spikes. In the 140 Hz run they came near
+1.944 and 2.080 s, compared with 2.916 and 2.939 s in the 60 Hz run.
+Neither run recruited MN7 during sustained contact or filling. Each
+recorded twelve left MN7 spikes overall and zero right spikes.
+
+The 140 Hz live run recorded 23 wet surface windows and zero wet inlet
+windows, with zero aspiration, swallowing, or bouts. Its independent
+0.1 ms body replay reproduced all 150 poses and measured 0.4859 s of
+continuous exterior contact. All 40 ms of filling effort overlapped wet
+projected grooves. The largest signed opening during that overlap was
+0.611 µm, below the model's 5 µm exposure threshold. Even the
+instantaneous-access upper bound for any positive opening gave zero
+swallowing. The measured increase in bristle drive advanced filling
+into the first sustained contact interval on this development trace.
+Opening and transport remain unresolved. Production defaults and
+the frozen 30-second cohort are unchanged.
