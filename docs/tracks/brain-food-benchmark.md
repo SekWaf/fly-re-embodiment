@@ -353,29 +353,33 @@ the scores. The compound-eye display is a reconstructed replay view.
 
 `configs/food_neural.toml` enables `neural_control`. The arena computes odor concentration,
 relative wind, and whether contact reaches the tarsi or labellum. The neural network receives
-receptor stimuli. Its live outputs supply the requested forward drive, yaw and proboscis
-extension. Turning and walking use the existing physics and leg controller. The food scorer
+receptor stimuli using the pinned sensory bindings. Native validation restricts configurable
+speed readouts to identified walking-command populations. The live outputs supply forward
+drive, yaw and proboscis extension. Turning and walking use the existing physics and leg
+controller. The food scorer
 requires sustained mouth contact and a current feeding readout for every credited interval.
 The legs follow motor output during scoring. Depleting a serving changes the food and its emitter
 while preserving the neural state, decoder history and airborne odor puffs.
 
 The experimental `connectome = "malecns-v1.0"` binding uses the published v1.0 annotations,
 connection weights and transmitter consensus. The loader checks the original Feather file
-hashes. Leg contact stimulates only the contacted leg's LgLG4 receptors, using root side and
-entry nerve to assign each group. Labellar sugar uses LB3b/LB3c, and bitter uses LB1a–d.
+hashes. Leg contact stimulates only the contacted leg's LgLG4 and LgAG2 receptors, using
+root side and entry nerve to assign each group. LgAG2 is the putative ascending sweet
+population matched to Gr61a anatomy. Labellar sugar uses LB3b/LB3c, and bitter uses LB1a–d.
 The extension decoder reads MN9, MN4a and MN6, and the feeding scorer reads the pharyngeal
-pump motor neurons MN11D/V. The FlyWire branch uses the v1.0 cross-references CB0700 and CB0708
-for the same pump readout. Proboscis extension alone cannot produce a credited bout in either
-native branch. The signed-count LIF model uses documented transmitter-sign
+pump motor neurons MN11D/V. The FlyWire branch resolves these same groups through the v1.0
+cross-references. CB0700 and CB0708 supply the pump readout. CB0701, CB0845 and CB0858
+supply extension. Proboscis extension alone cannot produce a credited bout. The signed-count
+LIF model uses documented transmitter-sign
 assumptions and omits edges whose fast sign is unspecified. These are development bindings.
 [MaleCNS release](https://male-cns.janelia.org/download/) · [Taste circuits](https://doi.org/10.1016/j.cell.2026.08.016)
 
 Use `sequential-freeze --native-settings configs/food_neural.toml --registration PATH` in
 `scripts/brain_food_benchmark.py` to register the native controller on disjoint seeds. The
 native scorer checks that each applied command matches the preceding neural command, that
-actuator requests match the decoder, and that each feeding interval has the neural feeding
-signal and mouth contact. `repeat --dataset DIRECTORY` selects the checked MaleCNS source
-files when the registered configuration selects that model.
+actuator requests match the decoder, and that each feeding interval has the reconstructed
+pump signal from recorded neuron spikes and mouth contact. `repeat --dataset DIRECTORY` selects
+the checked MaleCNS source files when the registered configuration selects that model.
 
 #### Native controller diagnostics
 
@@ -393,6 +397,24 @@ isolated inputs. The calibrated development runs use seeds 24002 and 24003, matc
 odor-blind controls, and the annotated forward-walking readouts P9, oDN1, and BDN2.
 [Descending neuron locomotion experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)
 
+All four calibrated runs completed 12 seconds. The live flies walked farther than their
+odor-blind matches. All four missed the first patch, with zero foot contact and zero meals.
+
+| Seed | Arm | Path length (mm) | Closest antenna distance to the patch center (mm) |
+| --- | --- | ---: | ---: |
+| 24002 | Live | 10.71 | 12.57 |
+| 24002 | Odor-blind | 1.27 | 12.57 |
+| 24003 | Live | 10.75 | 9.40 |
+| 24003 | Odor-blind | 1.19 | 10.38 |
+
+A four-pulse antenna assay tested the calibrated FlyWire response to opposed wind directions,
+with a matched wind-only condition. DNa02 responded to odor pulses, but the monitored PFNa,
+PFNv, EPG, hDeltaC, hDeltaK, PFGs, PFL2 and PFL3 populations produced no spikes during or
+after any condition. The present receptor and LIF setup leaves those navigation circuits
+quiescent under this odor-and-wind stimulus. In isolated wind-and-odor experiments on real
+flies, fan-shaped-body activity can help maintain upwind orientation during odor gaps.
+[Olfactory navigation and working-memory experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC13518903/)
+
 In the MaleCNS model, a 50 Hz stimulus to left-front leg sweet receptors generated 20
 ascending relay spikes and zero extension and pump spikes. The mirrored right-front
 stimulus generated four relay spikes, with extension and pump still silent. Labellar
@@ -405,3 +427,33 @@ normal ingestion. The body model currently supplies tarsal and labellar input to
 loop. It does not simulate liquid passing through the pharynx or the resulting sensory
 feedback. [Density calibration](https://github.com/gianlucamazza/flymsg/blob/main/docs/model.md#synapse-weight-scaled-for-synapse-density)
 · [Pharyngeal sensory control of swallowing](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616994/)
+
+A fixed-drive body calibration established a separate geometric limit. With no walking and
+the existing fully extended mouth, the lowest tip point was 0.173 mm above the floor. With the
+articulated neck at 12° down, the lowest point was 0.063 mm. At 15° down, the tip spent 0.78 s
+continuously within the 0.06 mm contact height. These are actuator-envelope measurements with
+forced commands and no feeding score. `neural_neck_pitch = true` enables an experimental neck
+decoder in the native loop. It reads only the bilateral CvN7 spikes (CB0831 in FlyWire) and
+drives the neck toward a 15° downward pose at saturation. This uses the upper end of the
+reported 10–15° convergence range. The rate conversion is a model assumption. The native
+trace carries both the neural request and the pitch target received by the body.
+[CvN7 activation and head posture](https://doi.org/10.1038/s41586-024-07222-5)
+
+In a separate MaleCNS assay, labellar sucrose generated 39 CvN7 spikes. A left or right
+foreleg sucrose input to LgLG4 alone reached the ascending taste relay but generated zero
+CvN7 spikes. That leaves a gap between the first taste on the leg and reaching with the
+mouth. Including both LgLG4 and LgAG2 at 50 Hz increased left foreleg AN01B004 output from
+19 to 29 spikes and produced two CvN7 spikes. Foreleg stimulation still produced zero
+spikes in Bract I/II, Roundup, the extension group or the pharyngeal pump. The downloaded
+graph contains 378 and 245 synapses from AN01B004 to Bract I and II, 319 from Bract II to
+Roundup and 381 from Roundup to MN9 across the corresponding types. The wiring is present
+and the model failed to recruit the pathway with the tested sensory inputs. The ordinary
+12-second MaleCNS development trial also had zero contacts and zero meals.
+[Taste circuit and receptor mapping](https://doi.org/10.1016/j.cell.2026.08.016)
+· [Gr61a cell responses to sugars](https://doi.org/10.1371/journal.pone.0056304)
+
+The latest FlyWire and MaleCNS integration checks each completed 30 coupling samples
+with neural neck commands and passed the independent actuator and pump audit. The MaleCNS
+check began with sugar within tarsal reach to check the contact path and recorded zero meals.
+The native controller has yet to produce a verified meal in these development trials. The
+frozen 30-second confirmation and its three replay selections remain pending.

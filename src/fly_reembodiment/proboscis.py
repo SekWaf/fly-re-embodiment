@@ -251,6 +251,7 @@ class ProboscisReadout:
     _smooth: float = field(default=0.0, repr=False)
     smooth_s: float = 0.1  # window over which spike counts become a rate; hand-set
     frozen: bool = False  # control only: the proboscis never moves (tip geometry stays real)
+    motor_group: str | None = None
 
     def __post_init__(self):
         if not self.ids:
@@ -265,12 +266,16 @@ class ProboscisReadout:
 
     @property
     def provenance(self) -> Provenance:
+        binding = (
+            f"{self.motor_group} drive one shared extension channel"
+            if self.motor_group
+            else "individual muscle identities unresolved; one extension channel"
+        )
         return Provenance(
             "brain",
             f"proboscis extension from the {len(self.ids)} proboscis motor neurons' spike rate "
             f"(full at {self.full_rate_hz:g} Hz; lag {self.rise_s:g}/{self.fall_s:g} s: "
-            "hand-set); joint ranges from the flybody model, spring return; muscle identity "
-            "of each neuron unknown (one channel, UNVERIFIED)",
+            f"hand-set); joint ranges from the flybody model, spring return; {binding}",
             "flybody joints.yaml; McKellar et al. 2020 eLife 9:e54978 (motor neuron names)",
         )
 
@@ -291,6 +296,46 @@ class ProboscisReadout:
 
     def reset(self) -> None:
         self.extension, self.rate_hz, self._smooth = 0.0, 0.0, 0.0
+
+
+@dataclass
+class NeckPitchReadout:
+    """The bilateral CvN7 output shifts the equilibrium of the physical head pitch servo."""
+
+    ids: list
+    rate_hz: float = 0.0
+    pitch_rad: float = 0.0
+    name: str = "neck_pitch"
+
+    def __post_init__(self):
+        if len(self.ids) != 2 or len(set(self.ids)) != 2:
+            raise ValueError("neck pitch requires the two distinct CvN7 motor neurons")
+
+    @property
+    def readout_ids(self) -> list:
+        return self.ids
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "brain",
+            "CvN7 spike output biases the pitch servo from neutral toward 15 degrees down; "
+            "the linear scale saturates at 40 pooled Hz and uses a 0.135 s filter. This is a "
+            "one-axis approximation to the measured proprioceptive convergence",
+            "Gorko et al. 2024 Nat 628:596, Fig. 1 and Extended Data Fig. 5",
+        )
+
+    def read(self, rates, ctx) -> dict:
+        instantaneous = sum(ctx.spike_counts.get(cell, 0) for cell in self.ids) / ctx.dt
+        self.rate_hz += -math.expm1(-ctx.dt / 0.135) * (instantaneous - self.rate_hz)
+        self.pitch_rad = math.radians(15.0) * min(1.0, self.rate_hz / 40.0)
+        return self.row()
+
+    def row(self) -> dict:
+        return {"neck_pitch_rad": self.pitch_rad}
+
+    def reset(self) -> None:
+        self.rate_hz, self.pitch_rad = 0.0, 0.0
 
 
 @dataclass

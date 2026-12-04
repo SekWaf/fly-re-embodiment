@@ -422,17 +422,13 @@ def make_handmade(config: dict) -> BilateralOdorSteering:
 
 def validate_food_config(config: dict) -> list[FoodPatch]:
     neural_control = config.get("neural_control", False)
+    if config.get("neural_neck_pitch") and not neural_control:
+        raise ValueError("neural_neck_pitch requires neural_control")
     if config.get("connectome", "flywire-v783") not in ("flywire-v783", "malecns-v1.0"):
         raise ValueError("Unsupported connectome source")
     male_cns = config.get("connectome") == "malecns-v1.0"
-    if male_cns and (
-        not neural_control
-        or config.get("engine") != "fast"
-        or config.get("orn_model") != "measured"
-        or validate_senses(config.get("senses", ("smell",))) != ("smell",)
-        or config.get("leg_taste")
-    ):
-        raise ValueError("MaleCNS requires the native neural loop and MaleCNS sensory bindings")
+    if male_cns and (not neural_control or config.get("engine") != "fast"):
+        raise ValueError("MaleCNS requires the fast native neural loop")
     if neural_control:
         overrides = (
             "extra_parts",
@@ -442,6 +438,9 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             "dn_drive_hz",
             "command_drive_hz",
             "steer_lean",
+            "feeding_manifest",
+            "leg_taste",
+            "orn_table",
             "leg_sugar_brake",
             "tarsal_feeding_approach",
             "lower_on_sugar",
@@ -458,16 +457,23 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             or config.get("motor_mapping") != "measured"
             or config.get("speed_mapping") != "measured"
             or config.get("eating_rule") != "brain"
+            or config.get("orn_model") != "measured"
+            or validate_senses(config.get("senses", ("smell",))) != ("smell",)
             or not config.get("proboscis")
             or "proboscis_touch_height_mm" not in config
             or config.get("navigation", "odor") not in ("odor", "plume")
         ):
             raise ValueError(
-                "neural_control requires neural yaw, speed, and physical proboscis feeding"
+                "neural_control requires mapped smell, neural yaw and speed, and physical feeding"
             )
+        speed_types = config.get("speed_cell_types") or []
+        if not set(speed_types).issubset({"CB0257", "DNp09", "DNg97", "DNg100"}):
+            raise ValueError("neural_control requires identified walking-command cell types")
         if config.get("navigation") == "plume" and "wind_to_deg" not in config:
             raise ValueError("neural_control requires an independent wind direction for plume runs")
-        if config["proboscis_touch_height_mm"] > 0.06 or config["eat_s"] < 0.4:
+        if not 0 < config["proboscis_touch_height_mm"] <= 0.06 or not (
+            math.isfinite(config["eat_s"]) and config["eat_s"] >= 0.4
+        ):
             raise ValueError("neural_control requires the registered mouth-contact and bout limits")
     portion = config.get("food_meals_per_patch")
     if portion is not None and (
@@ -1127,7 +1133,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
 
         fm = (
             circuit
-            if "pump_motor_ids" in circuit
+            if config.get("connectome") == "malecns-v1.0"
             else feeding_manifest(
                 Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
             )
@@ -1154,9 +1160,13 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         )
         native = config.get("neural_control", False)
         pump_ids = fm.get("pump_motor_ids")
+        extension_ids = fm["proboscis_motor_ids"]
         if native and pump_ids is None:
-            # MaleCNS v1.0 cross-references MN11D and MN11V to these FlyWire cell types.
-            pump_ids = list(table.index[table.cell_type.isin(("CB0700", "CB0708"))])
+            from .motor import type_ids
+
+            # MaleCNS v1.0 cross-references the pump and extension motor types to FlyWire.
+            pump_ids = type_ids(table, ("CB0700", "CB0708"))
+            extension_ids = type_ids(table, ("CB0701", "CB0845", "CB0858"))
         parts.readouts.append(
             FeedingReadout(
                 pump_ids if native else fm["proboscis_motor_ids"],
@@ -1168,7 +1178,9 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
             parts.readouts.append(
                 ProboscisReadout(
-                    fm["proboscis_motor_ids"], frozen=bool(config.get("proboscis_frozen"))
+                    extension_ids,
+                    frozen=bool(config.get("proboscis_frozen")),
+                    motor_group="MN9/MN4a/MN6" if native else None,
                 )
             )
     elif "taste" in senses:
@@ -1178,6 +1190,12 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 taste["sugar_ids"] + taste["water_ids"], float(config.get("taste_rate_hz", 100.0))
             )
         )
+    if config.get("neural_neck_pitch"):
+        from .motor import type_ids
+        from .proboscis import NeckPitchReadout
+
+        neck_type = "CvN7" if config.get("connectome") == "malecns-v1.0" else "CB0831"
+        parts.readouts.append(NeckPitchReadout(type_ids(table, (neck_type,))))
     if "taste" in senses:
         parts.feeding_ids = list(manifest["feeding_ids"])
     wind = make_wind_sense(config, dataset, table) if plume_mode else None
@@ -1443,13 +1461,14 @@ def run_food_seeking(
         write_json(output / "parts.json", ledger_rows)
         eyes = parts.needs_eyes
         marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if eyes else None
+        neural_neck_pitch = config.get("neural_neck_pitch", False)
         with (body_factory or FlyGymBody)(
             seed=config["seed"],
             render=config["video"],
             vision=eyes,
             food_marks=marks,
             proboscis=bool(config.get("proboscis")),
-            head_aim=mouth_aim is not None,
+            head_aim=mouth_aim is not None or neural_neck_pitch,
             anatomical_hinge=bool(config.get("proboscis_anatomical_hinge")),
             spawn_yaw_deg=float(config.get("spawn_yaw_deg", 0.0)),
             reflected_stride_curves=reflected_strides,
@@ -1673,6 +1692,8 @@ def run_food_seeking(
                     if holding or approaching:
                         extension = max(extension, leg_drive.level)
                     body.set_proboscis(extension)
+                if neural_neck_pitch:
+                    body.set_aim(0.0, signals["neck_pitch_rad"], 0.0)
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
                 if neural_control:
                     if "forward" not in signals or "turn_delta" not in signals:
@@ -1726,9 +1747,13 @@ def run_food_seeking(
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
                 if neural_control:
+                    row["proboscis_extension"] = round(body.proboscis_extension, 4)
                     row["neural_motor"] = {
                         key: signals[key] for key in ("forward", "turn_delta", "proboscis", "eat")
                     }
+                    if neural_neck_pitch:
+                        row["neural_motor"]["neck_pitch_rad"] = signals["neck_pitch_rad"]
+                        row["applied_neck_pitch_rad"] = body.neck_pitch_command_rad
                 if chooser.brake is not None:
                     row |= chooser.brake.row()
                 if config.get("lower_on_sugar"):
@@ -1880,11 +1905,20 @@ def run_food_seeking(
             else "Food search - hand-made odor steering, no brain"
         )
         plot_trace(output / "diagnostics.png", rows, title)
+        native_readout = {}
+        if neural_control:
+            pump = next(part for part in parts.readouts if part.name == "feeding")
+            native_readout["pump_readout"] = {
+                "ids": pump.readout_ids,
+                "window_s": pump.window_s,
+                "threshold": pump.threshold,
+            }
         recorder.finish(
             metrics,
             brain=brain.metadata if brain_mode else None,
             parts=ledger_rows,
             initial_yaw_rad=initial.yaw_rad,
+            **native_readout,
         )
         return metrics
     finally:

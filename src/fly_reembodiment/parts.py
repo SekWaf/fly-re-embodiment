@@ -264,14 +264,14 @@ class LegTasteSense:
 
 @dataclass
 class LegSweetReceptors:
-    """Local sugar contact stimulates that leg's native MaleCNS LgLG4 receptors."""
+    """Local sugar contact stimulates that leg's MaleCNS LgLG4 and LgAG2 receptors."""
 
     ids: dict
     rate_hz: float
     name: str = "leg_sugar_receptors"
     provenance = Provenance(
         "measured",
-        "sugar at each tarsus -> its LgLG4 receptor group; firing gain modeled",
+        "sugar at each tarsus -> its LgLG4 and LgAG2 receptor groups; firing gain modeled",
         "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016",
     )
 

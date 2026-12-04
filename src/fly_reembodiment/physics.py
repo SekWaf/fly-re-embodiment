@@ -259,6 +259,11 @@ class FlyGymBody:
             self._aim[name] = min(high, max(low, float(value)))
 
     @property
+    def neck_pitch_command_rad(self) -> float:
+        """The applied pitch target for the neck position servo."""
+        return self._aim["c_thorax-c_head-pitch"]
+
+    @property
     def proboscis_extension(self) -> float:
         """The commanded proboscis extension, 0 (retracted) .. 1 (full)."""
         return self._proboscis_extension

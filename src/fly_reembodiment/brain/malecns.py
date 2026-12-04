@@ -44,7 +44,8 @@ def circuit(table: pd.DataFrame) -> dict:
         side: list(table.index[table.type.isin(("DNa01", "DNa02")) & (table.side == side)])
         for side in SIDES.values()
     }
-    tarsi = table[table.type.eq("LgLG4")]
+    # The local Gr64f-like and ascending Gr61a-like leg sweet pathways both sample sucrose.
+    tarsi = table[table.type.isin(("LgLG4", "LgAG2"))]
     leg_sugar = {
         prefix + leg: list(tarsi.index[(tarsi.rootSide == side) & (tarsi.entryNerve == nerve)])
         for prefix, side in (("l", "L"), ("r", "R"))

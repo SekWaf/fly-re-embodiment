@@ -7,6 +7,7 @@ import random
 import subprocess
 import sys
 import tomllib
+from collections import deque
 from contextlib import ExitStack
 from itertools import pairwise
 from pathlib import Path
@@ -267,13 +268,26 @@ def serving_times(rows, config, verified_meals):
     return finished, balances
 
 
-def audit_neural_motor(rows, config):
-    """Reconstruct both applied and requested drives from the recorded neural outputs."""
+def audit_neural_motor(rows, config, pump):
+    """Recompute actuator requests and feeding output from the recorded brain trace."""
     previous = [0.0, 0.0]
+    neck = config.get("neural_neck_pitch", False)
+    required = {"forward", "turn_delta", "proboscis", "eat"}
+    if neck:
+        required.add("neck_pitch_rad")
+    if not pump or not pump["ids"] or pump["threshold"] < 1 or pump["window_s"] <= 0:
+        raise ValueError("Missing or invalid native pump readout binding")
+    pump_ids = set(pump["ids"])
+    recent = deque(maxlen=max(1, round(pump["window_s"] / config["coupling_s"])))
     for i, row in enumerate(rows):
         signals = row.get("neural_motor", {})
-        if set(signals) != {"forward", "turn_delta", "proboscis", "eat"}:
+        if set(signals) != required:
             raise ValueError(f"Missing native neural motor output at sample {i}")
+        counts = row.get("spike_counts", {})
+        if not pump_ids.issubset(counts):
+            raise ValueError(f"Missing pump spike counts at sample {i}")
+        recent.append(sum(counts[cell] for cell in pump_ids))
+        pump_active = sum(recent) >= pump["threshold"]
         if config.get("reflected_stride_turns"):
             drive = reflected_turn_drive(
                 signals["forward"], signals["turn_delta"], preserve_forward=True
@@ -289,7 +303,9 @@ def audit_neural_motor(rows, config):
             row["drive"] != previous
             or row["decided_drive"] != list(drive)
             or row["proboscis_extension"] != round(signals["proboscis"], 4)
+            or signals["eat"] != pump_active
             or (row["eating"] and not (signals["eat"] and row["labellum_on_food"]))
+            or (neck and row.get("applied_neck_pitch_rad") != signals["neck_pitch_rad"])
         ):
             raise ValueError(
                 f"Actuation or feeding disagrees with the neural readout at sample {i}"
@@ -330,7 +346,7 @@ def score(folder, config, arm):
         raise ValueError(f"The disconnected arm sent a turning command: {folder}")
     if config.get("neural_control"):
         foraging.validate_food_config(config)
-        audit_neural_motor(rows, config)
+        audit_neural_motor(rows, config, manifest.get("pump_readout"))
     contact = next(
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,

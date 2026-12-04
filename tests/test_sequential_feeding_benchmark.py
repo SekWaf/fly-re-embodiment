@@ -58,11 +58,15 @@ def test_native_audit_rejects_an_externally_forced_stop(sequence):
         "proboscis_extension": 0.6,
         "eating": True,
         "labellum_on_food": True,
+        "spike_counts": {"pump": 1},
     }
-    config = {"reflected_stride_turns": True}
-    benchmark.audit_neural_motor([row], config)
+    config = {"reflected_stride_turns": True, "coupling_s": 0.02}
+    pump = {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    benchmark.audit_neural_motor([row], config, pump)
     with pytest.raises(ValueError, match="disagrees with the neural readout"):
-        benchmark.audit_neural_motor([row | {"decided_drive": [0.0, 0.0]}], config)
+        benchmark.audit_neural_motor([row | {"decided_drive": [0.0, 0.0]}], config, pump)
+    with pytest.raises(ValueError, match="disagrees with the neural readout"):
+        benchmark.audit_neural_motor([row | {"spike_counts": {"pump": 0}}], config, pump)
 
 
 def test_native_feeding_counts_uninterrupted_neural_pumping(sequence):

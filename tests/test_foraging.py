@@ -218,7 +218,16 @@ def test_portion_only_advances_on_complete_meals(tmp_path, monkeypatch, next_pat
 
 @pytest.mark.parametrize(
     "override",
-    ["navigation_cx", "leg_sugar_brake", "tarsal_feeding_approach", "dn_drive_hz", "steer_lean"],
+    [
+        "navigation_cx",
+        "leg_sugar_brake",
+        "tarsal_feeding_approach",
+        "dn_drive_hz",
+        "steer_lean",
+        "feeding_manifest",
+        "leg_taste",
+        "orn_table",
+    ],
 )
 def test_neural_control_rejects_external_behavior_overrides(override):
     config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
@@ -235,7 +244,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     from fly_reembodiment.interfaces import Observation
     from fly_reembodiment.motor import MeasuredSteeringReadout, WalkingCommandReadout
     from fly_reembodiment.parts import LegSweetReceptors
-    from fly_reembodiment.proboscis import ProboscisReadout
+    from fly_reembodiment.proboscis import NeckPitchReadout, ProboscisReadout
 
     class Body:
         proboscis = True
@@ -268,13 +277,18 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
 
         def set_proboscis(self, extension):
             self.commands.append(extension)
+            self.proboscis_extension = extension
+
+        def set_aim(self, head_yaw, head_pitch, mouth_yaw):
+            assert head_yaw == mouth_yaw == 0
+            self.neck_pitch_command_rad = head_pitch
 
         def advance(self, dt, drive):
             self.time += dt
 
     class Brain:
         def __init__(self):
-            self.readout_ids = ["extend", "pump", "walk"]
+            self.readout_ids = ["extend", "pump", "walk", "neck_left", "neck_right"]
             self.metadata = {}
             self.stimuli = []
 
@@ -284,6 +298,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
             self.last_spike_counts = {
                 "extend": int(sugar),
                 "pump": int(sugar and len(self.stimuli) > 3),
+                "neck_left": int(sugar),
             }
             return {"walk": 25.0}
 
@@ -301,6 +316,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
             speed,
             FeedingReadout(["pump"], 1, hold_s=0),
             ProboscisReadout(["extend"]),
+            NeckPitchReadout(["neck_left", "neck_right"]),
         ],
         steering=steering,
         speed=speed,
@@ -315,6 +331,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
     config.update(
         navigation="odor",
+        neural_neck_pitch=True,
         max_duration_s=0.8,
         foods_mm=[[0, 0], [5, 0]],
         food_meals_per_patch=1,
@@ -325,6 +342,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     output = tmp_path / "run"
     metrics = foraging.run_food_seeking(config, output, body_factory=Body)
     rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["pump_readout"] == {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
     handoff = next(i for i, row in enumerate(rows) if row["food_index"] == 1)
     assert handoff == 24
     assert all(row["labellum_on_food"] and not row["eating"] for row in rows[:3])
@@ -332,6 +351,10 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     assert all(row["decided_drive"][0] > 0 for row in rows if row["eating"])
     assert rows[handoff]["command_hz"] > rows[handoff - 1]["command_hz"]
     assert rows[handoff]["proboscis_extension"] > 0
+    assert rows[handoff]["applied_neck_pitch_rad"] > 0
+    assert all(
+        row["applied_neck_pitch_rad"] == row["neural_motor"]["neck_pitch_rad"] for row in rows
+    )
     assert brain.stimuli[0]["left_foot"] == 50.0 and "right_foot" not in brain.stimuli[0]
     assert "left_foot" not in brain.stimuli[handoff]
 
