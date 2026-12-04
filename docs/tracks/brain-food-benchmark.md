@@ -3832,3 +3832,55 @@ remains active from an earlier spike. A controlled end-to-end test
 checks a 15 ms motor offset, transport across a window boundary,
 and rejection of a timestamp between neural ticks. The original
 archived 20 ms traces still reproduce their measured transport.
+
+The matched live-body check ran both timing modes for 150 windows on
+development seed 24405. Body poses, neural spike counts, and applied
+commands matched throughout. The timed path's 37 motor spikes agreed
+with an independent spike-time reader. Under the older point-contact
+proxy, both arms held contact for 0.30 s. The legacy and timed versions
+aspirated 0.440 and 0.452 chamber volumes and swallowed 0.151 and 0.166
+respectively. Both finished with zero verified bouts. These trials
+verify the live timing path within reach and use the earlier contact
+proxy without an articulated liquid inlet.
+
+In a separate body-only replay of the timed run, the recorded 14 MN7
+spikes drove the existing articulated lobes. The replay retained the
+same recorded leg, neck, extension and pump commands. With the mouth
+floor collider enabled, the longest exterior contact was 0.419 s.
+Without it the longest contact was 0.4211 s. The largest signed lip
+gap was 7.83 µm in both versions, but neither recorded any interval
+with an open, submerged inlet. All 59.9 ms of filling muscle activity
+therefore occurred without a wetted inlet and both replays returned
+zero aspiration. This distinguishes sustained exterior contact from
+liquid access at the mouth. The recorded commands came from the older
+body and have yet to be reproduced in the live articulated body.
+
+The adult *Drosophila* anatomical atlas shows six pseudotracheal
+grooves on each inner labellar lobe. The current articulated model
+has one central inlet check and no representation of those grooves.
+The source identifies a specific fluid collection surface to model.
+Any replacement needs physical contact at the exposed intake surface
+and a fluid path to the chamber, with dry and outer-face contact controls.
+[Adult fly anatomy, Figures 26–28](https://doi.org/10.1093/genetics/iyae129)
+
+#### Flat-ground leg mechanics during mouth contact
+
+The stock physical replay matched all 150 body and mouth-geometry
+windows in the earlier articulated pivot trial. FlyGym detected no
+stumbles or retractions over its 30,000 physics ticks. Disabling the
+stumble correction reproduced identical motion and mouth contact.
+The rough-terrain reflexes did not contribute to this archived loss
+of contact. [NeuroMechFly v2 controller](https://doi.org/10.1038/s41592-024-02497-y)
+
+Two body-only trajectory changes kept the recorded neural commands,
+leg phases and adhesion schedule. Both moved nominal stance height
+toward each leg's median stance height while preserving horizontal
+foot targets. One tapered the correction inside stance. The other
+applied it throughout stance and blended it into the adjacent swing.
+At the nominal amplitude the latter left no more than 1.35 µm of
+stance-height variation per trajectory, with horizontal target error
+below 1 µm. In the body replay, torso-height variation over the contact
+period was 129.5 µm stock, 129.2 µm with the tapered fit and 121.2 µm
+with the full stance fit. Their longest exterior contacts were 64.9,
+66.6 and 63.2 ms respectively. All three recorded four separate
+contact episodes. These changes do not sustain contact on the archived pivot.
