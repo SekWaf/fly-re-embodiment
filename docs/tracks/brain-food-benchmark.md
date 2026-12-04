@@ -3727,3 +3727,15 @@ had no body, food contact, or behavioral success criterion. The electrical
 pairs are a physiology-based model approximation, and a separate
 electrical-only arm has yet to be tested. These results do not establish
 sustained forward travel or completion of either serving.
+
+The matched live-body development comparison on seed 24411 completed
+all 150 windows in each arm. The two trials used identical source,
+initial position and heading. The combined odor settings were the only
+behavioral configuration change. The two DM1 projection neurons
+produced 995 spikes in the stock trial and 1,087 with the combined
+setting. Neither DNg97 nor DNg100 fired in either trial, and both sent
+zero forward drive. Net yaw fell from 14.26° to 4.95°, and the closest
+antenna distance rose from 10.109 to 10.426 mm. Neither trial had foot
+contact, mouth contact, or a finished serving. Under the whole body's
+sensory inputs, the odor projection response persisted without recruiting
+the forward readout. The combined setting remains a development probe.
