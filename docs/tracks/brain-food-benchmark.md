@@ -596,3 +596,57 @@ actual joint angles. At the 0.158 mm minimum the physical neck was pitched
 pose thus already had substantial neck pitch. It fell short during partial
 mouth extension, without the sustained full extension of the earlier physical
 envelope check.
+
+#### Repeated forefoot response and loss of sustained extension
+
+The fourfold ascending relay sensitivity test was repeated with identical
+stimuli on two fresh development seeds. Each pulse lasted 0.5 s. Clean air
+produced zero MN9 and MN4a spikes in all three seeds.
+
+| Seed | Left forefoot MN9 / MN4a | Right forefoot MN9 / MN4a | Both forefeet MN9 / MN4a |
+| --- | ---: | ---: | ---: |
+| 24402 | 48 / 67 | 5 / 0 | 80 / 106 |
+| 24403 | 85 / 124 | 8 / 0 | 76 / 114 |
+| 24404 | 88 / 125 | 94 / 148 | 65 / 91 |
+
+The right-foot failure is intermittent. Its circuit can recruit both motor
+groups under this calibration. The two new physical trials with chemical and
+electrical calibration both ended with zero verified meals. The minimum
+labellar landmark heights were 0.481 mm (24403) and 0.079 mm (24404). Both
+forefeet stayed on the patch in all 100 samples per trial. In 24404 the static
+mesh's distal surface reached 0.043 mm above the floor. Projecting straight
+hair tips along the local outward normals at the high end of the measured
+length range (50 µm) left at least 0.0012 mm clearance in this replay. That
+envelope is an approximation, not a contact event. The registered landmark
+and 0.06 mm limit stayed in use.
+[Measured taste sensillum lengths](https://elifesciences.org/articles/64317)
+
+The isolated 1.4 s taste pulse (seed 24405) showed that simulated receptor
+activity persisted while the mouth command diminished. Counts in the early
+and late 0.40 s windows were 1,021 and 1,034 for the two tarsal receptor
+groups together, 58 and 7 for MN9, 81 and 5 for MN4a, and 157 and zero for
+MN11D/V. Silencing Sink/DNg61 reproduced the intact totals. Silencing
+Roundup/GNG108 increased the late MN9, MN4a and MN11D/V counts to 79, 116
+and 174, respectively, with a concurrent reduction in MN6. Cutting the
+feedback from DNg103 only to the taste receptors also restored some late
+activity. These perturbations locate competing pathways in the model.
+They change the network and do not establish physiological repair.
+
+The separate-joint replay used the approximate 23° and 17° movements at the
+haustellum under isolated MN9 and MN4 activation as anchor points. Its
+simultaneous response was interpolated up to the existing travel limit.
+That version moved the mouth farther from the surface in all three replays.
+The controlled study also reports separate joint onsets, with mean
+haustellum onset about 75 ms after rostrum lifting.
+[Isolated joint activation](https://doi.org/10.7554/eLife.54978) ·
+[Timing of the natural extension sequence](https://doi.org/10.7554/eLife.19892)
+
+In the odor assay, four simulated hours of food deprivation amplified the
+projection-neuron response. It still produced zero rightward spike difference
+in DNa02 under the strong right-antenna input, with one spike on each side.
+The baseline right-side pulses excited the antennal relay even when both
+steering groups stayed silent. The raw bilateral male ORN-to-PN synapse
+totals already favor same-side projection neurons (about 1.76:1 across
+the sampled cells), so a global extra ipsilateral multiplier would duplicate
+some of the asymmetry.
+[Measured asymmetry at antennal output](https://pmc.ncbi.nlm.nih.gov/articles/PMC3590906/)
