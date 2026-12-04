@@ -3434,3 +3434,53 @@ reconstruction of the native feeding motor output and transport
 confirmed zero aspirated liquid, zero swallowed liquid and zero
 verified meals. The experimental joint feedback did not improve
 feeding in this layout and remains outside the native controller.
+
+#### Exact arrivals at the forward walking cells
+
+An observation-only repeat of the same wide-start stock layout
+reproduced the first 75 archived windows, including body position and
+yaw, odor, motor commands and the original recorded spike counts.
+The incoming spike monitor covered 3,855 presynaptic cells and 7,472
+edges into ten recorded cells. Reconstructing all recorded spike
+times and sampled states from those inputs gave a maximum state error
+of 9.19 × 10⁻¹² mV. The highest sampled voltages of DNg97 and DNg100
+were −51.23 and −54.36 mV.
+
+Removing the three largest active inhibitory source types per walking
+group jointly in the fixed-input replay raised those peaks only to
+−51.11 and −54.27 mV. Both types stayed silent. With all direct
+inhibition withheld, DNg97 and DNg100 fired 99 and 15 spikes, respectively.
+The intact experiment produced zero walking spikes. This identifies a
+distributed constraint in the model. The global omission is a
+diagnostic of sensitivity and supplies no live mechanism for releasing
+inhibition during foraging.
+
+The feedback-arm capture exactly matched its own archived 75 windows,
+including the measured claw inputs. Its replay error was 1.14 × 10⁻¹³ mV.
+The two walking groups again produced zero spikes with their recorded
+inputs. The complete matched arrivals refine the earlier partial census.
+Across the first 1.5 seconds, summed excitatory impulse fell from
+7,347 to 4,243 model units into DNg97, and increased from 2,862 to
+3,255 into DNg100. The respective inhibitory totals fell from 62,919
+to 34,849 and from 138,929 to 76,572. These sums describe impulse
+magnitude before membrane integration. Both groups had lower peak
+sampled voltages in the feedback condition.
+
+In the feedback replay, transplanting the stock excitatory arrivals
+produced one spike in DNg97 and zero in DNg100. Substituting the stock
+inhibitory arrivals or the individual DNge042, DNpe023, or DNge129
+trains produced zero spikes in both groups. Under complete direct
+inhibition omission, the feedback trace yielded 45 DNg97 and 18
+DNg100 spikes, compared with 99 and 15 for stock. The two groups
+responded differently to the feedback. Restoring a single observed
+presynaptic train was insufficient in both groups.
+
+In the same three-second recordings, DNg75, DNg55 and DNg16 fired
+8, 3 and 38 spikes with stock input and 2, 0 and 9 with leg feedback.
+The longer development recordings did not include all cells of those
+types. A 2026 preprint reports that stimulating any of the three
+types alone failed to initiate walking in decapitated flies. DNg75
+coactivation with DNg100 improved stepping frequency and tripod
+coordination. Pairing DNg100 with DNg97 produced the largest speed gain.
+These results support checking joint recruitment when walking resumes.
+[Optogenetic coactivation experiments, Figure 4](https://doi.org/10.64898/2026.04.29.721658)
