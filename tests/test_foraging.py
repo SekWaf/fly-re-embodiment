@@ -245,6 +245,10 @@ def test_labellar_bristles_require_native_movable_mouth_and_valid_dose():
     assert validate_food_config(native)
     with pytest.raises(ValueError, match="positive finite"):
         validate_food_config(native | {"native_labellar_bristles": bristles | {"reach_mm": -1}})
+    floor_contact = {"native_labellar_floor_contact": True}
+    with pytest.raises(ValueError, match="requires MaleCNS"):
+        validate_food_config(config | floor_contact)
+    assert validate_food_config(native | floor_contact)
 
 
 @pytest.mark.parametrize("transport", ("off", "live", "carryover"))

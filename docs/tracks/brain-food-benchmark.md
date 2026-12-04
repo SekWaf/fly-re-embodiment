@@ -1145,6 +1145,13 @@ the reference body's collision mask lets the distal mouth mesh go 21.2 µm
 below the floor even though the tip marker remains above the floor. The
 native confirmation settings and scoring are unchanged.
 
+The separate `native_labellar_floor_contact` option enables MuJoCo
+collision between the actual haustellum mesh and the flat substrate. The
+replay reused the archived motor commands. With the option enabled, the
+smallest sampled distal-mesh clearance changed from −21.2 to +0.97 µm.
+The solver recorded mouth contact in four windows. Its deepest reported
+substep overlap was 0.092 µm. These are open-loop body mechanics results.
+
 #### Search from outside tarsal reach
 
 The native L1/L2 vision active pilot on development seed 24411 finished

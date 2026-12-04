@@ -11,6 +11,7 @@ import numpy as np
 from .interfaces import MotorCommand, Observation
 
 FEET = ("lf", "lm", "lh", "rf", "rm", "rh")  # left/right front, middle, hind legs
+LABELLAR_FLOOR_CONTACT_MASK = 1 << 18
 
 
 # Index of each leg's femur-tibia pitch in the 42 leg joint angles (7 per leg: coxa yaw, pitch,
@@ -31,6 +32,7 @@ class FlyGymBody:
         anatomical_hinge: bool = False,
         spawn_yaw_deg: float = 0.0,
         reflected_stride_curves: dict | None = None,
+        labellar_floor_contact: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
@@ -38,7 +40,8 @@ class FlyGymBody:
         (needs ``proboscis``) also lets the head turn and nod and the mouth swing sideways;
         ``anatomical_hinge`` (needs ``proboscis``) keeps the haustellum hinge where the anatomy
         puts it (proboscis.py). ``reflected_stride_curves`` gives reverse steps their own
-        foot path while keeping gait phase advancing forward."""
+        foot path while keeping gait phase advancing forward. ``labellar_floor_contact``
+        lets the movable haustellum mesh collide with the flat substrate."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -52,6 +55,8 @@ class FlyGymBody:
 
         if head_aim and not proboscis:
             raise ValueError("head_aim needs proboscis = True")
+        if labellar_floor_contact and not proboscis:
+            raise ValueError("labellar_floor_contact needs proboscis = True")
         self.proboscis = proboscis
         self.head_aim = head_aim
         self._reflected_stride_curves = reflected_stride_curves
@@ -104,6 +109,24 @@ class FlyGymBody:
             bodysegs_with_ground_contact=ContactBodiesPreset.TIBIA_TARSUS_ONLY,
             add_ground_contact_sensors=False,
         )
+        if labellar_floor_contact:
+            from flygym.compose.physics import ContactParams
+
+            # Static-body fusion can reorder the geom IDs stored by an explicit mouth pair.
+            # A dedicated mask follows the actual mouth and ground geoms through compilation.
+            mouth = world.mjcf_root.geom(f"{self.fly.name}/c_haustellum")
+            mouth.contype |= LABELLAR_FLOOR_CONTACT_MASK
+            world.ground_geom.conaffinity |= LABELLAR_FLOOR_CONTACT_MASK
+            contact = ContactParams()
+            mouth.priority = 1
+            mouth.friction = [
+                contact.sliding_friction,
+                contact.torsional_friction,
+                contact.rolling_friction,
+            ]
+            mouth.solref = contact.get_solref_tuple()
+            mouth.solimp = contact.get_solimp_tuple()
+            mouth.margin = contact.margin
         self.sim = Simulation(world)
         import mujoco
 

@@ -449,6 +449,8 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
     ):
         raise ValueError("native_pharyngeal_transport requires MaleCNS and 20 ms coupling")
+    if config.get("native_labellar_floor_contact") and not (male_cns and config.get("proboscis")):
+        raise ValueError("native_labellar_floor_contact requires MaleCNS and a movable proboscis")
     bristles = config.get("native_labellar_bristles")
     if bristles is not None:
         if not (male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"):
@@ -1364,6 +1366,12 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
                 "Alvarez-Salvado et al. 2018",
             )
         )
+    if config.get("native_labellar_floor_contact"):
+        rows.append(
+            Provenance(
+                "hand-made", "Haustellum mesh collides with the flat substrate using FlyGym contacts"
+            )
+        )
     return rows
 
 
@@ -1571,6 +1579,9 @@ def run_food_seeking(
         eyes = parts.needs_eyes
         marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if eyes else None
         neural_neck_pitch = config.get("neural_neck_pitch", False)
+        mouth_collision = (
+            {"labellar_floor_contact": True} if config.get("native_labellar_floor_contact") else {}
+        )
         with (body_factory or FlyGymBody)(
             seed=config["seed"],
             render=config["video"],
@@ -1581,6 +1592,7 @@ def run_food_seeking(
             anatomical_hinge=bool(config.get("proboscis_anatomical_hinge")),
             spawn_yaw_deg=float(config.get("spawn_yaw_deg", 0.0)),
             reflected_stride_curves=reflected_strides,
+            **mouth_collision,
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)

@@ -150,6 +150,27 @@ def test_real_body_extends_the_proboscis_forward_and_down_and_springs_back():
 
 
 @pytest.mark.integration
+def test_labellar_floor_contact_uses_the_haustellum_geom():
+    import mujoco
+
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(
+        seed=1, proboscis=True, head_aim=True, anatomical_hinge=True, labellar_floor_contact=True
+    ) as body:
+        model, data = body.sim.mj_model, body.sim.mj_data
+        ground = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "ground_plane")
+        mouth = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "fly/c_haustellum")
+        free = int(np.flatnonzero(model.jnt_type == mujoco.mjtJoint.mjJNT_FREE)[0])
+        z = model.jnt_qposadr[free] + 2
+        data.qpos[z] -= min(body.labellar_ground_clearance_mm()) + 0.02
+        mujoco.mj_forward(model, data)
+        assert any(
+            {contact.geom1, contact.geom2} == {ground, mouth} for contact in data.contact
+        )
+
+
+@pytest.mark.integration
 def test_segments_stay_joined():
     """Rostrum and haustellum meshes keep a broad contact over the whole swing (no floating
     labellum): many haustellum vertices lie within 0.02 model units of the rostrum mesh at
