@@ -1801,7 +1801,8 @@ could track better, but changing it alone would still leave the inlet
 dry at those poses.
 
 After first taste the calibrated trial recorded 119 left and 68 right
-bristle-parent spikes arriving at the selected MN7 cells. The exact
+bristle spikes across all monitored pathways. Of those, 102 left and
+14 right spikes came from cells directly connected to MN7. The exact
 replay reproduced 13 left MN7 spikes and zero right MN7 spikes. The
 right cells remained silent even with all negative arrivals omitted.
 In the pinned MaleCNS graph, ipsilateral bristle-to-MN7 contacts number
