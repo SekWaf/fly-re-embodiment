@@ -92,6 +92,31 @@ def test_reflected_strides_use_only_the_measured_neural_turn():
         chooser.walk({"turn_delta": (0.0, 0.0), "search_turn": (30, 30, 0.5, 0.0)})
 
 
+def test_stationary_yaw_curve_uses_only_the_requested_yaw_and_zero_forward_drive():
+    curve = {"yaw_deg_s": [0, 10, 30], "drive_difference": [0, 0.3, 0.9]}
+    motor.validate_stationary_yaw_curve(curve)
+    chooser = BehaviourChooser(
+        ReachEating(1.3, 0.4), 0.43, 0.4, reflected_stride_turns=True,
+        preserve_forward=True, stationary_yaw_curve=curve,
+    )
+    delta = motor.drive_difference(20)
+    stationary = {"forward": 0.0, "turn_delta": (-delta, 0)}
+    assert chooser.walk(stationary) == pytest.approx((-0.3, 0.3))
+    assert chooser.walk(stationary | {"turn_delta": (0, -delta)}) == pytest.approx((0.3, -0.3))
+    assert chooser.walk(stationary | {"turn_delta": (0, 0)}) == (0, 0)
+    assert chooser.walk(stationary | {"turn_delta": (-2, 0)}) == (-0.45, 0.45)
+    assert chooser.walk(stationary | {"forward": 0.1}) == motor.reflected_turn_drive(
+        0.1, (-delta, 0), preserve_forward=True,
+    )
+
+
+@pytest.mark.parametrize("yaw, difference", [([0, 4, 4], [0, 1, 2]), ([0, 4], [0, 4]), ([2, 4], [0, 1]),
+                                              ([0, math.nan], [0, 1])])
+def test_stationary_yaw_validates_an_increasing_physical_curve(yaw, difference):
+    with pytest.raises(ValueError, match="opposed-drive limits"):
+        motor.validate_stationary_yaw_curve({"yaw_deg_s": yaw, "drive_difference": difference})
+
+
 @pytest.mark.parametrize("delta", [(-1.2, 0), (0, -1.2), (-2.8, 0), (-8, 0), (0, 0)])
 def test_contact_approach_preserves_forward_without_changing_neural_yaw(delta):
     chooser = BehaviourChooser(ReachEating(1.3, 0.4), 0.43, 0.4, reflected_stride_turns=True)

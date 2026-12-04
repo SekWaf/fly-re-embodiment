@@ -47,6 +47,7 @@ to a clipped linear conversion with a hand-set floor and ceiling.
 import math
 from collections import deque
 from dataclasses import dataclass, field
+from itertools import pairwise
 
 import numpy as np
 
@@ -278,12 +279,35 @@ def apply_turn_delta(
     return tuple(min(1.5, max(low, forward + d)) for d in delta)
 
 
+def validate_stationary_yaw_curve(curve: dict) -> None:
+    """Accept measured yaw magnitudes paired with increasing bilateral drive differences."""
+    keys = ("yaw_deg_s", "drive_difference")
+    if not isinstance(curve, dict) or set(curve) != set(keys):
+        raise ValueError("Stationary yaw curve needs yaw_deg_s and drive_difference arrays")
+    yaw, difference = (curve[key] for key in keys)
+    if not (
+        isinstance(yaw, (list, tuple)) and isinstance(difference, (list, tuple))
+        and len(yaw) == len(difference) >= 2
+        and all(
+            all(type(value) in (int, float) and math.isfinite(value) for value in samples)
+            and samples[0] == 0
+            and all(lower < upper for lower, upper in pairwise(samples))
+            for samples in (yaw, difference)
+        )
+        and difference[-1] <= 3.0
+    ):
+        raise ValueError("Stationary yaw curve must increase from zero within opposed-drive limits")
+
+
 def reflected_turn_drive(
-    forward: float, delta: tuple, *, preserve_forward: bool = False
+    forward: float, delta: tuple, *, preserve_forward: bool = False, stationary_yaw_curve: dict | None = None,
 ) -> tuple[float, float]:
     """Allocate a neural turn to opposed strides and optionally keep the common drive."""
     request = YAW_DEG_S_PER_DRIVE * (delta[1] - delta[0])
     difference = abs(request) / YAW_DEG_S_PER_DRIVE
+    if stationary_yaw_curve is not None and forward == 0.0:
+        difference = float(np.interp(abs(request), stationary_yaw_curve["yaw_deg_s"],
+                                     stationary_yaw_curve["drive_difference"]))
     outer = max(forward, min(1.5, difference / 2))
     inner = max(-1.5, outer - difference)
     if preserve_forward:

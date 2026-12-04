@@ -69,6 +69,34 @@ def test_native_audit_rejects_an_externally_forced_stop(sequence):
         benchmark.audit_neural_motor([row | {"spike_counts": {"pump": 0}}], config, pump)
 
 
+def test_stationary_curve_audit_checks_neural_turn_source_and_applied_drive(sequence):
+    benchmark = importlib.import_module("brain_food_benchmark")
+    motor = importlib.import_module("fly_reembodiment.motor")
+    context = importlib.import_module("fly_reembodiment.pipeline").ReadoutContext
+    ids = {"DNa01": {"left": ["l1"], "right": ["r1"]}, "DNa02": {"left": ["l2"], "right": ["r2"]}}
+    steering_ids = {"left": ["l1", "l2"], "right": ["r1", "r2"]}
+    binding = {"motor_ids": ids, "steering_ids": steering_ids}
+    curve = {"yaw_deg_s": [0, 199], "drive_difference": [0, 1.6]}
+    config = {"reflected_stride_turns": True, "coupling_s": 0.02, "max_reverse": 0.4,
+              "native_stationary_yaw_curve": curve}
+    counts = {"l1": 0, "r1": 0, "l2": 2, "r2": 0, "pump": 0}
+    readout = motor.MeasuredSteeringReadout(steering_ids, ids)
+    signals = readout.read({cell: n / 0.02 for cell, n in counts.items()}, context(0.0, 0.02, False, counts))
+    delta = signals["turn_delta"]
+    drive = motor.reflected_turn_drive(0, delta, preserve_forward=True, stationary_yaw_curve=curve)
+    pivot = {"neural_motor": {"forward": 0, "turn_delta": list(delta), "proboscis": 0, "eat": False},
+             "spike_counts": counts, "proboscis_extension": 0, "drive": [0, 0], "decided_drive": list(drive),
+             "labellum_on_food": False, "eating": False}
+    pump = {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    benchmark.audit_neural_motor([pivot], config, pump, binding)
+    with pytest.raises(ValueError, match="Native yaw request disagrees"):
+        benchmark.audit_neural_motor([pivot | {"spike_counts": counts | {"l2": 0}}], config, pump, binding)
+    with pytest.raises(ValueError, match="disagrees with the neural readout"):
+        benchmark.audit_neural_motor([pivot | {"decided_drive": [0, 0]}], config, pump, binding)
+    disconnected = pivot | {"neural_motor": pivot["neural_motor"] | {"turn_delta": [0, 0]}, "decided_drive": [0, 0]}
+    benchmark.audit_neural_motor([disconnected], config | {"benchmark_arm": "no-yaw"}, pump, binding)
+
+
 def test_native_feeding_counts_uninterrupted_neural_pumping(sequence):
     scorer = importlib.import_module("find_food_test").verified_meal_times
     settings = {

@@ -1710,6 +1710,22 @@ The odor-intact and blind arms had zero forward command for all
 displacement of 0.542 and 0.308 mm, respectively. Both had zero
 mouth contacts, verified meals and depleted servings.
 
+The same inverse is available in the normal native motor path as
+`native_stationary_yaw_curve`. It interpolates between paired yaw and
+drive-difference measurements taken without food, only when the live
+forward command is exactly zero. It keeps the sign and preserves zero
+yaw for the disconnected control. The trace retains the original neural
+turn request, and the audit reconstructs it from the DNa01/DNa02 spike
+history before checking the actuated drive. No cue or body position
+enters the interpolation.
+
+In independent food-free checks on body seeds 24420 and 24421, the
+paired yaw for a magnitude request of 18°/s changed from −0.33 and
+0.20°/s to 26.13 and 21.80°/s. All four calibrated directions agreed
+with their requests, but the rate overshot and the body translated
+0.17–0.34 mm over the measured 0.60 s. These are actuator checks.
+They do not establish successful search or feeding on a new layout.
+
 #### A missing recurrent path for sustained walking
 
 Lanz et al. found that slow recurrent excitation from PFG to

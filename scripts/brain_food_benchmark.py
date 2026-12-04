@@ -18,7 +18,13 @@ import find_food_test
 
 from fly_reembodiment import foraging
 from fly_reembodiment.cx_model import CxOutput
-from fly_reembodiment.motor import MeasuredSteeringReadout, apply_turn_delta, reflected_turn_drive
+from fly_reembodiment.motor import (
+    DNA01_GAIN,
+    DNA02_GAIN,
+    MeasuredSteeringReadout,
+    apply_turn_delta,
+    reflected_turn_drive,
+)
 from fly_reembodiment.recording import environment_metadata, write_json
 
 ARMS = ("active", "blind", "no-yaw")
@@ -268,7 +274,7 @@ def serving_times(rows, config, verified_meals):
     return finished, balances
 
 
-def audit_neural_motor(rows, config, pump):
+def audit_neural_motor(rows, config, pump, steering=None):
     """Recompute actuator requests and feeding output from the recorded brain trace."""
     previous = [0.0, 0.0]
     neck = config.get("neural_neck_pitch", False)
@@ -278,7 +284,22 @@ def audit_neural_motor(rows, config, pump):
     if not pump or not pump["ids"] or pump["threshold"] < 1 or pump["window_s"] <= 0:
         raise ValueError("Missing or invalid native pump readout binding")
     pump_ids = set(pump["ids"])
-    recent = deque(maxlen=max(1, round(pump["window_s"] / config["coupling_s"])))
+    dt = config["coupling_s"]
+    recent = deque(maxlen=max(1, round(pump["window_s"] / dt)))
+    curve = config.get("native_stationary_yaw_curve")
+    yaw = None
+    if curve is not None:
+        if steering is None:
+            raise ValueError("Missing native steering readout binding for the stationary yaw curve")
+        yaw = MeasuredSteeringReadout(
+            steering["steering_ids"], steering["motor_ids"], config["max_reverse"],
+            float(config.get("dna02_gain", DNA02_GAIN)), float(config.get("dna01_gain", DNA01_GAIN)),
+            float(config.get("dng13_gain", 0.0)), float(config.get("p9_turn_gain", 0.0)),
+            float(config.get("steer_lean", 0.0)),
+        )
+        yaw_ids = yaw.readout_ids
+        context = SimpleNamespace(dt=dt)
+        yaw_disconnected = config.get("benchmark_arm") == "no-yaw"
     for i, row in enumerate(rows):
         signals = row.get("neural_motor", {})
         if set(signals) != required:
@@ -286,11 +307,21 @@ def audit_neural_motor(rows, config, pump):
         counts = row.get("spike_counts", {})
         if not pump_ids.issubset(counts):
             raise ValueError(f"Missing pump spike counts at sample {i}")
+        if yaw is not None:
+            if any(type(counts.get(cell)) is not int or counts[cell] < 0 for cell in yaw_ids):
+                raise ValueError(f"Missing or invalid steering spike counts at sample {i}")
+            rates = {cell: counts[cell] / dt for cell in yaw_ids}
+            reconstructed = (0.0, 0.0) if yaw_disconnected else (
+                _read_steering(yaw, rates, context)["turn_delta"]
+            )
+            if list(reconstructed) != signals["turn_delta"]:
+                raise ValueError(f"Native yaw request disagrees with the steering spikes at sample {i}")
         recent.append(sum(counts[cell] for cell in pump_ids))
         pump_active = sum(recent) >= pump["threshold"]
         if config.get("reflected_stride_turns"):
             drive = reflected_turn_drive(
-                signals["forward"], signals["turn_delta"], preserve_forward=True
+                signals["forward"], signals["turn_delta"], preserve_forward=True,
+                stationary_yaw_curve=curve,
             )
         else:
             drive = apply_turn_delta(
@@ -346,7 +377,7 @@ def score(folder, config, arm):
         raise ValueError(f"The disconnected arm sent a turning command: {folder}")
     if config.get("neural_control"):
         foraging.validate_food_config(config)
-        audit_neural_motor(rows, config, manifest.get("pump_readout"))
+        audit_neural_motor(rows, config, manifest.get("pump_readout"), manifest.get("steering_readout"))
     contact = next(
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,

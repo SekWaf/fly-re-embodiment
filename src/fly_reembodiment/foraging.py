@@ -26,7 +26,7 @@ import numpy as np
 
 from .control import GroomingDecoder
 from .interfaces import MotorCommand
-from .motor import DNA01_GAIN, DNA02_GAIN
+from .motor import DNA01_GAIN, DNA02_GAIN, validate_stationary_yaw_curve
 from .parts import (
     DustSense,
     FeedingMonitor,
@@ -585,6 +585,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError(
             "reflected_stride_turns requires measured brain steering and opposed drives"
         )
+    if "native_stationary_yaw_curve" in config:
+        if not neural_control or not config.get("reflected_stride_turns"):
+            raise ValueError("A stationary yaw curve requires native steering with reflected strides")
+        validate_stationary_yaw_curve(config["native_stationary_yaw_curve"])
     keys = ["coupling_s", "max_duration_s", "odor_length_mm", "reach_mm", "eat_s"]
     if config.get("navigation", "odor") not in ("odor", "wind", "plume", "tunnel"):
         raise ValueError("navigation must be odor, wind, plume or tunnel")
@@ -866,6 +870,7 @@ class BehaviourChooser:
     forward_only_turns: bool = False
     reflected_stride_turns: bool = False
     preserve_forward: bool = False
+    stationary_yaw_curve: dict | None = None
     name = "behaviour_chooser"
 
     @property
@@ -941,6 +946,7 @@ class BehaviourChooser:
                     signals["turn_delta"],
                     preserve_forward=self.preserve_forward
                     or signals.get("feeding_approach", False),
+                    stationary_yaw_curve=self.stationary_yaw_curve,
                 )
             drive = apply_turn_delta(
                 forward,
@@ -1519,6 +1525,11 @@ def run_food_seeking(
         labels["forward_drive"] = (
             "filtered spike rate of the bound walking-command neurons scaled to bilateral drive"
         )
+        if config.get("native_stationary_yaw_curve"):
+            labels["stationary_turn"] = (
+                "Inverse of the no-food paired yaw measurements when live forward drive is zero. "
+                "The curve uses the magnitude of the live yaw request and preserves its direction."
+            )
         labels["taste_encoding"] = "local labellar taste"
         if config.get("connectome") == "malecns-v1.0" and not config.get("leg_taste_blind"):
             labels["taste_encoding"] += " and leg-specific tarsal sweet receptor input"
@@ -1622,6 +1633,7 @@ def run_food_seeking(
             forward_only_turns=bool(config.get("forward_only_turns")),
             reflected_stride_turns=bool(config.get("reflected_stride_turns")),
             preserve_forward=neural_control,
+            stationary_yaw_curve=config.get("native_stationary_yaw_curve"),
         )
         extra = [chooser.brake] if chooser.brake is not None else []
         from .proboscis import make_leg_drive, make_mouth_aim
@@ -2177,6 +2189,11 @@ def run_food_seeking(
                 "window_s": pump.window_s,
                 "threshold": pump.threshold,
             }
+            if config.get("native_stationary_yaw_curve"):
+                native_readout["steering_readout"] = {
+                    "steering_ids": parts.steering.steering_ids,
+                    "motor_ids": parts.steering.ids,
+                }
         if pharynx is not None:
             muscles = next(part for part in parts.readouts if part.name == "pharyngeal_motors")
             native_readout["pharyngeal_motors"] = {
