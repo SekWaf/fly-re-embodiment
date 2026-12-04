@@ -911,10 +911,69 @@ D. melanogaster bar means at 100 mM sucrose in Wang et al. Figure 3C–E
 gave about 50 Hz across 11 small sensilla, 86 Hz across nine large
 sensilla, and 37 Hz across 11 intermediate sensilla. The unweighted
 mean across those 31 sensillum means was approximately 56 Hz. A
-matched diagnostic is testing that uniform mean. It preserves taste
-and the existing contacts and scoring criteria. Assigning rates to
-specific MaleCNS receptor neurons requires a validated sensillum map.
+matched 24410 trial tested that uniform mean over four seconds. It
+produced 74 pump spikes and an 11-sample feeding-state interval,
+versus 100 spikes and 19 samples at 80 Hz. The 56 Hz trial scored
+zero bouts. Assigning rates to specific MaleCNS receptor neurons
+requires a validated sensillum map.
 [Labellar sucrose recordings](https://elifesciences.org/articles/81703#fig3)
+
+#### Filling and swallowing are separate motor outputs
+
+The 24405 contact diagnostic was repeated with 133 additional
+pharyngeal readouts. All 100 recorded rows agreed on their shared
+channels. MN10 fired 107 times and the MN11D/V pump group fired 253
+times. MN12D produced zero spikes, including at mouth contact. The
+published fly experiments assign MN12 to cibarial filling and MN11
+to emptying. The observed burst therefore supplies no evidence of
+the filling phase. The model still has no liquid-transport feedback.
+[Cibarial swallowing experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616994/)
+
+The mapped MaleCNS accessory-pharyngeal mechanosensory groups were
+silent in that recording. Four ENS2 cells provided most of the direct
+sensory synapses to the tested pump motors in the static graph, with
+704 annotated cholinergic synapses to MN11D and 284 to MN12D. Other
+candidate inputs include aPhM5, with 27 to MN12D, and aPhM2a, with
+34 to MN11V. An independent crosswalk of the published FlyWire aPhN2
+list found three reviewed links to MaleCNS through BANC, spanning
+ENS2, aPhM1 and aPhM2b. It does not identify a complete set of cells
+for a specific mechanical stimulus.
+[Pharyngeal sensory connectomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13545389/)
+
+#### Search from outside tarsal reach
+
+The sequential layout sampler generated fresh development seed 24411
+with the first source 10.90 mm away and an initial heading 66.61°
+from it. The active and matched odor-blind 30-second trials use the
+same place, pose, wind and brain parameters. In the first five seconds
+of the active arm, mapped turning output was present and the existing
+forward-command group emitted no spikes. The blind arm also had no
+forward command across its first five seconds. Both arms were still
+running at this checkpoint. The frozen confirmation seeds were excluded.
+
+An additional graph audit found no direct tactile or proprioceptive
+leg afferents onto DNg97 or DNg100. Their incoming two-hop paths
+include cholinergic AN23B001 to DNg97 and AN10B021 to DNg100. These
+routes identify where to examine local mechanical feedback alongside
+the walking-neuron recordings. They do not establish a reason to
+stimulate either walking output directly.
+[Walking-cluster connectivity](https://doi.org/10.1038/s41586-026-10735-w)
+
+A matched short diagnostic changed olfactory terminal gain from the
+reference to the existing four-hour hunger model. The state was held
+fixed for the trial. Over the first 2.96 s of the trace, DNg97 and
+DNg100 generated four and six spikes in the hunger variant. Both
+groups were silent in the reference. The current decoder requested
+forward drive in 27 samples in the hunger variant. At that checkpoint,
+neither arm had moved its antennae appreciably closer to the patch.
+
+Applying the recorded spikes to the same forward decoder offline
+with the experimentally identified oDN1 and BDN2 groups (DNg97 and
+DNg100) raised peak drive from 0.035 to 0.179 over the first 3.10 s
+of that trace. This replays recorded spikes to check the motor
+binding. It cannot measure the resulting path. A matched embodied
+trial with the two-group readout was started separately.
+[Descending walking-command experiments](https://doi.org/10.1038/s41586-024-07854-7)
 
 #### Foreleg proprioception candidate
 
