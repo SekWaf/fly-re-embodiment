@@ -1260,6 +1260,39 @@ feedback were identical. The shared random stream can change which
 sensory draws occur after feedback begins, so the isolated contribution
 of stretch in the embodied comparison remains unresolved.
 
+An offline replay applied the recorded fill and empty motor spikes at
+their exact timestamps. Each spike started a saturating muscle pulse
+with an assumed duration of 10, 20, or 40 ms. Pulses could carry across
+sample boundaries and act simultaneously. The stretch and no-feedback
+arms each aspirated 0.110, 0.220, and 0.440 chamber volumes at those
+three durations. Neither arm swallowed during physical contact. The
+stretch arm retained all liquid and the no-feedback arm swallowed it
+after losing contact at all three durations. The transport result held
+across these timing assumptions. These are sensitivity settings for the
+offline chamber and have no calibrated muscle duration or effect on the
+live controller.
+
+A separate 150-window capture on development seed 24405 reconstructed
+the onset, delay and sign of every synaptic arrival onto the three
+recorded fill groups. The offline replay matched all recorded spike
+times and the sampled neural state to within 1.14 × 10⁻¹³. One MN12D
+spike and zero MN12V spikes occurred in the 19 wet windows, with zero
+meals. Neither of the two connected excitatory GNG174 cells supplied an
+arrival to the published MN12V during the three seconds. With the
+presynaptic activity held fixed, omitting GNG099, MNx01, GNG001 and
+GNG116 inhibition together caused 47 wet MN12D spikes and still left
+MN12V silent during wet contact. The all-inhibition-omitted diagnostic
+produced 50 wet MN12D spikes and five published MN12V spikes. These
+offline omissions show sensitivity to distributed inhibition and cannot
+establish that removing it would restore an ordered feeding cycle.
+
+As a reference for cycle length, differencing consecutive intensity
+peaks in the authors' Figure 1c data gives 303 pumping cycles from 12
+flies. The mean of the 12 fly means is 145.0 ms. The three-second
+development capture has enough wet samples for roughly two such cycles
+in total, but it does not sustain an ordered cycle or meet the benchmark's
+continuous-contact requirement. [Sui et al., Figure 1](https://www.nature.com/articles/s41593-026-02412-y)
+
 In the reduced stretch-feedback circuit, holding the background sensory
 draws fixed yielded some swallowing in three of four repeats at the
 exploratory 60 Hz full-scale setting, versus zero of four without

@@ -13,6 +13,24 @@ DORSAL_FILL_MOTORS = ("MN12D",)
 PUBLISHED_LEADING_MOTOR = "MN12V_published"
 
 
+def motor_spike_offsets(step, kinds):
+    duration_ms = step["duration_s"] * 1000
+    offsets_s = []
+    for kind in kinds:
+        group = step["groups"][kind]
+        if "spike_offsets_ms" not in group:
+            raise ValueError("Timestamped chamber replay requires exact motor spike offsets")
+        for count, offsets in zip(group["spikes"], group["spike_offsets_ms"], strict=True):
+            if (
+                len(offsets) != count
+                or any(not 0 <= offset < duration_ms for offset in offsets)
+                or any(right <= left for left, right in pairwise(offsets))
+            ):
+                raise ValueError("Spike times do not match the recorded window")
+            offsets_s.extend(offset / 1000 for offset in offsets)
+    return offsets_s
+
+
 def read_rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
@@ -58,20 +76,11 @@ def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
         previous_source, previous_end = source, end
         events = []
         for kind in motor_types:
-            group = step["groups"][kind]
-            for count, offsets in zip(group["spikes"], group["spike_offsets_ms"], strict=True):
-                if (
-                    len(offsets) != count
-                    or any(not 0 <= offset < step["duration_s"] * 1000 for offset in offsets)
-                    or any(right <= left for left, right in pairwise(offsets))
-                ):
-                    raise ValueError("Spike times do not match the recorded window")
-                totals[kind] += count
-                if wet:
-                    wet_totals[kind] += count
-                    events.extend(
-                        (step["input_time_s"] * 1000 + offset, kind) for offset in offsets
-                    )
+            offsets = motor_spike_offsets(step, (kind,))
+            totals[kind] += len(offsets)
+            if wet:
+                wet_totals[kind] += len(offsets)
+                events.extend((start * 1000 + offset * 1000, kind) for offset in offsets)
         for time_ms, kind in sorted(events):
             if kind in fill_motors:
                 last_fill = time_ms
@@ -86,7 +95,7 @@ def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
     }
 
 
-def replay(folder, *, include_published_leading=False):
+def replay(folder, *, include_published_leading=False, spike_activation_s=()):
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     if manifest["config"].get("tastant", "sugar") not in {"sugar", "both"}:
         raise ValueError("This replay requires a sugar trial with recorded mouth contact")
@@ -149,7 +158,34 @@ def replay(folder, *, include_published_leading=False):
     timing = spike_timing(trace, motors, fill_motors)
     if timing is not None:
         result["recorded_spike_timing"] = timing
+    if spike_activation_s:
+        result["timestamp_actuated_chamber"] = timed_transport(trace, motors, fill_motors, spike_activation_s)
     return result
+
+
+def timed_transport(trace, motors, fill_motors, activations_s):
+    pumps = {activation: CibarialPump() for activation in activations_s}
+    swallowed_wet = dict.fromkeys(pumps, 0.0)
+    for index, (row, step) in enumerate(zip(trace, motors, strict=True)):
+        dt = step["duration_s"]
+        if not math.isclose(row["input_time_s"], step["input_time_s"], rel_tol=0, abs_tol=1e-9):
+            raise ValueError("Contact and motor samples have different times")
+        if index and not math.isclose(
+            motors[index - 1]["input_time_s"] + motors[index - 1]["duration_s"],
+            step["input_time_s"], rel_tol=0, abs_tol=1e-9,
+        ):
+            raise ValueError("Timestamped chamber replay requires contiguous samples")
+        wet = wet_at_both_edges(trace, index, step["input_time_s"] + dt)
+        fill = motor_spike_offsets(step, fill_motors)
+        empty = motor_spike_offsets(step, EMPTY_MOTORS)
+        for activation, pump in pumps.items():
+            swallowed = pump.advance_spikes(dt, fill_offsets_s=fill, empty_offsets_s=empty,
+                                            activation_s=activation, mouth_wet=wet)
+            if wet:
+                swallowed_wet[activation] += swallowed
+    return [{"assumed_activation_s": activation, "aspirated": pump.aspirated, "swallowed": pump.swallowed,
+             "swallowed_during_wet_contact": swallowed_wet[activation], "liquid_at_end": pump.liquid_in_chamber}
+            for activation, pump in pumps.items()]
 
 
 def audit_live(folder):
@@ -375,7 +411,16 @@ def main():
         action="store_true",
         help="Include the recorded, published MaleCNS MN12V match in the offline replay.",
     )
+    parser.add_argument(
+        "--spike-activation-ms", type=float, nargs="+", default=(),
+        help="Replay exact motor times with the given assumed muscle activation durations.",
+    )
     args = parser.parse_args()
+    if args.spike_activation_ms and (
+        args.audit_live or args.audit_confirmation
+        or any(not math.isfinite(value) or value <= 0 for value in args.spike_activation_ms)
+    ):
+        parser.error("Spike activation durations must be positive, finite and used only in offline replay")
     if args.audit_confirmation:
         if len(args.folders) != 1:
             parser.error("Provide one run directory with --audit-confirmation")
@@ -385,7 +430,8 @@ def main():
         result = (
             audit_live(folder)
             if args.audit_live
-            else replay(folder, include_published_leading=args.include_published_leading)
+            else replay(folder, include_published_leading=args.include_published_leading,
+                        spike_activation_s=[value / 1000 for value in args.spike_activation_ms])
         )
         print(json.dumps({"trial": folder.name, **result}))
 

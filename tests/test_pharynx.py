@@ -60,6 +60,24 @@ def test_coactivation_does_not_force_a_pump_cycle():
     assert pump.chamber == pump.aspirated == 0
 
 
+def test_timed_pump_starts_at_the_spike_and_carries_the_pulse():
+    pump = CibarialPump()
+    args = {"activation_s": 0.02, "empty_offsets_s": ()}
+    pump.advance_spikes(0.02, fill_offsets_s=(0.015,), mouth_wet=True, **args)
+    assert pump.aspirated == pytest.approx(0.005 / pump.fill_time_s)
+    pump.advance_spikes(0.02, fill_offsets_s=(), mouth_wet=False, **args)
+    assert pump.chamber == pytest.approx(0.02 / pump.fill_time_s)
+    assert pump.liquid_in_chamber == pytest.approx(0.005 / pump.fill_time_s)
+
+
+def test_timed_pump_does_not_reorder_simultaneous_spikes():
+    pump = CibarialPump()
+    pump.advance_spikes(0.02, fill_offsets_s=(0.01,), empty_offsets_s=(0.01,),
+                        activation_s=0.02, mouth_wet=True)
+    pump.advance_spikes(0.02, fill_offsets_s=(), empty_offsets_s=(), activation_s=0.02, mouth_wet=True)
+    assert pump.chamber == pump.aspirated == pump.swallowed == 0
+
+
 def test_bad_effort_cannot_mutate_state():
     pump = CibarialPump()
 

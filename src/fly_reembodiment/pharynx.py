@@ -8,6 +8,7 @@ maximum chamber displacement.
 
 import math
 from dataclasses import dataclass, field
+from itertools import pairwise
 
 from .pipeline import Provenance
 
@@ -96,6 +97,8 @@ class CibarialPump:
     liquid_in_chamber: float = field(default=0.0, init=False)
     aspirated: float = field(default=0.0, init=False)
     swallowed: float = field(default=0.0, init=False)
+    _fill_active_s: float = field(default=0.0, init=False)
+    _empty_active_s: float = field(default=0.0, init=False)
 
     def __post_init__(self):
         if not all(
@@ -123,4 +126,29 @@ class CibarialPump:
             self.liquid_in_chamber -= swallowed
             self.swallowed += swallowed
         self.chamber = volume
+        return swallowed
+
+    def advance_spikes(self, dt, *, fill_offsets_s, empty_offsets_s, activation_s, mouth_wet):
+        """Apply causal, saturating muscle pulses and carry their tails into the next step."""
+        if not all(math.isfinite(value) and value > 0 for value in (dt, activation_s)):
+            raise ValueError("Pump step and motor activation must be positive and finite")
+        phases = []
+        for offsets, tail in ((fill_offsets_s, self._fill_active_s), (empty_offsets_s, self._empty_active_s)):
+            intervals = [(0.0, tail)] if tail > 0 else []
+            for onset in offsets:
+                if not math.isfinite(onset) or not 0 <= onset < dt:
+                    raise ValueError("Motor spike time must lie inside the current pump step")
+                intervals.append((onset, onset + activation_s))
+            phases.append(intervals)
+
+        boundaries = {0.0, dt}
+        for phase in phases:
+            boundaries.update(edge for interval in phase for edge in interval if 0 < edge < dt)
+        swallowed = 0.0
+        for start, stop in pairwise(sorted(boundaries)):
+            fill, empty = (any(on <= start < off for on, off in phase) for phase in phases)
+            swallowed += self.advance(stop - start, fill_effort=fill, empty_effort=empty, mouth_wet=mouth_wet)
+        self._fill_active_s, self._empty_active_s = (
+            max((off - dt for _, off in phase if off > dt), default=0.0) for phase in phases
+        )
         return swallowed
