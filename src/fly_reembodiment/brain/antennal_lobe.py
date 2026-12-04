@@ -73,7 +73,9 @@ def excitatory_feedback(rows: pd.DataFrame, table: pd.DataFrame) -> np.ndarray:
 def glomerulus(cell_type: pd.Series) -> np.ndarray:
     """Glomerulus of a uniglomerular relay type ("DM1_lPN" -> "DM1"); "" otherwise."""
     s = cell_type.fillna("")
-    return np.where(s.str.startswith("M_") | (s == ""), "", s.str.split("_").str[0])
+    name = s.str.split("_", n=1).str[0]
+    multiglomerular = s.str.startswith("M_") | name.str.contains("+", regex=False)
+    return np.where(multiglomerular, "", name)
 
 
 def measured_exclusions(rows: pd.DataFrame, table: pd.DataFrame) -> dict[str, np.ndarray]:

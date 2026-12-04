@@ -1,6 +1,7 @@
 import pandas as pd
 
 from fly_reembodiment.brain import antennal_lobe as al
+from fly_reembodiment.brain import malecns
 
 # Synthetic neurons and rows, not biological data.
 TABLE = pd.DataFrame(
@@ -70,8 +71,15 @@ def test_measured_exclusions_remove_only_the_measured_cases():
 
 def test_receptor_rows_and_glomerulus_names():
     assert selected(al.from_receptors(ROWS, TABLE)) == ["orn1>pn_dm1", "orn1>orn2"]
-    names = al.glomerulus(pd.Series(["DM1_lPN", "M_l2PNl20", None, "VA2_adPN"]))
-    assert names.tolist() == ["DM1", "", "", "VA2"]
+    names = al.glomerulus(pd.Series(["DM1_lPN", "M_l2PNl20", None, "VA2_adPN", "VP1m+VP5_ilPN"]))
+    assert names.tolist() == ["DM1", "", "", "VA2", ""]
+
+
+def test_measured_calibration_preserves_relays_with_explicit_multiple_glomeruli():
+    table = TABLE.copy()
+    table.loc["pn_multi", "cell_type"] = "DM1+VA2_ilPN"
+    removed = al.measured_exclusions(ROWS, table)["relay_to_relay_other_glomerulus"]
+    assert selected(removed) == ["pn_dm1>pn_va2"]
 
 
 def test_resign_local_flips_only_local_neurons_that_disagree():
@@ -110,3 +118,36 @@ def test_feedback_scale_multiplies_only_the_remaining_feedback():
     assert by_row["orn1>pn_dm1"] == 0.5  # feedforward receptor output
     assert by_row["iln>pn_dm1"] == 1.0  # inhibition untouched
     assert report["feedback_scale"] == 0.1
+
+
+def test_malecns_calibrates_the_original_signed_edge_rows():
+    class Brain:
+        def scale_all_weights(self, factors, *, label):
+            self.factors = factors
+
+        def add_gap_junctions(self, pairs, strengths, *, label):
+            self.coupling = (pairs, strengths)
+
+    table = TABLE.rename(columns={"cell_class": "class"})
+    pre = table.index.get_indexer(ROWS.pre)
+    post = table.index.get_indexer(ROWS.post)
+    counts = ROWS.synapses.where(ROWS.excitatory, -ROWS.synapses).to_numpy()
+    brain = Brain()
+
+    malecns._configure_antennal_lobe(
+        brain,
+        table,
+        pre,
+        post,
+        counts,
+        variant="measured",
+        receptor_factor=0.5,
+        feedback_scale=1.0,
+        gap_total=4.0,
+    )
+
+    expected, _ = al.variant_factors(ROWS, TABLE, "measured", receptor_factor=0.5)
+    assert brain.factors.tolist() == expected.tolist()
+    pairs, strengths = brain.coupling
+    assert pairs == [("eln", "pn_dm1")]
+    assert strengths.tolist() == [4.0]

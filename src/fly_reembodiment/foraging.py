@@ -264,7 +264,17 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
         table = malecns.annotations(dataset)
         circuit = malecns.circuit(table)
         readouts = list(dict.fromkeys([*circuit["readout_ids"], *extra_readouts]))
-        return malecns.model(dataset, table, readouts, seed=config["seed"]), circuit
+        brain = malecns.model(
+            dataset,
+            table,
+            readouts,
+            seed=config["seed"],
+            antennal_lobe_variant=config.get("antennal_lobe", "source"),
+            receptor_factor=float(config.get("receptor_factor", 1.0)),
+            al_feedback_scale=float(config.get("al_feedback_scale", 1.0)),
+            al_gap_total=float(config.get("al_gap_total", 0.0)),
+        )
+        return brain, circuit
 
     circuit = json.loads(Path(config["circuit"]).read_text(encoding="utf-8"))
     readouts = list(circuit["readout_ids"])

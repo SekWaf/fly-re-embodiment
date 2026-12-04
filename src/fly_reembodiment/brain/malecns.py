@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 
+from . import antennal_lobe
 from .data import sha256_file
 from .fast import FastBrain
 
@@ -65,9 +66,22 @@ def circuit(table: pd.DataFrame) -> dict:
     return result
 
 
-def model(dataset: Path, table: pd.DataFrame, readout_ids, *, seed: int) -> FastBrain:
+def model(
+    dataset: Path,
+    table: pd.DataFrame,
+    readout_ids,
+    *,
+    seed: int,
+    antennal_lobe_variant: str = "source",
+    receptor_factor: float = 1.0,
+    al_feedback_scale: float = 1.0,
+    al_gap_total: float = 0.0,
+) -> FastBrain:
     """Use every annotated endpoint with a known fast transmitter sign."""
     from ..slots import acquire_brain_slot
+
+    if not np.isfinite(al_gap_total) or al_gap_total < 0:
+        raise ValueError("al_gap_total must be finite and nonnegative")
 
     acquire_brain_slot("MaleCNS v1.0")
     transmitters = pd.read_feather(
@@ -100,13 +114,65 @@ def model(dataset: Path, table: pd.DataFrame, readout_ids, *, seed: int) -> Fast
         "omitted_annotated_edges_without_fast_sign": unspecified,
         "license": "CC BY 4.0",
     }
-    return FastBrain.from_signed_counts(
-        dataset,
-        table.index,
-        readout_ids,
-        np.concatenate(pre),
-        np.concatenate(post),
-        np.concatenate(signed).astype(float),
-        provenance,
-        seed=seed,
+    presynaptic = np.concatenate(pre)
+    postsynaptic = np.concatenate(post)
+    counts = np.concatenate(signed).astype(float)
+    brain = FastBrain.from_signed_counts(
+        dataset, table.index, readout_ids, presynaptic, postsynaptic, counts, provenance, seed=seed
     )
+    if (antennal_lobe_variant, receptor_factor, al_feedback_scale, al_gap_total) != (
+        "source",
+        1.0,
+        1.0,
+        0.0,
+    ):
+        _configure_antennal_lobe(
+            brain,
+            table,
+            presynaptic,
+            postsynaptic,
+            counts,
+            variant=antennal_lobe_variant,
+            receptor_factor=receptor_factor,
+            feedback_scale=al_feedback_scale,
+            gap_total=al_gap_total,
+        )
+    return brain
+
+
+def _configure_antennal_lobe(
+    brain, table, pre, post, counts, *, variant, receptor_factor, feedback_scale, gap_total
+):
+    table = table.rename(columns={"class": "cell_class"})
+    receptor = table.cell_type.str.startswith("ORN_", na=False).to_numpy(dtype=bool)
+    local_or_relay = table.cell_class.isin(antennal_lobe.AL_LOCAL_CLASSES).to_numpy()
+    relevant = np.flatnonzero(
+        receptor[pre] | receptor[post] | (local_or_relay[pre] & local_or_relay[post])
+    )
+    ids = table.index.to_numpy()
+    rows = pd.DataFrame(
+        {
+            "pre": ids[pre[relevant]],
+            "post": ids[post[relevant]],
+            "excitatory": counts[relevant] > 0,
+            "synapses": np.abs(counts[relevant]),
+        }
+    )
+    factors, _ = antennal_lobe.variant_factors(
+        rows, table, variant, receptor_factor, feedback_scale
+    )
+    if (variant, receptor_factor, feedback_scale) != ("source", 1.0, 1.0):
+        weights = np.ones(len(pre))
+        weights[relevant] = factors
+        brain.scale_all_weights(
+            weights,
+            label=(
+                f"MaleCNS antennal lobe {variant}, receptor output x{receptor_factor:g}, "
+                f"remaining feedback x{feedback_scale:g}"
+            ),
+        )
+    if gap_total:
+        pairs, strengths = antennal_lobe.gap_junction_strengths(rows, table, gap_total)
+        brain.add_gap_junctions(
+            pairs, strengths, label=f"MaleCNS eLN-PN gap junctions, total {gap_total:g}"
+        )

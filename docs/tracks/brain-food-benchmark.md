@@ -521,3 +521,51 @@ when paired with wind and odor. This result applies to the tested encoder and
 stimulus. The trial protocol, settings and traces for these diagnostics are under
 `runs/brain-feeding/native-continuation/`.
 [Visual input pathways to the compass](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446847/)
+
+#### Isolating false mouth commands and recovering extension
+
+The earlier embodied contact traces recorded eight and six MN9 rostrum spikes,
+respectively, and zero MN4a haustellum or MN6 labellar spikes. The current body
+adapter pools those motor neurons into one command for both mouth joints. In a
+fixed-input replay, driving each joint only with its associated motor group
+increased minimum mouth height from 0.328 to 0.522 mm in the default-rate arm and
+from 0.415 to 0.548 mm in the high-rate arm. The pooled command moves the haustellum
+even when its own motor group is silent. The replay used a simplified uncoupled
+model. Live flies show both joint-specific activation and mechanical coupling.
+[Mouth anatomy and joint-specific motor experiments](https://doi.org/10.7554/eLife.54978)
+
+At MaleCNS seed 24401, clean air with the existing receptor resting rates produced
+33 pooled MN9 spikes in 0.5 s. Adding taste on both forefeet produced 38 and no
+MN4a activity. Applying the cell-type factors reported by an independent simulation
+to presynaptic output produced 42 MN9 and 8 MN4a spikes in the clean-air control,
+and 108 MN9 and 139 MN4a spikes with tarsal taste. With odor, the same comparison
+was 49 to 85 MN9 spikes and 17 to 95 MN4a spikes. With labellar sucrose, this
+diagnostic produced 125 MN11D/V spikes. The factors are model parameters and
+were selected outside the arena using simulated physiology. The tested result
+is the difference above a matched odor baseline.
+[Source of the cell-type factors](https://github.com/Lulzx/fly-brain/blob/main/docs/20-roadmap.md#m3-the-proboscis-motor-neuron-that-cannot-be-quieted--done-and-the-error-was-in-two-places)
+
+In the repeat of the 2 s, within-reach seed 24331, these presynaptic factors
+lowered the minimum mouth height from 0.415 mm to 0.144 mm. It recorded 41 MN9
+and 38 MN4a spikes, and both forefeet stayed on the food for all 100 samples.
+The mouth stayed above the 0.06 mm contact limit. Zero bouts were scored.
+
+The MaleCNS loader now applies the existing `antennal_lobe` and `al_gap_total`
+options on its own signed graph. The restriction on chemical relay-to-relay
+connections preserves multiglomerular types written with either the `M_` prefix
+or an explicit `+` in the glomerulus name. In the exploratory circuit assay
+at seed 24402, the antennal-lobe chemical exclusions silenced the unintended
+GNG494–GNG120–MN9 clean-air activity and kept the left-odor DNa02 response.
+The right-sided DNa02 population remained silent in that assay. The diagnostic
+simulates the known antennal-lobe physiology without changing sensory stimuli
+or sending commands to the motor neurons.
+
+With the two calibrations combined, the matched clean-air assay remained quiet
+in MN9. Both-forefoot sucrose still failed to recruit MN4a. Labellar sucrose
+recruited 177 pump spikes with chemical exclusions and 242 with additional
+electrical coupling. In both 2 s body diagnostics (seed 24331), the neck command
+reached 15° but mouth extension stayed below 0.075. Minimum mouth height was
+0.473 and 0.474 mm. Neither arm touched the mouth to food or recorded a meal.
+The combined setup therefore separates the two unresolved stages. Forefoot
+input still fails to recruit reliable reach. The simulated pump can respond
+when the mapped labellar receptors receive sugar.
