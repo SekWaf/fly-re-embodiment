@@ -3341,3 +3341,96 @@ Both trials finished with zero foot contact, oral contact, and verified
 servings. Binding this single reverse command altered the closed-loop
 behavior and did not improve approach in this layout. The experimental
 binding remains outside the native controller and frozen benchmark.
+
+#### Identifying and testing leg position feedback
+
+The 30-second stock development recording contains 12 spikes across
+the four DNb08 neurons. DNb08 was silent in the current three-second
+wide-heading stock trial, even while the leg rhythm interneurons
+were active. Published activation experiments show that DNb08 can
+recruit rhythmic leg movements with a different motor output from
+DNg100. The sparse DNb08 spikes in this recording provide little
+additional evidence for sustained forward drive.
+[Experimental leg rhythm circuit, Figure 5](https://doi.org/10.1038/s41586-026-11195-y)
+
+MaleCNS v1.0 identifies SNpp50 and SNpp51 as proprioceptors, and
+the earlier shared annotation identifies both as position-sensitive
+claw cells. Their direct motor targets separate the two groups.
+Across the middle and hind legs, SNpp50 supplied 292 direct
+contacts to verified tibia extensors, 11 to main flexors, and 39
+to accessory flexors. SNpp51 supplied four contacts to extensors,
+258 to main flexors, and 22 to accessory flexors. Restricting the
+receptors to matching body IDs, types, and sides in the published
+BANC supplement preserved those preferences. Prior experiments in
+female forelegs found that flexion-sensitive claw cells excite
+extensors and extension-sensitive claw cells excite flexors. The
+matching antagonist wiring supports assigning SNpp50 to flexion and
+SNpp51 to extension for the tested middle and hind leg populations.
+[Published antagonist wiring](https://doi.org/10.1038/s41467-025-59302-3) ·
+[Published BANC annotations](https://doi.org/10.7910/DVN/7WTH1N)
+
+Body-only replays reproduced all 150 saved body poses and yaw values
+in each of the thorax-frame, head-plane and reverse-motor recordings
+of seed 24411. Across the 450 recorded windows, all middle and hind
+knees stayed below 90°. In the stock recording the two middle knees
+stayed around 57–64° and the hind knees around 64–74°. A linear
+angle encoder with 90° as the transition and a 60 Hz full-range
+sensitivity assumption would drive flexion afferents in all four
+legs throughout that stock recording. Estimated peak rates were
+21–22 Hz in the middle legs and about 17 Hz in the hind legs.
+These are modeled sensory input rates. Published imaging supports
+the static-angle dependence and exhibits individual angle tuning and
+hysteresis. It does not establish the absolute spike rates used here.
+[Published leg-position imaging](https://doi.org/10.1016/j.neuron.2018.09.009) ·
+[Measured tuning differences within a group](https://doi.org/10.1016/j.neuron.2023.07.009)
+
+In a food-free body calibration, bilateral commands of 0, 0.05, 0.125,
+and 0.43 yielded mean forward speeds of 0.004, 0.037, 1.111, and
+6.063 mm/s, respectively. All four measured knees stayed below 90° in
+all sampled windows. At 0.43 the middle knees peaked near 65.3° and
+the hind knees near 86.6°. A separate forward-kinematic scan of the
+shipped one-step template found a 110.1° hind-knee peak at unit
+amplitude, with 32.7% of the phase above 90°. At amplitude 0.43 that
+peak was 84.8°. The two measurements bound the angles available to the
+encoder at those commands. They supply no basis for increasing gain or
+changing the posture of the fly.
+[NeuroMechFly v2 body and locomotion model](https://doi.org/10.1038/s41592-024-02497-y)
+
+The matched three-second live development test added 88 middle and
+hind leg claw inputs from the current body joint geometry. The
+experimental input received no target data. It preserved the native
+motor bindings, starting pose, and mouth-contact and transport checks.
+An independent physics replay verified all 150 poses and the preceding
+sensor geometry. The modeled flexion group fired 3,036 spikes and the
+extension group fired zero. Compared with stock, halting DNge129
+activity fell from 331 to 205 spikes and backward-walking MDN activity
+fell from 240 to 10. DNg97, DNg100, and DNb08 were silent in both
+arms and positive common drive stayed at zero. The fly pivoted 23.49°
+versus 14.38°, and the closest antenna distances were 9.949 and
+10.109 mm. Both arms had zero foot contacts, oral contacts, and
+verified meals. This feedback changed locomotor activity without
+restoring forward walking in the wide-start trial.
+
+Among direct parents recorded in both arms, the summed contact-count
+times spike-count contribution fell on both sides of the walking
+balance. For DNg100 it fell from 343,640 to 205,957 for inhibitory
+parents and from 23,411 to 5,171 for excitatory parents. For DNg97 it
+fell from 97,165 to 24,554 and from 11,064 to 3,939, respectively.
+These totals cover 13.8–26.7% of signed anatomical contacts across
+the two walking types and do not reconstruct synaptic current. In
+the measured excitatory subset, DNge042 supplied the largest drop
+to DNg100 and DNpe023 supplied the largest drop to DNg97. This gives
+specific inputs to capture while testing why reducing the halting
+signal failed to recruit forward output.
+
+The same physical feedback was evaluated on a three-second near-food
+development layout, seed 24405. The fly had at least one foot on
+the serving in all 150 windows of both runs. In the feedback arm,
+MN9 dropped from nine to four spikes and MN4a from eight to zero.
+MN7 activity was 40 spikes in the reference and 38 with feedback.
+The minimum recorded labellar tip height rose from 0.195 to 0.396 mm.
+Both runs recorded zero wet mouth or inlet windows. Independent
+reconstruction of the native feeding motor output and transport
+confirmed zero aspirated liquid, zero swallowed liquid and zero
+verified meals. The experimental joint feedback did not improve
+feeding in this layout and remains outside the native controller.
