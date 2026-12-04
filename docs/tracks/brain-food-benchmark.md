@@ -725,3 +725,44 @@ for the interpolated relative response gave 71 extension spikes versus
 35 at the current wind setting. Both had zero pump spikes. This test
 does not calibrate the conversion from calcium to spikes.
 [Wind-receptor measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755041/)
+
+#### Cervical motor recordings and physical calibration
+
+Both 24407 physical trials were repeated with every MaleCNS cell
+annotated as exiting the cervical nerve added to the readouts. After
+removing the added readout columns, all 100 rows in each repeat matched
+the corresponding original trace. There was no intervention on the
+brain or body apart from the existing matched wind-receptor control.
+
+| Cervical motor group | Spikes with wind receptors active | Spikes with wind receptors disconnected |
+| --- | ---: | ---: |
+| CvN4 | 110 | 2 |
+| CvN5 | 318 | 28 |
+| CvN6 | 97 | 66 |
+| CvN7 | 145 | 45 |
+| GNG641 | 473 | 396 |
+| GNG648 | 419 | 290 |
+
+BANC Supplementary Data 5 identifies CvN4–7 as neck-pitch motors and
+GNG648 as a neck-roll motor. GNG641 lacks a directional annotation in
+that table. One reviewed BANC match links its MaleCNS left cell to
+CvN9, outside the CvN1–8 action fields in Gorko et al. Figure 4.
+Gorko et al. map CvN4 to VL2 and CvN5–7 to the same VL1 muscle. The
+omitted motor outputs merit physiological calibration. Treating them
+as independent copies of CvN7 would misrepresent their shared actuator.
+All four identified pitch groups fired more with wind present, while
+mouth extension and pump groups stayed silent in that run.
+[BANC annotations and reviewed matches](https://doi.org/10.7910/DVN/7WTH1N) ·
+[Neck motor actions and muscle assignments](https://doi.org/10.1038/s41586-024-07222-5)
+
+The authors' Figure 2 validation trajectories also give an independent
+check on the current CvN7 decoder. For 230 stimulated and 309 control
+trials starting near neutral, the difference of the median pitch
+changes was 6.43° at 0.10 s and 9.17° at 0.30 s. The corresponding
+isolated simulator values were 14.47° and 14.54° for a 0.30 s pulse of
+one spike per side per 20 ms, which saturates the current readout.
+The simulator had no food. The experimental cohort used optogenetic
+stimulation in tethered flies. The published trajectories provide an
+independent kinematic calibration target. A per-spike gain requires a
+shared spike-rate calibration between the two experiments.
+[CvN7 validation dataset](https://bitbucket.org/stephenhuston/code_data_gorko_et_al/src/master/figure_2/2fg/)
