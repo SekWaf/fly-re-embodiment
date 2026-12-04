@@ -1760,6 +1760,42 @@ does not estimate local voltage or GABA release.
 [Localized inhibition measurements](https://doi.org/10.7554/eLife.56954) ·
 [MaleCNS data and morphology](https://male-cns.janelia.org/download/)
 
+The 150-window repeat with the calibrated standing-turn
+response matched the reference body and neural trace
+exactly. There was no mouth contact or food intake. Its
+APL median attenuation estimates were 0.131 and 0.147. In
+the matching recurrent replay, the 4× Kenyon sensitivity
+produced 94 MBON09 spikes, reduced SMP163 from 78 to 67
+and left four spikes in each walking group. Omitting
+direct APL inhibition produced eight MBON09 spikes and
+the same walking output. These results replicate the
+effect on the relay and the lack of a walking rescue.
+
+The MaleCNS position index reconciled every pairwise
+contact count onto the four bound walking neurons and
+the two descending halting neurons with the pinned
+flat graph. In the calibrated repeat, 5.3–6.2% of the
+modeled inhibitory drive to DNg97 and 10.6–27.7% to
+DNg100 came from contacts tagged as axonal. These
+percentages weight each contact by its modeled edge
+strength and presynaptic spike count. Replaying the
+six-cell circuit matched every recorded spike and
+sampled states within 2.9 × 10⁻¹³ model units.
+Omitting axonal inhibition added one walking spike.
+The default-turn arm added zero under the same test.
+Omitting the eight largest recorded inhibitory groups
+per walking type raised pooled DNg97/DNg100 output
+from 8 to 18 spikes in the calibrated arm and from
+0 to 3 in the default-turn arm. Omitting all modeled
+GABA inhibition gave 61 and 77 walking spikes,
+respectively. Omitting all modeled inhibition gave
+598 and 311 spikes. The model's inhibition is
+distributed and predominantly non-axonal in these
+traces. The simulated omissions hold outside spikes
+fixed and provide no biological basis for changing
+the tested synaptic signs or dropping those inputs.
+[Experimental axonal input study](https://pubmed.ncbi.nlm.nih.gov/42063566/)
+
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°
 from it. The active and matched odor-blind 30-second trials use the
