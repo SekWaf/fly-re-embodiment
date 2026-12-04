@@ -2825,3 +2825,36 @@ The relative component includes head motion and thorax roll and pitch.
 Both complete precontact input replays reproduced the original sampled
 spikes and voltages through 2.34 s. The odor and wind substitutions are
 separate circuit tests and do not determine live feeding performance.
+
+All five fixed-input whole-CNS runs finished. By 2.34 s the causal
+reference produced 9 MN9 and 8 MN4a spikes. Substituting the earlier
+odor alone produced 2 and 0, the earlier wind alone 6 and 1, and
+the earlier tarsal inputs alone 9 and 8. The earlier unmodified
+reference produced 33 and 36. Its stronger burst began before the
+tarsal inputs differed, and oral sensory inputs were zero in both
+traces throughout this interval. The joint odor and wind history
+explains the early difference in this matched replay.
+
+Crossing just the two physical neck-joint angles in the verified
+archived poses attributed 94.1% of absolute concentration changes
+from 0.34 to 0.96 s directly to the neck. Odor already samples the
+moving antennae. The existing wind encoder instead projects from
+thorax heading, including when the brain pitches the head. An
+opt-in development setting, `native_head_frame_wind`, transforms
+incoming airflow to the current simulated head plane before the
+same zone C/E projection. The existing rates and antennal axis are
+used with the projected magnitude. This geometry follows the
+measured effect of wind acting on the arista and assumes negligible
+response to airflow normal to the head plane. That last assumption
+has no walking-fly calibration here. Matched live development trials
+are testing the change before it can contribute to any benchmark claim.
+[Antennal displacement study](https://doi.org/10.1016/j.neuron.2019.03.012)
+
+Recomputing both wind encoders on the same 150 verified physical
+poses changed the zone stimulus by 0.64 Hz on average and 2.63 Hz
+at most, with no zone changing between active and silent in this
+trial. A separate estimate from consecutive antenna positions gave
+a 90th-percentile apparent wind-bearing change of 0.17° from antenna
+translation during 0.34–0.96 s. It rose to 2.66° from 0.96–1.96 s.
+These values describe the recorded motion and airflow model. They
+do not calibrate receptor responses to antenna motion.

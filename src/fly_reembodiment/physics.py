@@ -219,14 +219,18 @@ class FlyGymBody:
             self.fly.get_bodysegs_order().index(BodySegment(s))
             for s in ("l_funiculus", "r_funiculus")
         ]
+        import mujoco
+
+        model = self.sim.mj_model
+        self._head_frame_body = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"{self.fly.name}/c_head")
+        if self._head_frame_body < 0:  # The stock model fuses the fixed head to the thorax.
+            self._head_frame_body = model.body(f"{self.fly.name}/c_thorax").id
         order = self.fly.get_bodysegs_order()
         self._foot_indices = [  # last tarsal segment of each leg: where the fly touches
             order.index(BodySegment(f"{leg}_tarsus5")) for leg in FEET
         ]
         self._tip_local = None
         if proboscis:
-            import mujoco
-
             from .proboscis import distal_labellum_surface_local
 
             self._haustellum_body = mujoco.mj_name2id(
@@ -413,6 +417,13 @@ class FlyGymBody:
                 for v in self.sim.get_body_positions(self.fly.name)[self._antenna_indices[1]]
             ),
         )
+
+    def wind_in_head_plane(self, wind_from_rad: float) -> tuple[float, float]:
+        """Return the bearing and magnitude of horizontal airflow in the head's XY plane."""
+        head_axes = self.sim.mj_data.xmat[self._head_frame_body].reshape(3, 3)
+        world_wind = np.array([math.cos(wind_from_rad), math.sin(wind_from_rad)])
+        forward, left = world_wind @ head_axes[:2, :2]
+        return math.atan2(left, forward), math.hypot(forward, left)
 
     def feet_mm(self) -> np.ndarray:
         """Positions (6 x 3, mm) of the last tarsal segment of each leg, in FEET order."""

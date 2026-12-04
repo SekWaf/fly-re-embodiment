@@ -256,6 +256,35 @@ def test_native_measured_wind_axis_changes_antennal_projection():
     assert mirror["Cleft"] == new["Cright"] and mirror["Cright"] == new["Cleft"]
 
 
+def test_head_frame_wind_applies_the_actual_head_rotation():
+    import math
+    from types import SimpleNamespace
+
+    from fly_reembodiment.parts import WindOnAntennae
+    from fly_reembodiment.physics import FlyGymBody
+    from fly_reembodiment.senses import WindSense
+
+    ids = {(zone, side): [f"{zone}{side}"] for zone in "CE" for side in ("left", "right")}
+    body = FlyGymBody.__new__(FlyGymBody)
+    body._head_frame_body = 0
+    # A 60-degree head pitch reduces horizontal wind along the head's forward axis by half.
+    c, s = 0.5, math.sqrt(0.75)
+    matrix = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    body.sim = SimpleNamespace(mj_data=SimpleNamespace(xmat=matrix.reshape(1, 9)))
+    ctx = SimpleNamespace(body=body, wind_from_rad=0.0, obs=SimpleNamespace(yaw_rad=0.0))
+    framed = WindOnAntennae(WindSense(ids, rate_hz=100.0), head_frame=True)
+    standard = WindOnAntennae(WindSense(ids, rate_hz=100.0))
+    level = standard.stimulus(ctx)
+    assert framed.stimulus(ctx) == pytest.approx({cell: rate / 2 for cell, rate in level.items()})
+
+    # A left turn of the head makes +Y wind frontal even if the thorax is still facing +X.
+    rotated = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    body.sim.mj_data.xmat = rotated.reshape(1, 9)
+    ctx.wind_from_rad = math.pi / 2
+    assert framed.stimulus(ctx) == pytest.approx(level, abs=1e-12)
+    assert standard.stimulus(ctx)["Cleft"] > 0
+
+
 def test_merge_rates_keeps_the_highest_rate():
     from fly_reembodiment.senses import merge_rates
 

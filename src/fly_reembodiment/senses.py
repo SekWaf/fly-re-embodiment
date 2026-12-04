@@ -302,7 +302,11 @@ class WindSense:
 
     def stimulus(self, upwind_rad: float, yaw_rad: float) -> dict:
         """Poisson rates by root ID for wind coming from ``upwind_rad`` (world frame)."""
-        rates = self.rates(upwind_rad - yaw_rad)
+        return self.stimulus_from_bearing(upwind_rad - yaw_rad)
+
+    def stimulus_from_bearing(self, bearing_rad: float, magnitude: float = 1.0) -> dict:
+        """Drive each zone from the direction and magnitude projected into its plane."""
+        rates = {key: hz * magnitude for key, hz in self.rates(bearing_rad).items()}
         self.last_hz = {f"{z} {s}": round(r, 2) for (z, s), r in rates.items()}
         stimulus = {}
         for key, rate in rates.items():

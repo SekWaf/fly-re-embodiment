@@ -320,17 +320,23 @@ class WindOnAntennae:
 
     encoder: WindSense
     name: str = "wind"
+    head_frame: bool = False
 
     @property
     def provenance(self) -> Provenance:
+        reference = "head plane" if self.head_frame else "thorax heading"
         return Provenance(
             "hand-made",
-            f"Wind bearing drives zone C/E around a {self.encoder.axis_deg:g} degree antennal axis. "
+            f"Wind relative to the {reference} drives zone C/E around a "
+            f"{self.encoder.axis_deg:g} degree antennal axis. "
             "The cosine projection and full-scale receptor rate are model assumptions.",
             "Yorozu et al. 2009 (zone directions), Suver et al. 2019 (resting arista angle)",
         )
 
     def stimulus(self, ctx: StepContext) -> dict:
+        if self.head_frame:
+            bearing, magnitude = ctx.body.wind_in_head_plane(ctx.wind_from_rad)
+            return self.encoder.stimulus_from_bearing(bearing, magnitude)
         return self.encoder.stimulus(ctx.wind_from_rad, ctx.obs.yaw_rad)
 
     def row(self) -> dict:

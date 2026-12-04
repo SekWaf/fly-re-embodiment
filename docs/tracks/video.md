@@ -59,3 +59,10 @@ including the two independent distal mouth hinges. A short offscreen
 fixture with the articulated 80-coordinate body rendered at 1280 × 720
 and 60 fps with the eye labels and brain outlines visible. The fixture
 checks rendering and does not measure feeding performance.
+
+A separate live recording check on development seed 24405 compared
+normal and recorded 0.12-second runs. All six scored trace windows
+were identical. The recorded arm preserved 61 body poses and spike
+windows indexed to the 166,700-cell connectome. Reconstructing the
+trace's readout counts from the saved spike windows matched exactly.
+The saved run rendered offscreen with the native articulated mouth.

@@ -456,10 +456,13 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
-    if config.get("native_measured_wind_axis"):
-        wind_rate = config.get("wind_sense_hz", 0.0)
-        if not male_cns or type(wind_rate) not in (int, float) or not math.isfinite(wind_rate) or wind_rate <= 0.0:
-            raise ValueError("native_measured_wind_axis requires MaleCNS and active wind receptors")
+    for option in ("native_measured_wind_axis", "native_head_frame_wind"):
+        if config.get(option):
+            wind_rate = config.get("wind_sense_hz", 0.0)
+            if not male_cns or type(wind_rate) not in (int, float) or not math.isfinite(wind_rate) or wind_rate <= 0.0:
+                raise ValueError(f"{option} requires MaleCNS and active wind receptors")
+    if config.get("native_head_frame_wind") and config.get("navigation") != "plume":
+        raise ValueError("native_head_frame_wind requires a plume with a local airflow direction")
     if config.get("native_lamina_temporal") and (
         not male_cns or "vision" not in senses or config.get("eye_encoder") != "lamina"
         or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
@@ -1358,7 +1361,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         parts.feeding_ids = list(manifest["feeding_ids"])
     wind = make_wind_sense(config, dataset, table) if plume_mode else None
     if wind is not None:
-        parts.senses.append(WindOnAntennae(wind))
+        parts.senses.append(WindOnAntennae(wind, head_frame=bool(config.get("native_head_frame_wind"))))
     parts.dust = make_dust(config)
     if parts.dust is not None:
         parts.senses.append(DustSense(parts.dust))
