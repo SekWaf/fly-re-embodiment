@@ -1061,6 +1061,38 @@ The live comparison uses the extended measured actuator range and
 applies it only when the live forward output is zero. Navigation
 and feeding results are pending.
 
+#### A missing recurrent path for sustained walking
+
+Lanz et al. found that slow recurrent excitation from PFG to
+hDeltaK stabilizes odor-guided runs, while inhibitory inputs
+also shape when the circuit sustains activity. In the MaleCNS
+v1.0 anatomy, all 18 PFG cells have an unclear fast transmitter.
+The baseline loader therefore drops their outgoing edges.
+That removes 4,790 annotated PFG-to-hDeltaK synapses across 136
+rows, while leaving 2,846 fast cholinergic contacts in the reverse
+direction. The recent physiological work makes this a specific
+candidate for a missing model component, alongside the gait limits
+above. [Measured recurrent circuit](https://doi.org/10.1038/s41586-026-11144-9)
+
+The isolated six-second development variant restores only those
+PFG-to-hDeltaK edges. They transmit actual presynaptic spikes with
+the native delay, 40 ms rise and 1.5625 s decay. Equal integrated
+current per contact as the existing fast synapses is an explicit
+model assumption. It uses the same arena, sensory mappings and
+motor readout as the completed short hunger reference. On a small
+synthetic graph, the extension with no installed edges reproduced
+the reference spikes and membrane state exactly. An installed
+edge produced the intended rise and decay and survived a state
+restore exactly. The full closed-loop comparison is pending.
+
+Four simultaneous development runs stopped before completion with
+Windows allocation errors. After the failures, the host reported
+25.21 GiB available physical memory and 13.78 GiB available commit.
+The scheduler now uses both limits on Windows. The MaleCNS loader
+fills final signed arrays directly in source order, and the new
+slow-synapse development trial uses a one-process limit.
+The four partial development traces remain archived.
+
 #### Foreleg proprioception candidate
 
 Oh et al. found that foreleg CxHP8 was required for the observed

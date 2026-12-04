@@ -91,21 +91,12 @@ def model(
     signs = transmitters.set_index("body").consensus_nt.reindex(table.index).map(SIGNS)
     signs = signs.fillna(0).to_numpy(dtype=np.int8)
     index = pd.Index(table.index.astype(np.int64))
-    pre, post, signed = [], [], []
-    unspecified = 0
     with pa.memory_map(str(checked_file(dataset, CONNECTIONS)), "r") as handle:
-        reader = pa.ipc.open_file(handle)
-        for number in range(reader.num_record_batches):
-            batch = reader.get_batch(number)
-            a = index.get_indexer(batch.column("body_pre").to_numpy())
-            b = index.get_indexer(batch.column("body_post").to_numpy())
-            annotated = (a >= 0) & (b >= 0)
-            known = signs[np.maximum(a, 0)] != 0
-            unspecified += int(np.count_nonzero(annotated & ~known))
-            keep = annotated & known
-            pre.append(a[keep].astype(np.int32))
-            post.append(b[keep].astype(np.int32))
-            signed.append(batch.column("weight").to_numpy()[keep] * signs[a[keep]])
+        presynaptic, postsynaptic, counts, unspecified = _signed_connections(
+            pa.ipc.open_file(handle),
+            index,
+            signs,
+        )
     provenance = {
         "kind": "published_malecns_v1.0_signed_model",
         "source": SOURCE,
@@ -114,9 +105,6 @@ def model(
         "omitted_annotated_edges_without_fast_sign": unspecified,
         "license": "CC BY 4.0",
     }
-    presynaptic = np.concatenate(pre)
-    postsynaptic = np.concatenate(post)
-    counts = np.concatenate(signed).astype(float)
     brain = FastBrain.from_signed_counts(
         dataset, table.index, readout_ids, presynaptic, postsynaptic, counts, provenance, seed=seed
     )
@@ -138,6 +126,42 @@ def model(
             gap_total=al_gap_total,
         )
     return brain
+
+
+def _signed_connections(reader, index, signs):
+    """Fill the final graph in source order without retaining duplicate full-size arrays."""
+
+    def mapped_rows(batch):
+        pre = index.get_indexer(batch.column("body_pre").to_numpy())
+        post = index.get_indexer(batch.column("body_post").to_numpy())
+        annotated = (pre >= 0) & (post >= 0)
+        known = signs[np.maximum(pre, 0)] != 0
+        return pre, post, annotated, known
+
+    sizes = []
+    unspecified = 0
+    for number in range(reader.num_record_batches):
+        _, _, annotated, known = mapped_rows(reader.get_batch(number))
+        sizes.append(int(np.count_nonzero(annotated & known)))
+        unspecified += int(np.count_nonzero(annotated & ~known))
+
+    total = sum(sizes)
+    presynaptic = np.empty(total, dtype=np.int32)
+    postsynaptic = np.empty(total, dtype=np.int32)
+    counts = np.empty(total, dtype=float)
+    offset = 0
+    for number, size in enumerate(sizes):
+        if not size:
+            continue
+        batch = reader.get_batch(number)
+        pre, post, annotated, known = mapped_rows(batch)
+        keep = annotated & known
+        destination = slice(offset, offset + size)
+        presynaptic[destination] = pre[keep]
+        postsynaptic[destination] = post[keep]
+        counts[destination] = batch.column("weight").to_numpy()[keep] * signs[pre[keep]]
+        offset += size
+    return presynaptic, postsynaptic, counts, unspecified
 
 
 def _configure_antennal_lobe(

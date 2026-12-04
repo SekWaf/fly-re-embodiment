@@ -7,10 +7,12 @@ fill the slots (runs started without a slot, such as an older job queue), and wh
 file exists (set by hand to keep a batch's machine to itself). Children of slot holders
 (such as a vision-model worker) never count as extra runs. A new slot is given out at most
 every ``STAGGER_S`` seconds, because loading a brain briefly needs much more memory than the
-memory check can see in advance. Messages go to stderr.
+memory check can see in advance. On Windows, check remaining commit as well as physical memory.
+Messages go to stderr.
 
 Slots live outside the project so every git worktree shares them. ``FLY_BRAIN_SLOTS=0``
-turns this off (unit tests use tiny synthetic brains).
+turns this off (unit tests use tiny synthetic brains). A batch can set
+``FLY_BRAIN_MAX_CONCURRENT`` to a lower process limit while using the same shared slots.
 """
 
 import os
@@ -52,7 +54,36 @@ def _heavy_pids(holders: set = frozenset()) -> set:
 def _free_gb() -> float:
     import psutil
 
-    return psutil.virtual_memory().available / 2**30
+    available = psutil.virtual_memory().available
+    if sys.platform == "win32":
+        available = min(available, _windows_commit_available())
+    return available / 2**30
+
+
+def _windows_commit_available() -> int:
+    import ctypes
+
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [
+            ("length", ctypes.c_uint32),
+            ("load", ctypes.c_uint32),
+            ("total_physical", ctypes.c_uint64),
+            ("available_physical", ctypes.c_uint64),
+            ("total_commit", ctypes.c_uint64),
+            ("available_commit", ctypes.c_uint64),
+            ("total_virtual", ctypes.c_uint64),
+            ("available_virtual", ctypes.c_uint64),
+            ("reserved", ctypes.c_uint64),
+        ]
+
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    query = ctypes.WinDLL("kernel32", use_last_error=True).GlobalMemoryStatusEx
+    query.argtypes = [ctypes.POINTER(MemoryStatus)]
+    query.restype = ctypes.c_int
+    if not query(ctypes.byref(status)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return int(status.available_commit)
 
 
 LOCK_AT = 2**20  # lock one byte far past the text, so the owner's PID stays readable
@@ -107,6 +138,9 @@ def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=_stderr) -> No
     """Block until this process may run a whole brain; idempotent within a process."""
     if _held or os.environ.get("FLY_BRAIN_SLOTS") == "0":
         return
+    max_concurrent = int(os.environ.get("FLY_BRAIN_MAX_CONCURRENT", MAX_SLOTS))
+    if not 1 <= max_concurrent <= MAX_SLOTS:
+        raise ValueError(f"FLY_BRAIN_MAX_CONCURRENT must be between 1 and {MAX_SLOTS}")
     SLOT_DIR.mkdir(parents=True, exist_ok=True)
     said = False
     while True:
@@ -115,7 +149,7 @@ def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=_stderr) -> No
             unslotted = _heavy_pids(holders) - holders
             mine = None
             settled = time.time() - newest >= STAGGER_S
-            if free and settled and len(holders) + len(unslotted) < MAX_SLOTS:
+            if free and settled and len(holders) + len(unslotted) < max_concurrent:
                 mine = free.pop(0)
             for handle in free:
                 handle.close()
