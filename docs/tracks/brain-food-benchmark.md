@@ -1502,6 +1502,21 @@ capture. No liquid transport or qualifying bouts occurred. This trial
 isolates failure to sustain the mouth position and recruit the feeding
 walk-off pathway despite measured sweet input.
 
+A second logging-only capture included both members of each halt,
+walking and steering pair. All 150 body and actuator rows matched
+the preceding capture, and exact arrival replay matched neural states
+within 5.12 × 10⁻¹³ model units. From first surface taste at 2.38 s,
+Fdg fired two spikes on one side. Both Foxglove cells, both Bluebell
+cells and all recorded DNg97, DNg100, DNa01 and DNa02 cells were silent.
+The last recorded yaw spike was in the 2.20 s window, but the decoder
+still requested 17.97°/s when it processed the first taste window.
+The pharyngeal audit verified zero wet intervals, aspiration and
+swallowing. In an offline replay with recorded excitatory arrivals
+held fixed, omitting inhibitory arrivals gave 27 spikes across
+Foxglove and 20 across Bluebell after first taste. This tests the
+sensitivity of those cells to the recorded inhibition. It does not
+identify which upstream input should change in the live model.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
@@ -1725,6 +1740,13 @@ paired yaw for a magnitude request of 18°/s changed from −0.33 and
 with their requests, but the rate overshot and the body translated
 0.17–0.34 mm over the measured 0.60 s. These are actuator checks.
 They do not establish successful search or feeding on a new layout.
+
+In a separate fixed-command body replay of the approach on development
+seed 24405, the reference reproduced the three original mouth-touch
+samples. Replaying the same recorded brain commands through the
+stationary curve yielded eight mouth-touch samples and four intervals
+with contact at both endpoints, up from zero. The replay had no live
+feedback to the brain and did not test swallowing.
 
 #### A missing recurrent path for sustained walking
 
