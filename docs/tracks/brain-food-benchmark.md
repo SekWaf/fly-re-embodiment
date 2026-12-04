@@ -1411,6 +1411,19 @@ continuous exterior contact, live motor output, and measured swallowing
 from that serving during the interval. A separate audit reconstructs the
 mouth opening, liquid transport and source attribution from the trace.
 
+In a three-second fitted-inlet development trial on seed 24405, the
+point-contact rule reported zero wet windows and the transport audit
+verified zero aspiration, swallowing and qualifying bouts. The fixed
+tip marker reached 0.09101 mm over the 0.06 mm film. The archived bristle
+clearances and the articulated lobe geometry separately put both lobe
+surfaces inside the film at 2.38 and 2.42 s. The horizontal distance from
+each lobe's medial marker to its lowest point is bounded by the lobe's
+0.178 mm diameter, keeping both surface points within the food footprint.
+At those times the signed opening was −0.00013 and 0.00121 mm, below the
+0.005 mm modeled threshold. These two nonconsecutive samples expose a
+disagreement between the legacy tip proxy and the physical surface.
+They show neither sustained contact nor simultaneous open intake.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
