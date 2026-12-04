@@ -3556,3 +3556,69 @@ stock configuration in place and supplies no held-out benchmark result.
 The measured depression fit is from two receptor channels. Applying it
 to every ORN and every outgoing synapse was a development assumption.
 [Measured ORN synaptic depression, Figure 1C](https://doi.org/10.1038/nn.3895)
+
+#### Sustained inhibition at the first odor relay
+
+The author's Supplementary Figures 3 and 5 provide a unitary
+synaptic-current waveform and a recorded series of responses to a dense
+odor stimulus. A raster reconstruction of the published rate model
+reduced the voltage error to the measured disinhibited projection
+neuron response from 12.16 mV with the fast current to 8.78 mV with
+both currents. Correlation increased from 0.47 to 0.92. The reconstruction
+overestimated absolute voltage during the onset, and the published slow
+component was fit to the same recordings. The raster resolves about
+16 ms per column and mainly constrains the time course in this check.
+[Supplementary recording figures](https://authors.library.caltech.edu/records/wnpx1-kdy11)
+
+The two native DM1 projection cells received direct input from 71 and 74
+DM1 receptors. A replay matched all original spikes and the sampled states
+within 1.71 × 10⁻¹³ mV before replacing those connections. Transferring the
+published fast and slow synaptic fits from other glomeruli produced firing
+only in the first half-second when the simulator cleared synaptic
+currents at each spike. Letting the measured currents decay continuously
+increased the onset to 162 combined spikes, with none after 0.5 s. The
+separate fit to sustained odor responses produced 401 and 151 spikes in
+the first two half-second windows with continuous currents, then stopped.
+Other inputs came from the original recording in both cases. These replays
+give no behavioral credit.
+
+A separate reconstruction used the measured 20 ms and 2 s odor pulses
+from Figures 6 and 7. A single inhibition gain was estimated from the
+published short-pulse resource curve using a 25 ms alpha filter. On the
+separate 2 s pulse it predicted a late-to-peak depolarization ratio of
+0.77 with inhibition and 0.32 when blocked, versus 0.69 and 0.48 measured.
+The intact long-pulse shape had 1.83 mV RMS error after aligning the
+baseline. The reconstructed intact short response remained too wide
+(145 versus 78 ms above half peak). The filtered recorded local-neuron
+mean fell from a 20.2 Hz early peak to 3.5 Hz late in the long pulse.
+The experimental pulse and simulated food plume have different doses
+and stimulus histories.
+
+The archived spike data cover 5,094 of the 5,097 annotated GABA contacts
+onto the monitored DM1 receptors. The contact-weighted presynaptic rate
+was 268.5 Hz in the first half-second and 262.0–264.5 Hz in each following
+half-second. These cells therefore supplied a sustained inhibitory input
+in this simulation. In the published different-glomerulus odor assays,
+local neuron excitation peaked early and faded, and terminal inhibition
+acted with a slower time course. Native weight rows onto odor receptors
+act on the receptor neuron's membrane. The simulation has no terminal
+release control driven by those contacts.
+[Measured local neuron and terminal dynamics](https://doi.org/10.1038/nn.3895)
+[Presynaptic locus](https://doi.org/10.1038/nature06864)
+
+The observation-only repeat matched all 150 archived body and neural
+windows. Its exact input replay covered 18 local neurons and 25,973
+incoming rows. These neurons supply 4,935 of the 5,097 contacts to the
+DM1 terminals. The stock replay matched every spike, with state error
+below 5.69 × 10⁻¹³ mV. The four largest sources of GABA contacts received
+27–31% of their excitatory impulse directly from receptors. The largest
+excitatory input by cell type came from lLN2T_a. Reducing direct receptor
+input with the published local-neuron depression parameters left the
+late contact-weighted rate at 234–245 Hz. In the replay that preserved
+total receptor impulse the late rate was 260–262 Hz. Removing all direct
+receptor input left late rates of 230–238 Hz. Omitting lLN2T_a alone
+left 231–237 Hz, and omitting lLN2T_a together with lLN2X inputs
+brought the rate from 160 Hz in the first window to 89 Hz in the last.
+These are source attribution probes with other inputs held fixed. They
+identify multiple local sources of sustained excitation and leave the
+underlying synaptic kinetics to be verified.
