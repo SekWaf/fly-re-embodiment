@@ -3703,3 +3703,27 @@ Neither assay produced forward readout activity during the stimulus.
 The chemical scale cannot resolve the recurrent activity by itself.
 The historical FlyWire physiology setup also had electrical coupling,
 which the chemical-only comparison omitted.
+
+The third MaleCNS assay combined the same 0.3 chemical scale with the
+historical electrical setting of 4.0. The simulator instantiated 21,985
+electrical pairs between putative excitatory local neurons and projection
+neurons. Across all three arms the archived input was identical for 40
+windows, followed by 90 windows with zero external input and no state reset.
+
+| Mean spikes per second per cell | Stock | Chemical 0.3 | Chemical 0.3 and electrical 4.0 |
+| --- | ---: | ---: | ---: |
+| DM1 projection neurons during odor | 177.5 | 204.4 | 187.5 |
+| DNg97 during odor | 0 | 0 | 1.88 |
+| DNg100 during odor | 0 | 0 | 5.63 |
+| lLN1_bc in the last 0.5 s | 294.4 | 210.4 | 0 |
+| lLN2F_b in the last 0.5 s | 235.0 | 105.5 | 0 |
+
+The combined setting retained a DM1 odor response and ended the
+self-sustained firing in all four monitored local populations in this
+assay. Early DNg97 and DNg100 activity makes this setting a candidate
+for a matched wide-start development trial. Their first nonzero windows
+were 0.66 and 0.50 s, respectively, during the input pulse. The assay
+had no body, food contact, or behavioral success criterion. The electrical
+pairs are a physiology-based model approximation, and a separate
+electrical-only arm has yet to be tested. These results do not establish
+sustained forward travel or completion of either serving.
