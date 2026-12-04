@@ -1791,6 +1791,47 @@ and verified zero inlet-wet windows, aspiration, swallowing and bouts.
 The near-food setup tests contact and transport. It provides no measure
 of search reliability.
 
+An exact body replay reproduced all 150 inlet geometry records in the
+calibrated run. On the wet boundaries, the widest recorded opening
+was 3.54 µm against the model's 5 µm cutoff. With the recorded joint
+targets substituted into the same body poses, the widest projected
+opening was 12.51 µm. The inlet still failed the liquid-contact check
+at every boundary. This is a fixed-pose sensitivity test. The actuator
+could track better, but changing it alone would still leave the inlet
+dry at those poses.
+
+After first taste the calibrated trial recorded 119 left and 68 right
+bristle-parent spikes arriving at the selected MN7 cells. The exact
+replay reproduced 13 left MN7 spikes and zero right MN7 spikes. The
+right cells remained silent even with all negative arrivals omitted.
+In the pinned MaleCNS graph, ipsilateral bristle-to-MN7 contacts number
+202 on the left and five on the right. A separate FlyWire v783 lookup
+found 748 and 45 contacts for the mapped CB0762 neurons. Both atlases
+therefore show the same direction of asymmetry in this direct pathway.
+The independent study's supplementary table confirms the two strong
+FlyWire left-side inputs under its own filtering. Neither comparison
+establishes whether weaker right-side input reflects biology or
+reconstruction and annotation coverage.
+[FlyWire v783 connectivity](https://zenodo.org/records/10676866) · [Bristle-to-motor data](https://cdn.elifesciences.org/articles/108044/elife-108044-supp7-v1.xlsx)
+
+The additional pump-entry capture changed only recording and reproduced
+all 150 calibrated trace rows. After taste both GNG170 and both GNG174
+cells were silent, as was the published MN12V cell. Replaying within
+the selected pump-entry and motor cells reproduced their exact spikes
+and states within 1.42 × 10⁻¹³ model units. With the rest of the brain's
+recorded inputs held fixed, omitting the top two negative sources for
+each target group, one at a time or all six together,
+did not recruit any of them. Omitting all inhibition yielded five
+GNG170 spikes and one MN12V spike, with GNG174 still silent. This
+places a bound on what the recorded excitation could do in the
+selected circuit. The transport audit again found four exterior-wet
+intervals, zero aspiration, and zero swallowed liquid.
+
+A 1.4-fold gain on the recorded external sweet terminals produced
+one GNG170 spike, and a twofold gain produced three. GNG174 and MN12V
+stayed silent in both cases. The gain was applied only in this offline
+replay and did not establish a biologically calibrated correction.
+
 #### A missing recurrent path for sustained walking
 
 Lanz et al. found that slow recurrent excitation from PFG to
