@@ -968,6 +968,30 @@ when either motor phase was assigned the first half of a shared
 and order. The replay is observational and leaves meal scoring alone.
 [Measured pump phases](https://elifesciences.org/reviewed-preprints/88614v2/figures)
 
+Paired electrophysiology places MN12V at the start of the normal
+cycle, followed by MN12D, MN11V and MN11D. The pinned MaleCNS
+annotation has no MN12V match. Four of the five closest MaleCNS
+morphological candidates in the study are already annotated as
+MNx01, and the gustatory atlas reports no anatomical match to
+MN12V. The contact traces therefore measure the mapped motor
+groups only. They leave open what the leading motor would have
+contributed. [Swallowing sequence](https://doi.org/10.1038/s41593-026-02412-y)
+[Gustatory atlas](https://www.sciencedirect.com/science/article/abs/pii/S0092867426009438)
+
+The same physiology study identifies glutamatergic pump outputs
+and demonstrates a central disinhibitory pathway. The current
+MaleCNS release predicts acetylcholine for all five mapped MN11D
+and MN11V cells and labels the four MN12D cells unclear. In the
+signed baseline that makes the 249 MN11V-to-GNG099 contacts
+excitatory and excludes MN12D output. The development trial on
+24405 changes the three mapped pump groups to glutamate before
+loading the connection rows. It uses the existing negative sign
+assumption at central targets and preserves contacts, timing,
+sensory input and motor decoding. A synthetic graph verified
+restoration of omitted output and the sign change while preserving
+an unrelated inhibitory input. The matched body result is pending.
+[Motor transmitter and receptor measurements](https://doi.org/10.1038/s41593-026-02412-y)
+
 #### Search from outside tarsal reach
 
 The sequential layout sampler generated fresh development seed 24411
@@ -1059,7 +1083,11 @@ in its reference. The first measured-pivot inverse increased net yaw
 from 0.79° to 25.38° and net translation from 0.012 mm to 0.874 mm.
 The live comparison uses the extended measured actuator range and
 applies it only when the live forward output is zero. Navigation
-and feeding results are pending.
+and feeding failed in the completed six-second development pair.
+The odor-intact and blind arms had zero forward command for all
+300 samples, with net yaw of 14.62° and 9.28° and planar
+displacement of 0.542 and 0.308 mm, respectively. Both had zero
+mouth contacts, verified meals and depleted servings.
 
 #### A missing recurrent path for sustained walking
 
