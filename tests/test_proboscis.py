@@ -150,6 +150,21 @@ def test_real_body_extends_the_proboscis_forward_and_down_and_springs_back():
 
 
 @pytest.mark.integration
+def test_labellar_bristle_clearance_reflects_with_the_mouth_pose():
+    from fly_reembodiment.physics import FlyGymBody
+
+    with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=True) as body:
+        rotation = body.sim.mj_data.xmat[body._haustellum_body]
+        sine, cosine = 0.5, np.sqrt(0.75)
+        rotation[:] = [1, 0, 0, 0, cosine, -sine, 0, sine, cosine]
+        rolled_left = body.labellar_ground_clearance_mm(reach_mm=0.025)
+        rotation[:] = [1, 0, 0, 0, cosine, sine, 0, -sine, cosine]
+        rolled_right = body.labellar_ground_clearance_mm(reach_mm=0.025)
+        assert rolled_left[0] > rolled_left[1]
+        assert rolled_left == pytest.approx(rolled_right[::-1], abs=1e-8)
+
+
+@pytest.mark.integration
 def test_labellar_floor_contact_uses_the_haustellum_geom():
     import mujoco
 

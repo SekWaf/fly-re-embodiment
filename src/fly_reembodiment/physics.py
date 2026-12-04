@@ -222,8 +222,10 @@ class FlyGymBody:
                 self.sim.mj_model, self._haustellum_body
             )
             self._tip_local = distal.mean(axis=0)
-            midline = self._tip_local[1]
-            left, right = distal[:, 1] >= midline, distal[:, 1] <= midline
+            lateral_offset = distal[:, 1] - self._tip_local[1]
+            # The centerline seam is not an outer bristle surface. Its
+            # roundoff-sized lateral offsets must not pick a lobe.
+            left, right = lateral_offset > 1e-9, lateral_offset < -1e-9
             self._labellar_halves_local = (
                 (distal[left], normals[left]),
                 (distal[right], normals[right]),

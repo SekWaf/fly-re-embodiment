@@ -766,6 +766,15 @@ DNg97 and DNg100 were silent in all nine reduced-graph runs. The test
 confirms lower relay recruitment in that graph and leaves the effect on
 walking to the embodied comparison.
 
+Both embodied arms completed 50 windows with matching source fingerprints,
+initial conditions, and settings apart from the selected angle. The 22°
+arm had 31 GNG127 spikes and zero DNg97/DNg100 spikes. The 45° arm had
+50 GNG127 spikes, one DNg97 spike, and zero DNg100 spikes. Neither reached
+food. Net movement was 0.012 mm and 0.019 mm, respectively. The 22° arm
+omitted both pIP1 cell IDs from its observer, so the corresponding whole-CNS
+spike count is unavailable. The 45° arm recorded 14 pIP1 spikes. This
+comparison shows reduced GNG127 activity and no recovery of walking.
+
 #### Cervical motor recordings and physical calibration
 
 Both 24407 physical trials were repeated with every MaleCNS cell
@@ -1182,6 +1191,17 @@ clearance from the flat substrate. It drives only the corresponding
 choices. The shape of the biological transduction current is used as a
 normalized rate proxy. Food position and state play no role in this input.
 
+The mouth mesh has 49 distal vertices on its centerline seam. Earlier
+side masks treated their roundoff-sized lateral offsets as left bristles,
+leaving 54 vertices in the left mask and five in the right. The current
+encoder excludes the seam, leaving five vertices on each outer side.
+A real-body regression confirms that rolling the mounted mouth equally
+left and right swaps the clearances. Replaying the 150 recorded 24405
+poses exactly changed four of 19 wet input windows. The mean left/right
+rate went from 54.87/49.68 Hz to 49.71/49.68 Hz. This measures the sensory
+correction on the captured trajectory. Its effect on live feeding is
+pending.
+
 A headless replay reproduced the recorded body poses and both mouth-height
 measurements at every coupling window on 24405. The candidate sensor
 responded at 1.76, 1.80, 1.82, 1.84 and 1.88 seconds. Replaying these
@@ -1347,6 +1367,15 @@ body has one rigid distal mesh and no lobe-opening articulation. Neither
 of the three-second development settings recorded MN7 or MN8 spikes
 during the wet windows. [Labellar touch experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)
 [Labellar motor experiments](https://doi.org/10.7554/eLife.54978)
+
+In the exact pump-arrival recording, all 40 `BM_Taste` cells were
+monitored. They produced 837 spikes over 19 wet windows. MN7 and MN8 had
+17 and 30 spikes overall, including two MN7 and one MN8 spike in the
+1.76 s input window before the first wet window at 1.80 s. Both groups
+were silent during the wet windows. The current model discards that
+precontact motor activity as a source of lobe motion because it has no
+corresponding body actuator. The recording does not measure how much
+the labella would have opened.
 
 An isolated 829-cell signed circuit used external taste and bristle
 rates reconstructed from the three-second archived floor-collider
