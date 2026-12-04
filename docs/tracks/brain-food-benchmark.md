@@ -2593,11 +2593,18 @@ flies, MDNs help implement backward walking. The present body receives
 forward and steering commands but has no actuator binding for MDN.
 The pinned atlas lists 463 MDN contacts to the two identified LBL40
 cells, plus connections to AN00A006 and DNg64, which provide signed
-inhibitory input to the measured forward cells. The activity and
-anatomy establish a candidate cause of forward suppression. They leave
-the effect on forward output and the corresponding backward gait
-unverified.
+inhibitory input to the measured forward cells.
 [Backward motor circuit](https://doi.org/10.1038/s41467-020-19936-x)
+
+A whole-CNS fixed-input replay reproduced all archived readout counts
+in the first 60 windows of the thorax-frame trial. Removing only the
+nine MDN-to-AN00A006/DNg64 graph edges reduced AN00A006 from 37 to 6
+spikes and DNg64 from 31 to zero. LBL40 changed from 90 to 89 spikes.
+Both forward-readout groups remained silent in both arms. MDN
+recruitment therefore contributes to those inhibitory cells in this
+recorded interval, and removing those inputs alone did not recover
+forward firing. This diagnostic changed no embodied settings, and the
+current body still has no verified MDN-controlled backward gait.
 
 #### Spike-frequency adaptation in recorded circuits
 
