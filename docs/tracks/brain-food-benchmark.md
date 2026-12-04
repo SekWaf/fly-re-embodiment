@@ -2137,6 +2137,29 @@ one GNG170 spike, and a twofold gain produced three. GNG174 and MN12V
 stayed silent in both cases. The gain was applied only in this offline
 replay and did not establish a biologically calibrated correction.
 
+#### Physical contact sampled at the neural timestep
+
+A replay of the archived body commands recovered all 150 pairs of
+physical contact boundaries at the original 20 ms cadence. At the
+0.1 ms physics cadence the longest uninterrupted exterior wet period
+was 64.9 ms. The two intervals with an open, wet inlet lasted 1.8
+and 2.0 ms. Neither coincided with live pump output.
+
+The deterministic sensory draw and one-tick spike delay reproduced
+every recorded spike for 43 of the 44 sweet and bristle afferents
+connected to the selected pump circuit. One sweet cell had an extra
+recorded spike and its input was held fixed. Using the same draws with
+the 0.1 ms contact readings added 65 sweet-afferent spikes and removed
+25 across the reconstructed cells. The corresponding bristle changes
+were 41 additions and 66 removals. The intact recurrent replay matched
+the recorded spike times and sampled neural state within
+1.42 × 10⁻¹³ model units. With the finer sweet input, finer bristle
+input, or both, neither GNG170 nor GNG174 fired, and all selected fill
+and empty motor cells remained silent. The model still had short,
+interrupted mouth contacts. This fixed-body comparison holds the
+inputs from the rest of the brain at their recorded values. It leaves
+open the effect of finer sensing on the fly's closed-loop posture.
+
 #### A missing recurrent path for sustained walking
 
 Lanz et al. found that slow recurrent excitation from PFG to
