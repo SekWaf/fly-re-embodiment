@@ -114,6 +114,10 @@ def _run(
     slots = ring_n.shape[0]
     spiking = np.empty(n, dtype=np.int32)
     n_active = n_active_box[0]
+    # A cell cannot receive current on the tick when it spikes, even when
+    # forced input disables its longer refractory period.
+    refractory_ticks = np.maximum(rfc, 1)
+    eligible_tick = last_spike + refractory_ticks
     for step in range(t0, t0 + n_steps):
         # groups + thresholds, over the neurons away from rest (all others stay at rest)
         slot = step % slots
@@ -121,7 +125,7 @@ def _run(
         keep = 0
         for q in range(n_active):
             i = active[q]
-            if step - last_spike[i] >= rfc[i]:
+            if step >= eligible_tick[i]:
                 gi = g[i]
                 u = v[i] - V0
                 a = gi * coupling
@@ -133,6 +137,7 @@ def _run(
                     spiking[k] = i
                     k += 1
                     last_spike[i] = step
+                    eligible_tick[i] = step + refractory_ticks[i]
                     counts[i] += 1
                 elif abs(u) < SNAP_MV and abs(gi) < SNAP_MV:
                     v[i] = V0
@@ -168,8 +173,7 @@ def _run(
                 i = gtouched[q]
                 if (
                     not silenced[i]
-                    and last_spike[i] != step
-                    and step - last_spike[i] >= rfc[i]
+                    and step >= eligible_tick[i]
                     and gdv[i] != 0.0
                 ):
                     v[i] += gdv[i]
@@ -182,7 +186,7 @@ def _run(
         for s in range(stim_idx.shape[0]):
             if np.random.random() < stim_p[s]:
                 i = stim_idx[s]
-                if not silenced[i] and last_spike[i] != step and step - last_spike[i] >= rfc[i]:
+                if not silenced[i] and step >= eligible_tick[i]:
                     v[i] += stim_w[s]
                     n_active = _activate(i, active, is_active, n_active)
         # synapses: recurrent spikes from DELAY_STEPS ago onto g
@@ -202,7 +206,7 @@ def _run(
                     stp_last[pre] = t_spike
                 for j in range(indptr[pre], indptr[pre + 1]):
                     target = post[j]
-                    if last_spike[target] != step and step - last_spike[target] >= rfc[target]:
+                    if step >= eligible_tick[target]:
                         g[target] += w[j] * factor
                         n_active = _activate(target, active, is_active, n_active)
         # resets

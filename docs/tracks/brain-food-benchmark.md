@@ -2774,3 +2774,31 @@ filling but the inlet is interrupted. The audit requires the replay to
 match the recorded body and mouth geometry. On the earlier development
 trace it independently matched 125 body windows and confirmed all four
 reported wet windows at 0.1 ms. This was still short of a verified bout.
+
+An observation-only run of development seed 24405 reproduced all 150
+body, neural and oral probe samples of the causal trial. It finished
+with zero wet contact and zero meals. The expanded recording allowed
+an exact replay of the seven sampled upstream groups and the two
+extension motor groups with their recurrent connections intact. The
+replay matched all observed spikes and its maximum voltage error was
+2.1e−13 mV. In this larger circuit, substituting earlier recordings
+of shared excitatory parents brought the first DNge080 spike from
+2.050 to 1.992 s. Substituting only shared inhibitory parents brought
+it to 1.725 s. By 2.34 s the two extension motor groups fired 9/8
+times in the unchanged replay, 30/42 with the excitatory substitution,
+and 37/41 with the inhibitory substitution. Shared parent coverage
+accounted for at least 96% of external incoming weight for each
+group except ANXXX255, where it covered 72%. Upstream inhibition can
+therefore affect extension recruitment despite the weak effect of
+changing inhibition directly at the motor cells. These replays use
+fixed parent signals and do not establish which physical sensor
+input caused the original difference.
+
+The production neural solver now caches the first tick when each
+neuron can receive input after a spike. The prior solver and this
+version matched all checkpoint arrays and 6,090 spikes over 200
+paired calls, including forced input, gap junctions and synaptic
+depression. On a synthetic 60,000-cell, 2.8-million-edge graph, four
+alternating comparisons reduced median CPU time from 1.352 to
+1.141 seconds with the same 17,197 spikes. That timing measures the
+neural kernel and does not estimate full trial speed.
