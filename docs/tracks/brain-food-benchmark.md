@@ -843,6 +843,47 @@ landmark height fell from 0.308 to 0.104 mm. The trial finished with
 zero mouth contacts, pump spikes and meals. This receptor-dose test
 and the other within-reach diagnostics are excluded from confirmation.
 
+#### Mouth contact with live pump activity
+
+The fourth arm combined the inhibitory reversal with the 0.82 wind
+receptor dose in the same two-second 24405 layout. The normal arena
+airflow and odor field were present. The commanded drives came from
+the same annotated motor groups, and the official verifier applied
+the existing 0.06 mm height and 0.40 s duration criteria.
+
+| Synaptic model | Wind receptor dose | Extension spikes | Pump spikes | Lowest tip (mm) | Mouth contact samples | Verified bouts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 1.00 | 8 | 0 | 0.308 | 0 | 0 |
+| Original | 0.82 | 96 | 0 | 0.104 | 0 | 0 |
+| Inhibition-only reversal | 1.00 | 59 | 2 | 0.103 | 0 | 0 |
+| Inhibition-only reversal | 0.82 | 268 | 253 | 0.014 | 7 | 0 |
+
+The combined arm had one contact sample at 1.76 s and six consecutive
+contact samples from 1.80 through 1.90 s. The live pump readout was
+active in all seven. Fresh pump spikes occurred at 1.76 s, and the
+rolling readout carried the earlier activity into the six-sample
+contact. The longer contact covered 0.12 s of sampled time, and both
+servings stayed full. This is a within-reach response with wind
+receptor input, odor and sugar. Search, a sustained bout, and sequential
+feeding remain unverified. The experimental parameters have yet to be
+qualified on independent layouts.
+
+In the combined arm, fresh pump spikes stopped at 1.80 s. At the
+first sustained-contact sample, relative neck pitch was 18.2° down.
+It fell to 11.7° at 1.92 s when the tip rose past the contact limit.
+Over those samples the mouth motor command stayed above 0.98 of its
+range and both mouth joints extended farther. The head rose and
+fresh pump spikes ceased. The trace alone does not establish what
+caused those changes.
+
+An offline MuJoCo replay kept the original physical torso trajectory
+and inspected the same mouth landmark at the existing full-extension
+joint angles. At the recorded neck angles, the counterfactual tip fell
+within the contact distance and height in 91 samples, with 87
+consecutive. The as-recorded mouth had zero qualifying samples. This
+test checks the existing joint envelope in the recorded stance. It
+does not report an actual contact and does not change the controller.
+
 #### Foreleg proprioception candidate
 
 Oh et al. found that foreleg CxHP8 was required for the observed
