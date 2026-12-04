@@ -977,14 +977,17 @@ contact at both boundaries. This check measures the order of
 recorded motor spikes independently of the chamber assumptions.
 
 Paired electrophysiology places MN12V at the start of the normal
-cycle, followed by MN12D, MN11V and MN11D. The pinned MaleCNS
-annotation has no MN12V match. Four of the five closest MaleCNS
-morphological candidates in the study are already annotated as
-MNx01, and the gustatory atlas reports no anatomical match to
-MN12V. The contact traces therefore measure the mapped motor
-groups only. They leave open what the leading motor would have
-contributed. [Swallowing sequence](https://doi.org/10.1038/s41593-026-02412-y)
-[Gustatory atlas](https://www.sciencedirect.com/science/article/abs/pii/S0092867426009438)
+cycle, followed by MN12D, MN11V and MN11D. Supplementary Fig. 5b
+identifies MaleCNS cell 10047 as MN12V. The v1.0 atlas labels it
+MNx02 and cross-references FlyWire type CB0904. The authors' analysis
+uses one CB0904 cell per side in FlyWire. In MaleCNS, 26137 is the
+only other cell with that type and the opposite PhN exit side. Its
+assignment is inferred from that pairing. Both have an unclear
+transmitter prediction, so the baseline excluded their central
+outputs. The pinned graph has 313 outgoing synapses from 10047 and
+722 from 26137. The original contact log omitted both cells.
+[Published motor identification](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41593-026-02412-y/MediaObjects/41593_2026_2412_MOESM1_ESM.pdf)
+[Authors' FlyWire analysis](https://github.com/Junjie-Yi/Motoneurons-generate-motor-sequences-via-a-feedforward-disinhibition-cascade/blob/c2f846ffcaf32f5f4ad215262ac877fbb69b5fc0/connectome%20analysis/disinhibition_circuits.py)
 
 The same physiology study identifies glutamatergic pump outputs
 and demonstrates a central disinhibitory pathway. The current
@@ -1015,6 +1018,20 @@ five contacts on each leg both run through inhibitory GNG001 to
 MN9. No single direct anatomical path explains the early change
 in neck output.
 [Motor transmitter and receptor measurements](https://doi.org/10.1038/s41593-026-02412-y)
+
+An isolated 354-cell slice tested the measured rest-to-threshold
+differences for MN12D, MN11V and MN11D, under either the release
+transmitter assignments or the measured glutamatergic assignments.
+Both labellar stimulation and combined foreleg and labellar
+stimulation recruited MN9 in every trial. Neither produced filling
+or emptying spikes under any tested threshold setting. Direct ENS2
+stimulation produced at most three filling spikes in a one-second
+pulse, against hundreds of emptying spikes. These are isolated
+diagnostics, with three seeds per setting and no embodied feeding.
+The slice omitted the newly identified leading cell. A matched
+near-contact comparison is queued to record it under native input
+and test its published transmitter assignment.
+[Extended Data Fig. 5](https://doi.org/10.1038/s41593-026-02412-y)
 
 #### Search from outside tarsal reach
 
@@ -1221,6 +1238,18 @@ image produced zero input. This was a sensory check without neural or
 behavior scoring. The matched whole-fly development trial will test
 whether those inputs recruit the descending neurons during search.
 [MaleCNS eye coordinates](https://github.com/reiserlab/male-drosophila-visual-system-connectome-code/blob/main/docs/coordinate-systems.md)
+
+Eleven rendered eye samples from the native development spawn were
+replayed through a 52,410-cell signed optic slice with 2,411,539
+connections. The two lamina groups produced 3,907 and 3,932 spikes.
+Tm1 and Tm2 produced 1,070 and 1,186 spikes respectively. T4, T5,
+the tested projection and central relay groups, and the walking
+commands remained silent. L2 alone reproduced early medulla recruitment.
+Uniform illumination produced zero spikes. The replay is limited to
+the short start-of-trial view and the connections retained in the
+slice. The PFG-only whole-fly development trial also finished its six
+seconds with zero physical mouth contacts and zero meals. The fly's
+closest antenna distance remained 10.50 mm from the food center.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
