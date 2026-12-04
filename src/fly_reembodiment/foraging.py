@@ -441,6 +441,7 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     if config.get("connectome", "flywire-v783") not in ("flywire-v783", "malecns-v1.0"):
         raise ValueError("Unsupported connectome source")
     male_cns = config.get("connectome") == "malecns-v1.0"
+    senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
     if neural_control:
@@ -472,7 +473,14 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
             or config.get("speed_mapping") != "measured"
             or config.get("eating_rule") != "brain"
             or config.get("orn_model") != "measured"
-            or validate_senses(config.get("senses", ("smell",))) != ("smell",)
+            or (
+                senses != ("smell",)
+                and not (
+                    male_cns and senses == ("smell", "vision")
+                    and config.get("eye_encoder") == "lamina"
+                    and config.get("eye_map") and config.get("senses_manifest")
+                )
+            )
             or not config.get("proboscis")
             or "proboscis_touch_height_mm" not in config
             or config.get("navigation", "odor") not in ("odor", "plume")
@@ -584,7 +592,6 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("leg_sugar_brake slows the brain's walking; the wind model walks instead")
     if config.get("tastant", "sugar") not in ("sugar", "bitter", "both", "none"):
         raise ValueError("tastant must be sugar, bitter, both or none")
-    senses = validate_senses(config.get("senses", ("smell",)))
     if senses != ("smell",):
         if config.get("steering", "handmade") != "brain":
             raise ValueError("Vision and taste are brain inputs; they need steering = brain")
@@ -1128,16 +1135,35 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             if config.get("eye_map")
             else {}
         )
+        lamina = maps.get("lamina_to_ommatidia") if config.get("eye_encoder") == "lamina" else None
+        native_lamina = config.get("neural_control") and config.get("connectome") == "malecns-v1.0"
+        if native_lamina:
+            from .brain import malecns
+
+            assigned = table.loc[table.type.isin(("L1", "L2"))].dropna(
+                subset=["assignedOlHex1", "assignedOlHex2"]
+            )
+            if (
+                maps.get("annotation_sha256") != malecns.FILES[malecns.ANNOTATIONS]
+                or not lamina
+                or any(
+                    neuron not in assigned.index or eye != assigned.at[neuron, "side"]
+                    for neuron, (eye, _) in lamina.items()
+                )
+                or maps.get("vision") != manifest["vision"]
+                or manifest["vision"].get("ocellar_ids")
+                or any(band for side in manifest["vision"]["eye_ids"].values() for band in side)
+            ):
+                raise ValueError("Native vision requires mapped L1/L2 cells from the pinned eyes")
         parts.senses.append(
             VisionSense(
                 manifest,
                 config.get("vision_rate_max_hz", 50.0),
                 eye_map=maps.get("photoreceptor_to_ommatidium"),
-                lamina=maps.get("lamina_to_ommatidia")
-                if config.get("eye_encoder") == "lamina"
-                else None,
+                lamina=lamina,
                 lamina_rest_hz=config.get("lamina_rest_hz", 30.0),
                 lamina_gain=config.get("lamina_gain", 1.0),
+                lamina_contrast_only=bool(native_lamina),
             )
         )
     if config.get("eating_rule", "reach") == "brain":
@@ -1396,6 +1422,11 @@ def run_food_seeking(
         elif config.get("leg_taste"):
             labels["taste_encoding"] += " and configured tarsal taste receptor input"
         labels["feeding_rule"] = "MN11D/V pump output and sustained physical labellar contact"
+        if "vision" in labels["senses"]:
+            labels["vision_encoding"] = (
+                "Mapped MaleCNS L1/L2 at lamina_rest_hz x clipped local dark contrast "
+                "scaled by lamina_gain, without tonic drive"
+            )
     if wind_mode:
         labels |= {
             "steering_rule": "Alvarez-Salvado et al. 2018 walking model (authors code and "

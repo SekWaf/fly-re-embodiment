@@ -170,6 +170,7 @@ class VisionSense:
     lamina: dict | None = None
     lamina_rest_hz: float = 30.0
     lamina_gain: float = 1.0
+    lamina_contrast_only: bool = False
     encoder: ExtraSenses | None = None
     name: str = "vision"
     needs_eyes = True
@@ -185,10 +186,16 @@ class VisionSense:
             lamina=self.lamina,
             lamina_rest_hz=self.lamina_rest_hz,
             lamina_gain=self.lamina_gain,
+            lamina_contrast_only=self.lamina_contrast_only,
         )
 
     @property
     def provenance(self) -> Provenance:
+        if self.lamina_contrast_only:
+            return Provenance(
+                "hand-made", "Mapped L1/L2 cells respond to local dark contrast with no tonic drive",
+                "https://doi.org/10.1038/s41586-025-08746-0",
+            )
         what = (
             "sign-corrected: photoreceptors silent, L1-L3 rise as their lenses darken"
             if self.lamina is not None

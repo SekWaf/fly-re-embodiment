@@ -68,6 +68,24 @@ def test_lamina_encoder_silences_photoreceptors_and_fires_l_cells_for_dark_spots
     assert all(rates[i] == 0.0 for i in ("L0", "L1", "R0", "R1", "O"))
 
 
+def test_native_lamina_is_silent_for_uniform_light_and_local_to_one_eye():
+    senses = ExtraSenses(
+        MANIFEST,
+        ("smell", "vision"),
+        np.array([0, 1]),
+        lamina={"A": ["left", [[0, 1]]], "B": ["right", [[0, 1]]]},
+        lamina_contrast_only=True,
+    )
+    for illumination in (0.0, 0.5, 1.0):
+        readouts = np.full((2, 2, 2), illumination)
+        assert all(rate == 0.0 for rate in senses.encode(readouts, eating=False).values())
+
+    readouts[0, 0] = 0.0
+    rates = senses.encode(readouts, eating=False)
+    assert rates["A"] == 30.0
+    assert rates["B"] == 0.0
+
+
 def test_real_lamina_map_gives_l1_to_l3_their_own_eye():
     emap = json.loads((ROOT / "configs/circuits/eye_map_v783.json").read_text("utf-8"))
     lamina = emap["lamina_to_ommatidia"]

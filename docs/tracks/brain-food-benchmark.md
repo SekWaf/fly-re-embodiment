@@ -1193,6 +1193,35 @@ in live flies. This comparison shows sparse
 recruitment by the recorded descending signal in this slice.
 [Walking circuit study](https://doi.org/10.1038/s41586-026-11195-y)
 
+The native development configuration supplied odor, wind and contact
+senses and had compound-eye input disabled. A scan of the pinned MaleCNS
+connectome found routes from LPC1 and LLPC3 through PLP300m to DNg100,
+and from LC31a through PVLP137 to DNg100 and DNg97. In a signed
+isolated graph, one second of diagnostic 10 Hz Poisson input per
+LPC1 and LLPC3 cell gave 114 PLP300m, 80 DNg100 and 3 DNg97 spikes.
+Input at the same rate per LC31a cell gave 25 PVLP137, 42 DNg100 and
+15 DNg97 spikes. The slice produced zero spikes in these groups without
+input. The diagnostic pulses establish recruitment downstream of the
+visual projection cells. They give no estimate of the rates a real
+scene produces. [DNg100 annotations](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/DNg100.html)
+[Visual column anatomy](https://doi.org/10.1038/s41586-025-08746-0)
+
+`scripts/build_malecns_eye_map.py` registers the 3,534 annotated L1/L2
+cells from the pinned dataset to the simulated compound eyes. The 876
+left and 892 right lamina columns map to 678 and 685 of the 721 facets
+in each eye. The median registration distance is 0.39 and 0.38 facet
+spacings respectively. The opt-in development encoder samples the
+rendered brightness at each assigned facet. It drives the mapped cells
+by positive dark contrast relative to their own eye, with zero input
+under uniform illumination. The spatial registration and the conversion
+to input rate are model approximations. In the offscreen sensory check
+of the 24411 arena, 1,757 of 3,534 mapped cells received an input of at
+least 5 Hz at spawn and the peak assigned rate was 24.26 Hz. A uniform
+image produced zero input. This was a sensory check without neural or
+behavior scoring. The matched whole-fly development trial will test
+whether those inputs recruit the descending neurons during search.
+[MaleCNS eye coordinates](https://github.com/reiserlab/male-drosophila-visual-system-connectome-code/blob/main/docs/coordinate-systems.md)
+
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
 50°/s in either direction after the first 0.2 s. Neither midleg

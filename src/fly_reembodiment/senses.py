@@ -19,6 +19,8 @@ spike rates is hand-made and stated here:
     ``lamina_rest_hz * clip(1 + lamina_gain * (B_eye - B) / B_eye, 0, 2)``: B is the
     brightness it sees (its R1-6 inputs' ommatidia, weighted by synapses), B_eye the eye's
     mean. Rest rate and gain are hand-set.
+  - Native MaleCNS uses assigned L1/L2 columns and the positive part of the same dark
+    contrast. Its approximation maps uniform illumination to zero drive.
 * Taste: while the fly is on food, every sugar and water taste neuron is driven
   at ``taste_rate_hz``; otherwise they receive no input.
 """
@@ -65,6 +67,7 @@ class ExtraSenses:
     lamina: dict | None = None  # L1-L3 id -> [eye, [[ommatidium, synapses], ...]]
     lamina_rest_hz: float = 30.0
     lamina_gain: float = 1.0
+    lamina_contrast_only: bool = False
 
     def __post_init__(self):
         self.senses = validate_senses(self.senses)
@@ -121,7 +124,10 @@ class ExtraSenses:
                 seen = (self._lam_w * brightness[self._lam_eye]).sum(1)
                 ref = eye_mean[self._lam_eye]
                 contrast = np.divide(ref - seen, ref, out=np.zeros_like(seen), where=ref > 0)
-                values = self.lamina_rest_hz * np.clip(1 + self.lamina_gain * contrast, 0, 2)
+                baseline = 0.0 if self.lamina_contrast_only else 1.0
+                values = self.lamina_rest_hz * np.clip(
+                    baseline + self.lamina_gain * contrast, 0, 1 + baseline
+                )
                 silent = [
                     i
                     for side in self.manifest["vision"]["eye_ids"].values()
