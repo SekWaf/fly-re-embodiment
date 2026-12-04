@@ -949,8 +949,12 @@ The largest negative weight-by-spike totals at contact came from
 GNG099, GNG116 and MNx01. GNG116 has 375 annotated GABAergic synapses
 onto MN12D, versus 32 onto MN11D and 2 onto MN11V. The totals rank
 candidate sources and omit delays and integration. A matched
-near-contact ablation of those three negative projections onto MN12D
-tests their combined effect. It is excluded from the benchmark.
+near-contact ablation removed 29 connection rows from those sources
+onto MN12D. It restored 35 filling motor spikes, of which one occurred
+during mouth contact. Every window with a filling spike also contained
+emptying spikes. The fly's motion, neural motor commands, contacts,
+and remaining food matched the baseline at every sample. Both arms
+scored zero meals. The ablation is excluded from the benchmark.
 
 #### Search from outside tarsal reach
 
@@ -1009,7 +1013,25 @@ positions, and ended 0.012 mm from its start. The oDN1/BDN2 readout
 yielded peak drive 0.179 and moved 0.326 mm, primarily along its
 initial heading. The transient pulses have a much smaller effect than
 holding 0.179 for two seconds. This replay measured the body response
-with fixed neural input. The separate live two-group trial is ongoing.
+with fixed neural input.
+
+The live two-group trial subsequently completed with zero mouth
+contacts or verified meals. Net translation was 0.229 mm, net yaw
+was 0.136°, and closest antenna-to-food distance was 10.432 mm.
+
+The primary Figure 3j source data give median translational velocities
+of 0.247 mm/s in the control, 0.651 mm/s for oDN1 activation, and 2.617
+mm/s for BDN2 activation over the authors' 10-second light window.
+These are optogenetic measurements without a per-spike rate
+calibration. A new independent body sweep measured raw straight-gait
+displacement 0.022 mm at bilateral drive 0.05 and 0.420 mm at drive
+0.10 over the settled 0.6 s of each trial. A development-only actuator
+mapping linearizes this weak-drive response from rest to the 2.617 mm/s
+reference and leaves zero drive and higher commands intact. It reads
+the existing pooled live output and applies no position or odor input
+to the motor mapping. The exact curve is recorded in both new matched
+development manifests. Their behavioral comparison is pending.
+[Activation study and source data](https://doi.org/10.1038/s41586-024-07854-7)
 
 #### Foreleg proprioception candidate
 
