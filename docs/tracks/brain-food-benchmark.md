@@ -1052,8 +1052,14 @@ settled turn rates averaged 3.42°/s and 6.92°/s over mirrored signs,
 versus 39.8°/s and 59.7°/s under the current mapping. One second of
 the active development trace contains a signed request of 19.91°
 and 0.77° of actual yaw. This identifies a body calibration mismatch.
-The measured-pivot replay tests a new mapping on the same recorded
-neural command in an empty arena.
+With positive forward drive of 0.18, the same 0.20 difference
+produced 26.19°/s over mirrored signs. The four-second no-food
+recorded-command replay matched all 200 positions and motor commands
+in its reference. The first measured-pivot inverse increased net yaw
+from 0.79° to 25.38° and net translation from 0.012 mm to 0.874 mm.
+The live comparison uses the extended measured actuator range and
+applies it only when the live forward output is zero. Navigation
+and feeding results are pending.
 
 #### Foreleg proprioception candidate
 
