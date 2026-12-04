@@ -1538,6 +1538,32 @@ gain but do not provide a calibrated synaptic multiplier. This partial
 replay cannot assess pathways through cells outside the selected set.
 [Sweet-terminal calcium measurements](https://www.barnealab.com/_files/ugd/71272d_5118afb0c32c402880741d5e50b75c42.pdf#page=9)
 
+Wei, Lam and Kazama found that ethyl acetate can elicit proboscis
+extension. Their direct sensillum recordings used other odors, so
+the study provides no ethyl-acetate dose-to-spike calibration for our
+dimensionless vinegar plume. A headless replay of two development
+trials reproduced all 150 recorded antenna samples per trial and
+sampled the same plume at the live mouth markers. Median mouth
+concentration was 0.523 before first touch and 0.634 over eight touch
+samples in the near-food trial, with overlapping 10th-to-90th
+percentile ranges. It was 0.103 in the far trial, which never touched
+food. The exposure can precede physical contact.
+[Odor-evoked proboscis extension and taste-neuron recordings](https://elifesciences.org/articles/101440)
+
+An offline recurrent replay of the near-food trial tested additional
+spikes in 33 verified labial sweet afferents, using the local recorded
+mouth plume. The two saturation caps of 10 and 30 Hz were sensitivity
+settings. Three draws per cap compared pre-contact-only exposure with
+exposure over the full trace. Body motion and inputs from outside the
+selected circuit were held to the recording. The intact replay
+reproduced the full extension trace exactly. All 12 perturbations
+also reproduced it exactly, despite adding 339–1,430 afferent spikes.
+One relay, GNG042, fired up to 111 times before first touch versus
+two in the replay control. GNG170, GNG174 and the assayed MN12V and
+MN12D pump motor groups remained silent throughout. This selected
+circuit relayed the extra sensory activity without producing feeding
+motor output.
+
 An atlas search found two predicted excitatory GNG197 cells linking
 LB3b/c to Bluebell. They receive 156 and 143 sweet contacts and make 47
 and 42 contacts onto the respective Bluebell cells. Both GNG197 cells
