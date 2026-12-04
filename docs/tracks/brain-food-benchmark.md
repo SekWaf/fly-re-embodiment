@@ -766,3 +766,58 @@ stimulation in tethered flies. The published trajectories provide an
 independent kinematic calibration target. A per-spike gain requires a
 shared spike-rate calibration between the two experiments.
 [CvN7 validation dataset](https://bitbucket.org/stephenhuston/code_data_gorko_et_al/src/master/figure_2/2fg/)
+
+#### Wind-related over-hyperpolarization
+
+The 24405 replay held recorded forefoot contact and odor constant and
+sampled membrane voltage every 4 ms. Adding recorded wind changed
+tarsal spike counts from 1,342 to 1,303, the ascending relay AN01B004
+from 64 to 49, Roundup from 74 to one, and GNG120 from 28 to one in
+the first 0.50 s. Total extension spikes fell from 258 to eight and
+pump spikes from nine to zero. The original signed-current model
+drove MN9 to −140.8 mV with taste, odor and wind, and to −144.9 mV in
+a separate wind-only stimulus. MN11D reached −98.5 mV in the combined
+condition. These are voltages inside the simulation.
+
+GNG130, GNG180 and GNG281 contributed the largest negative weighted
+presynaptic spike totals in the wind-only MN9 assay. The totals rank
+candidate inputs and omit the loss of events during refractory time.
+The static graph has no direct C/E wind-sensory projections to those
+groups. Among the two-edge excitatory paths from zone E, candidate
+relays include GNG557 to GNG130 and SAD093 to GNG281.
+
+An isolated conductance variant applied 0 mV and −70 mV fast
+excitatory and inhibitory reversal potentials. Each edge delivers
+the same nominal current as the original at the model's −52 mV resting
+potential. Synapse signs, counts, timing and sensory stimuli were held
+fixed. A strong inhibitory stimulus in a two-cell unit test reached
+−69.20 mV with conductance and −959.44 mV with the original current.
+Restoring the conductance model's saved state reproduced the unit
+test voltage exactly. With the full brain and wind alone, the recorded
+MN9 minimum changed from −144.9 mV to −66.8 mV.
+[A conductance-based Drosophila network model](https://doi.org/10.1038/s41467-017-00191-6)
+
+The full conductance variant also weakened a known positive neural
+control. Recorded forefoot taste and odor with wind absent produced
+one extension spike and no pump spikes in the 0.50 s window
+(258 and nine under the original dynamics). Nearby excitatory
+and inhibitory voltages alter the conductance driving force even
+when edge strengths agree at rest. The rest match alone was
+insufficient to preserve the feeding pathway.
+
+Under recorded taste, odor and wind the full variant kept MN9 above
+−66.8 mV and produced one extension spike and zero pump spikes in that
+window. In the matched two-second physical diagnostic it produced
+17 extension spikes versus eight with the original model. The minimum
+mouth landmark height changed from 0.308 to 0.271 mm. Both forefeet
+remained on the patch in every sample. Both trials scored zero mouth
+contacts, pump spikes and meals. The current controller remains the
+reference for development and the registered confirmation is pending.
+
+An inhibition-only variant retains the original excitatory currents
+and applies the −70 mV reversal only to inhibitory synapses. Its
+excitatory-only unit test reproduced the original spike counts and
+voltages exactly. With the same combined taste, odor and wind
+replay it produced 17 extension spikes and zero pump spikes, with an
+MN9 minimum of −67.3 mV. This verifies a partial motor response with
+the original excitation. The matched physical run is in progress.
