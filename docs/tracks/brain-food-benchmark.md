@@ -2624,3 +2624,71 @@ prototype 21.53 CPU seconds, a 12.2% reduction. Total wall times
 for the calls were 24.56 and 21.66 seconds. This is a startup
 measurement with full-spike instrumentation. The trial runner
 still uses the reference solver.
+
+#### Live leg motor output and body load
+
+In the completed thirty-second active development trace, the antennae
+continued recording odor after the forward-readout cells stopped
+spiking. The mean of the larger of the two antenna concentrations was
+0.139 at 10–20 s and 0.109 at 20–30 s in the simulator's plume units.
+The two recorded DM1 lateral projection neurons together fired 2,103
+and 1,858 times in those intervals. All 18 recorded homologues of the
+published leg rhythm cells had spikes in 295 of 500 windows and 176
+of 500 windows, respectively, counting a window when any cell fired.
+The active front-left E1/E2/I2 counts were 135/136/47 and 48/48/8.
+The current actuator takes forward commands from DNg97/DNg100 and has
+no input from those thoracic cells. Their continued firing identifies
+activity outside the current readout. It leaves sustained step timing
+and effective forward torque unverified. In a descriptive 5–20 Hz
+screen of the first 20 s, the most coherent bands for the two front
+excitatory pairs were within 4° of left–right synchrony. Counting their
+spikes as forward drive would bypass the unresolved leg coordination.
+
+The three-second development capture of seed 24411 added recordings
+for 369 identified leg motor neurons. All 150 previously recorded body
+and neural samples matched exactly after removing the added readouts.
+The crosswalk assigned 188 cells to candidate joint actions. An
+anatomical-name check found 19 spikes across the 15 left foreleg tibia
+flexors and zero across the 14 right foreleg tibia flexors. The two
+named extensors per foreleg fired 110 times on the left and 52 times on
+the right. The broad right extension annotation also counted a
+tergopleural promotor, which the anatomical-name check excludes.
+
+A body-only replay of those same commands preserved position and yaw
+at every sample. Sampling at the 0.1 ms physics step gave 49.80 and
+50.22 µN·mm·s of foreleg knee-flexion actuator impulse on the left and
+right over the three-second trace. This measures what the existing
+position servos supplied. The record gives no estimate of the force
+produced by unmapped motor units. It also cannot determine how much
+of the servo load a new direct motor interface would need to replace.
+
+A separate food-free stance test isolated the effect of FlyGym's
+foot adhesion. At gains of 40, 10 and 0 µN per attached foot, mean
+right foreleg knee-flexion servo torque was 15.34, 4.32 and 0.91
+µN·mm. Fly body weight was 10.05 µN. The fly stayed upright at all
+three gains. The no-adhesion stance was 0.012 mm lower than stock.
+This identifies the stock adhesion load as the main reason for the
+large static knee torque and supersedes treating it as the torque
+the biological flexor pathway must supply on level ground.
+
+In the food-free movement check, the 10 µN gain kept straight speed
+within 2% of stock at bilateral drives 0.10 and 0.30. For the opposed
+±0.20 commands, yaw was +13.92 and −24.86°/s versus the stock +14.06
+and −28.80°/s. With no adhesion, the weak straight speed dropped to
+0.28 mm/s from 0.68 mm/s, and both turns slowed. The 10 µN setting
+therefore provides a diagnostic for lower leg loading with most of
+the existing actuator response intact. The comparison held every
+movement command fixed and used no food.
+
+The pinned atlas identifies twelve SNpp53 trochanteral campaniform
+afferents, two per leg. Their 129 direct edges to the leg motor pool
+include ten contacts onto the right foreleg tibia flexor `810098`.
+In a reduced graph, prescribed 400 ms receptor pulses at 20, 60 and
+120 Hz caused no named front knee motor to spike in three repeats
+per condition. Adding 64 signed central relays on short routes to
+those motors and identified walking rhythm cells produced no target
+spikes either. The strongest condition took `810098` to a peak sampled
+voltage of −49.25 mV. The result measures recruitment in a reduced
+graph and leaves closed-loop load feedback untested. No stimulated
+trial enters the foraging benchmark.
+[Trochanter load afferents and motor targets](https://doi.org/10.1016/j.cell.2020.12.013)
