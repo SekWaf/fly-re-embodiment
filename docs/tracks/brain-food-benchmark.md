@@ -1446,6 +1446,62 @@ zero swallowing and zero qualifying bouts. Replaying the exact recorded
 arrivals into the selected oral groups matched their sampled states
 within 1.43 × 10⁻¹³ model units in both arms.
 
+A headless replay reproduced all 150 original body poses and the two
+labellar ellipsoids at both sample edges. At 0.1 ms resolution from
+2.28 to 2.60 s, physical contact lasted 52.4 ms in total across three
+episodes, with a longest episode of 20.3 ms that straddled the 20 ms
+coupling boundaries. No lobe collided with the floor. The lobe aperture
+never exceeded 1.24 µm in that interval. Decomposing the actual joint
+motions across each wet-start sample showed thorax translation and
+rotation raised the lower lobe by 15.6, 24.6 and 7.6 µm, respectively.
+The net lifts were 18.2, 19.9 and 17.5 µm after neck and mouth movement.
+
+In the fixed-command mechanical control, holding the leg joint targets
+from the first wet start extended contact to 149.9 ms. Holding only
+the foot adhesion states gave a longest episode of 14.8 ms. Holding
+both targets and adhesion from the second wet start gave 117.3 ms.
+Holding either earlier, at 2.30 s, gave no contact. Mouth commands were
+the original live outputs throughout these replays. The controls identify
+how a particular stance contributes to reach and how leg motion can undo
+it. They are excluded from all behavior and ingestion scores.
+
+The pinned atlas contains 927 contacts from the labial-nerve LB3b/c
+population to GNG042 (Quasimodo) and 782 to ANXXX462a (Clavicle), both
+published positioning relays. It contains no direct contacts from those
+bristle cells to the scored pharyngeal pump groups. The two GNG042 cells
+make 329 contacts onto inhibitory GNG015. In the fly, presynaptic dopamine
+can strengthen sucrose-evoked calcium responses at Gr5a terminals while
+measured taste spikes stay at the same frequency. The current live model
+has no validated gain for this route. The relay recordings test where the
+measured taste response stalls before any change to that model.
+[Positioning circuit](https://www.repository.cam.ac.uk/bitstreams/083e8179-a073-4ab3-8f32-68391534ff49/download#page=15)
+[The effect of hunger on primary sweet neurons](https://doi.org/10.1016/j.cell.2011.12.022)
+
+The published FlyWire IDs cross-reference to the MaleCNS GNG588 pair
+for Fdg (12617 and 14321), GNG458 for Foxglove (26344 and 520884),
+and DNg60 for Bluebell (11374 and 188947). The pinned atlas predicts
+acetylcholine for Fdg and GABA for Foxglove and Bluebell. Fdg makes
+185 contacts onto Foxglove and 25 onto Bluebell. Foxglove makes 2,070
+contacts onto oDN1 (DNg100) and 101 onto BDN2 (DNg97). Bluebell makes
+162 onto BDN2, 69 onto DNa02, and 10 onto DNa01. These routes are already
+present in the simulation's graph. The feeding study reports that these
+walk-inhibitory neurons operate during feeding, with a separate motor
+brake used for grooming. The joint holds above were only mechanical
+controls and add no behavioral commands to the native simulation.
+[Published FlyWire identifiers](https://doi.org/10.1101/2023.10.01.560401)
+[Feeding and grooming halt circuits](https://doi.org/10.1038/s41586-024-07854-7)
+
+The logging-only rerun matched all 150 original body and actuator samples.
+Exact arrival replay matched recorded neural states to 3.63 × 10⁻¹³
+model units. After first taste, Quasimodo fired 12 spikes and Clavicle
+five. GNG015, MN9 and MN4a were silent through the remaining 0.62 s.
+The two Fdg cells supplied two spikes to the recorded parent stream,
+while both Foxglove cells supplied zero. The one recorded Bluebell
+cell was also silent. The opposite Bluebell cell was outside this
+capture. No liquid transport or qualifying bouts occurred. This trial
+isolates failure to sustain the mouth position and recruit the feeding
+walk-off pathway despite measured sweet input.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
