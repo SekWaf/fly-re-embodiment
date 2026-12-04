@@ -172,6 +172,7 @@ def test_native_mn7_spikes_open_the_ipsilateral_labellar_hinge():
     with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=True, labellar_abduction=True) as body:
         body.advance(0.12, (0.0, 0.0))
         resting_aperture = np.linalg.norm(np.diff(body.labellar_pose()["inner_surface_mm"], axis=0))
+        assert resting_aperture < 0.005
         for step in range(16):
             spikes = {"left": 2} if step < 8 else {}
             signals = readout.read({}, ReadoutContext(step * 0.02, 0.02, False, spikes))
@@ -182,7 +183,9 @@ def test_native_mn7_spikes_open_the_ipsilateral_labellar_hinge():
                 left, right = pose["angles_rad"]
                 assert left > 0.35 and abs(right) < 0.04
                 assert np.linalg.norm(np.diff(pose["inner_surface_mm"], axis=0)) > resting_aperture + 0.02
-        assert all(abs(angle) < 0.04 for angle in body.labellar_pose()["angles_rad"])
+        returned = body.labellar_pose()
+        assert all(abs(angle) < 0.04 for angle in returned["angles_rad"])
+        assert np.linalg.norm(np.diff(returned["inner_surface_mm"], axis=0)) < 0.005
 
 
 @pytest.mark.integration

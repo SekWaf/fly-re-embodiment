@@ -251,7 +251,7 @@ def test_labellar_bristles_require_native_movable_mouth_and_valid_dose():
     assert validate_food_config(native | floor_contact)
 
 
-@pytest.mark.parametrize("transport", ("off", "live", "carryover"))
+@pytest.mark.parametrize("transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow"))
 def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     tmp_path, monkeypatch, transport
 ):
@@ -264,10 +264,15 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     from fly_reembodiment.motor import MeasuredSteeringReadout, WalkingCommandReadout
     from fly_reembodiment.parts import LegSweetReceptors
     from fly_reembodiment.pharynx import PharyngealMotorReadout
-    from fly_reembodiment.proboscis import NeckPitchReadout, ProboscisReadout
+    from fly_reembodiment.proboscis import (
+        LabellarAbductionReadout,
+        NeckPitchReadout,
+        ProboscisReadout,
+    )
 
     carryover = transport == "carryover"
     use_transport = transport != "off"
+    use_inlet = transport.startswith("inlet_")
 
     class Body:
         proboscis = True
@@ -308,6 +313,17 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             assert head_yaw == mouth_yaw == 0
             self.neck_pitch_command_rad = head_pitch
 
+        def set_labellar_abduction(self, activation):
+            assert len(activation) == 2
+
+        def labellar_inlet_geometry(self):
+            x, y, z = self.labellum_tip_mm()
+            half_gap = 0.0 if transport == "inlet_closed" else 0.015
+            return {"edges_mm": [[x, y + half_gap, z], [x, y - half_gap, z]], "lateral_axis": [0, 1, 0]}
+
+        def labellar_pose(self):
+            return {"angles_rad": [0.0, 0.0], "inner_surface_mm": self.labellar_inlet_geometry()["edges_mm"]}
+
         def advance(self, dt, drive):
             self.time += dt
 
@@ -316,6 +332,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             self.readout_ids = ["extend", "pump", "walk", "neck_left", "neck_right"]
             if use_transport:
                 self.readout_ids.append("fill")
+            if use_inlet:
+                self.readout_ids.extend(("mn7_left", "mn7_right"))
             self.metadata = {}
             self.stimuli = []
 
@@ -330,7 +348,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
                 "neck_left": int(sugar),
             }
             if use_transport:
-                fill = sample == 24 if carryover else sample <= 3
+                fill = sample == 24 if carryover else sample <= 3 and transport != "inlet_no_swallow"
                 self.last_spike_counts["fill"] = int(sugar and fill)
             return {"walk": 25.0}
 
@@ -381,12 +399,24 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         monkeypatch.setattr(malecns, "circuit", lambda _: {"steering_ids": sides})
         parts.readouts.append(PharyngealMotorReadout(("fill",), ("pump",)))
         parts.senses.append(PharyngealStretchSense(("stretch",), 60.0))
+    if use_inlet:
+        config.update(native_labellar_abduction=True, native_labellar_inlet=True)
+        parts.readouts.append(LabellarAbductionReadout((("mn7_left",), ("mn7_right",))))
 
     output = tmp_path / "run"
     metrics = foraging.run_food_seeking(config, output, body_factory=Body)
     rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
     manifest = json.loads((output / "manifest.json").read_text())
     assert manifest["pump_readout"] == {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    if transport in {"inlet_closed", "inlet_no_swallow"}:
+        monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+        from analyze_pharyngeal_transport import audit_live
+
+        assert sum(row["eating"] for row in rows) >= 20
+        assert all(row["food_index"] == 0 for row in rows)
+        assert metrics["food_bouts_remaining"] == [1, 1]
+        assert audit_live(output)["bouts"] == []
+        return
     handoff = next(i for i, row in enumerate(rows) if row["food_index"] == 1)
     assert handoff == 24
     assert all(row["labellum_on_food"] and not row["eating"] for row in rows[:3])
@@ -427,6 +457,15 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         assert metrics["pharyngeal_transport_chambers"]["swallowed"] > 0
         assert not rows[handoff]["pharynx"]["mouth_wet"]
         assert evidence["transport_verified_bouts"] == 1
+        if use_inlet:
+            sample = next(row["pharynx"] for row in rows if row["pharynx"]["swallowed_from_serving"] > 0)
+            sample["swallowed_from_serving"] += 0.01
+            (output / "trace.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+            )
+            with pytest.raises(ValueError, match="Swallow source disagrees"):
+                audit_live(output)
+            sample["swallowed_from_serving"] -= 0.01
         original_rate = rows[1]["pharyngeal_stretch_rate_hz"]
         rows[1]["pharyngeal_stretch_rate_hz"] = 60.0
         (output / "trace.jsonl").write_text(

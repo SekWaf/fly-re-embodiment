@@ -248,11 +248,14 @@ def check_run(folder: Path, arm: str, seed: int) -> str | None:
 
 def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
     """A brain meal counts only with recorded mouth contact through its full feeding interval."""
+    from fly_reembodiment.pharynx import MIN_VERIFIED_SWALLOW
+
     dt = settings["coupling_s"]
     steps = math.ceil(round(settings["eat_s"] / dt, 9))
     radius = settings["food_radius_mm"]
     height = settings["proboscis_touch_height_mm"]
     native = settings.get("neural_control", False)
+    physical_inlet = settings.get("native_labellar_inlet", False)
     verified = []
     consumed_until = 0
     for index, onset in enumerate(rows):
@@ -263,6 +266,14 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
         meal = rows[index : index + steps]
         if len(meal) != steps:
             continue
+        if physical_inlet:
+            transport = [row["pharynx"] for row in meal]
+            if (
+                not all(step["mouth_wet"] is True and step["bout_start_s"] == onset["input_time_s"]
+                        for step in transport)
+                or math.fsum(step["swallowed_from_serving"] for step in transport) <= MIN_VERIFIED_SWALLOW
+            ):
+                continue
         if all(
             row.get("eating")
             and row.get("food_index") == onset["food_index"]

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from fly_reembodiment.pharynx import CibarialPump, PharyngealStretchSense
+from fly_reembodiment.pharynx import CibarialPump, PharyngealStretchSense, inlet_contacts_liquid
 
 
 def test_wet_expansion_and_later_compression_transport_liquid():
@@ -36,6 +36,29 @@ def test_partially_wet_stroke_conserves_liquid():
     assert pump.advance(pump.empty_time_s / 2, fill_effort=0, empty_effort=1, mouth_wet=True) == 0.25
     assert pump.swallowed + pump.liquid_in_chamber == pump.aspirated == 0.5
     assert pump.chamber == 0.5
+
+
+def test_liquid_inlet_requires_a_signed_opening_immersed_in_the_food():
+    geometry = {"edges_mm": [[0, 0.01, 0.02], [0, -0.01, 0.02]], "lateral_axis": [0, 1, 0]}
+    assert inlet_contacts_liquid(geometry, (0, 0), 1.0, 0.06)
+    assert not inlet_contacts_liquid(geometry, (0, 0), 1.0, 0.01)
+    assert not inlet_contacts_liquid(geometry, (2, 0), 1.0, 0.06)
+    assert not inlet_contacts_liquid(geometry | {"edges_mm": geometry["edges_mm"][::-1]}, (0, 0), 1.0, 0.06)
+
+
+def test_mixed_chamber_does_not_credit_the_previous_serving_to_the_current_one():
+    pump = CibarialPump()
+    pump.advance_for_serving(pump.fill_time_s / 2, fill_effort=1, empty_effort=0,
+                            mouth_wet=True, serving=0)
+    swallow = pump.advance_for_serving(pump.empty_time_s / 4, fill_effort=0, empty_effort=1,
+                                      mouth_wet=True, serving=1)
+    assert swallow == pytest.approx((0.25, 0.0))
+    pump.advance_for_serving(pump.fill_time_s / 4, fill_effort=1, empty_effort=0,
+                            mouth_wet=True, serving=1)
+    swallow = pump.advance_for_serving(pump.empty_time_s / 2, fill_effort=0, empty_effort=1,
+                                      mouth_wet=True, serving=1)
+    assert swallow == pytest.approx((0.5, 0.25))
+    assert pump.swallowed == pump.aspirated == 0.75
 
 
 def test_pharyngeal_stretch_follows_chamber_volume_even_without_food():

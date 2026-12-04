@@ -42,10 +42,12 @@ from .parts import (
     turn_to_drive,
 )
 from .pharynx import (
+    MIN_VERIFIED_SWALLOW,
     PHARYNGEAL_STRETCH_TYPES,
     CibarialPump,
     PharyngealMotorReadout,
     PharyngealStretchSense,
+    inlet_contacts_liquid,
 )
 from .pipeline import (
     Provenance,
@@ -477,6 +479,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"
     ):
         raise ValueError("native_labellar_abduction requires MaleCNS with a brain-driven proboscis")
+    if config.get("native_labellar_inlet") and not (
+        config.get("native_labellar_abduction") and config.get("native_pharyngeal_transport")
+    ):
+        raise ValueError("native_labellar_inlet requires moving labella and live pharyngeal transport")
     bristles = config.get("native_labellar_bristles")
     if bristles is not None:
         if not (male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"):
@@ -1522,6 +1528,11 @@ def run_food_seeking(
                 "doi:10.7554/eLife.88614. Filling requires contact at both ends of the body step. "
                 "Volumes are in chamber displacements."
             )
+        if config.get("native_labellar_inlet"):
+            labels["pharyngeal_inlet"] = (
+                "Suction requires a wetted labellar opening at both step edges. Each serving "
+                "depletes only after verified contact and liquid swallowed from that serving."
+            )
         if "vision" in labels["senses"]:
             labels["vision_encoding"] = (
                 "Mapped MaleCNS lamina with cell-type temporal filters and clipped contrast rates"
@@ -1628,6 +1639,7 @@ def run_food_seeking(
             {"labellar_floor_contact": True} if config.get("native_labellar_floor_contact") else {}
         )
         labellar_abduction = bool(config.get("native_labellar_abduction"))
+        labellar_inlet = bool(config.get("native_labellar_inlet"))
         if labellar_abduction:
             mouth_options["labellar_abduction"] = True
         with (body_factory or FlyGymBody)(
@@ -1779,6 +1791,8 @@ def run_food_seeking(
                     }
                     if verified_contact:
                         pending_meal = event
+                        if labellar_inlet:
+                            pending_meal.update(wet_windows=0, swallowed_from_serving=0.0)
                     else:
                         found.append(event)
                 eating = chooser.eating
@@ -1892,6 +1906,7 @@ def run_food_seeking(
                     contrast = odor_contrast(left, right)
                 else:
                     decided, contrast = parts.handmade.drive(left, right, dt)
+                inlet_start = body.labellar_inlet_geometry() if labellar_inlet else None
                 if groom_pending > 0 and not eating:
                     body.advance_command(
                         dt, MotorCommand(behavior="groom", groom_strength=groom_pending)
@@ -1929,12 +1944,32 @@ def run_food_seeking(
                 if pharynx is not None:
                     end_contact, end_distance, end_height = labellum.physical_contact(body, food)
                     wet = ctx.extra["labellum_on_food"] and end_contact
-                    swallowed = pharynx.advance(
-                        dt,
-                        fill_effort=signals["pharyngeal_fill"],
-                        empty_effort=signals["pharyngeal_empty"],
-                        mouth_wet=wet,
-                    )
+                    pump_effort = {
+                        "fill_effort": signals["pharyngeal_fill"], "empty_effort": signals["pharyngeal_empty"],
+                    }
+                    transport = {}
+                    if labellar_inlet:
+                        inlet_end = body.labellar_inlet_geometry()
+                        inlet_wet = wet and all(
+                            inlet_contacts_liquid(pose, (food.x_mm, food.y_mm), food.radius_mm, labellum.touch_height_mm)
+                            for pose in (inlet_start, inlet_end)
+                        )
+                        swallowed, from_serving = pharynx.advance_for_serving(
+                            dt, **pump_effort, mouth_wet=inlet_wet, serving=target,
+                        )
+                        bout_start = None
+                        if eating and pending_meal is not None:
+                            bout_start = pending_meal["time_s"]
+                            pending_meal["wet_windows"] += wet
+                            pending_meal["swallowed_from_serving"] += from_serving
+                        transport = {
+                            "inlet_geometry_mm": {"start": inlet_start, "end": inlet_end},
+                            "inlet_wet": inlet_wet,
+                            "swallowed_from_serving": from_serving,
+                            "bout_start_s": bout_start,
+                        }
+                    else:
+                        swallowed = pharynx.advance(dt, **pump_effort, mouth_wet=wet)
                     row["pharynx"] = {
                         "contact_geometry_mm": {
                             "start_distance": labellum.distance_mm,
@@ -1943,11 +1978,11 @@ def run_food_seeking(
                             "end_height": end_height,
                         },
                         "mouth_wet": wet,
-                        "fill_effort": signals["pharyngeal_fill"],
-                        "empty_effort": signals["pharyngeal_empty"],
+                        **pump_effort,
                         "chamber": pharynx.chamber,
                         "liquid_in_chamber": pharynx.liquid_in_chamber,
                         "swallowed": swallowed,
+                        **transport,
                     }
                 if neural_control:
                     row["proboscis_extension"] = round(body.proboscis_extension, 4)
@@ -1987,6 +2022,13 @@ def run_food_seeking(
                 if "labellum_on_food" in ctx.extra:
                     last_mouth_on = bool(ctx.extra["labellum_on_food"])
                 meal_ended = eating and chooser.finish_eating(t, dt, signals)
+                if meal_ended and labellar_inlet:
+                    meal_ended = (
+                        pending_meal["wet_windows"] == math.ceil(round(config["eat_s"] / dt, 9))
+                        and pending_meal["swallowed_from_serving"] > MIN_VERIFIED_SWALLOW
+                    )
+                    if not meal_ended:
+                        pending_meal = None
                 if meal_ended:
                     if not neural_control:
                         last_signals = {}  # legacy meal-cycle latch

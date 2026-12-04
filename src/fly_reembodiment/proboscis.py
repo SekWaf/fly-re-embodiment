@@ -180,14 +180,16 @@ def _add_labellar_lobes(fly) -> None:
         joint = lobe.add_joint(
             name=f"{name}_hinge", type=mujoco.mjtJoint.mjJNT_HINGE, axis=(0.0, 0.0, side),
             limited=True, range=(0.0, LABELLAR_SPREAD_RAD), stiffness=0.0001,
+            solref_limit=(0.001, 1.0),
         )
         lobe.add_geom(
             name=name, type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
-            size=(0.064, 0.052, 0.039), pos=(0.035, side * 0.034, -0.025),
+            size=(0.064, 0.089, 0.039), pos=(0.035, side * 0.034, -0.025),
             mass=0.0000003, contype=0, conaffinity=0, group=2, material=mouth.geoms[0].material,
         )
+        # The medial surfaces meet at the centerline in the closed pose.
         lobe.add_site(
-            name=f"{name}_inner", pos=(0.067, -side * 0.008, -0.04),
+            name=f"{name}_inner", pos=(0.035, -side * 0.055, -0.025),
             size=(0.003, 0.003, 0.003), rgba=(0.0, 0.0, 0.0, 0.0),
         )
         motor = spec.add_actuator(

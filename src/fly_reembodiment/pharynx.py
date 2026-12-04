@@ -17,6 +17,27 @@ from .pipeline import Provenance
 FILL_TIME_S = 0.091
 EMPTY_TIME_S = 0.054
 PHARYNGEAL_STRETCH_TYPES = ("aPhM1", "aPhM2b", "aPhM5")
+MIN_INLET_GAP_MM = 0.005  # development assumption for a clear opening in the reduced lips
+MIN_VERIFIED_SWALLOW = 1e-12  # chamber volumes, tolerance for the recorded bout audit
+
+
+def inlet_contacts_liquid(geometry, center_mm, radius_mm, liquid_height_mm):
+    """Check the signed lip opening and the midpoint's contact with the local liquid film."""
+    left, right = geometry["edges_mm"]
+    axis = geometry["lateral_axis"]
+    if (
+        any(len(vector) != 3 or not all(math.isfinite(value) for value in vector)
+            for vector in (left, right, axis))
+        or not math.isclose(math.hypot(*axis), 1.0, rel_tol=0, abs_tol=1e-9)
+    ):
+        raise ValueError("Invalid labellar inlet geometry")
+    gap = sum((a - b) * direction for a, b, direction in zip(left, right, axis, strict=True))
+    x, y, z = ((a + b) * 0.5 for a, b in zip(left, right, strict=True))
+    return (
+        gap >= MIN_INLET_GAP_MM
+        and 0 <= z <= liquid_height_mm
+        and math.hypot(x - center_mm[0], y - center_mm[1]) <= radius_mm
+    )
 
 
 @dataclass
@@ -99,6 +120,7 @@ class CibarialPump:
     swallowed: float = field(default=0.0, init=False)
     _fill_active_s: float = field(default=0.0, init=False)
     _empty_active_s: float = field(default=0.0, init=False)
+    _liquid_by_serving: dict[int, float] = field(default_factory=dict, init=False, repr=False)
 
     def __post_init__(self):
         if not all(
@@ -127,6 +149,24 @@ class CibarialPump:
             self.swallowed += swallowed
         self.chamber = volume
         return swallowed
+
+    def advance_for_serving(self, dt, *, fill_effort, empty_effort, mouth_wet, serving):
+        """Advance the chamber and attribute mixed fluid to the serving it came from."""
+        previous_liquid, previous_intake = self.liquid_in_chamber, self.aspirated
+        swallowed = self.advance(dt, fill_effort=fill_effort, empty_effort=empty_effort, mouth_wet=mouth_wet)
+        swallowed_current = 0.0
+        if swallowed:
+            fraction = swallowed / previous_liquid
+            swallowed_current = self._liquid_by_serving.get(serving, 0.0) * fraction
+            self._liquid_by_serving = {
+                source: amount * (1.0 - fraction)
+                for source, amount in self._liquid_by_serving.items()
+                if fraction < 1.0
+            }
+        drawn = self.aspirated - previous_intake
+        if drawn:
+            self._liquid_by_serving[serving] = self._liquid_by_serving.get(serving, 0.0) + drawn
+        return swallowed, swallowed_current
 
     def advance_spikes(self, dt, *, fill_offsets_s, empty_offsets_s, activation_s, mouth_wet):
         """Apply causal, saturating muscle pulses and carry their tails into the next step."""

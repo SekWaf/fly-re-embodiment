@@ -1392,6 +1392,25 @@ The matched embodied development assay keeps this geometry in both arms
 and disconnects only the labellar servo command in its control. [Labellar
 abductor experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC7316511/)
 
+The two three-second arms matched for the four windows before the first
+MN7 command at 0.08 s. The left hinge reached 0.248 rad with its motor
+output connected and stayed near its resting target with the output
+disconnected. Both arms remained above the liquid surface. Neither had
+physical mouth contact or swallowed. Their original inner markers were
+separated in the closed pose, so those traces measure marker distance.
+
+The fitted lobes place the medial surfaces at the mouth centerline when
+closed and constrain each hinge at that pose. The opt-in
+`native_labellar_inlet` additionally gates suction by the actual lip
+positions and mouth lateral axis. The reduced inlet requires a signed
+5 µm opening with its midpoint in the flat liquid film at both edges of
+a coupling window. The clearance and the flat film are development
+assumptions. The chamber tracks liquid from each serving through mixing
+and compression. A feeding interval depletes a serving only after
+continuous exterior contact, live motor output, and measured swallowing
+from that serving during the interval. A separate audit reconstructs the
+mouth opening, liquid transport and source attribution from the trace.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668

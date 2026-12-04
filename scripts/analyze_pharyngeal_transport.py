@@ -6,7 +6,13 @@ import math
 from itertools import pairwise
 from pathlib import Path
 
-from fly_reembodiment.pharynx import EMPTY_TIME_S, FILL_TIME_S, CibarialPump
+from fly_reembodiment.pharynx import (
+    EMPTY_TIME_S,
+    FILL_TIME_S,
+    MIN_VERIFIED_SWALLOW,
+    CibarialPump,
+    inlet_contacts_liquid,
+)
 
 EMPTY_MOTORS = ("MN11V", "MN11D")
 DORSAL_FILL_MOTORS = ("MN12D",)
@@ -120,7 +126,7 @@ def replay(folder, *, include_published_leading=False, spike_activation_s=()):
         groups = record["groups"]
         dt = record["duration_s"]
         pharynx = observation.get("pharynx", {})
-        wet = pharynx.get("mouth_wet", observation["labellum_on_food"])
+        wet = pharynx.get("inlet_wet", pharynx.get("mouth_wet", observation["labellum_on_food"]))
         fill = any(any(groups[kind]["spikes"]) for kind in fill_motors)
         empty = any(any(groups[kind]["spikes"]) for kind in EMPTY_MOTORS)
         wet_samples += wet
@@ -176,11 +182,12 @@ def timed_transport(trace, motors, fill_motors, activations_s):
         ):
             raise ValueError("Timestamped chamber replay requires contiguous samples")
         wet = wet_at_both_edges(trace, index, step["input_time_s"] + dt)
+        inlet_wet = row.get("pharynx", {}).get("inlet_wet", wet)
         fill = motor_spike_offsets(step, fill_motors)
         empty = motor_spike_offsets(step, EMPTY_MOTORS)
         for activation, pump in pumps.items():
             swallowed = pump.advance_spikes(dt, fill_offsets_s=fill, empty_offsets_s=empty,
-                                            activation_s=activation, mouth_wet=wet)
+                                            activation_s=activation, mouth_wet=inlet_wet)
             if wet:
                 swallowed_wet[activation] += swallowed
     return [{"assumed_activation_s": activation, "aspirated": pump.aspirated, "swallowed": pump.swallowed,
@@ -227,9 +234,11 @@ def audit_live(folder):
     deliveries = []
     wet_steps = []
     previous_source = previous_end = None
+    previous_inlet = None
     radius = cfg["food_radius_mm"]
     max_height = cfg["proboscis_touch_height_mm"]
     stretch_hz = cfg.get("native_pharyngeal_stretch_hz")
+    physical_inlet = cfg.get("native_labellar_inlet", False)
     for i, row in enumerate(rows):
         if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
@@ -258,6 +267,18 @@ def audit_live(folder):
         ):
             raise ValueError(f"Discontinuous mouth geometry at sample {i}")
         previous_source, previous_end = source, (end_d, end_z)
+        inlet_wet = wet
+        if physical_inlet:
+            inlet = trace["inlet_geometry_mm"]
+            inlet_start, inlet_end = inlet["start"], inlet["end"]
+            if previous_inlet is not None and inlet_start != previous_inlet:
+                raise ValueError(f"Discontinuous labellar opening geometry at sample {i}")
+            previous_inlet = inlet_end
+            contacts = [inlet_contacts_liquid(pose, foods[source], radius, max_height)
+                        for pose in (inlet_start, inlet_end)]
+            inlet_wet = wet and all(contacts)
+            if trace["inlet_wet"] is not inlet_wet:
+                raise ValueError(f"Liquid inlet disagrees with the recorded mouth pose at sample {i}")
         counts = row["spike_counts"]
         if any(
             type(counts.get(cell)) is not int or counts[cell] < 0 for cell in fill_ids + empty_ids
@@ -276,7 +297,7 @@ def audit_live(folder):
 
         liquid_before = pump.liquid_in_chamber
         aspirated_before = pump.aspirated
-        swallowed = pump.advance(dt, fill_effort=fill, empty_effort=empty, mouth_wet=wet)
+        swallowed = pump.advance(dt, fill_effort=fill, empty_effort=empty, mouth_wet=inlet_wet)
         for key, value in (
             ("chamber", pump.chamber),
             ("liquid_in_chamber", pump.liquid_in_chamber),
@@ -290,6 +311,10 @@ def audit_live(folder):
         # Compression expels the same fraction of fluid from each source in the mixed chamber.
         fraction = swallowed / liquid_before if swallowed else 0.0
         delivered = [amount * fraction for amount in inventory]
+        if physical_inlet and not math.isclose(
+            trace["swallowed_from_serving"], delivered[source], rel_tol=0, abs_tol=1e-12,
+        ):
+            raise ValueError(f"Swallow source disagrees with conserved chamber volume at sample {i}")
         inventory = [amount - out for amount, out in zip(inventory, delivered, strict=True)]
         deliveries.append(delivered)
         wet_steps.append(wet)
@@ -313,7 +338,7 @@ def audit_live(folder):
                 "serving": source,
                 "wet_steps": wet_count,
                 "swallowed_from_serving": amount,
-                "transport_verified": wet_count == steps and amount > 1e-12,
+                "transport_verified": wet_count == steps and amount > MIN_VERIFIED_SWALLOW,
             }
         )
     return {

@@ -316,6 +316,14 @@ class FlyGymBody:
             "inner_surface_mm": data.site_xpos[self._labellar_sites].tolist(),
         }
 
+    def labellar_inlet_geometry(self) -> dict:
+        """World positions of the medial lip surfaces and the mouth's lateral axis."""
+        data = self.sim.mj_data
+        return {
+            "edges_mm": self.labellar_pose()["inner_surface_mm"],
+            "lateral_axis": data.xmat[self._haustellum_body].reshape(3, 3)[:, 1].tolist(),
+        }
+
     def set_aim(self, head_yaw: float, head_pitch: float, mouth_yaw: float) -> None:
         """Command the head's turn and nod and the mouth's sideways swing (rad, joint frames;
         clipped to the flybody ranges), applied from the next step. Needs ``head_aim``."""
