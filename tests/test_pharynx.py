@@ -1,10 +1,11 @@
 import importlib
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from fly_reembodiment.pharynx import CibarialPump
+from fly_reembodiment.pharynx import CibarialPump, PharyngealStretchSense
 
 
 def test_wet_expansion_and_later_compression_transport_liquid():
@@ -35,6 +36,21 @@ def test_partially_wet_stroke_conserves_liquid():
     assert pump.advance(pump.empty_time_s / 2, fill_effort=0, empty_effort=1, mouth_wet=True) == 0.25
     assert pump.swallowed + pump.liquid_in_chamber == pump.aspirated == 0.5
     assert pump.chamber == 0.5
+
+
+def test_pharyngeal_stretch_follows_chamber_volume_even_without_food():
+    sensor = PharyngealStretchSense(("left", "right"), 60.0)
+    pump = CibarialPump()
+
+    def read():
+        return sensor.stimulus(SimpleNamespace(extra={"cibarial_chamber_fraction": pump.chamber}))
+
+    assert read() == {}
+    pump.advance(pump.fill_time_s / 2, fill_effort=1, empty_effort=0, mouth_wet=False)
+    assert read() == {"left": 30.0, "right": 30.0}
+    assert pump.aspirated == 0.0
+    pump.advance(pump.empty_time_s / 2, fill_effort=0, empty_effort=1, mouth_wet=False)
+    assert read() == {}
 
 
 def test_coactivation_does_not_force_a_pump_cycle():
@@ -131,3 +147,71 @@ def test_transport_replay_uses_published_leading_motor_when_requested(tmp_path, 
     leading = replay(tmp_path, include_published_leading=True)
     assert leading["swallowed_chambers"]["concurrent"] > 0
     assert leading["recorded_spike_timing"]["shortest_fill_to_empty_delay_ms"]["MN11D"] == 20
+
+
+def test_physical_confirmation_requires_live_transport_and_both_matched_controls(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    transport = importlib.import_module("analyze_pharyngeal_transport")
+    benchmark = importlib.import_module("brain_food_benchmark")
+    seeds = list(benchmark.NATIVE_CONFIRMATION)
+    settings = {
+        f"{arm}-{seed}": {
+            "neural_control": True,
+            "connectome": "malecns-v1.0",
+            "native_pharyngeal_transport": True,
+            "food_meals_per_patch": 4,
+        }
+        for arm in benchmark.ARMS for seed in seeds
+    }
+    registration = tmp_path / "frozen.json"
+    registration.write_text(json.dumps({
+        "seeds": seeds, "endpoint": "eat-both", "minimum_active_meals": 9, "settings": settings,
+    }), encoding="utf-8")
+    registered = {
+        "passed": True,
+        "pending": {arm: [] for arm in benchmark.ARMS},
+        "results": {
+            arm: {seed: {"servings_finished_s": [5.0, 10.0]} for seed in seeds}
+            for arm in benchmark.ARMS
+        },
+    }
+    dry_second_serving = True
+    physical_blind_wins = 0
+
+    def audit(folder):
+        arm, seed_label = folder.name.rsplit("-", 1)
+        offset = int(seed_label) - seeds[0]
+        physical = (arm == "active" and offset < 9) or (arm == "blind" and offset < physical_blind_wins)
+        bouts = [
+            {
+                "serving": serving,
+                "transport_verified": physical and not (
+                    dry_second_serving and arm == "active" and offset == 0 and serving == 1
+                ),
+            }
+            for serving in (0, 1) for _ in range(4)
+        ]
+        return {"bouts": bouts, "swallowed_by_serving": [1.0, 1.0] if physical else [0.0, 0.0]}
+
+    monkeypatch.setattr(benchmark, "feeding_summary", lambda *_: registered)
+    monkeypatch.setattr(transport, "audit_live", audit)
+    report = transport.audit_confirmation_transport(registration, tmp_path)
+    assert report["registered_benchmark_passed"] is True
+    assert report["physically_verified_trials"]["active"] == 8
+    assert report["passed"] is False
+
+    dry_second_serving = False
+    physical_blind_wins = 5
+    report = transport.audit_confirmation_transport(registration, tmp_path)
+    assert report["physically_verified_trials"]["active"] == 9
+    assert report["physical_paired"]["blind"]["p_value"] == 0.0625
+    assert report["passed"] is False
+
+    physical_blind_wins = 0
+    report = transport.audit_confirmation_transport(registration, tmp_path)
+    assert report["passed"] is True
+
+    registered["results"]["no-yaw"].pop(seeds[-1])
+    registered["pending"]["no-yaw"].append(seeds[-1])
+    report = transport.audit_confirmation_transport(registration, tmp_path)
+    assert "passed" not in report

@@ -193,6 +193,7 @@ def audit_live(folder):
     previous_source = previous_end = None
     radius = cfg["food_radius_mm"]
     max_height = cfg["proboscis_touch_height_mm"]
+    stretch_hz = cfg.get("native_pharyngeal_stretch_hz")
     for i, row in enumerate(rows):
         if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
@@ -230,6 +231,12 @@ def audit_live(folder):
         empty = any(counts[cell] for cell in empty_ids)
         if trace["fill_effort"] is not fill or trace["empty_effort"] is not empty:
             raise ValueError(f"Pharyngeal effort disagrees with the recorded brain at sample {i}")
+        if stretch_hz is not None:
+            recorded_stretch = row.get("pharyngeal_stretch_rate_hz")
+            if type(recorded_stretch) not in (int, float) or not math.isclose(
+                recorded_stretch, stretch_hz * pump.chamber, rel_tol=0, abs_tol=1e-9
+            ):
+                raise ValueError(f"Pharyngeal stretch disagrees with the starting chamber volume at sample {i}")
 
         liquid_before = pump.liquid_in_chamber
         aspirated_before = pump.aspirated
@@ -283,17 +290,97 @@ def audit_live(folder):
     }
 
 
+def audit_confirmation_transport(registration, root):
+    """Cross-check the held-out native benchmark against source-attributed swallowing."""
+    from brain_food_benchmark import ARMS, NATIVE_CONFIRMATION, comparison, feeding_summary
+
+    frozen = json.loads(registration.read_text(encoding="utf-8"))
+    seeds = frozen["seeds"]
+    if (
+        frozen["endpoint"] != "eat-both"
+        or seeds != list(NATIVE_CONFIRMATION)
+        or frozen["minimum_active_meals"] != 9
+        or any(
+            config.get("connectome") != "malecns-v1.0"
+            or not config.get("neural_control")
+            or not config.get("native_pharyngeal_transport")
+            for config in frozen["settings"].values()
+        )
+    ):
+        raise ValueError("Physical confirmation requires the registered native two-serving matrix with live transport")
+
+    registered = feeding_summary(registration, root)
+    outcomes = {arm: {} for arm in ARMS}
+    problems = {}
+    for arm, scored in registered["results"].items():
+        for seed, trial in scored.items():
+            label = f"{arm}-{seed}"
+            try:
+                physical = audit_live(root / label)
+            except (KeyError, ValueError, FileNotFoundError) as exc:
+                problems[label] = str(exc)
+                continue
+            per_serving = [0, 0]
+            for bout in physical["bouts"]:
+                if bout["transport_verified"]:
+                    per_serving[bout["serving"]] += 1
+            portion = frozen["settings"][label]["food_meals_per_patch"]
+            outcomes[arm][seed] = {
+                "both_servings_physically_verified": (
+                    all(time is not None for time in trial["servings_finished_s"])
+                    and per_serving == [portion, portion]
+                ),
+                "transport_verified_bouts_by_serving": per_serving,
+                "swallowed_by_serving": physical["swallowed_by_serving"],
+            }
+
+    report = {
+        "registered_benchmark_passed": registered.get("passed"),
+        "pending": registered["pending"],
+        "physical_audit_problems": problems,
+        "physical_outcomes": outcomes,
+    }
+    if any(registered["pending"].values()) or problems:
+        return report
+
+    satisfied = {
+        arm: [outcomes[arm][seed]["both_servings_physically_verified"] for seed in seeds]
+        for arm in ARMS
+    }
+    counts = {arm: sum(values) for arm, values in satisfied.items()}
+    paired = {arm: comparison(satisfied["active"], satisfied[arm]) for arm in ARMS[1:]}
+    report.update(
+        physically_verified_trials=counts,
+        physical_paired=paired,
+        passed=(
+            registered["passed"]
+            and counts["active"] >= frozen["minimum_active_meals"]
+            and all(result["p_value"] < 0.05 for result in paired.values())
+        ),
+    )
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folders", nargs="+", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit-live", action="store_true", help="Audit live transport by serving.")
     mode.add_argument(
+        "--audit-confirmation", metavar="REGISTRATION", type=Path,
+        help="Audit physical ingestion across one registered native confirmation run directory.",
+    )
+    mode.add_argument(
         "--include-published-leading",
         action="store_true",
         help="Include the recorded, published MaleCNS MN12V match in the offline replay.",
     )
     args = parser.parse_args()
+    if args.audit_confirmation:
+        if len(args.folders) != 1:
+            parser.error("Provide one run directory with --audit-confirmation")
+        print(json.dumps(audit_confirmation_transport(args.audit_confirmation, args.folders[0]), indent=2))
+        return
     for folder in args.folders:
         result = (
             audit_live(folder)

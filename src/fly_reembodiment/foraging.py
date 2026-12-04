@@ -41,7 +41,12 @@ from .parts import (
     orn_resting_rates,
     turn_to_drive,
 )
-from .pharynx import CibarialPump, PharyngealMotorReadout
+from .pharynx import (
+    PHARYNGEAL_STRETCH_TYPES,
+    CibarialPump,
+    PharyngealMotorReadout,
+    PharyngealStretchSense,
+)
 from .pipeline import (
     Provenance,
     ReadoutContext,
@@ -454,6 +459,14 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
     ):
         raise ValueError("native_pharyngeal_transport requires MaleCNS and 20 ms coupling")
+    stretch_hz = config.get("native_pharyngeal_stretch_hz")
+    if stretch_hz is not None and (
+        not config.get("native_pharyngeal_transport")
+        or config.get("eating_rule") != "brain"
+        or type(stretch_hz) not in (int, float)
+        or not 0 < stretch_hz <= 10_000
+    ):
+        raise ValueError("native_pharyngeal_stretch_hz requires live brain feeding and a rate in (0, 10000] Hz")
     if config.get("native_labellar_floor_contact") and not (male_cns and config.get("proboscis")):
         raise ValueError("native_labellar_floor_contact requires MaleCNS and a movable proboscis")
     bristles = config.get("native_labellar_bristles")
@@ -1279,6 +1292,11 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             from .brain.malecns import pharyngeal_fill_ids
 
             parts.readouts.append(PharyngealMotorReadout(pharyngeal_fill_ids(table), tuple(pump_ids)))
+        if (stretch_hz := config.get("native_pharyngeal_stretch_hz")) is not None:
+            receptors = table.loc[table.type.isin(PHARYNGEAL_STRETCH_TYPES) & table.entryNerve.eq("aPhN")]
+            if set(receptors.type) != set(PHARYNGEAL_STRETCH_TYPES):
+                raise ValueError("Pharyngeal stretch requires every mapped accessory-pharyngeal group")
+            parts.senses.append(PharyngealStretchSense(tuple(receptors.index), stretch_hz))
         if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
             parts.readouts.append(
                 ProboscisReadout(
@@ -1779,6 +1797,8 @@ def run_food_seeking(
                         ),
                     },
                 )
+                if pharynx is not None:
+                    ctx.extra["cibarial_chamber_fraction"] = pharynx.chamber
                 signals, rates = {}, {}
                 if brain_mode:  # senses -> brain -> readouts, every step (also while eating)
                     stimulus = merge_stimuli(

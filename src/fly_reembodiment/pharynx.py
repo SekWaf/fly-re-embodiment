@@ -15,6 +15,40 @@ from .pipeline import Provenance
 # doi:10.7554/eLife.88614
 FILL_TIME_S = 0.091
 EMPTY_TIME_S = 0.054
+PHARYNGEAL_STRETCH_TYPES = ("aPhM1", "aPhM2b", "aPhM5")
+
+
+@dataclass
+class PharyngealStretchSense:
+    """Drive candidate mechanoreceptors from the current modeled chamber volume."""
+
+    ids: tuple[str, ...]
+    full_rate_hz: float
+    name = "pharyngeal_stretch"
+    rate_hz: float = field(default=0.0, init=False)
+
+    def __post_init__(self):
+        if not self.ids or len(set(self.ids)) != len(self.ids):
+            raise ValueError("Pharyngeal stretch requires distinct receptor IDs")
+
+    @property
+    def provenance(self):
+        return Provenance(
+            "hand-made",
+            f"Current cibarial volume fraction drives the mapped aPhN candidate cells up to "
+            f"{self.full_rate_hz:g} Hz. The mapping and rate scale are development assumptions.",
+            "Qin et al., doi:10.7554/eLife.88614 (mechanosensory feedback)",
+        )
+
+    def stimulus(self, ctx):
+        self.rate_hz = self.full_rate_hz * ctx.extra["cibarial_chamber_fraction"]
+        return dict.fromkeys(self.ids, self.rate_hz) if self.rate_hz else {}
+
+    def row(self):
+        return {"pharyngeal_stretch_rate_hz": self.rate_hz}
+
+    def reset(self):
+        self.rate_hz = 0.0
 
 
 @dataclass(frozen=True)

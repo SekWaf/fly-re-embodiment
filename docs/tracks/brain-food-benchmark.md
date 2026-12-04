@@ -314,6 +314,17 @@ Development trials and the earlier miss are excluded. Record three
 preselected active confirmation layouts, in ascending seed order, and
 report the outcome for every trial alongside the replays.
 
+For native confirmation with live pharyngeal transport, run
+`python scripts/analyze_pharyngeal_transport.py --audit-confirmation REGISTRATION RUN_ROOT`.
+It checks the original registered result and independently audits
+physical ingestion. For each qualifying bout, the fly must swallow
+liquid drawn from the serving it is contacting. All four bouts on each
+serving need that evidence. The audit applies the registered 9-of-12
+and paired significance criteria to these physical outcomes as well.
+Incomplete control data or invalid transport records supply no pass
+decision. The registered score and trial settings retain their original
+definitions.
+
 #### Confirmation results
 
 These scores describe the legacy hybrid controller. A subsequent independent audit verified the
@@ -1232,6 +1243,29 @@ Experiments with yeast-responsive taste pegs found effects specific to
 yeast, so their rates cannot be inferred from external sucrose receptor
 responses. [Taste-peg physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812714/)
 [Pump sequence measurements](https://doi.org/10.1038/s41593-026-02412-y)
+
+#### Feedback from the filled chamber
+
+An isolated 923-cell signed circuit tested the effect of driving
+accessory pharyngeal mechanoreceptor candidates from the simulated
+cibarial chamber's current volume. The 27 mapped cells of types aPhM1,
+aPhM2b and aPhM5 all enter the accessory pharyngeal nerve. At an assumed
+60 Hz maximum rate, two of four runs transferred liquid, compared with
+one of four with no feedback. One run recruited eight leading MN12V
+spikes during wet contact. The individual result varied with seed, and
+the feedback could only act once activity had expanded the chamber.
+The dry control transferred zero liquid. This reduced trial provides
+no behavioral evidence and does not calibrate an absolute receptor rate.
+[Mechanosensory feedback experiments](https://doi.org/10.7554/eLife.88614)
+
+`native_pharyngeal_stretch_hz` exposes the same candidate volume signal
+inside the normal native loop when live pharyngeal transport is enabled.
+Only the previous integration window's chamber volume contributes to
+the next inputs. The sensor can respond to expansion in air. Aspiration
+still requires verified mouth contact and live neural filling activity.
+The live audit independently reconstructs the chamber before checking
+the rate logged at each sample. The three-second whole-fly candidate
+and no-feedback comparison are queued with the presumed 60 Hz gain.
 
 #### Search from outside tarsal reach
 

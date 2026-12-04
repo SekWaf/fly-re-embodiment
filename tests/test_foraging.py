@@ -371,10 +371,16 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         record_feet_on_food=True,
     )
     if use_transport:
-        config.update(connectome="malecns-v1.0", native_pharyngeal_transport=True)
+        from fly_reembodiment.pharynx import PharyngealStretchSense
+
+        config.update(
+            connectome="malecns-v1.0", native_pharyngeal_transport=True,
+            native_pharyngeal_stretch_hz=60.0,
+        )
         monkeypatch.setattr(malecns, "annotations", lambda _: None)
         monkeypatch.setattr(malecns, "circuit", lambda _: {"steering_ids": sides})
         parts.readouts.append(PharyngealMotorReadout(("fill",), ("pump",)))
+        parts.senses.append(PharyngealStretchSense(("stretch",), 60.0))
 
     output = tmp_path / "run"
     metrics = foraging.run_food_seeking(config, output, body_factory=Body)
@@ -400,6 +406,11 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
 
         assert manifest["pharyngeal_motors"]["fill_ids"] == ["fill"]
         assert all(row["pharynx"]["swallowed"] == 0 for row in rows[:3])
+        assert brain.stimuli[0].get("stretch", 0) == 0
+        assert any(stimulus.get("stretch", 0) > 0 for stimulus in brain.stimuli)
+        for previous, row, stimulus in zip(rows, rows[1:], brain.stimuli[1:]):
+            expected = 60.0 * previous["pharynx"]["chamber"]
+            assert row["pharyngeal_stretch_rate_hz"] == stimulus.get("stretch", 0) == expected
         evidence = audit_live(output)
         assert evidence["swallowed_by_serving"] == pytest.approx(
             [metrics["pharyngeal_transport_chambers"]["swallowed"], 0]
@@ -416,6 +427,14 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         assert metrics["pharyngeal_transport_chambers"]["swallowed"] > 0
         assert not rows[handoff]["pharynx"]["mouth_wet"]
         assert evidence["transport_verified_bouts"] == 1
+        original_rate = rows[1]["pharyngeal_stretch_rate_hz"]
+        rows[1]["pharyngeal_stretch_rate_hz"] = 60.0
+        (output / "trace.jsonl").write_text(
+            "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+        )
+        with pytest.raises(ValueError, match="Pharyngeal stretch disagrees"):
+            audit_live(output)
+        rows[1]["pharyngeal_stretch_rate_hz"] = original_rate
         rows[1]["pharynx"]["contact_geometry_mm"]["end_height"] = 0.2
         (output / "trace.jsonl").write_text(
             "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
