@@ -884,6 +884,38 @@ consecutive. The as-recorded mouth had zero qualifying samples. This
 test checks the existing joint envelope in the recorded stance. It
 does not report an actual contact and does not change the controller.
 
+The same combined variant was tested on a new within-reach layout at
+seed 24410 for four seconds. Its longest mouth contact contained 24
+samples from 2.92 to 3.38 s (0.48 s of sampled time). The pump readout
+was active for the first 20 samples. The feeding state began in the
+next sample and held for 19. The scorer requires 20 samples with all
+three conditions and verified zero bouts. Both food balances stayed
+full. This diagnostic did not test searching for either serving.
+
+Two 24405 controls used the same combined variant, initial pose, and
+plume. Removing taste from the patch gave five extension spikes and
+zero pump spikes or mouth contacts. Disconnecting only labellar taste
+kept tarsal taste and mouth contact sensing. All recorded brain spike
+counts matched the sugar arm until the first mouth contact, at 1.76 s.
+With labellar taste disconnected, fresh pump spikes continued through
+1.82 s instead of ending at 1.78 s. The ensuing mouth-contact interval
+lasted at least 10 samples through the two-second cutoff, versus six
+samples with the original labellar input. Both scored zero bouts. The
+matched intervention shows that the modeled labellar input affects
+pump and contact timing in this layout. It does not show that losing
+labellar sensation is a viable feeding controller.
+
+The current encoder applies the representative L8 rate of 80 Hz to
+every mapped labellar sugar receptor on contact. Digitizing the
+D. melanogaster bar means at 100 mM sucrose in Wang et al. Figure 3C–E
+gave about 50 Hz across 11 small sensilla, 86 Hz across nine large
+sensilla, and 37 Hz across 11 intermediate sensilla. The unweighted
+mean across those 31 sensillum means was approximately 56 Hz. A
+matched diagnostic is testing that uniform mean. It preserves taste
+and the existing contacts and scoring criteria. Assigning rates to
+specific MaleCNS receptor neurons requires a validated sensillum map.
+[Labellar sucrose recordings](https://elifesciences.org/articles/81703#fig3)
+
 #### Foreleg proprioception candidate
 
 Oh et al. found that foreleg CxHP8 was required for the observed
