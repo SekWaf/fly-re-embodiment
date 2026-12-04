@@ -2980,3 +2980,21 @@ at 2.04 s and one changed foot-contact sample. In the earlier
 This body-only result measures reach and changed sensory input
 under the recorded commands. The effect of that input on live
 brain recruitment requires a closed-loop comparison.
+
+The matched live timestamped development trial finished all 150
+windows. Compared with the reference, the first body and odor
+differences appeared at 0.04 and 0.06 s. The first difference in
+recorded spikes occurred at 1.56 s, and the first applied leg
+command differed at 1.74 s. MN9/MN4a dropped from 9/8 to 1/0
+spikes, and the closest sampled mouth height rose from 0.195 to
+0.418 mm. Both flies kept a foot on sugar throughout. Both had
+zero mouth contact, zero pump spikes and zero verified meals.
+
+The standard scorer rejected the alternative actuator timing
+after the trace and physical run manifest were written. Its
+audit expects the existing next-window commands. An independent
+physics replay reconstructed all 150 poses, labellar surfaces,
+inlets and odor inputs from the recorded spikes and leg commands.
+It verified a peak extension command of 0.074, a minimum tip
+height of 0.4181 mm and no sampled contact. The default timing
+and registered benchmark stay in use.
