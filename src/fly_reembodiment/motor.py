@@ -38,9 +38,10 @@ Speed (``config["speed_mapping"] = "measured"``): ``WalkingCommandReadout`` read
 neurons whose identity and sign come from the literature: Roadrunner neurons RRN (FlyWire type
 CB0257, one pair, cholinergic: Dallmann et al. bioRxiv 2026.01.04.697356, graded speed, straight
 walking), P9 (DNp09; Bidaye et al. 2020 Neuron 108:469: forward walking with an ipsilateral turn) and
-oDN1 (DNg97; Sapkal et al. 2024). The BPN cluster (Bidaye 2020; more than 30 neurons) is not in the
-v783 annotation table, so it cannot be driven by name. The gain from firing rate to speed has no
-published number: forward drive = rate / rest rate, clipped (hand-set floor and ceiling).
+oDN1 (DNg97; Sapkal et al. 2024). Bolt protocerebral neurons are an upstream walking population
+spanning several annotation types (Dahlhoff and Liessem et al. 2026, Fig. 4D). Their effects can
+reach the existing descending readouts through the graph. The firing-rate-to-speed gain defaults
+to a clipped linear conversion with a hand-set floor and ceiling.
 """
 
 import math

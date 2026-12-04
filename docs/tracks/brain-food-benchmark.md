@@ -1084,7 +1084,52 @@ chamber state, including any remaining liquid.
 The native L1/L2 vision active pilot on development seed 24411 finished
 all 300 samples. It emitted no forward drive, never made mouth contact,
 and approached no closer than 10.46 mm measured from the head. The
-matched odor-blind pilot was dispatched after the active arm.
+six-second odor-blind pilot also registered zero contact and meals.
+Its closest recorded distance was 10.49 mm.
+
+The published Bolt protocerebral neuron mapping spans multiple FlyWire
+types. Crosswalking those types to pinned MaleCNS v1.0 gives 32 bilateral
+candidates, all annotated cholinergic, with 726 contacts onto DNg100 and
+456 onto DNg97. Some atlas types split or merge, so this is a candidate
+set. The whole connectome already contains these edges. Among the
+examined inputs there were seven wind-to-Bolt two-step paths and one
+from the selected odor projection neurons. Input from the examined
+visual projection and relay types included 91 two-step paths, with
+AN07B004 prominent among the excitatory routes.
+[Published FlyWire type mapping](https://github.com/MertErginkaya/DopaMeander/blob/main/DopaMeander_connectivity.R#L81-L86)
+
+The 2,683-cell slice replayed six seconds of odor and wind from the
+completed active pilot and had zero spikes in the Bolt candidates,
+DNg97 and DNg100 across three repetitions. The odor-only and wind-only
+conditions produced the same silence in these groups. A one-second
+AN07B004 pulse at 50 Hz produced 27–42 candidate Bolt spikes and zero
+DNg97 or DNg100 spikes. A 10 Hz exploratory pulse applied directly to
+the Bolt candidates produced 4–13 DNg97 and 19–28 DNg100 spikes. These
+off-body comparisons test circuit recruitment. Live activity is being
+recorded in a short matched development trial.
+
+Expanding the replay to the full modeled antennal lobe and its archived
+gain settings produced 256–271 Bolt-candidate spikes in six seconds
+with odor and wind. The basal-odor comparison with replayed wind
+produced 232–280 spikes. All nine sensory runs had zero DNg97 and
+DNg100 spikes. In the combined condition, their highest voltages at
+the ends of sampled windows were −51.99 and −51.89 mV. The generic
+spike threshold is −45 mV. The direct 10 Hz Bolt diagnostic generated
+308–335 spikes over one second and recruited both descending groups.
+These findings distinguish the missing downstream response from silence
+in the upstream Bolt population in this expanded subgraph.
+
+The pinned graph also links midleg tactile and proprioceptive afferents
+to Bolt candidates through the ascending AN04B001 and AN07B004 groups.
+There are 1,529 annotated mechanical contacts onto the left midleg
+AN04B001 and 1,468 onto its right counterpart. Each has 60–99 total
+cholinergic contacts to the two AN07B004 cells. The 3,358-cell leg slice
+produced 120–122 AN04B001 spikes and 21 AN07B004 spikes in each of the
+three repeats of a 50 Hz SNta29 pulse. It produced zero Bolt or
+descending walking spikes. The 50 Hz hair-plate pulse produced 20–26
+AN04B001 spikes and zero AN07B004 spikes. These exploratory inputs
+establish propagation depth for the modeled sensory paths.
+[MaleCNS AN04B001 atlas entry](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/AN04B001.html)
 
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°
