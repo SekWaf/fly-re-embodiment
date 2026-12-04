@@ -757,6 +757,15 @@ embodied development arms use identical seed, wind field, initial pose
 and matched random draws for the other sensory inputs. Neither arm uses
 a held-out layout. [Antennal displacement measurements](https://doi.org/10.1016/j.neuron.2019.03.012)
 
+A 6,222-cell reduced graph replayed the first 0.60 s of the same archived
+odor and wind, with individual external draws matched between arms and
+without visual inputs. Across three seeds, the 22° encoder yielded 12–14
+pIP1 and zero GNG127 spikes. The original encoder yielded 36–41 pIP1 and
+0–2 GNG127 spikes. With wind input removed both groups were silent.
+DNg97 and DNg100 were silent in all nine reduced-graph runs. The test
+confirms lower relay recruitment in that graph and leaves the effect on
+walking to the embodied comparison.
+
 #### Cervical motor recordings and physical calibration
 
 Both 24407 physical trials were repeated with every MaleCNS cell
@@ -1241,9 +1250,15 @@ The three-second chamber-stretch candidate on development seed 24405
 completed 150 samples. Independent live audit found 19 wet windows and
 0.220 chamber volumes drawn from the first serving. The first nonzero
 stretch signal followed that intake at 2.10 s and peaked at 13.19 Hz for
-the assumed 60 Hz full-scale rate. The modeled liquid remained in the
-chamber. Recorded swallowing, verified bouts and depleted servings were
-all zero. The matched no-feedback arm is still pending.
+the assumed 60 Hz full-scale rate. The matched no-feedback arm held the
+same 19 wet windows and aspirated the same amount. Both arms had one
+wet MN12D spike, zero leading MN12V spikes, and the same MN11 spike
+totals during contact. The stretch arm retained the liquid. The control
+swallowed its liquid after losing contact. Neither completed a bout or
+depleted a serving. The source fingerprints and all 105 windows before
+feedback were identical. The shared random stream can change which
+sensory draws occur after feedback begins, so the isolated contribution
+of stretch in the embodied comparison remains unresolved.
 
 In the reduced stretch-feedback circuit, holding the background sensory
 draws fixed yielded some swallowing in three of four repeats at the
