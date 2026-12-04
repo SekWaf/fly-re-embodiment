@@ -968,6 +968,14 @@ when either motor phase was assigned the first half of a shared
 and order. The replay is observational and leaves meal scoring alone.
 [Measured pump phases](https://elifesciences.org/reviewed-preprints/88614v2/figures)
 
+With exact spike timestamps, the replay also reports firing order
+only in windows bounded by two successive mouth-contact samples.
+It drops unfinished pairs whenever contact breaks. The earlier
+ablation had one filling spike in a bin tagged with contact at
+one boundary, but zero filling or emptying spikes in bins with
+contact at both boundaries. This check measures the order of
+recorded motor spikes independently of the chamber assumptions.
+
 Paired electrophysiology places MN12V at the start of the normal
 cycle, followed by MN12D, MN11V and MN11D. The pinned MaleCNS
 annotation has no MN12V match. Four of the five closest MaleCNS

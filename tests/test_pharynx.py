@@ -1,3 +1,6 @@
+import importlib
+from pathlib import Path
+
 import pytest
 
 from fly_reembodiment.pharynx import CibarialPump
@@ -46,3 +49,25 @@ def test_bad_effort_cannot_mutate_state():
     with pytest.raises(ValueError, match="muscle efforts"):
         pump.advance(0.02, fill_effort=float("nan"), empty_effort=0, mouth_wet=True)
     assert pump.chamber == pump.aspirated == 0
+
+
+def test_recorded_spike_order_does_not_cross_a_contact_gap(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    spike_timing = importlib.import_module("analyze_pharyngeal_transport").spike_timing
+    motor_types = ("MN12D", "MN11V", "MN11D")
+    trace = [{"labellum_on_food": wet} for wet in (True, True, True, False, True, True)]
+    events = ({"MN12D": [2]}, {"MN12D": [3]}, {"MN11V": [4]}, {}, {}, {"MN11D": [2]})
+    motors = [
+        {
+            "input_time_s": i * 0.02,
+            "duration_s": 0.02,
+            "groups": {
+                kind: {"spikes": [len(step.get(kind, ()))], "spike_offsets_ms": [step.get(kind, ())]}
+                for kind in motor_types
+            },
+        }
+        for i, step in enumerate(events)
+    ]
+    timing = spike_timing(trace, motors)
+    assert timing["spikes_between_wet_samples"] == dict.fromkeys(motor_types, 1)
+    assert timing["shortest_fill_to_empty_delay_ms"] == {"MN11V": 21.0, "MN11D": None}

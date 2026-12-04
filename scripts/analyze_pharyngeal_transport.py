@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from itertools import pairwise
 from pathlib import Path
 
 from fly_reembodiment.pharynx import CibarialPump
@@ -10,6 +11,47 @@ from fly_reembodiment.pharynx import CibarialPump
 
 def read_rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def spike_timing(trace, motors):
+    """Measure motor order where consecutive samples both record physical mouth contact."""
+    motor_types = ("MN12D", "MN11V", "MN11D")
+    if not any("spike_offsets_ms" in step["groups"]["MN12D"] for step in motors):
+        return None
+    totals = dict.fromkeys(motor_types, 0)
+    wet_totals = dict.fromkeys(motor_types, 0)
+    delays = dict.fromkeys(motor_types[1:])
+    previous_wet = False
+    last_fill = None
+    for row, step in zip(trace, motors, strict=True):
+        wet = previous_wet and row["labellum_on_food"]
+        previous_wet = row["labellum_on_food"]
+        events = []
+        for kind in motor_types:
+            group = step["groups"][kind]
+            for count, offsets in zip(group["spikes"], group["spike_offsets_ms"], strict=True):
+                if len(offsets) != count or any(
+                    not 0 <= offset < step["duration_s"] * 1000 for offset in offsets
+                ) or any(right <= left for left, right in pairwise(offsets)):
+                    raise ValueError("Spike times do not match the recorded window")
+                totals[kind] += count
+                if wet:
+                    wet_totals[kind] += count
+                    events.extend((step["input_time_s"] * 1000 + offset, kind) for offset in offsets)
+        if not wet:
+            last_fill = None
+        for time_ms, kind in sorted(events):
+            if kind == "MN12D":
+                last_fill = time_ms
+            elif last_fill is not None and time_ms > last_fill:
+                delay = time_ms - last_fill
+                if delays[kind] is None or delay < delays[kind]:
+                    delays[kind] = delay
+    return {
+        "spikes": totals,
+        "spikes_between_wet_samples": wet_totals,
+        "shortest_fill_to_empty_delay_ms": delays,
+    }
 
 
 def replay(folder):
@@ -53,7 +95,7 @@ def replay(folder):
             for pump in (fill_first, empty_first):
                 pump.advance(dt, fill_effort=fill, empty_effort=empty, mouth_wet=wet)
 
-    return {
+    result = {
         "samples": len(trace),
         "wet_samples": wet_samples,
         "samples_with_both_motor_groups": simultaneous_samples,
@@ -64,6 +106,10 @@ def replay(folder):
             "empty_first": empty_first.swallowed,
         },
     }
+    timing = spike_timing(trace, motors)
+    if timing is not None:
+        result["recorded_spike_timing"] = timing
+    return result
 
 
 def main():
