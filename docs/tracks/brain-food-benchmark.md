@@ -650,3 +650,15 @@ totals already favor same-side projection neurons (about 1.76:1 across
 the sampled cells), so a global extra ipsilateral multiplier would duplicate
 some of the asymmetry.
 [Measured asymmetry at antennal output](https://pmc.ncbi.nlm.nih.gov/articles/PMC3590906/)
+
+In seed 24405, removing either of two candidate Roundup output routes
+(GNG473, or DNge031 and DNge051 together) reproduced the intact early and
+late mouth motor counts in the 1.4 s receptor pulse. Neither cut reproduced
+the effect of silencing all Roundup cells in that assay.
+
+The paired body trial compared an intact brain with Roundup silenced using
+the same development seed and ascending relay gain. In both 2 s runs both
+forefeet stayed on sugar for all 100 samples. Minimum labellar heights were
+0.308 and 0.309 mm, respectively. Both runs had zero pump spikes, zero
+mouth contacts and zero meals. The effect seen with direct receptor
+stimulation did not carry over to the same seed in the embodied loop.
