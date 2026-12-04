@@ -1217,6 +1217,52 @@ GNG099 supplied the largest logged negative weight-by-spike total
 during wet contact in both arms. This measurement identifies candidate
 inhibition while leaving its timing relative to excitation unresolved.
 
+The three-second chamber-stretch candidate on development seed 24405
+completed 150 samples. Independent live audit found 19 wet windows and
+0.220 chamber volumes drawn from the first serving. The first nonzero
+stretch signal followed that intake at 2.10 s and peaked at 13.19 Hz for
+the assumed 60 Hz full-scale rate. The modeled liquid remained in the
+chamber. Recorded swallowing, verified bouts and depleted servings were
+all zero. The matched no-feedback arm is still pending.
+
+An isolated 723-cell feedforward and recurrent circuit tested internal
+sweet taste using only liquid already drawn by live MN12 output. Eight
+PhG1a/b/c cells were mapped through the accessory pharyngeal nerves. The
+rate was proportional to the modeled sweet volume already in the chamber,
+with assumed full-scale rates of 30, 60 and 120 Hz. The 60 Hz arm produced
+modeled transport in two of four repeats, compared with one of four
+without feedback, but no arm produced a leading MN12V spike during wet
+contact. Preserving the external sensory inputs and removing internal
+sweetness reproduced the reference. Without a wet inlet, all repeat
+runs had zero internal receptor drive and zero transported volume. These
+results leave the effect on sustained feeding unresolved.
+[Pharyngeal sugar physiology](https://www.nature.com/articles/ncomms7667)
+
+The original simulator advances a shared random stream across stimulated
+cells. Adding a receptor input therefore also changes the random draws
+used by the other senses. A diagnostic repeat keyed draws by seed, cell,
+and neural tick so the shared inputs used identical draws. With that
+control, the baseline and all sweet-feedback settings had zero swallowing
+and zero leading MN12V spikes during wet contact. In one of four repeats
+the 60 Hz variant increased aspiration from 0.440 to 0.659 chamber
+volumes. The apparent swallowing improvement did not replicate under
+matched background input.
+
+A separate 621-cell sensitivity assay compared the project’s known
+fast-transmitter assignments with a literal reading of the alternative
+published simulation rule, GABA and glutamate inhibitory and other
+sources excitatory. The assays crossed both sign rules with signed
+current and conductance-limited inhibition. With the same archived oral
+inputs, the literal sign rule produced 9–14 MN9 spikes instead of 0–4.
+The leading MN12V cell stayed silent in all four model combinations.
+The literal rule includes 104 GNG002 contacts onto MN9 that the project
+omits because the MaleCNS transmitter is unclear. The female CB3958
+cross-reference is predicted serotonergic. Those contacts cannot be
+assumed to provide fast excitation. None of these tests changed the
+embodied controller.
+[Published model methods](https://doi.org/10.1016/j.cell.2026.08.016)
+[CB3958 atlas entry](https://reiserlab.org/celltype-explorer-drosophila-female-adult-fly-brain/types/CB3958_M.html)
+
 #### Inner labellar sensory pathway
 
 A real fly opens its labellar lobes following bristle contact, which
@@ -1749,8 +1795,19 @@ negative weighted spike total to DNg100 in both arms, followed by GNG127
 and AN00A006. GNG127 and AN00A006 were also the two largest negative
 contributors to DNg97. AN10B021 contributed zero logged excitation to
 DNg100. These totals pool presynaptic events and do not measure their
-effect at threshold. The next recording captures the parent spike times
-to test the inhibition at the neural integration step.
+effect at threshold. A new recording captured the first 0.80 s of the
+temporal arm. All 40 sampled body positions, neural motor outputs and
+readout counts matched the original. Replaying the direct arriving
+spikes reproduced all three recorded walking-cell spikes and sampled
+states within 8.53 × 10⁻¹⁴ model units. Omitting DNge129 inhibition alone
+raised the DNg100 peak sampled voltage from −54.235 mV to −47.992 mV
+without increasing its two spikes. Omitting the four largest tested
+inhibitory groups together increased DNg97 and DNg100 counts from
+1 and 2 to 2 and 4. With all direct inhibition withheld, counts rose to
+36 and 18. These are fixed-input replays of the walking cells. They show
+that the recorded excitation could drive both cells when released from
+distributed inhibition. They do not identify a physiological mechanism
+that releases that inhibition during foraging.
 
 #### Foreleg proprioception candidate
 
