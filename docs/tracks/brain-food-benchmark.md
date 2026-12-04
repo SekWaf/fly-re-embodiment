@@ -1729,6 +1729,29 @@ inhibitory relays to DNg100 and DNg97. The connection signs alone cannot
 predict whether normal joint feedback helps initiate walking. The sensor
 mapping, joint-angle response and closed-loop effect remain unverified.
 
+An isolated 6,456-cell graph replayed the first 100 joint-angle samples
+from the recorded 24411 body with its archived odor and wind. Both possible
+assignments of flexion and extension to SNpp50/51 used the previous body
+sample, a reference angle of 80°, and linear diagnostic ramps to an assumed
+60 Hz endpoint. Each repeat with SNpp50 mapped to flexion produced
+1,428–1,480 receptor spikes. SNpp51 as flexion produced 654–667. The relay
+AN10B021 and walking cells DNg97 and DNg100 stayed silent across both
+assignments, the no-feedback controls, and the odor-removed replays.
+An imposed 50 Hz pulse to AN10B021 produced 30 and 45 relay spikes in two
+repeats and zero DNg97 or DNg100 spikes. These are isolated sensitivity
+tests. Natural midleg and hindleg rate curves and activity in the omitted
+inputs to the walking circuit remain unresolved.
+[Joint-angle recordings](https://doi.org/10.1016/j.neuron.2018.09.009)
+
+In the full 24412 vision traces, every DNg97 and DNg100 spike occurred in
+the same 20 ms sample starting at 0.40 s. DNge129 contributed the largest
+negative weighted spike total to DNg100 in both arms, followed by GNG127
+and AN00A006. GNG127 and AN00A006 were also the two largest negative
+contributors to DNg97. AN10B021 contributed zero logged excitation to
+DNg100. These totals pool presynaptic events and do not measure their
+effect at threshold. The next recording captures the parent spike times
+to test the inhibition at the neural integration step.
+
 #### Foreleg proprioception candidate
 
 Oh et al. found that foreleg CxHP8 was required for the observed
