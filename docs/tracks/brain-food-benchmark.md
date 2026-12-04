@@ -1372,10 +1372,21 @@ In the exact pump-arrival recording, all 40 `BM_Taste` cells were
 monitored. They produced 837 spikes over 19 wet windows. MN7 and MN8 had
 17 and 30 spikes overall, including two MN7 and one MN8 spike in the
 1.76 s input window before the first wet window at 1.80 s. Both groups
-were silent during the wet windows. The current model discards that
-precontact motor activity as a source of lobe motion because it has no
-corresponding body actuator. The recording does not measure how much
-the labella would have opened.
+were silent during the wet windows. A labellar actuator would be needed
+to turn that precontact motor activity into measured lobe motion in the
+simulation.
+
+The expanded capture reproduced all 150 earlier body and pump windows
+and replayed the exact arrivals to the added oral motor and command
+neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
+times during the 19 wet windows. GNG170, GNG467, GNG072 and GNG174 were
+silent in those windows. GNG099 fired 68 times. With recorded
+presynaptic activity held fixed, removing GNG054's negative arrivals
+gave six wet MN7 spikes and removing the three largest inhibitory
+sources together gave 19. Even omitting all negative arrivals left
+GNG174 and MN8 silent during contact. Under the fixed recorded inputs,
+inhibition suppressed MN7 and the remaining excitation was insufficient
+to recruit GNG174. The omissions were confined to the offline replay.
 
 An isolated 829-cell signed circuit used external taste and bristle
 rates reconstructed from the three-second archived floor-collider
