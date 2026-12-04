@@ -460,3 +460,64 @@ with neural neck commands and passed the independent actuator and pump audit. Th
 check began with sugar within tarsal reach to check the contact path and recorded zero meals.
 The native controller has yet to produce a verified meal in these development trials. The
 frozen 30-second confirmation and its three replay selections remain pending.
+
+#### Sensory-rate and physical-contact tests
+
+The same 0.60 s labellar sucrose pulse produced 85 FlyWire MN11D/V pump spikes and
+two MaleCNS spikes at 100 Hz per modeled receptor. Both models produced zero pump
+spikes at 50 Hz. Both clean and bitter controls returned zero. At an 80 Hz labellar
+pulse, FlyWire seed 24303 produced 163 pump spikes and a 0.72 s uninterrupted pump
+readout. It was a receptor-only assay with no body. Both earlier FlyWire seeds
+produced sustained readout at 85 Hz (0.64 s and 0.50 s).
+
+The optional `sucrose_sensillum_rates` profile uses about 80 Hz for labellar L8 and
+120 Hz for front-tarsal f5s at 100 mM sucrose, read from Figure 3 supplement 1. The
+experiment applies those representative high-response sensillum rates to the
+mapped sweet cells, as an upper-strength test. They are individual recordings.
+The profile remains off by default.
+[Wang et al., sucrose responses by sensillum](https://doi.org/10.7554/eLife.81703)
+
+| MaleCNS receptor stimulus, seed 24325 | Extension spikes | CvN7 spikes | MN11D/V pump spikes |
+| --- | ---: | ---: | ---: |
+| One foreleg, 50 Hz | 0 | 0 | 0 |
+| One foreleg, 120 Hz | 0 | 0 | 0 |
+| Two forelegs, 120 Hz each | 0 | 16 | 0 |
+| Labellum, 80 Hz | 28 | 52 | 0 |
+| Two forelegs, 120 Hz each, and labellum, 80 Hz | 29 | 57 | 4 |
+
+The last arm sustained the pump readout for 0.14 s. In a separate assay, candidate
+yeast-odor input through VC3 recruited MN9 in MaleCNS. Adding 50 Hz tarsal sugar
+and the tested foreleg mechanosensory inputs did not recruit the pump. A yeast
+odor, sugar and mechanical stimulus combination has been observed to strengthen
+feeding initiation in live flies.
+[Multisensory feeding study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7896327/)
+
+Two matched 2.00 s MaleCNS body runs began deliberately within foot reach
+(seed 24331). Both forefeet touched sugar in all 100 samples in each arm. The
+minimum labellum height was 0.328 mm with the default rates and 0.415 mm with
+the published-rate profile. The contact limit was 0.06 mm. Both arms had zero
+labellar contacts, zero pump spikes in the scoring windows and zero meals.
+These runs isolate the reach failure and provide no search measurement.
+
+#### Wind and visual relay tests
+
+In the calibrated FlyWire model, left, right, front and rear wind all recruited
+Johnston's organ C/E cells. AMMC A1, the LHPV6q1 wind-projection candidate,
+WL-L/LAL138, ER1, LNOa, PFNa and EPG fired zero spikes in every arm. The candidate
+projection neuron's peak measured voltage was −50.37 mV and WL-L's was −51.89 mV,
+below the model's −45 mV threshold. Recorded WL-L cells in live flies fire at
+31 ± 12.6 Hz at rest and modulate that activity with airflow. The current model
+is silent at rest for this relay and cannot express that observed modulation.
+[Wind-to-compass physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC7507644/)
+
+With the same wind inputs and seed, the unmodified FlyWire model produced one
+WL-L spike in one lateral condition. The projection candidate and all recorded
+downstream relays and compass cells still produced zero. The navigation failure
+thus occurs with the unmodified model as well as with the calibration.
+
+A moving dark stripe passed through the current lamina encoder. Neither eye's
+stripe recruited MeTu, TuBu, ER1/2/4d, EPG, PFNa or PFL3 in this assay, including
+when paired with wind and odor. This result applies to the tested encoder and
+stimulus. The trial protocol, settings and traces for these diagnostics are under
+`runs/brain-feeding/native-continuation/`.
+[Visual input pathways to the compass](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446847/)

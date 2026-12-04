@@ -269,11 +269,22 @@ class LegSweetReceptors:
     ids: dict
     rate_hz: float
     name: str = "leg_sugar_receptors"
-    provenance = Provenance(
-        "measured",
-        "sugar at each tarsus -> its LgLG4 and LgAG2 receptor groups; firing gain modeled",
-        "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016",
-    )
+    rate_source: str | None = None
+
+    def __post_init__(self):
+        if not math.isfinite(self.rate_hz) or self.rate_hz < 0:
+            raise ValueError("leg sugar receptor rate must be finite and nonnegative")
+
+    @property
+    def provenance(self) -> Provenance:
+        source = "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016"
+        what = f"sugar at each tarsus -> its LgLG4 and LgAG2 receptor groups at {self.rate_hz:g} Hz"
+        if self.rate_source:
+            source += " and " + self.rate_source
+            what += ", based on one representative foreleg sensillum"
+        else:
+            what += ", using a modeled rate"
+        return Provenance("measured", what, source)
 
     def stimulus(self, ctx: StepContext) -> dict:
         return {

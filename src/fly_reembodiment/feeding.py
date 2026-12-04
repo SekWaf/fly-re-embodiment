@@ -31,6 +31,12 @@ SUGAR_RATE_HZ = 50.0  # labellar sugar cells fire >= 30-50 spikes/s to 100 mM su
 # (Charlu et al. 2013 Nat Commun 4:2042, as a sensillum inclusion criterion; UNVERIFIED rate)
 BITTER_RATE_HZ = 40.0  # UNVERIFIED: no labellar bitter spike rate was found
 
+# Wang et al. (2022), Figure 3 supplement 1 at 100 mM sucrose, read from the plots.
+# L8 and f5s are representative high-response sensilla, not population averages.
+LABELLAR_L8_RATE_HZ = 80.0
+TARSAL_F5S_RATE_HZ = 120.0
+SUCROSE_RECORDING = "Wang et al. 2022, eLife 11:e81703, Figure 3 supplement 1"
+
 
 # Eat-decision thresholds from calibration rule R4 (runs/feed-calibration/summary.json): spikes in
 # a 0.2 s window = 1 + the most seen in any window without sugar (192 windows, 0 false alarms).
@@ -101,6 +107,7 @@ class LabellumTasteSense:
     tip_height_mm: float = math.nan
     head_distance_mm: float = math.nan
     name: str = "labellum_taste"
+    sugar_rate_source: str | None = None
     provenance: Provenance = field(
         default=Provenance(
             "hand-made",
@@ -115,6 +122,13 @@ class LabellumTasteSense:
         for value in (self.sugar_hz, self.bitter_hz, self.margin_mm):
             if not (math.isfinite(value) and value >= 0):
                 raise ValueError("taste rates and margin must be finite and nonnegative")
+        if self.sugar_rate_source:
+            self.provenance = Provenance(
+                "measured",
+                f"local contact -> {self.sugar_hz:g} Hz sugar and {self.bitter_hz:g} Hz bitter; "
+                "sugar uses one representative sensillum across the mapped cells. Bitter rate is assumed",
+                self.sugar_rate_source,
+            )
         if self.head_reach_mm is not None:
             if not (math.isfinite(self.head_reach_mm) and self.head_reach_mm >= 0):
                 raise ValueError("head_reach_mm must be finite and nonnegative")

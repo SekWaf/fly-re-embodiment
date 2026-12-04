@@ -424,6 +424,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     neural_control = config.get("neural_control", False)
     if config.get("neural_neck_pitch") and not neural_control:
         raise ValueError("neural_neck_pitch requires neural_control")
+    if config.get("sucrose_sensillum_rates") and (
+        not neural_control or config.get("leg_sugar_hz") is not None
+    ):
+        raise ValueError("sucrose_sensillum_rates requires neural_control and the published rates")
     if config.get("connectome", "flywire-v783") not in ("flywire-v783", "malecns-v1.0"):
         raise ValueError("Unsupported connectome source")
     male_cns = config.get("connectome") == "malecns-v1.0"
@@ -968,6 +972,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         return Parts(handmade=make_handmade(config))
     parts = Parts()
     senses = validate_senses(config.get("senses", ("smell",)))
+    measured_sucrose = config.get("sucrose_sensillum_rates", False)
     annotation_loader = table = None
     if config.get("connectome") == "malecns-v1.0":
         from .brain import malecns
@@ -1127,7 +1132,14 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         )
     if config.get("eating_rule", "reach") == "brain":
         # Track B: the labellum touching food drives taste; the brain decides to eat.
-        from .feeding import PROBOSCIS_THRESHOLD, FeedingReadout, LabellumTasteSense
+        from .feeding import (
+            LABELLAR_L8_RATE_HZ,
+            PROBOSCIS_THRESHOLD,
+            SUCROSE_RECORDING,
+            SUGAR_RATE_HZ,
+            FeedingReadout,
+            LabellumTasteSense,
+        )
         from .feeding import load_manifest as feeding_manifest
         from .proboscis import ProboscisReadout
 
@@ -1142,6 +1154,8 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             LabellumTasteSense(
                 fm["sugar_ids"],
                 fm["bitter_ids"],
+                sugar_hz=LABELLAR_L8_RATE_HZ if measured_sucrose else SUGAR_RATE_HZ,
+                sugar_rate_source=SUCROSE_RECORDING if measured_sucrose else None,
                 tastant=config.get("tastant", "sugar"),
                 touch_height_mm=float(config.get("proboscis_touch_height_mm", 0.7))
                 if config.get("proboscis")
@@ -1208,10 +1222,15 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         leg = json.loads(Path(config["leg_taste"]).read_text(encoding="utf-8"))
         parts.senses.append(LegTasteSense(leg["ids"], float(config.get("taste_rate_hz", 100.0))))
     if "leg_sugar_ids" in circuit and not config.get("leg_taste_blind"):
+        from .feeding import SUCROSE_RECORDING, TARSAL_F5S_RATE_HZ
         from .parts import LegSweetReceptors
 
         parts.senses.append(
-            LegSweetReceptors(circuit["leg_sugar_ids"], float(config.get("leg_sugar_hz", 50.0)))
+            LegSweetReceptors(
+                circuit["leg_sugar_ids"],
+                TARSAL_F5S_RATE_HZ if measured_sucrose else float(config.get("leg_sugar_hz", 50.0)),
+                rate_source=SUCROSE_RECORDING if measured_sucrose else None,
+            )
         )
     parts.readouts.append(parts.steering)
     if parts.speed is not None:
