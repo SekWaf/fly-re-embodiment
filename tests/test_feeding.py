@@ -1,10 +1,13 @@
 """Feeding parts on synthetic brains and bodies (no real neuron IDs, no whole brain)."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
 from fly_reembodiment.feeding import (
     FeedingReadout,
+    LabellarBristleSense,
     LabellumTasteSense,
     SpeedReadout,
     StopReadout,
@@ -68,6 +71,26 @@ def test_depleted_patch_gives_no_taste_even_under_the_mouth():
     assert sense.stimulus(ctx) == {}
     assert ctx.extra["labellum_on_food"] is False
     assert sense.row()["labellum_distance_mm"] == 0
+
+
+def test_labellar_bristles_respond_to_local_clearance_without_food():
+    sense = LabellarBristleSense((("left",), ("right",)), reach_mm=0.025, full_rate_hz=60)
+    clearance = (-0.018, 0.0)
+
+    def ground_clearance(reach):
+        assert reach == 0.025
+        return clearance
+
+    body = SimpleNamespace(labellar_ground_clearance_mm=ground_clearance)
+    assert sense.stimulus(_ctx(body, object(), extra={"food_available": False})) == {"left": 60}
+    assert sense.stimulus(_ctx(body, FoodPatch(0, 0))) == {"left": 60}
+    clearance = (-0.003, 0.010)
+    assert 0 < sense.stimulus(_ctx(body))["left"] < 60
+    clearance = (0.001, -0.021)
+    assert sense.stimulus(_ctx(body)) == {"right": 60}
+    assert sense.row()["labellar_bristles"]["clearance_mm"] == clearance
+    clearance = (0.005, 0.005)
+    assert sense.stimulus(_ctx(body)) == {}
 
 
 def test_feeding_approach_uses_only_sweet_contact_and_remembers_it():

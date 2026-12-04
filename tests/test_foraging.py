@@ -236,6 +236,17 @@ def test_neural_control_rejects_external_behavior_overrides(override):
         validate_food_config(config | {override: True})
 
 
+def test_labellar_bristles_require_native_movable_mouth_and_valid_dose():
+    config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
+    bristles = {"reach_mm": 0.025, "full_rate_hz": 60.0}
+    with pytest.raises(ValueError, match="requires MaleCNS"):
+        validate_food_config(config | {"native_labellar_bristles": bristles})
+    native = config | {"connectome": "malecns-v1.0", "native_labellar_bristles": bristles}
+    assert validate_food_config(native)
+    with pytest.raises(ValueError, match="positive finite"):
+        validate_food_config(native | {"native_labellar_bristles": bristles | {"reach_mm": -1}})
+
+
 @pytest.mark.parametrize("transport", ("off", "live", "carryover"))
 def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     tmp_path, monkeypatch, transport

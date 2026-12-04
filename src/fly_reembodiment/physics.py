@@ -190,12 +190,21 @@ class FlyGymBody:
         if proboscis:
             import mujoco
 
-            from .proboscis import labellum_tip_local
+            from .proboscis import distal_labellum_surface_local
 
             self._haustellum_body = mujoco.mj_name2id(
                 self.sim.mj_model, mujoco.mjtObj.mjOBJ_BODY, "fly/c_haustellum"
             )
-            self._tip_local = labellum_tip_local(self.sim.mj_model, self._haustellum_body)
+            distal, normals = distal_labellum_surface_local(
+                self.sim.mj_model, self._haustellum_body
+            )
+            self._tip_local = distal.mean(axis=0)
+            midline = self._tip_local[1]
+            left, right = distal[:, 1] >= midline, distal[:, 1] <= midline
+            self._labellar_halves_local = (
+                (distal[left], normals[left]),
+                (distal[right], normals[right]),
+            )
             from .proboscis import geom_centre_local
 
             self._head_body, self._head_local = geom_centre_local(self.sim.mj_model, "fly/c_head")
@@ -284,6 +293,19 @@ class FlyGymBody:
         d = self.sim.mj_data
         b = self._haustellum_body
         return d.xpos[b] + d.xmat[b].reshape(3, 3) @ self._tip_local
+
+    def labellar_ground_clearance_mm(self, reach_mm: float = 0.0) -> tuple[float, float]:
+        """Left/right clearance from outward extensions of the distal mesh to the flat floor."""
+        if self._tip_local is None:
+            raise RuntimeError("Body constructed without a proboscis")
+        d = self.sim.mj_data
+        b = self._haustellum_body
+        vertical = d.xmat[b].reshape(3, 3)[2]
+        z = d.xpos[b, 2]
+        return tuple(
+            float(z + ((vertices + reach_mm * normals) @ vertical).min())
+            for vertices, normals in self._labellar_halves_local
+        )
 
     def observe(self) -> Observation:
         pos = self.sim.get_body_positions(self.fly.name)[self._thorax_idx]

@@ -449,6 +449,21 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
     ):
         raise ValueError("native_pharyngeal_transport requires MaleCNS and 20 ms coupling")
+    bristles = config.get("native_labellar_bristles")
+    if bristles is not None:
+        if not (male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"):
+            raise ValueError("native_labellar_bristles requires MaleCNS and a movable proboscis")
+        if (
+            not isinstance(bristles, dict)
+            or set(bristles) != {"reach_mm", "full_rate_hz"}
+            or not all(
+                type(value) in (int, float) and math.isfinite(value) and value > 0
+                for value in bristles.values()
+            )
+        ):
+            raise ValueError(
+                "native_labellar_bristles needs positive finite reach_mm and full_rate_hz"
+            )
     if neural_control:
         overrides = (
             "extra_parts",
@@ -1192,6 +1207,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             SUCROSE_RECORDING,
             SUGAR_RATE_HZ,
             FeedingReadout,
+            LabellarBristleSense,
             LabellumTasteSense,
         )
         from .feeding import load_manifest as feeding_manifest
@@ -1226,6 +1242,11 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 ),
             )
         )
+        if (bristles := config.get("native_labellar_bristles")) is not None:
+            receptors = table.loc[table.type.eq("BM_Taste") & table.entryNerve.eq("MxLbN")]
+            left = tuple(receptors.index[receptors.rootSide.eq("L")])
+            right = tuple(receptors.index[receptors.rootSide.eq("R")])
+            parts.senses.append(LabellarBristleSense((left, right), **bristles))
         native = config.get("neural_control", False)
         pump_ids = fm.get("pump_motor_ids")
         extension_ids = fm["proboscis_motor_ids"]

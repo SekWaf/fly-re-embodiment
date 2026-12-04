@@ -204,12 +204,14 @@ def geom_centre_local(mj_model, geom_name: str) -> tuple[int, np.ndarray]:
     return int(mj_model.geom_bodyid[g]), (v.min(axis=0) + v.max(axis=0)) / 2
 
 
-def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
-    """The labellum tip in the haustellum body's frame: the mean of the haustellum mesh vertices
-    farthest along the body's +x (the proboscis' long axis at rest)."""
+def distal_labellum_surface_local(
+    mj_model,
+    haustellum_body_id: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Distal haustellum vertices and outward normals in the haustellum body frame."""
     import mujoco
 
-    pts = []
+    pts, normals = [], []
     for g in range(mj_model.ngeom):
         if mj_model.geom_bodyid[g] != haustellum_body_id:
             continue
@@ -217,13 +219,34 @@ def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
             continue
         mid = mj_model.geom_dataid[g]
         a, n = mj_model.mesh_vertadr[mid], mj_model.mesh_vertnum[mid]
+        vertices = mj_model.mesh_vert[a : a + n]
+        first, count = mj_model.mesh_faceadr[mid], mj_model.mesh_facenum[mid]
+        faces = mj_model.mesh_face[first : first + count]
+        triangles = vertices[faces]
+        face_normals = np.cross(
+            triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+        )
+        local_normals = np.zeros_like(vertices)
+        for column in faces.T:
+            np.add.at(local_normals, column, face_normals)
+        lengths = np.linalg.norm(local_normals, axis=1, keepdims=True)
+        local_normals /= np.maximum(lengths, 1e-12)
         rot = np.zeros(9)
         mujoco.mju_quat2Mat(rot, mj_model.geom_quat[g])
-        pts.append(mj_model.geom_pos[g] + mj_model.mesh_vert[a : a + n] @ rot.reshape(3, 3).T)
+        rotation = rot.reshape(3, 3)
+        pts.append(mj_model.geom_pos[g] + vertices @ rotation.T)
+        normals.append(local_normals @ rotation.T)
     if not pts:
         raise RuntimeError("haustellum mesh not found")
     v = np.vstack(pts)
-    return v[v[:, 0] > v[:, 0].max() - 0.03].mean(axis=0)
+    distal = v[:, 0] > v[:, 0].max() - 0.03
+    return v[distal], np.vstack(normals)[distal]
+
+
+def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
+    """The labellum tip in the haustellum body frame, averaged over its distal vertices."""
+    vertices, _ = distal_labellum_surface_local(mj_model, haustellum_body_id)
+    return vertices.mean(axis=0)
 
 
 @dataclass

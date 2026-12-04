@@ -1109,8 +1109,8 @@ for both servings.
 
 #### Labellar bristle input
 
-The native body model currently drives labellar chemical receptors from
-mouth contact and leaves the bristle mechanoreceptors undriven. Zhou et al.
+The reference native body drives labellar chemical receptors from mouth
+contact. It leaves the bristle mechanoreceptors undriven. Zhou et al.
 found that a coverslip could elicit opening of the labellar lobes after
 proboscis extension. In pinned MaleCNS v1.0, 40 `BM_Taste` mechanoreceptors
 have 211 annotated cholinergic contacts onto MN7, 41 onto MN12D, five onto
@@ -1127,6 +1127,23 @@ recruit MN7 in this slice. The bristle rates were sensitivity probes, and
 the wet windows only bounded their timing. Actual deflection, labellar
 movement and closed-loop liquid intake remain unverified. These results
 carry no confirmation score.
+
+The opt-in `native_labellar_bristles` development input extends the left
+and right distal mouth mesh outward along its vertex normals and samples
+clearance from the flat substrate. It drives only the corresponding
+`BM_Taste` afferents. The 25 µm reach and 60 Hz full response are modeling
+choices. The shape of the biological transduction current is used as a
+normalized rate proxy. Food position and state play no role in this input.
+
+A headless replay reproduced the recorded body poses and both mouth-height
+measurements at every coupling window on 24405. The candidate sensor
+responded at 1.76, 1.80, 1.82, 1.84 and 1.88 seconds. Replaying these
+geometry-derived rates in the signed slice yielded two to five MN7 spikes
+per repeat and one MN12D spike in two of four repeats. The leading MN12V
+and emptying MN11D/V groups remained silent. The replay also revealed that
+the reference body's collision mask lets the distal mouth mesh go 21.2 µm
+below the floor even though the tip marker remains above the floor. The
+native confirmation settings and scoring are unchanged.
 
 #### Search from outside tarsal reach
 

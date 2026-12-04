@@ -75,6 +75,72 @@ def tastant(food, default: str = "sugar") -> str:
     return value
 
 
+def _bristle_current_fraction(deflection_um: float) -> float:
+    # Zhou et al., Fig. 2E. Use the measured current shape as a rate proxy.
+    return 1.0 / (1.0 + math.exp((4.0 - deflection_um) / 2.1))
+
+
+_BRISTLE_CURRENT_AT_REST = _bristle_current_fraction(0.0)
+_BRISTLE_CURRENT_SPAN = _bristle_current_fraction(10.0) - _BRISTLE_CURRENT_AT_REST
+
+
+@dataclass
+class LabellarBristleSense:
+    """Local flat-surface deflection proxy for the two labellar bristle groups."""
+
+    ids_by_side: tuple[tuple[str, ...], tuple[str, ...]]
+    reach_mm: float
+    full_rate_hz: float
+    name: str = "labellar_bristles"
+    clearances_mm: tuple[float, float] | None = field(default=None, init=False)
+    rates_hz: tuple[float, float] = field(default=(0.0, 0.0), init=False)
+
+    def __post_init__(self):
+        if not all(
+            math.isfinite(value) and value > 0 for value in (self.reach_mm, self.full_rate_hz)
+        ):
+            raise ValueError("Labellar bristle reach and full rate must be finite and positive")
+        if not all(self.ids_by_side) or set(self.ids_by_side[0]).intersection(self.ids_by_side[1]):
+            raise ValueError(
+                "Labellar bristles require distinct nonempty left and right populations"
+            )
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "hand-made",
+            f"Outward extensions of each distal labellar half sample the flat substrate. "
+            f"A {self.reach_mm:g} mm "
+            f"virtual bristle reach and {self.full_rate_hz:g} Hz full rate are development "
+            "assumptions. Rate uses the normalized measured current shape as a proxy.",
+            "Zhou et al. 2019, doi:10.1126/sciadv.aaw5141, Figure 2E",
+        )
+
+    def stimulus(self, ctx: StepContext) -> dict[str, float]:
+        self.clearances_mm = ctx.body.labellar_ground_clearance_mm(self.reach_mm)
+        deflections_um = np.clip(-np.asarray(self.clearances_mm) * 1000, 0, 10)
+        left, right = (
+            self.full_rate_hz
+            * (_bristle_current_fraction(value) - _BRISTLE_CURRENT_AT_REST)
+            / _BRISTLE_CURRENT_SPAN
+            for value in deflections_um
+        )
+        self.rates_hz = left, right
+        return {
+            neuron: rate
+            for ids, rate in zip(self.ids_by_side, self.rates_hz, strict=True)
+            if rate > 0
+            for neuron in ids
+        }
+
+    def row(self) -> dict:
+        return {"labellar_bristles": {"clearance_mm": self.clearances_mm, "rate_hz": self.rates_hz}}
+
+    def reset(self) -> None:
+        self.clearances_mm = None
+        self.rates_hz = (0.0, 0.0)
+
+
 @dataclass
 class LabellumTasteSense:
     """Food under the labellum -> labellar sugar (and bitter) receptor neurons.

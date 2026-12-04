@@ -133,9 +133,11 @@ def test_real_body_extends_the_proboscis_forward_and_down_and_springs_back():
     with FlyGymBody(seed=1, proboscis=True) as body:
         body.advance(0.2, (0.0, 0.0))
         rest = body.labellum_tip_mm().copy()
+        rest_clearance = body.labellar_ground_clearance_mm()
         body.set_proboscis(1.0)
         body.advance(0.3, (0.0, 0.0))
         out = body.labellum_tip_mm().copy()
+        assert max(body.labellar_ground_clearance_mm()) < min(rest_clearance) - 0.20
         assert out[2] < rest[2] - 0.25  # tip drops by a few tenths of a mm
         assert out[0] > rest[0] + 0.05  # and moves forward
         assert abs(out[1] - rest[1]) < 0.05
