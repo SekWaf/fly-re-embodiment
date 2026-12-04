@@ -66,6 +66,21 @@ def circuit(table: pd.DataFrame) -> dict:
     return result
 
 
+def pharyngeal_fill_ids(table: pd.DataFrame) -> tuple[str, ...]:
+    """Bind atlas-labeled MN12D and the published leading MN12V match."""
+    leading = "10047"  # Sui et al., doi:10.1038/s41593-026-02412-y, Supplementary Fig. 5b
+    if (
+        leading not in table.index
+        or table.at[leading, "flywireType"] != "CB0904"
+        or table.at[leading, "exitNerve"] != "PhN"
+    ):
+        raise ValueError("Published MN12V match is absent from the pinned MaleCNS annotations")
+    dorsal = tuple(table.index[table.type.eq("MN12D")])
+    if not dorsal:
+        raise ValueError("MN12D is absent from the pinned MaleCNS annotations")
+    return (*dorsal, leading)
+
+
 def model(
     dataset: Path,
     table: pd.DataFrame,

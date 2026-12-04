@@ -41,6 +41,7 @@ from .parts import (
     orn_resting_rates,
     turn_to_drive,
 )
+from .pharynx import CibarialPump, PharyngealMotorReadout
 from .pipeline import (
     Provenance,
     ReadoutContext,
@@ -444,6 +445,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
+    if config.get("native_pharyngeal_transport") and (
+        not male_cns or not math.isclose(config["coupling_s"], 0.02, rel_tol=0, abs_tol=1e-10)
+    ):
+        raise ValueError("native_pharyngeal_transport requires MaleCNS and 20 ms coupling")
     if neural_control:
         overrides = (
             "extra_parts",
@@ -1238,6 +1243,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 motor_group="MN11D/V pharyngeal pumps" if native else "proboscis motor group",
             )
         )
+        if config.get("native_pharyngeal_transport"):
+            from .brain.malecns import pharyngeal_fill_ids
+
+            parts.readouts.append(PharyngealMotorReadout(pharyngeal_fill_ids(table), tuple(pump_ids)))
         if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
             parts.readouts.append(
                 ProboscisReadout(
@@ -1435,6 +1444,12 @@ def run_food_seeking(
         elif config.get("leg_taste"):
             labels["taste_encoding"] += " and configured tarsal taste receptor input"
         labels["feeding_rule"] = "MN11D/V pump output and sustained physical labellar contact"
+        if config.get("native_pharyngeal_transport"):
+            labels["pharyngeal_transport"] = (
+                "Live MN12/MN11 efforts act on a liquid chamber calibrated to Qin et al. "
+                "doi:10.7554/eLife.88614. Filling requires contact at both ends of the body step. "
+                "Volumes are in chamber displacements."
+            )
         if "vision" in labels["senses"]:
             labels["vision_encoding"] = (
                 "Mapped MaleCNS lamina at lamina_rest_hz x clipped local dark contrast "
@@ -1553,6 +1568,7 @@ def run_food_seeking(
             last_signals = {}
             last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
             pending_meal = None
+            pharynx = CibarialPump() if config.get("native_pharyngeal_transport") else None
             wind_to = (
                 math.radians(float(config["wind_to_deg"]))
                 if "wind_to_deg" in config
@@ -1594,6 +1610,8 @@ def run_food_seeking(
                 last_mouth_on = saved.get("last_mouth_on")
                 tarsal_approach = saved.get("tarsal_approach")
                 pending_meal = saved.get("pending_meal")
+                if pharynx is not None:
+                    pharynx = saved["pharynx"]
                 initial, prior_loop_wall_s = saved["initial"], saved["loop_wall_s"]
                 plume, navigator, parts = saved["plume"], saved["navigator"], saved["parts"]
                 primary = parts.steering if brain_mode else parts.handmade
@@ -1602,6 +1620,8 @@ def run_food_seeking(
                 mujoco.mj_copyData(body.sim.mj_data, body.sim.mj_model, saved["mj_data"])
                 body._steps, body.sim._curr_step = saved["body_steps"], saved["sim_step"]
                 body.controller = saved["controller"]
+            if pharynx is not None:
+                labellum = next(sense for sense in parts.senses if sense.name == "labellum_taste")
             loop_start = time.perf_counter()
             for idx in range(first, round(config["max_duration_s"] / dt)):
                 t = idx * dt
@@ -1819,6 +1839,22 @@ def run_food_seeking(
                 }
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
+                if pharynx is not None:
+                    wet = ctx.extra["labellum_on_food"] and labellum.physical_contact(body, food)[0]
+                    swallowed = pharynx.advance(
+                        dt,
+                        fill_effort=signals["pharyngeal_fill"],
+                        empty_effort=signals["pharyngeal_empty"],
+                        mouth_wet=wet,
+                    )
+                    row["pharynx"] = {
+                        "mouth_wet": wet,
+                        "fill_effort": signals["pharyngeal_fill"],
+                        "empty_effort": signals["pharyngeal_empty"],
+                        "chamber": pharynx.chamber,
+                        "liquid_in_chamber": pharynx.liquid_in_chamber,
+                        "swallowed": swallowed,
+                    }
                 if neural_control:
                     row["proboscis_extension"] = round(body.proboscis_extension, 4)
                     row["neural_motor"] = {
@@ -1911,6 +1947,7 @@ def run_food_seeking(
                         "last_mouth_on": last_mouth_on,
                         "tarsal_approach": tarsal_approach,
                         "pending_meal": pending_meal,
+                        "pharynx": pharynx,
                         "initial": initial,
                         "loop_wall_s": loop_wall_s,
                         "plume": plume,
@@ -1962,6 +1999,11 @@ def run_food_seeking(
                 "foods_eaten": remaining.count(0),
                 "all_eaten": not any(remaining),
             }
+        if pharynx is not None:
+            metrics["pharyngeal_transport_chambers"] = {
+                "aspirated": pharynx.aspirated,
+                "swallowed": pharynx.swallowed,
+            }
         if parts.feeding_ids:
             metrics["feeding_spikes"] = {
                 state: sum(r["feeding_spikes"] for r in rows if r["eating"] == on)
@@ -1985,6 +2027,14 @@ def run_food_seeking(
                 "ids": pump.readout_ids,
                 "window_s": pump.window_s,
                 "threshold": pump.threshold,
+            }
+        if pharynx is not None:
+            muscles = next(part for part in parts.readouts if part.name == "pharyngeal_motors")
+            native_readout["pharyngeal_motors"] = {
+                "fill_ids": muscles.fill_ids,
+                "empty_ids": muscles.empty_ids,
+                "fill_time_s": pharynx.fill_time_s,
+                "empty_time_s": pharynx.empty_time_s,
             }
         recorder.finish(
             metrics,

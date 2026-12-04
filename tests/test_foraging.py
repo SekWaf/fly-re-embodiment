@@ -236,14 +236,19 @@ def test_neural_control_rejects_external_behavior_overrides(override):
         validate_food_config(config | {override: True})
 
 
-def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path, monkeypatch):
+@pytest.mark.parametrize("transport", (False, True))
+def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
+    tmp_path, monkeypatch, transport
+):
     import numpy as np
 
     from fly_reembodiment import foraging
+    from fly_reembodiment.brain import malecns
     from fly_reembodiment.feeding import FeedingReadout, LabellumTasteSense
     from fly_reembodiment.interfaces import Observation
     from fly_reembodiment.motor import MeasuredSteeringReadout, WalkingCommandReadout
     from fly_reembodiment.parts import LegSweetReceptors
+    from fly_reembodiment.pharynx import PharyngealMotorReadout
     from fly_reembodiment.proboscis import NeckPitchReadout, ProboscisReadout
 
     class Body:
@@ -289,6 +294,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     class Brain:
         def __init__(self):
             self.readout_ids = ["extend", "pump", "walk", "neck_left", "neck_right"]
+            if transport:
+                self.readout_ids.append("fill")
             self.metadata = {}
             self.stimuli = []
 
@@ -300,6 +307,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
                 "pump": int(sugar and len(self.stimuli) > 3),
                 "neck_left": int(sugar),
             }
+            if transport:
+                self.last_spike_counts["fill"] = int(sugar and len(self.stimuli) <= 3)
             return {"walk": 25.0}
 
     sides = {"left": [], "right": []}
@@ -338,6 +347,11 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
         reflected_stride_turns=False,
         record_feet_on_food=True,
     )
+    if transport:
+        config.update(connectome="malecns-v1.0", native_pharyngeal_transport=True)
+        monkeypatch.setattr(malecns, "annotations", lambda _: None)
+        monkeypatch.setattr(malecns, "circuit", lambda _: {"steering_ids": sides})
+        parts.readouts.append(PharyngealMotorReadout(("fill",), ("pump",)))
 
     output = tmp_path / "run"
     metrics = foraging.run_food_seeking(config, output, body_factory=Body)
@@ -357,6 +371,16 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path
     )
     assert brain.stimuli[0]["left_foot"] == 50.0 and "right_foot" not in brain.stimuli[0]
     assert "left_foot" not in brain.stimuli[handoff]
+    if transport:
+        assert manifest["pharyngeal_motors"]["fill_ids"] == ["fill"]
+        assert all(row["pharynx"]["swallowed"] == 0 for row in rows[:3])
+        assert sum(row["pharynx"]["swallowed"] for row in rows[3:handoff]) == pytest.approx(
+            metrics["pharyngeal_transport_chambers"]["aspirated"]
+        )
+        assert metrics["pharyngeal_transport_chambers"]["swallowed"] > 0
+        assert not rows[handoff]["pharynx"]["mouth_wet"]
+    else:
+        assert "pharynx" not in rows[0]
 
 
 class _StubBrain:

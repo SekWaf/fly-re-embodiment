@@ -144,14 +144,18 @@ class LabellumTasteSense:
                 "2013 (sugar rate order)",
             )
 
+    def physical_contact(self, body, food) -> tuple[bool, float, float]:
+        tip = labellum_mm(body)
+        distance = math.hypot(tip[0] - food.x_mm, tip[1] - food.y_mm)
+        height = float(tip[2])
+        inside = distance <= food.radius_mm + self.margin_mm
+        if self.touch_height_mm is not None and getattr(body, "proboscis", False):
+            inside = inside and height <= self.touch_height_mm
+        return inside, distance, height
+
     def contact(self, ctx: StepContext) -> bool:
-        tip = labellum_mm(ctx.body)
-        self.distance_mm = float(math.hypot(tip[0] - ctx.food.x_mm, tip[1] - ctx.food.y_mm))
-        inside = self.distance_mm <= ctx.food.radius_mm + self.margin_mm
-        self.tip_height_mm = float(tip[2])
+        inside, self.distance_mm, self.tip_height_mm = self.physical_contact(ctx.body, ctx.food)
         movable = getattr(ctx.body, "proboscis", False)
-        if self.touch_height_mm is not None and movable:
-            inside = inside and bool(tip[2] <= self.touch_height_mm)
         self.head_distance_mm = math.nan
         if self.head_reach_mm is not None and movable:
             head = ctx.body.head_centre_mm()

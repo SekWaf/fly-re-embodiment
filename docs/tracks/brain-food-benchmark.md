@@ -1061,7 +1061,30 @@ atlas places in a putative aversive cluster. Assigning its physiological
 input during feeding requires evidence beyond connectivity.
 [Gustatory connectome, Figures 3 and 5](https://www.repository.cam.ac.uk/bitstreams/083e8179-a073-4ab3-8f32-68391534ff49/download)
 
+In isolated signed circuits, pulses to the putative internal sweet PhG1
+family at an exploratory 30 Hz elicited 1–4 spikes in the published MN12V
+cell in 27 of 27 model and seed combinations. MN12D, MN11D and MN11V were
+silent. A 56 Hz labellar pulse elicited zero MN12V spikes in those same
+combinations. These imposed pulses were used to test circuit sensitivity.
+During a developed physical feeding loop, inputs to internal receptors
+will need to reflect the state of the internal tissue or liquid.
+
+MaleCNS pilots can enable `native_pharyngeal_transport` to run the
+chamber inside the headless loop at 20 ms coupling. The manifest lists
+the MN12D and published MN12V fill cells and MN11D/V empty cells. A spike
+selects unit muscle effort for its window in this reduced model. Chamber
+volume, liquid volume and swallowed liquid are recorded separately from
+the registered contact-and-pump endpoint. Intake requires physical
+mouth contact at both ends of the body step. The checkpoint preserves
+chamber state, including any remaining liquid.
+[Swallowing mechanics and motor roles](https://elifesciences.org/articles/88614)
+
 #### Search from outside tarsal reach
+
+The native L1/L2 vision active pilot on development seed 24411 finished
+all 300 samples. It emitted no forward drive, never made mouth contact,
+and approached no closer than 10.46 mm measured from the head. The
+matched odor-blind pilot was dispatched after the active arm.
 
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°

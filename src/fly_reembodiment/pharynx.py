@@ -9,10 +9,47 @@ maximum chamber displacement.
 import math
 from dataclasses import dataclass, field
 
+from .pipeline import Provenance
+
 # Approximate wild-type means read from Qin et al. 2024, Fig. 1 supplement 1A–B.
 # doi:10.7554/eLife.88614
 FILL_TIME_S = 0.091
 EMPTY_TIME_S = 0.054
+
+
+@dataclass(frozen=True)
+class PharyngealMotorReadout:
+    """Translate spikes in each 20 ms motor window into pump muscle effort."""
+
+    fill_ids: tuple[str, ...]
+    empty_ids: tuple[str, ...]
+    name = "pharyngeal_motors"
+    provenance = Provenance(
+        "brain",
+        "MN12 spike presence drives expansion and MN11 spike presence drives compression "
+        "for one 20 ms window at unit effort",
+        "doi:10.7554/eLife.88614 (muscle actions); window effort is a model assumption",
+    )
+
+    def __post_init__(self):
+        if not self.fill_ids or not self.empty_ids or set(self.fill_ids) & set(self.empty_ids):
+            raise ValueError("Pharyngeal transport requires distinct fill and empty motor groups")
+
+    @property
+    def readout_ids(self) -> list[str]:
+        return [*self.fill_ids, *self.empty_ids]
+
+    def read(self, _rates, ctx):
+        return {
+            "pharyngeal_fill": any(ctx.spike_counts.get(cell, 0) > 0 for cell in self.fill_ids),
+            "pharyngeal_empty": any(ctx.spike_counts.get(cell, 0) > 0 for cell in self.empty_ids),
+        }
+
+    def row(self):
+        return {}
+
+    def reset(self):
+        pass
 
 
 @dataclass
