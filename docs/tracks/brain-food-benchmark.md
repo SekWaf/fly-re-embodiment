@@ -1804,6 +1804,44 @@ were 10.191 and 10.040 mm. The calibrated run passed reconstruction of
 the forward and yaw requests from the recorded spikes, but both arms
 finished without mouth contact or feeding.
 
+An observation-only repeat of the calibrated arm recorded all 1,314
+annotated descending neurons. After removing the added spike and rate
+columns, every one of its 150 trace rows matched the original. Each of
+the two bound forward-walking types fired four spikes. The other
+forward or forward-turn candidates DNg75, DNge050, DNp09 and DNa01
+fired four, eight, zero and three spikes respectively. The eight
+DNge050 spikes fell in a single half-second bin that already contained
+seven spikes in the two bound forward types. The DNge129 halting pair
+fired 463 spikes across the three seconds, with 71–87 in every half-second
+bin. This establishes limited sustained recruitment across the
+walking outputs in this development layout.
+[Descending neuron identities](https://www.nature.com/articles/s41586-026-10735-w) ·
+[Halting pathway](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)
+
+The four-hour development setting acts solely through odor-receptor
+release. The four MaleCNS interoceptive SEZ neurons (ISNs) have a
+predicted acetylcholine component in the loaded graph. The biological
+work also finds dILP3-dependent
+ingestion and octopamine production in two of the four cells. Those
+signals are outside the model's fast transmitter dynamics.
+[MaleCNS ISN annotation](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/ISN.html) ·
+[dILP3 in ingestion](https://elifesciences.org/articles/88143) ·
+[Octopamine in the AKH pathway](https://doi.org/10.1016/j.neuron.2024.04.035)
+
+Jourjine et al. measured roughly 1 Hz in fed wild-type ISNs and
+3.5 Hz after 24 hours of deprivation. An isolated 6,231-cell replay
+used the archived odor and wind from the calibrated trial and tested
+ISN Poisson inputs at 0, 1, 3.5 and 6 Hz per cell with three matched
+draws each. At 3.5 Hz, the four ISNs produced 41–54 total spikes and
+the DNd01 group produced 16–28 versus zero without ISN input. Neither
+bound walking type, the recorded steering types, nor the selected
+proboscis and pump motor groups fired in any arm. The untreated
+slice also lacked the full brain's halting activity. The result
+characterizes the retained fast circuit in isolation. The effect of
+ISN input in the intact brain and a rate for four hours of deprivation
+remain unresolved.
+[Fed and 24-hour ISN firing measurements](https://escholarship.org/content/qt74p1n6f4/qt74p1n6f4_noSplash_e78f88142ad1e1061e42fc0cf0efa0b2.pdf#page=18)
+
 The existing 199°/s gain was originally measured on steady turns
 after forward walking. It overpredicts weak opposed-stride turns
 from rest. At bilateral drive differences of 0.20 and 0.30, measured
