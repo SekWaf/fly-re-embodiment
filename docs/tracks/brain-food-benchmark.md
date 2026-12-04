@@ -1754,8 +1754,7 @@ without food also reproduced every body pose and leg request under the
 reference mapping. Applying the forward inverse to the same four
 recorded walking cells' spike trains raised peak forward request from
 0.0614 to 0.1036 and net planar displacement from 0.203 to 0.360 mm.
-This measures the body response to a short recorded burst. Odor
-navigation still needs a live closed-loop validation.
+This measures the body response to a short recorded burst.
 
 A matched three-second development pair on seed 24411 compared the
 broad DoOR input with a profile that retained odor responses for the
@@ -1769,6 +1768,15 @@ reached or ate the food. The published glomerular pattern guides the
 comparison. The simulated plume concentrations were not calibrated
 to its ppm measurements.
 [Vinegar glomerular responses](https://doi.org/10.1038/nature07983)
+
+In the matched live broad-input comparison, adding only the forward
+curve reproduced the first 67 samples exactly. The first difference
+was the stronger forward command from the same walking-neuron spikes.
+The reference and calibrated arms moved 0.289 and 0.470 mm along
+the initial food bearing. Their closest antenna-to-food distances
+were 10.191 and 10.040 mm. The calibrated run passed reconstruction of
+the forward and yaw requests from the recorded spikes, but both arms
+finished without mouth contact or feeding.
 
 The existing 199°/s gain was originally measured on steady turns
 after forward walking. It overpredicts weak opposed-stride turns
