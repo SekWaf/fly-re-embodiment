@@ -206,8 +206,7 @@ def test_portion_only_advances_on_complete_meals(tmp_path, monkeypatch, next_pat
     assert metrics["all_eaten"] is (next_patch is None)
     assert metrics["food_bouts_remaining"] == ([0] if next_patch is None else [0, 2])
     assert all(
-        not (r["labellum_on_food"] or r["feet_on_food"] or r["eating"])
-        for r in rows[empty:]
+        not (r["labellum_on_food"] or r["feet_on_food"] or r["eating"]) for r in rows[empty:]
     )
     assert all(not r["spike_counts"]["feed"] for r in rows[empty:])
     if next_patch is None:
@@ -215,6 +214,126 @@ def test_portion_only_advances_on_complete_meals(tmp_path, monkeypatch, next_pat
     else:
         assert all(r["food_index"] == 1 and r["food_mm"] == next_patch for r in rows[empty:])
         assert all(r["food_remaining_fraction"] == 1 and any(r["odor"]) for r in rows[empty:])
+
+
+@pytest.mark.parametrize(
+    "override",
+    ["navigation_cx", "leg_sugar_brake", "tarsal_feeding_approach", "dn_drive_hz", "steer_lean"],
+)
+def test_neural_control_rejects_external_behavior_overrides(override):
+    config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
+    assert validate_food_config(config)
+    with pytest.raises(ValueError, match=override):
+        validate_food_config(config | {override: True})
+
+
+def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(tmp_path, monkeypatch):
+    import numpy as np
+
+    from fly_reembodiment import foraging
+    from fly_reembodiment.feeding import FeedingReadout, LabellumTasteSense
+    from fly_reembodiment.interfaces import Observation
+    from fly_reembodiment.motor import MeasuredSteeringReadout, WalkingCommandReadout
+    from fly_reembodiment.parts import LegSweetReceptors
+    from fly_reembodiment.proboscis import ProboscisReadout
+
+    class Body:
+        proboscis = True
+        time = 0.0
+
+        def __init__(self, **kwargs):
+            self.commands = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def observe(self):
+            return Observation(
+                self.time,
+                (0, 0, 1),
+                0,
+                1,
+                antenna_left_mm=(0, 0, 1),
+                antenna_right_mm=(0, 0, 1),
+            )
+
+        def labellum_tip_mm(self):
+            return (0, 0, 0.02)
+
+        def feet_mm(self):
+            return np.array([[0, 0, 0.02], *([[0, 3, 0.02]] * 5)])
+
+        def set_proboscis(self, extension):
+            self.commands.append(extension)
+
+        def advance(self, dt, drive):
+            self.time += dt
+
+    class Brain:
+        def __init__(self):
+            self.readout_ids = ["extend", "pump", "walk"]
+            self.metadata = {}
+            self.stimuli = []
+
+        def step(self, dt, stimulus):
+            self.stimuli.append(stimulus)
+            sugar = "sugar" in stimulus
+            self.last_spike_counts = {
+                "extend": int(sugar),
+                "pump": int(sugar and len(self.stimuli) > 3),
+            }
+            return {"walk": 25.0}
+
+    sides = {"left": [], "right": []}
+    steering = MeasuredSteeringReadout(sides, {"DNa01": sides, "DNa02": sides})
+    speed = WalkingCommandReadout(["walk"], 25.0, floor=0.0)
+    speed.filtered = speed.forward = 0.0
+    parts = foraging.Parts(
+        senses=[
+            LabellumTasteSense(["sugar"], ["bitter"], touch_height_mm=0.06),
+            LegSweetReceptors({"lf": ["left_foot"], "rf": ["right_foot"]}, 50.0),
+        ],
+        readouts=[
+            steering,
+            speed,
+            FeedingReadout(["pump"], 1, hold_s=0),
+            ProboscisReadout(["extend"]),
+        ],
+        steering=steering,
+        speed=speed,
+    )
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(foraging, "make_parts", lambda *args: parts)
+    brain = Brain()
+    monkeypatch.setattr(
+        foraging, "make_brain", lambda *args, **kw: (brain, {"steering_ids": sides})
+    )
+    monkeypatch.setattr(foraging, "plot_trace", lambda *args: None)
+    config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
+    config.update(
+        navigation="odor",
+        max_duration_s=0.8,
+        foods_mm=[[0, 0], [5, 0]],
+        food_meals_per_patch=1,
+        reflected_stride_turns=False,
+        record_feet_on_food=True,
+    )
+
+    output = tmp_path / "run"
+    metrics = foraging.run_food_seeking(config, output, body_factory=Body)
+    rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
+    handoff = next(i for i, row in enumerate(rows) if row["food_index"] == 1)
+    assert handoff == 24
+    assert all(row["labellum_on_food"] and not row["eating"] for row in rows[:3])
+    assert metrics["food_bouts_remaining"] == [0, 1]
+    assert all(row["decided_drive"][0] > 0 for row in rows if row["eating"])
+    assert rows[handoff]["command_hz"] > rows[handoff - 1]["command_hz"]
+    assert rows[handoff]["proboscis_extension"] > 0
+    assert brain.stimuli[0]["left_foot"] == 50.0 and "right_foot" not in brain.stimuli[0]
+    assert "left_foot" not in brain.stimuli[handoff]
 
 
 class _StubBrain:

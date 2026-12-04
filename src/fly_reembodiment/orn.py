@@ -114,6 +114,7 @@ class OrnSense:
     rate_hz: dict = field(default_factory=lambda: {"left": {}, "right": {}})
     stimulus_hz: list = field(default_factory=lambda: [0.0, 0.0])
     watch: str = "DM1"
+    annotation_loader: object = field(default=None, repr=False)
 
     def __post_init__(self):
         if not (math.isfinite(self.spontaneous_hz) and self.spontaneous_hz >= 0):
@@ -124,7 +125,7 @@ class OrnSense:
     def attach(self, brain, body) -> None:
         from .brain import antennal_lobe
 
-        ann = antennal_lobe.load_annotations(self.dataset)
+        ann = (self.annotation_loader or antennal_lobe.load_annotations)(self.dataset)
         simulated = set(brain.neuron_ids)
         types = ann.cell_type.fillna("")
         self.types = sorted({t[4:] for t in types if t.startswith("ORN_")})

@@ -316,6 +316,12 @@ report the outcome for every trial alongside the replays.
 
 #### Confirmation results
 
+These scores describe the legacy hybrid controller. A subsequent independent audit verified the
+recorded mouth contact and neural firing. It also found that Python chose search headings, used
+exact body and foot coordinates for the final approach, commanded the feeding posture, and reset
+navigation state when each serving was depleted. The scores measure the performance of that
+hybrid controller.
+
 All 36 trials completed their 30-second traces under the frozen protocol.
 
 | Condition | Both servings finished | Active-only wins | Control-only wins | One-sided paired exact p |
@@ -342,3 +348,60 @@ respectively. The spike maps and body paths come from the same trials as
 the scores. The compound-eye display is a reconstructed replay view.
 [Frozen protocol](../results/brain-sequential-feeding-2026-12-03/frozen-protocol.json)
 · [Per-trial scores and paired comparisons](../results/brain-sequential-feeding-2026-12-03/final-summary.json)
+
+#### Native neural controller development
+
+`configs/food_neural.toml` enables `neural_control`. The arena computes odor concentration,
+relative wind, and whether contact reaches the tarsi or labellum. The neural network receives
+receptor stimuli. Its live outputs supply the requested forward drive, yaw and proboscis
+extension. Turning and walking use the existing physics and leg controller. The food scorer
+requires sustained mouth contact and a current feeding readout for every credited interval.
+The legs follow motor output during scoring. Depleting a serving changes the food and its emitter
+while preserving the neural state, decoder history and airborne odor puffs.
+
+The experimental `connectome = "malecns-v1.0"` binding uses the published v1.0 annotations,
+connection weights and transmitter consensus. The loader checks the original Feather file
+hashes. Leg contact stimulates only the contacted leg's LgLG4 receptors, using root side and
+entry nerve to assign each group. Labellar sugar uses LB3b/LB3c, and bitter uses LB1a–d.
+The extension decoder reads MN9, MN4a and MN6, and the feeding scorer reads the pharyngeal
+pump motor neurons MN11D/V. The FlyWire branch uses the v1.0 cross-references CB0700 and CB0708
+for the same pump readout. Proboscis extension alone cannot produce a credited bout in either
+native branch. The signed-count LIF model uses documented transmitter-sign
+assumptions and omits edges whose fast sign is unspecified. These are development bindings.
+[MaleCNS release](https://male-cns.janelia.org/download/) · [Taste circuits](https://doi.org/10.1016/j.cell.2026.08.016)
+
+Use `sequential-freeze --native-settings configs/food_neural.toml --registration PATH` in
+`scripts/brain_food_benchmark.py` to register the native controller on disjoint seeds. The
+native scorer checks that each applied command matches the preceding neural command, that
+actuator requests match the decoder, and that each feeding interval has the neural feeding
+signal and mouth contact. `repeat --dataset DIRECTORY` selects the checked MaleCNS source
+files when the registered configuration selects that model.
+
+#### Native controller diagnostics
+
+In the four 12-second uncalibrated FlyWire trials at seeds 24000 and 24001, the two live and
+two odor-blind flies all missed the first patch. Each walked 82–84 mm while turning left
+through a net 32.6–34.0 radians. None reached tarsal or mouth contact. The separate antenna
+assay showed 51.25 Hz left DNa02 and 0 Hz right DNa02 in clean air. Mirroring the smell
+did not switch the dominant side.
+
+The existing bilateral balance, measured antennal-lobe weights, gap-junction model
+(`al_gap_total = 4.0`) and receptor input clamp restored an odor-dependent response in a
+second antenna assay. Measured DNa02 rates were 0/0 Hz in air, 7.5/0 Hz for left-only odor,
+and 0/8.75 Hz for right-only odor. This calibrates the sensory-to-turning pathway under
+isolated inputs. The calibrated development runs use seeds 24002 and 24003, matched
+odor-blind controls, and the annotated forward-walking readouts P9, oDN1, and BDN2.
+[Descending neuron locomotion experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)
+
+In the MaleCNS model, a 50 Hz stimulus to left-front leg sweet receptors generated 20
+ascending relay spikes and zero extension and pump spikes. The mirrored right-front
+stimulus generated four relay spikes, with extension and pump still silent. Labellar
+sugar generated 42 extension spikes and zero MN11D/V spikes. Dividing the signed synaptic
+weights by the published 1.43 density factor reduced that extension response to four
+spikes and still produced zero MN11D/V spikes. In a separate broad stimulus probe,
+stimulating pharyngeal sensory groups along with labellar sweet receptors elicited two
+MN11D/V spikes. The broad probe includes mixed sensory subtypes and cannot establish
+normal ingestion. The body model currently supplies tarsal and labellar input to this
+loop. It does not simulate liquid passing through the pharynx or the resulting sensory
+feedback. [Density calibration](https://github.com/gianlucamazza/flymsg/blob/main/docs/model.md#synapse-weight-scaled-for-synapse-density)
+· [Pharyngeal sensory control of swallowing](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616994/)

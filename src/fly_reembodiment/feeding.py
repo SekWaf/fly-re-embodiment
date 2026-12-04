@@ -191,6 +191,7 @@ class FeedingReadout:
     spikes: int = 0
     eating: bool = False
     name: str = "feeding"
+    motor_group: str = "proboscis motor group"
     _recent: deque = field(default_factory=deque, repr=False)
     _until: float = field(default=-math.inf, repr=False)
 
@@ -208,8 +209,8 @@ class FeedingReadout:
     def provenance(self) -> Provenance:
         return Provenance(
             "brain",
-            f"eat when MN9-group fires >= {self.threshold} spikes in {self.window_s:g} s "
-            f"(threshold from open-loop calibration), held {self.hold_s:g} s (hand-made)",
+            f"eat when {self.motor_group} fires >= {self.threshold} spikes in {self.window_s:g} s; "
+            f"additional readout hold {self.hold_s:g} s",
         )
 
     def read(self, rates, ctx) -> dict:

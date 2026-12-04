@@ -72,6 +72,12 @@ class PuffPlume:
         velocity = self.wind_mm_s * self.down + self.meander * self.cross
         return math.atan2(-velocity[1], -velocity[0])
 
+    def move_source(self, source_mm: tuple[float, float]) -> None:
+        """Activate the next emitter without changing the in-flight puffs or wind state."""
+        self.source_mm = source_mm
+        self.source = np.asarray(source_mm, dtype=float)
+        self._use_puff_age = True
+
     def step(self, dt: float) -> None:
         if not math.isfinite(dt) or dt <= 0:
             raise ValueError("dt must be finite and positive")
@@ -97,8 +103,13 @@ class PuffPlume:
             )
             self.puffs = np.vstack([self.puffs, born])
         if len(self.puffs):
-            downwind = (self.puffs[:, :2] - self.source) @ self.down
-            self.puffs = self.puffs[downwind <= self.max_downwind_mm]
+            if getattr(self, "_use_puff_age", False):
+                # Radius growth gives the elapsed age independently of the current emitter.
+                max_age = self.max_downwind_mm / self.wind_mm_s
+                keep = self.puffs[:, 2] <= self.puff_radius_mm**2 + self.spread_mm2_s * max_age
+            else:
+                keep = (self.puffs[:, :2] - self.source) @ self.down <= self.max_downwind_mm
+            self.puffs = self.puffs[keep]
 
     def warm_up(self, seconds: float, dt: float) -> None:
         for _ in range(round(seconds / dt)):

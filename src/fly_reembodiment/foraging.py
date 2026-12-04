@@ -258,6 +258,14 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
     manifest. Readouts: the circuit's, grooming's, feeding's (with taste) and ``extra``."""
     from .brain import FlyWireBrain
 
+    if config.get("connectome") == "malecns-v1.0":
+        from .brain import malecns
+
+        table = malecns.annotations(dataset)
+        circuit = malecns.circuit(table)
+        readouts = list(dict.fromkeys([*circuit["readout_ids"], *extra_readouts]))
+        return malecns.model(dataset, table, readouts, seed=config["seed"]), circuit
+
     circuit = json.loads(Path(config["circuit"]).read_text(encoding="utf-8"))
     readouts = list(circuit["readout_ids"])
     readouts += [i for i in config.get("groom_decoder_ids", []) if i not in readouts]
@@ -413,9 +421,59 @@ def make_handmade(config: dict) -> BilateralOdorSteering:
 
 
 def validate_food_config(config: dict) -> list[FoodPatch]:
+    neural_control = config.get("neural_control", False)
+    if config.get("connectome", "flywire-v783") not in ("flywire-v783", "malecns-v1.0"):
+        raise ValueError("Unsupported connectome source")
+    male_cns = config.get("connectome") == "malecns-v1.0"
+    if male_cns and (
+        not neural_control
+        or config.get("engine") != "fast"
+        or config.get("orn_model") != "measured"
+        or validate_senses(config.get("senses", ("smell",))) != ("smell",)
+        or config.get("leg_taste")
+    ):
+        raise ValueError("MaleCNS requires the native neural loop and MaleCNS sensory bindings")
+    if neural_control:
+        overrides = (
+            "extra_parts",
+            "navigation_cx",
+            "cx_model",
+            "direct_stim",
+            "dn_drive_hz",
+            "command_drive_hz",
+            "steer_lean",
+            "leg_sugar_brake",
+            "tarsal_feeding_approach",
+            "lower_on_sugar",
+            "proboscis_leg_extension",
+            "proboscis_head_aim",
+            "feeding_reach",
+            "dust_times_s",
+        )
+        enabled = [key for key in overrides if config.get(key)]
+        if enabled:
+            raise ValueError(f"neural_control forbids behavior overrides: {', '.join(enabled)}")
+        if (
+            config.get("steering") != "brain"
+            or config.get("motor_mapping") != "measured"
+            or config.get("speed_mapping") != "measured"
+            or config.get("eating_rule") != "brain"
+            or not config.get("proboscis")
+            or "proboscis_touch_height_mm" not in config
+            or config.get("navigation", "odor") not in ("odor", "plume")
+        ):
+            raise ValueError(
+                "neural_control requires neural yaw, speed, and physical proboscis feeding"
+            )
+        if config.get("navigation") == "plume" and "wind_to_deg" not in config:
+            raise ValueError("neural_control requires an independent wind direction for plume runs")
+        if config["proboscis_touch_height_mm"] > 0.06 or config["eat_s"] < 0.4:
+            raise ValueError("neural_control requires the registered mouth-contact and bout limits")
     portion = config.get("food_meals_per_patch")
     if portion is not None and (
-        type(portion) is not int or portion < 1 or not config.get("tarsal_feeding_approach")
+        type(portion) is not int
+        or portion < 1
+        or not (neural_control or config.get("tarsal_feeding_approach"))
     ):
         raise ValueError("food_meals_per_patch requires a positive integer and physical feeding")
     radius = float(config.get("food_radius_mm", FoodPatch.radius_mm))  # opt-in; default 0.8
@@ -613,13 +671,14 @@ class Dust:
         return self.strength
 
 
-def make_wind_sense(config: dict, dataset: Path) -> WindSense | None:
+def make_wind_sense(config: dict, dataset: Path, annotations=None) -> WindSense | None:
     rate = float(config.get("wind_sense_hz", 0.0))
     if rate <= 0:
         return None
     from .brain import antennal_lobe
 
-    return WindSense(jo_wind_ids(antennal_lobe.load_annotations(dataset)), rate)
+    table = antennal_lobe.load_annotations(dataset) if annotations is None else annotations
+    return WindSense(jo_wind_ids(table), rate)
 
 
 def make_dust(config: dict) -> Dust | None:
@@ -677,14 +736,16 @@ class BrainEating:
     the nerve-cord halting neurons are absent from the brain data)."""
 
     eat_s: float
+    stops_walk: bool = True
     name = "eating_rule"
 
     @property
     def provenance(self) -> Provenance:
         return Provenance(
             "brain",
-            "eating starts on the brain's eat signal (proboscis motor neurons); meal length "
-            f"{self.eat_s:g} s hand-made; walking stops while eating (stand-in)",
+            "eating starts on the brain's eat signal (feeding motor neurons); meal length "
+            f"{self.eat_s:g} s scoring interval"
+            + ("; walking stops while eating (stand-in)" if self.stops_walk else ""),
             "runs/feed-calibration (threshold), Sapkal et al. 2024 (halting is in the nerve cord)",
         )
 
@@ -719,6 +780,7 @@ class BehaviourChooser:
     brake: object | None = None  # feeding.LegSugarBrake (stand-in), or none
     forward_only_turns: bool = False
     reflected_stride_turns: bool = False
+    preserve_forward: bool = False
     name = "behaviour_chooser"
 
     @property
@@ -792,7 +854,8 @@ class BehaviourChooser:
                 return reflected_turn_drive(
                     forward,
                     signals["turn_delta"],
-                    preserve_forward=signals.get("feeding_approach", False),
+                    preserve_forward=self.preserve_forward
+                    or signals.get("feeding_approach", False),
                 )
             drive = apply_turn_delta(
                 forward,
@@ -899,6 +962,12 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         return Parts(handmade=make_handmade(config))
     parts = Parts()
     senses = validate_senses(config.get("senses", ("smell",)))
+    annotation_loader = table = None
+    if config.get("connectome") == "malecns-v1.0":
+        from .brain import malecns
+
+        annotation_loader = malecns.annotations
+        table = annotation_loader(dataset)
     if config.get("orn_model") == "measured":
         from .orn import OrnSense
 
@@ -917,6 +986,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 float(config.get("orn_spontaneous_hz", 8.0)),
                 dataset,
                 {name: float(config[key]) for key, name in keys.items() if key in config},
+                annotation_loader=annotation_loader,
             )
         )
     else:
@@ -942,7 +1012,9 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         from .brain import antennal_lobe
         from .motor import motor_ids
 
-        ids = motor_ids(antennal_lobe.load_annotations(dataset))
+        if table is None:
+            table = antennal_lobe.load_annotations(dataset)
+        ids = motor_ids(table)
     steering_ids = [*circuit["steering_ids"]["left"], *circuit["steering_ids"]["right"]]
     if motor == "measured":
         from .motor import MeasuredSteeringReadout
@@ -970,12 +1042,11 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             WalkingStateDrive(steering_ids, dn_hz, float(config.get("dn_drive_mv", 2.0)))
         )
     if speed == "measured":
-        from .brain import antennal_lobe as _al
         from .motor import WalkingCommandDrive, WalkingCommandReadout, type_ids
 
         types = config.get("speed_cell_types")
         if types:  # neurons found in the model, by annotation cell type
-            command = type_ids(_al.load_annotations(dataset), types)
+            command = type_ids(table, types)
             what = "+".join(types)
         else:  # literature neurons
             command = [
@@ -990,16 +1061,20 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                     float(config.get("command_drive_mv", 2.0)),
                 )
             )
+        neural_control = config.get("neural_control", False)
+        span = float(config.get("speed_span_hz", 25.0))
         parts.speed = WalkingCommandReadout(
             command,
-            float(config["command_rest_hz"]),
-            float(config.get("speed_span_hz", 25.0)),
+            span if neural_control else float(config["command_rest_hz"]),
+            span,
             config["base_drive"],
-            float(config.get("speed_floor", 0.3)),
+            0.0 if neural_control else float(config.get("speed_floor", 0.3)),
             float(config.get("speed_ceiling", 1.5)),
             float(config.get("speed_tau_s", 0.2)),
             what,
         )
+        if neural_control:
+            parts.speed.filtered = parts.speed.forward = 0.0
     if config.get("direct_stim"):
         from .motor import DirectStimulus
 
@@ -1050,8 +1125,12 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         from .feeding import load_manifest as feeding_manifest
         from .proboscis import ProboscisReadout
 
-        fm = feeding_manifest(
-            Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
+        fm = (
+            circuit
+            if "pump_motor_ids" in circuit
+            else feeding_manifest(
+                Path(config.get("feeding_manifest", "configs/circuits/feeding_v783.json"))
+            )
         )
         parts.senses.append(
             LabellumTasteSense(
@@ -1073,7 +1152,19 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 ),
             )
         )
-        parts.readouts.append(FeedingReadout(fm["proboscis_motor_ids"], PROBOSCIS_THRESHOLD))
+        native = config.get("neural_control", False)
+        pump_ids = fm.get("pump_motor_ids")
+        if native and pump_ids is None:
+            # MaleCNS v1.0 cross-references MN11D and MN11V to these FlyWire cell types.
+            pump_ids = list(table.index[table.cell_type.isin(("CB0700", "CB0708"))])
+        parts.readouts.append(
+            FeedingReadout(
+                pump_ids if native else fm["proboscis_motor_ids"],
+                PROBOSCIS_THRESHOLD,
+                hold_s=0.0 if native else 0.4,
+                motor_group="MN11D/V pharyngeal pumps" if native else "proboscis motor group",
+            )
+        )
         if config.get("proboscis"):  # opt-in movable proboscis (src/fly_reembodiment/proboscis.py)
             parts.readouts.append(
                 ProboscisReadout(
@@ -1089,7 +1180,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         )
     if "taste" in senses:
         parts.feeding_ids = list(manifest["feeding_ids"])
-    wind = make_wind_sense(config, dataset) if plume_mode else None
+    wind = make_wind_sense(config, dataset, table) if plume_mode else None
     if wind is not None:
         parts.senses.append(WindOnAntennae(wind))
     parts.dust = make_dust(config)
@@ -1098,6 +1189,12 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
     if config.get("leg_taste"):
         leg = json.loads(Path(config["leg_taste"]).read_text(encoding="utf-8"))
         parts.senses.append(LegTasteSense(leg["ids"], float(config.get("taste_rate_hz", 100.0))))
+    if "leg_sugar_ids" in circuit and not config.get("leg_taste_blind"):
+        from .parts import LegSweetReceptors
+
+        parts.senses.append(
+            LegSweetReceptors(circuit["leg_sugar_ids"], float(config.get("leg_sugar_hz", 50.0)))
+        )
     parts.readouts.append(parts.steering)
     if parts.speed is not None:
         parts.readouts.append(parts.speed)
@@ -1136,7 +1233,10 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
             else "odor: static 1/(1+(d/L)^2) field per food",
         ),
         Provenance(
-            "stand-in", "walking itself: FlyGym's six-leg pattern generator (no nerve cord)"
+            "stand-in",
+            "joint trajectories: FlyGym six-leg pattern generator driven by decoded leg drives"
+            if config.get("neural_control")
+            else "walking itself: FlyGym's six-leg pattern generator (no nerve cord)",
         ),
     ]
     if wind_mode:
@@ -1158,6 +1258,7 @@ def run_food_seeking(
     from .physics import FlyGymBody
 
     foods = validate_food_config(config)
+    neural_control = config.get("neural_control", False)
     portion = config.get("food_meals_per_patch")
     remaining = None if portion is None else [portion] * len(foods)
     brain_mode = config.get("steering", "handmade") == "brain"
@@ -1185,6 +1286,7 @@ def run_food_seeking(
                 "Tarsal feeding approach requires brain steering, CX, and physical feeding"
             )
         tarsal_approach = TarsalFeedingApproach()
+    verified_contact = neural_control or tarsal_approach is not None
     # The tunnel's random walker: the published model with its odor input set to 0.
     model_odor = 0.0 if config.get("tunnel_walker") == "random" else 1.0
     if brain_mode:
@@ -1237,6 +1339,16 @@ def run_food_seeking(
         labels["forward_drive"] = (
             "walking-command neurons (RRN, P9, oDN1) rate / rest rate, clipped (motor.py)"
         )
+    if neural_control:
+        labels["forward_drive"] = (
+            "filtered spike rate of the bound walking-command neurons scaled to bilateral drive"
+        )
+        labels["taste_encoding"] = "local labellar taste"
+        if config.get("connectome") == "malecns-v1.0" and not config.get("leg_taste_blind"):
+            labels["taste_encoding"] += " and leg-specific tarsal sweet receptor input"
+        elif config.get("leg_taste"):
+            labels["taste_encoding"] += " and configured tarsal taste receptor input"
+        labels["feeding_rule"] = "MN11D/V pump output and sustained physical labellar contact"
     if wind_mode:
         labels |= {
             "steering_rule": "Alvarez-Salvado et al. 2018 walking model (authors code and "
@@ -1283,9 +1395,16 @@ def run_food_seeking(
     rows, found = [], []
     start = time.perf_counter()
     try:
-        circuit = (
-            json.loads(Path(config["circuit"]).read_text(encoding="utf-8")) if brain_mode else None
-        )
+        if config.get("connectome") == "malecns-v1.0":
+            from .brain import malecns
+
+            circuit = malecns.circuit(malecns.annotations(dataset))
+        else:
+            circuit = (
+                json.loads(Path(config["circuit"]).read_text(encoding="utf-8"))
+                if brain_mode
+                else None
+            )
         parts = make_parts(config, dataset, circuit, plume_mode)
         brain = None
         if brain_mode:
@@ -1295,7 +1414,7 @@ def run_food_seeking(
             write_json(output / "circuit.json", circuit)
         brain_eats = config.get("eating_rule", "reach") == "brain"
         chooser = BehaviourChooser(
-            BrainEating(config["eat_s"])
+            BrainEating(config["eat_s"], stops_walk=not neural_control)
             if brain_eats
             else ReachEating(config["reach_mm"], config["eat_s"], bool(config.get("leg_taste"))),
             config["base_drive"],
@@ -1303,6 +1422,7 @@ def run_food_seeking(
             brake=make_brake(config),
             forward_only_turns=bool(config.get("forward_only_turns")),
             reflected_stride_turns=bool(config.get("reflected_stride_turns")),
+            preserve_forward=neural_control,
         )
         extra = [chooser.brake] if chooser.brake is not None else []
         from .proboscis import make_leg_drive, make_mouth_aim
@@ -1315,7 +1435,8 @@ def run_food_seeking(
             extra.append(mouth_aim)
         if tarsal_approach is not None:
             extra.append(tarsal_approach)
-        ledger_rows = ledger([*parts.all(), chooser.eat_rule, chooser, *extra]) + [
+        behavior_parts = [chooser.eat_rule] if neural_control else [chooser.eat_rule, chooser]
+        ledger_rows = ledger([*parts.all(), *behavior_parts, *extra]) + [
             {"part": "world", "kind": p.kind, "what": p.what, "source": p.source}
             for p in world_ledger(config, plume_mode, wind_mode)
         ]
@@ -1345,7 +1466,7 @@ def run_food_seeking(
                 if "wind_to_deg" in config
                 else wind_to_rad(foods)
             )
-            leg_taste = bool(config.get("leg_taste")) and brain_mode
+            leg_taste = brain_mode and bool(config.get("leg_taste") or "leg_sugar_ids" in circuit)
             plume = make_plume(config, foods[0], wind_to, 0) if plume_mode else None
             navigator = (
                 WindNavigator(
@@ -1403,8 +1524,6 @@ def run_food_seeking(
                     right = plume.concentration(obs.antenna_right_mm)
                     if config.get("same_odor_both_antennae"):  # control: no side information
                         left = right = (left + right) / 2
-                    if config.get("odor_blind"):  # control: no smell at all (wind still felt)
-                        left = right = 0.0
                     if config.get("swap_antennae"):  # control: the smell side reversed
                         left, right = right, left
                     cap = config.get("odor_level_cap")
@@ -1422,6 +1541,8 @@ def run_food_seeking(
                         obs.antenna_right_mm, food, config["odor_length_mm"], *cloud
                     )
                 else:
+                    left = right = 0.0
+                if config.get("odor_blind"):  # leave wind and contact sensing active
                     left = right = 0.0
                 head = np.mean([obs.antenna_left_mm, obs.antenna_right_mm], axis=0)
                 distance = math.dist(head[:2], (food.x_mm, food.y_mm))
@@ -1463,10 +1584,10 @@ def run_food_seeking(
                         "by": "brain" if brain_eats else "foot" if by_foot else "head",
                         "feet_on_food": feet_on,
                     }
-                    if tarsal_approach is None:
-                        found.append(event)
-                    else:
+                    if verified_contact:
                         pending_meal = event
+                    else:
+                        found.append(event)
                 eating = chooser.eating
                 chooser.feel(t, feet_on, what)
                 if leg_drive is not None:
@@ -1494,6 +1615,7 @@ def run_food_seeking(
                     eating,
                     {
                         "feet_on_food": feet_on,
+                        "sweet_feet": feet_on if what in ("sugar", "both") else [],
                         "food_available": available,
                         "walking_drive": 0.0 if groom_pending > 0 else sum(pending) / 2,
                         "tarsal_feeding_bearing": (
@@ -1506,15 +1628,21 @@ def run_food_seeking(
                     stimulus = merge_stimuli(
                         [(s.name, s.stimulus(ctx)) for s in parts.senses], exclusive=("smell",)
                     )
-                    if tarsal_approach is not None:
+                    if verified_contact:
                         sweet_contact = ctx.extra["labellum_on_food"] and what in ("sugar", "both")
-                        tarsal_approach.taste(t, sweet_contact)
+                        if tarsal_approach is not None:
+                            tarsal_approach.taste(t, sweet_contact)
                         if eating and not sweet_contact:
                             eating = ctx.eating = False
                             chooser.eating_until = pending_meal = None
                     rates = brain.step(dt, stimulus)
-                    seen = ReadoutContext(t, dt, eating, brain.last_spike_counts)
+                    seen = ReadoutContext(
+                        t, dt, eating and not neural_control, brain.last_spike_counts
+                    )
                     signals = collect_signals(parts.readouts, rates, seen)
+                    if neural_control and eating and not signals["eat"]:
+                        eating = False
+                        chooser.eating_until = pending_meal = None
                     if parts.dust is not None:  # grooming wipes the dust off
                         parts.dust.clear(signals["groom"], dt)
                 holding = tarsal_approach is not None and tarsal_approach.holding(t)
@@ -1536,7 +1664,9 @@ def run_food_seeking(
                 if getattr(
                     body, "proboscis", False
                 ):  # the brain's motor neurons move the mouthpart
-                    brain_ext = signals.get("proboscis", 0.0)
+                    brain_ext = (
+                        signals["proboscis"] if neural_control else signals.get("proboscis", 0.0)
+                    )
                     extension = (
                         leg_drive.extension(brain_ext) if leg_drive is not None else brain_ext
                     )
@@ -1544,7 +1674,16 @@ def run_food_seeking(
                         extension = max(extension, leg_drive.level)
                     body.set_proboscis(extension)
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
-                if eating or holding:
+                if neural_control:
+                    if "forward" not in signals or "turn_delta" not in signals:
+                        raise RuntimeError(
+                            "neural motor output must include both speed and steering"
+                        )
+                    decided = chooser.walk(
+                        {"forward": signals["forward"], "turn_delta": signals["turn_delta"]}
+                    )
+                    contrast = odor_contrast(left, right)
+                elif eating or holding:
                     decided, contrast = (0.0, 0.0), 0.0
                 elif navigator is not None:
                     decided, _ = navigator.drive(model_odor * (left + right) / 2, obs.yaw_rad, dt)
@@ -1586,6 +1725,10 @@ def run_food_seeking(
                 }
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
+                if neural_control:
+                    row["neural_motor"] = {
+                        key: signals[key] for key in ("forward", "turn_delta", "proboscis", "eat")
+                    }
                 if chooser.brake is not None:
                     row |= chooser.brake.row()
                 if config.get("lower_on_sugar"):
@@ -1617,13 +1760,18 @@ def run_food_seeking(
                     last_mouth_on = bool(ctx.extra["labellum_on_food"])
                 meal_ended = eating and chooser.finish_eating(t, dt, signals)
                 if meal_ended:
-                    last_signals = {}  # clear the previous meal's "eat" before another can start
-                    if tarsal_approach is not None:
+                    if not neural_control:
+                        last_signals = {}  # legacy meal-cycle latch
+                    if verified_contact:
                         found.append(pending_meal)
                         pending_meal = None
                     if remaining is not None:
                         remaining[target] -= 1
-                        if remaining[target] == 0 and isinstance(plume, PuffPlume):
+                        if (
+                            remaining[target] == 0
+                            and isinstance(plume, PuffPlume)
+                            and (not neural_control or target + 1 == len(foods))
+                        ):
                             plume.release_hz = 0
                 advance_patch = (
                     not config.get("keep_last_patch") or target + 1 < len(foods)
@@ -1634,20 +1782,16 @@ def run_food_seeking(
                     target += 1
                     if last_mouth_on is not None:
                         last_mouth_on = False  # the mouth is not on the next food yet
-                    for part in [*parts.all(), chooser.eat_rule]:
-                        part.reset()
-                    if chooser.brake is not None:
-                        chooser.brake.reset()
-                    if leg_drive is not None:
-                        leg_drive.reset()
-                    if mouth_aim is not None:
-                        mouth_aim.reset()
-                    if tarsal_approach is not None:
-                        tarsal_approach.reset()
+                    if not neural_control:
+                        for part in [*parts.all(), chooser.eat_rule, *extra]:
+                            part.reset()
                     if target == len(foods):
                         break
                     if plume is not None:
-                        plume = make_plume(config, foods[target], wind_to, target)
+                        if neural_control:
+                            plume.move_source((foods[target].x_mm, foods[target].y_mm))
+                        else:
+                            plume = make_plume(config, foods[target], wind_to, target)
                         if navigator is not None:
                             navigator.reset()
                 if plume is not None:
@@ -1706,7 +1850,7 @@ def run_food_seeking(
             "success_definition": "head within reach_mm of every food patch before max_duration_s",
             "all_found": distinct_foods_found == len(foods),
         }
-        if tarsal_approach is not None:
+        if verified_contact:
             metrics |= {
                 "success_definition": "brain feeding with continuous physical labellar sugar contact",
                 "verified_meals": len(found),

@@ -1,8 +1,25 @@
 import math
 
+import numpy as np
 import pytest
 
 from fly_reembodiment.plume import PuffPlume, WindNavigator
+
+
+def test_switching_emitter_preserves_existing_odor():
+    plume = PuffPlume((0, 0), 0.0, seed=13)
+    plume.warm_up(0.3, 0.02)
+    before = plume.puffs.copy()
+    concentration = plume.concentration((2, 0))
+    wind = plume.wind_from_rad
+
+    plume.move_source((-12.0, 1.0))
+
+    np.testing.assert_array_equal(plume.puffs, before)
+    assert concentration > 0 and plume.concentration((2, 0)) == concentration
+    assert plume.wind_from_rad == wind
+    plume.step(0.02)
+    assert np.any(plume.puffs[:, 0] > 0)
 
 
 def test_puffs_drift_downwind_and_smell_strongest_downwind_of_the_source():

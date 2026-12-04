@@ -252,9 +252,13 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
     steps = math.ceil(round(settings["eat_s"] / dt, 9))
     radius = settings["food_radius_mm"]
     height = settings["proboscis_touch_height_mm"]
+    native = settings.get("neural_control", False)
     verified = []
+    consumed_until = 0
     for index, onset in enumerate(rows):
-        if not onset.get("eating") or (index and rows[index - 1].get("eating")):
+        if not onset.get("eating") or index < consumed_until:
+            continue
+        if not native and index and rows[index - 1].get("eating"):
             continue
         meal = rows[index : index + steps]
         if len(meal) != steps:
@@ -265,6 +269,7 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
             and row.get("labellum_on_food") is True
             and row.get("labellum_distance_mm", math.inf) <= radius
             and row.get("labellum_height_mm", math.inf) <= height
+            and (not native or row.get("neural_motor", {}).get("eat") is True)
             and math.isclose(
                 row["input_time_s"],
                 onset["input_time_s"] + offset * dt,
@@ -274,6 +279,7 @@ def verified_meal_times(rows: list[dict], settings: dict) -> list[float]:
             for offset, row in enumerate(meal)
         ):
             verified.append(onset["input_time_s"])
+            consumed_until = index + steps
     return verified
 
 
@@ -292,7 +298,11 @@ def arm_summary(root: Path, arm: str, seeds) -> dict:
             found.append(len(meals))
             first[s] = meals[0] if meals else None
             first_patch_foot_contact[s] = next(
-                (r["input_time_s"] for r in rows if r.get("food_index") == 0 and r.get("feet_on_food")),
+                (
+                    r["input_time_s"]
+                    for r in rows
+                    if r.get("food_index") == 0 and r.get("feet_on_food")
+                ),
                 None,
             )
         else:

@@ -6,6 +6,7 @@ import math
 import random
 import subprocess
 import sys
+import tomllib
 from contextlib import ExitStack
 from itertools import pairwise
 from pathlib import Path
@@ -16,7 +17,7 @@ import find_food_test
 
 from fly_reembodiment import foraging
 from fly_reembodiment.cx_model import CxOutput
-from fly_reembodiment.motor import MeasuredSteeringReadout
+from fly_reembodiment.motor import MeasuredSteeringReadout, apply_turn_delta, reflected_turn_drive
 from fly_reembodiment.recording import environment_metadata, write_json
 
 ARMS = ("active", "blind", "no-yaw")
@@ -28,6 +29,8 @@ FEEDING_TEMPLATE = (
 )
 SEQUENCE_DEVELOPMENT = range(23000, 23004)
 SEQUENCE_CONFIRMATION = range(23100, 23112)
+NATIVE_DEVELOPMENT = range(24000, 24004)
+NATIVE_CONFIRMATION = range(24100, 24112)
 PILOT = {1800: (-60, 1.5), 1801: (60, -1.5), 1802: (-105, -3), 1803: (105, 3)}
 HEADINGS = (-120, -90, -60, 60, 90, 120)
 OFFSETS = (-3, -1.5, 1.5, 3)
@@ -139,21 +142,22 @@ def run(arm, seed, pilot_seconds, motor, *, pfl2=False):
     run_config(arm, config, destination)
 
 
-def run_config(arm, config, destination):
+def run_config(arm, config, destination, dataset=find_food_test.DATASET):
     with ExitStack() as interventions:
-        interventions.enter_context(
-            patch.object(foraging.BehaviourChooser, "walk", brain_only_walk)
-        )
-        interventions.enter_context(
-            patch.object(CxOutput, "stimulus", compass_with_local_inputs(CxOutput.stimulus))
-        )
+        if not config.get("neural_control"):
+            interventions.enter_context(
+                patch.object(foraging.BehaviourChooser, "walk", brain_only_walk)
+            )
+            interventions.enter_context(
+                patch.object(CxOutput, "stimulus", compass_with_local_inputs(CxOutput.stimulus))
+            )
         if arm == "no-yaw":
             interventions.enter_context(patch.object(MeasuredSteeringReadout, "read", disconnected))
-        foraging.run_food_seeking(config, destination, find_food_test.DATASET)
+        foraging.run_food_seeking(config, destination, dataset)
     print(score(destination, config, arm), flush=True)
 
 
-def repeat_registered(arm, seed, registration, output):
+def repeat_registered(arm, seed, registration, output, dataset=None):
     frozen = json.loads(registration.read_text(encoding="utf-8"))
     config = frozen["settings"].get(f"{arm}-{seed}")
     if config is None or config["benchmark_arm"] != arm or config["seed"] != seed:
@@ -165,7 +169,10 @@ def repeat_registered(arm, seed, registration, output):
         raise ValueError("Confirmation code differs from the frozen feeding protocol")
     if config.get("diagnostic") == "reflected_gait_with_plume_return":
         config["reflected_stride_turns"] = True
-    run_config(arm, config, output)
+    if dataset is None:
+        run_config(arm, config, output)
+    else:
+        run_config(arm, config, output, dataset)
 
 
 def sequential_settings(template, seed):
@@ -192,11 +199,20 @@ def sequential_settings(template, seed):
     }
 
 
-def freeze_sequence(registration, *, development=False):
+def freeze_sequence(registration, *, development=False, native_settings=None):
     if registration.exists():
         raise FileExistsError(f"The sequence protocol is already registered at {registration}")
-    template = json.loads(FEEDING_TEMPLATE.read_text(encoding="utf-8"))["settings"]["active-22004"]
-    seeds = list(SEQUENCE_DEVELOPMENT if development else SEQUENCE_CONFIRMATION)
+    if native_settings is None:
+        template = json.loads(FEEDING_TEMPLATE.read_text(encoding="utf-8"))["settings"][
+            "active-22004"
+        ]
+        seeds = list(SEQUENCE_DEVELOPMENT if development else SEQUENCE_CONFIRMATION)
+    else:
+        template = tomllib.loads(native_settings.read_text(encoding="utf-8"))
+        if not template.get("neural_control"):
+            raise ValueError("Native registration requires native neural control")
+        foraging.validate_food_config(template)
+        seeds = list(NATIVE_DEVELOPMENT if development else NATIVE_CONFIRMATION)
     configs = {}
     for seed in seeds:
         active = sequential_settings(template, seed)
@@ -206,14 +222,17 @@ def freeze_sequence(registration, *, development=False):
                 config["odor_blind"] = True
             configs[f"{arm}-{seed}"] = config
     registration.parent.mkdir(parents=True, exist_ok=True)
-    write_json(registration, {
-        "endpoint": "eat-both",
-        "development": development,
-        "seeds": seeds,
-        "minimum_active_meals": math.ceil(0.75 * len(seeds)),
-        "code_sha256": environment_metadata()["source"]["tree_sha256"],
-        "settings": configs,
-    })
+    write_json(
+        registration,
+        {
+            "endpoint": "eat-both",
+            "development": development,
+            "seeds": seeds,
+            "minimum_active_meals": math.ceil(0.75 * len(seeds)),
+            "code_sha256": environment_metadata()["source"]["tree_sha256"],
+            "settings": configs,
+        },
+    )
 
 
 def serving_times(rows, config, verified_meals):
@@ -232,7 +251,10 @@ def serving_times(rows, config, verified_meals):
             or row["food_mm"] != foods[target]
             or row["food_remaining_fraction"] != balances[target] / portion
             or row["food_patches_finished"] != balances.count(0)
-            or (balances[target] == 0 and (row["eating"] or row["feet_on_food"] or row["labellum_on_food"]))
+            or (
+                balances[target] == 0
+                and (row["eating"] or row["feet_on_food"] or row["labellum_on_food"])
+            )
         ):
             raise ValueError(f"Food state disagrees with verified serving balance at sample {i}")
         if i + 1 in ends:
@@ -243,6 +265,36 @@ def serving_times(rows, config, verified_meals):
                 finished[target] = (i + 1) * dt
                 target = min(target + 1, len(foods) - 1)
     return finished, balances
+
+
+def audit_neural_motor(rows, config):
+    """Reconstruct both applied and requested drives from the recorded neural outputs."""
+    previous = [0.0, 0.0]
+    for i, row in enumerate(rows):
+        signals = row.get("neural_motor", {})
+        if set(signals) != {"forward", "turn_delta", "proboscis", "eat"}:
+            raise ValueError(f"Missing native neural motor output at sample {i}")
+        if config.get("reflected_stride_turns"):
+            drive = reflected_turn_drive(
+                signals["forward"], signals["turn_delta"], preserve_forward=True
+            )
+        else:
+            drive = apply_turn_delta(
+                signals["forward"],
+                signals["turn_delta"],
+                config["max_reverse"],
+                forward_only=config.get("forward_only_turns", False),
+            )
+        if (
+            row["drive"] != previous
+            or row["decided_drive"] != list(drive)
+            or row["proboscis_extension"] != round(signals["proboscis"], 4)
+            or (row["eating"] and not (signals["eat"] and row["labellum_on_food"]))
+        ):
+            raise ValueError(
+                f"Actuation or feeding disagrees with the neural readout at sample {i}"
+            )
+        previous = list(drive)
 
 
 def score(folder, config, arm):
@@ -266,8 +318,7 @@ def score(folder, config, arm):
         raise ValueError(f"Run has an invalid starting yaw: {folder}")
     yaw_error = math.remainder(initial_yaw - math.radians(config["spawn_yaw_deg"]), math.tau)
     if abs(math.degrees(yaw_error)) > 1 or any(
-        not math.isclose(row["wind_to_rad"], math.radians(config["wind_to_deg"]))
-        for row in rows
+        not math.isclose(row["wind_to_rad"], math.radians(config["wind_to_deg"])) for row in rows
     ):
         raise ValueError(f"Arena or starting pose differs from the protocol: {folder}")
     finite = config.get("food_meals_per_patch") is not None
@@ -277,6 +328,9 @@ def score(folder, config, arm):
         raise ValueError(f"Odor reached the odor-blind fly: {folder}")
     if arm == "no-yaw" and any(a != b for row in rows for a, b in (row["decided_drive"],)):
         raise ValueError(f"The disconnected arm sent a turning command: {folder}")
+    if config.get("neural_control"):
+        foraging.validate_food_config(config)
+        audit_neural_motor(rows, config)
     contact = next(
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,
@@ -348,7 +402,7 @@ def feeding_summary(registration, root):
         if endpoint == "eat-both" and (
             len(active["foods_mm"]) != 2
             or active.get("food_meals_per_patch") != 4
-            or not active.get("tarsal_feeding_approach")
+            or not (active.get("neural_control") or active.get("tarsal_feeding_approach"))
         ):
             raise ValueError(f"Trial {seed} must use two finite servings and contact-based feeding")
         for arm in ARMS[1:]:
@@ -374,6 +428,7 @@ def feeding_summary(registration, root):
             results[arm][seed] = result
     report = {"endpoint": endpoint, "results": results, "pending": pending}
     if not any(pending.values()):
+
         def met_endpoint(result):
             if endpoint == "eat-both":
                 return all(t is not None for t in result["servings_finished_s"])
@@ -465,6 +520,7 @@ def main():
     repeat.add_argument("--arm", choices=ARMS, required=True)
     repeat.add_argument("--seed", type=int, required=True)
     repeat.add_argument("--output", type=Path, required=True)
+    repeat.add_argument("--dataset", type=Path)
     feeding = sub.add_parser(
         "feeding-summary", help="Score verified meals on frozen matched trials"
     )
@@ -473,6 +529,7 @@ def main():
     sequence = sub.add_parser("sequential-freeze", help="Register matched two-serving layouts")
     sequence.add_argument("--registration", type=Path, required=True)
     sequence.add_argument("--development", action="store_true")
+    sequence.add_argument("--native-settings", type=Path)
     batch_cmd = sub.add_parser("batch")
     batch_cmd.add_argument("--worker", choices=(0, 1), type=int, required=True)
     for command in (sub.add_parser("freeze"), batch_cmd, sub.add_parser("summary")):
@@ -483,7 +540,7 @@ def main():
     if args.command == "run":
         run(args.arm, args.seed, args.pilot_seconds, args.motor, pfl2=args.pfl2)
     elif args.command == "repeat":
-        repeat_registered(args.arm, args.seed, args.registration, args.output)
+        repeat_registered(args.arm, args.seed, args.registration, args.output, args.dataset)
     elif args.command == "freeze":
         freeze(args.motor, pfl2=args.pfl2)
     elif args.command == "batch":
@@ -491,7 +548,9 @@ def main():
     elif args.command == "feeding-summary":
         print(json.dumps(feeding_summary(args.registration, args.runs), indent=2))
     elif args.command == "sequential-freeze":
-        freeze_sequence(args.registration, development=args.development)
+        freeze_sequence(
+            args.registration, development=args.development, native_settings=args.native_settings
+        )
     else:
         summary(args.motor, pfl2=args.pfl2)
 

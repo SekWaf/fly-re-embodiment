@@ -227,13 +227,6 @@ class FastBrain:
         all_index = {value: index for index, value in enumerate(all_ids)}
         selected_ids = list(neuron_ids) if neuron_ids is not None else all_ids
         self._validate_ids(selected_ids, all_index)
-        if not selected_ids or len(set(selected_ids)) != len(selected_ids):
-            raise ValueError("neuron_ids must be nonempty and unique")
-        self.neuron_ids = tuple(selected_ids)
-        self._index = {value: index for index, value in enumerate(self.neuron_ids)}
-        self.readout_ids = tuple(readout_ids)
-        self._validate_ids(self.readout_ids, self._index)
-        self._readout_idx = np.array([self._index[r] for r in self.readout_ids], dtype=np.int64)
         con = pd.read_parquet(
             self.dataset_path / "2025_Connectivity_783.parquet",
             columns=["Presynaptic_Index", "Postsynaptic_Index", "Excitatory x Connectivity"],
@@ -249,6 +242,62 @@ class FastBrain:
             pre, post, weights = remap[pre[keep]], remap[post[keep]], weights[keep]
         if shuffled_seed is not None:
             pre, post, weights = shuffle_connectivity(pre, post, weights, seed=shuffled_seed)
+        self._initialize_graph(
+            selected_ids,
+            readout_ids,
+            pre,
+            post,
+            weights,
+            manifest,
+            seed,
+            len(all_ids),
+            neuron_ids is not None,
+            shuffled_seed,
+        )
+
+    @classmethod
+    def from_signed_counts(
+        cls, dataset_path, ids, readout_ids, pre, post, counts, provenance, *, seed=0
+    ):
+        """Run the same LIF dynamics on a documented published signed-count graph."""
+        from ..slots import acquire_brain_slot
+        from .adapter import FlyWireBrain
+
+        acquire_brain_slot("FastBrain signed connectome")
+        brain = cls.__new__(cls)
+        brain._validate_ids = FlyWireBrain._validate_ids
+        brain.dataset_path = Path(dataset_path).expanduser()
+        if len(pre) != len(post) or len(pre) != len(counts) or not len(pre):
+            raise ValueError("Signed connectome requires nonempty matching edge arrays")
+        if min(pre.min(), post.min()) < 0 or max(pre.max(), post.max()) >= len(ids):
+            raise ValueError("Signed connectome edge index is outside the neuron list")
+        if not np.isfinite(counts).all():
+            raise ValueError("Signed connectome weights must be finite")
+        brain._initialize_graph(
+            ids, readout_ids, pre, post, counts, provenance, seed, len(ids), False, None
+        )
+        return brain
+
+    def _initialize_graph(
+        self,
+        selected_ids,
+        readout_ids,
+        pre,
+        post,
+        weights,
+        manifest,
+        seed,
+        full_count,
+        induced_subgraph,
+        shuffled_seed,
+    ):
+        if not len(selected_ids) or len(set(selected_ids)) != len(selected_ids):
+            raise ValueError("neuron_ids must be nonempty and unique")
+        self.neuron_ids = tuple(selected_ids)
+        self._index = {value: index for index, value in enumerate(self.neuron_ids)}
+        self.readout_ids = tuple(readout_ids)
+        self._validate_ids(self.readout_ids, self._index)
+        self._readout_idx = np.array([self._index[r] for r in self.readout_ids], dtype=np.int64)
         n = len(selected_ids)
         self._pre, self._post = pre, post
         self._order = np.argsort(pre, kind="stable")
@@ -265,8 +314,8 @@ class FastBrain:
             "provenance": manifest,
             "neuron_count": n,
             "edge_count": len(pre),
-            "full_neuron_count": len(all_ids),
-            "induced_subgraph": neuron_ids is not None,
+            "full_neuron_count": full_count,
+            "induced_subgraph": induced_subgraph,
             "dt_s": self.dt_s,
             "synaptic_delay_s": DELAY_STEPS * self.dt_s,
             "seed": self._seed,

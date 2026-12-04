@@ -46,3 +46,46 @@ def test_scoring_rejects_inconsistent_patch_or_contact_state(sequence, sample, f
     rows[sample][field] = value
     with pytest.raises(ValueError, match=f"at sample {sample}"):
         score(rows, config, [0.0, 0.42])
+
+
+def test_native_audit_rejects_an_externally_forced_stop(sequence):
+    benchmark = importlib.import_module("brain_food_benchmark")
+    signal = {"forward": 0.4, "turn_delta": [0, 0], "proboscis": 0.6, "eat": True}
+    row = {
+        "neural_motor": signal,
+        "drive": [0.0, 0.0],
+        "decided_drive": [0.4, 0.4],
+        "proboscis_extension": 0.6,
+        "eating": True,
+        "labellum_on_food": True,
+    }
+    config = {"reflected_stride_turns": True}
+    benchmark.audit_neural_motor([row], config)
+    with pytest.raises(ValueError, match="disagrees with the neural readout"):
+        benchmark.audit_neural_motor([row | {"decided_drive": [0.0, 0.0]}], config)
+
+
+def test_native_feeding_counts_uninterrupted_neural_pumping(sequence):
+    scorer = importlib.import_module("find_food_test").verified_meal_times
+    settings = {
+        "neural_control": True,
+        "coupling_s": 0.02,
+        "eat_s": 0.4,
+        "food_radius_mm": 1.5,
+        "proboscis_touch_height_mm": 0.06,
+    }
+    rows = [
+        {
+            "input_time_s": 0.02 * i,
+            "food_index": 0,
+            "eating": True,
+            "labellum_on_food": True,
+            "labellum_distance_mm": 0.0,
+            "labellum_height_mm": 0.02,
+            "neural_motor": {"eat": True},
+        }
+        for i in range(40)
+    ]
+    assert scorer(rows, settings) == [0.0, 0.4]
+    rows[-1]["neural_motor"] = {"eat": False}
+    assert scorer(rows, settings) == [0.0]

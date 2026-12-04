@@ -263,6 +263,31 @@ class LegTasteSense:
 
 
 @dataclass
+class LegSweetReceptors:
+    """Local sugar contact stimulates that leg's native MaleCNS LgLG4 receptors."""
+
+    ids: dict
+    rate_hz: float
+    name: str = "leg_sugar_receptors"
+    provenance = Provenance(
+        "measured",
+        "sugar at each tarsus -> its LgLG4 receptor group; firing gain modeled",
+        "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016",
+    )
+
+    def stimulus(self, ctx: StepContext) -> dict:
+        return {
+            neuron: self.rate_hz for foot in ctx.extra["sweet_feet"] for neuron in self.ids[foot]
+        }
+
+    def row(self) -> dict:
+        return {}
+
+    def reset(self) -> None:
+        pass
+
+
+@dataclass
 class WindOnAntennae:
     """Wind direction -> Johnston's organ zone C/E neurons (senses.WindSense)."""
 
