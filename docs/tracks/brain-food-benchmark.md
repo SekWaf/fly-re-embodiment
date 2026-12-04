@@ -1717,6 +1717,49 @@ fast synaptic representation in the model. The result
 distinguishes weak ongoing recruitment from missing
 transmission after recruitment.
 
+The pinned MaleCNS graph has 901 GABAergic contacts from
+MBON09 onto MBON21. It also connects MBON09 to the two
+inhibitory SMP163 cells, which contact DNg97. The largest
+complete paths have synapse counts of 81→23, 72→23, 55→11
+and 54→11. The pairs share the relay-to-motor contact count
+on each side. Neither MBON directly contacts the bound yaw
+or forward cells. The observed MBON21 walking-slowdown
+phenotype can have additional downstream explanations.
+[Walking-initiation preprint](https://pubmed.ncbi.nlm.nih.gov/41332723/) ·
+[MBON activation experiments](https://doi.org/10.7554/eLife.90523)
+
+In a 150-window live development run with the default
+standing-turn response, 38 of 2,257 Kenyon cells that
+connect to MBON09 fired. MBON09 and MBON21 were silent,
+SMP163 fired 32 spikes, and DNg97 and DNg100 were silent.
+Fixed-input recurrent replay reproduced the recorded spikes
+and states within 4.0 × 10⁻¹³ model units. Quadrupling the
+recorded Kenyon input to MBON09 in replay caused 71 MBON09
+spikes and reduced SMP163 from 32 to 27. Cutting MBON09's
+contacts onto SMP163 in that same replay restored the 32
+relay spikes. Both walking output types remained silent.
+Omitting direct APL inhibition of MBON09 produced four
+MBON09 spikes and zero spikes in both walking outputs.
+The replay tests only the recorded outside input and does
+not estimate the effect of recurrent changes in the wider
+sensory circuit or on the moving body.
+
+APL was the largest recorded direct inhibitory input to
+MBON09. The fast graph delivers one spike at all outputs
+of an APL cell. Experiments find spatially restricted,
+graded activity in APL. The public spatial index and the
+pinned count graph each give 146 APL contacts onto MBON09,
+of which 145 are in the gamma or beta-prime lobe. Using
+the two published MaleCNS skeletons and the radius-sensitive
+cable estimate from Amin et al., the median fraction of
+the recorded excitatory APL input reaching those sites
+was 0.128 for body 10540 and 0.147 for body 10977, relative
+to the same inputs without attenuation. This calculation
+uses the recorded subset of cholinergic afferents only and
+does not estimate local voltage or GABA release.
+[Localized inhibition measurements](https://doi.org/10.7554/eLife.56954) ·
+[MaleCNS data and morphology](https://male-cns.janelia.org/download/)
+
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°
 from it. The active and matched odor-blind 30-second trials use the
