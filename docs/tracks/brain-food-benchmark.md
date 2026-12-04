@@ -3058,3 +3058,46 @@ to recover extension-motor activity in this trace. The resource
 parameters were sensitivity probes without direct calibration for
 these synapses. No parameters were changed in the live controller,
 and the replay measured no physical feeding outcome.
+
+#### Foreleg hair-plate input to the extension pathway
+
+Two physical replays matched all 150 body and mouth-geometry
+samples in each seed 24405 recording. In the critical 1.96–2.34 s
+interval before oral taste, the six simulated foreleg coxa joint
+coordinates spanned 0.25–2.48° in the earlier recording and
+3.24–10.04° in the causal recording, which had weaker extension
+recruitment. The recorded joint coordinates have no calibrated
+conversion to the anatomical angles and calcium activity measured
+in the CxHP8 preparation. [Published CxHP8 recordings](https://doi.org/10.5061/dryad.fxpnvx153)
+
+A new 3 s observation-only capture reproduced all 150 original
+samples. All 12 candidate SNpp45 foreleg hair-plate cells were
+silent. Four left-side candidates contributed six anatomical
+contacts to the same AN10B009 cell, body 22499. The exact
+recurrent slice matched observed spikes and sampled state to
+within 7.11 × 10⁻¹⁴ mV. Staggered 20, 60 and 120 Hz spike trains
+in the four receptors, and a synchronous 120 Hz comparison, gave
+identical spike times across the captured recurrent slice. Even
+the synchronous pulse changed the relay's sampled voltage by at
+most 0.96 mV.
+
+An isolated positive control supplied a fixed pulse to body
+22499 itself. At 60 Hz, GNG120 rose from 5 to 33 spikes, while
+MN9 and MN4a stayed at 9 and 8. At 120 Hz, GNG120 rose to 101
+and the motor counts to 17 and 26. These controls show capacity
+downstream of the relay as well as a failure to recruit it through
+the selected hair-plate route. The pulse rates probe sensitivity
+and provide no calibrated model of natural firing. They were used
+only in the recorded neural slice. This development observation
+had zero mouth contact and zero verified meals.
+
+The same slice was tested with foreleg tactile bristle types from
+BANC's cross-dataset annotations. Of 116 published rows, 109 matched
+the pinned atlas by body ID, type and side. Within this slice, ten
+right-side SNta45 cells provided 23 contacts to AN01B004. A recorded
+SNta29 contact led to AN13B002, outside the recurrent slice used for
+this comparison. The 20, 60 and 120 Hz staggered pulse tests of the
+included tactile input left the eight groups' spike totals unchanged,
+including 206 AN01B004 and 9/8 MN9/MN4a spikes. The result applies
+to the recorded direct route into this slice. It leaves pathways
+through other central relays unresolved. [BANC annotation dataset](https://doi.org/10.7910/DVN/7WTH1N)
