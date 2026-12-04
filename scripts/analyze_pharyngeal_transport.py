@@ -6,8 +6,7 @@ import math
 from itertools import pairwise
 from pathlib import Path
 
-from fly_reembodiment.pharynx import CibarialPump
-
+from fly_reembodiment.pharynx import EMPTY_TIME_S, FILL_TIME_S, CibarialPump
 
 EMPTY_MOTORS = ("MN11V", "MN11D")
 DORSAL_FILL_MOTORS = ("MN12D",)
@@ -35,14 +34,18 @@ def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
         for kind in motor_types:
             group = step["groups"][kind]
             for count, offsets in zip(group["spikes"], group["spike_offsets_ms"], strict=True):
-                if len(offsets) != count or any(
-                    not 0 <= offset < step["duration_s"] * 1000 for offset in offsets
-                ) or any(right <= left for left, right in pairwise(offsets)):
+                if (
+                    len(offsets) != count
+                    or any(not 0 <= offset < step["duration_s"] * 1000 for offset in offsets)
+                    or any(right <= left for left, right in pairwise(offsets))
+                ):
                     raise ValueError("Spike times do not match the recorded window")
                 totals[kind] += count
                 if wet:
                     wet_totals[kind] += count
-                    events.extend((step["input_time_s"] * 1000 + offset, kind) for offset in offsets)
+                    events.extend(
+                        (step["input_time_s"] * 1000 + offset, kind) for offset in offsets
+                    )
         if not wet:
             last_fill = None
         for time_ms, kind in sorted(events):
@@ -124,16 +127,154 @@ def replay(folder, *, include_published_leading=False):
     return result
 
 
+def audit_live(folder):
+    """Independently reconstruct transport and attribute swallowed liquid to its source."""
+    from brain_food_benchmark import audit_neural_motor, serving_times
+    from find_food_test import verified_meal_times
+
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    cfg = manifest["config"]
+    if manifest["status"] != "complete" or not cfg.get("native_pharyngeal_transport"):
+        raise ValueError("Live transport audit requires a complete native pharyngeal run")
+    rows = read_rows(folder / "trace.jsonl")
+    dt = cfg["coupling_s"]
+    if not rows or len(rows) != round(cfg["max_duration_s"] / dt):
+        raise ValueError("Incomplete live transport trace")
+    groups = manifest["pharyngeal_motors"]
+    fill_ids, empty_ids = groups["fill_ids"], groups["empty_ids"]
+    if (
+        not fill_ids
+        or not empty_ids
+        or len(set(fill_ids + empty_ids)) != len(fill_ids + empty_ids)
+        or set(empty_ids) != set(manifest["pump_readout"]["ids"])
+        or (groups["fill_time_s"], groups["empty_time_s"]) != (FILL_TIME_S, EMPTY_TIME_S)
+    ):
+        raise ValueError("Invalid pharyngeal motor binding or stroke times")
+    audit_neural_motor(rows, cfg, manifest["pump_readout"])
+    meals = verified_meal_times(rows, cfg)
+    if len(meals) != manifest["metrics"]["verified_meals"]:
+        raise ValueError("Recorded meals disagree with the original contact-and-motor audit")
+    foods = cfg["foods_mm"]
+    if cfg.get("food_meals_per_patch") is not None:
+        _, balances = serving_times(rows, cfg, meals)
+        if balances != manifest["metrics"]["food_bouts_remaining"]:
+            raise ValueError("Recorded serving balances disagree with the original audit")
+
+    pump = CibarialPump()
+    inventory = [0.0] * len(foods)
+    intake = inventory.copy()
+    deliveries = []
+    wet_steps = []
+    previous_source = previous_end = None
+    radius = cfg["food_radius_mm"]
+    max_height = cfg["proboscis_touch_height_mm"]
+    for i, row in enumerate(rows):
+        if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
+            raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
+        source = row["food_index"]
+        if not 0 <= source < len(foods) or row["food_mm"] != foods[source]:
+            raise ValueError(f"Unexpected pharyngeal food source at sample {i}")
+        trace = row.get("pharynx", {})
+        if "contact_geometry_mm" not in trace:
+            raise ValueError(f"Missing fresh mouth geometry at sample {i}")
+        geometry = trace["contact_geometry_mm"]
+        start_d, start_z = geometry["start_distance"], geometry["start_height"]
+        end_d, end_z = geometry["end_distance"], geometry["end_height"]
+        if (
+            not all(math.isfinite(x) for x in (start_d, start_z, end_d, end_z))
+            or min(start_d, end_d) < 0
+        ):
+            raise ValueError(f"Invalid mouth geometry at sample {i}")
+        available = row.get("food_remaining_fraction", 1.0) > 0
+        start_wet = available and start_d <= radius and start_z <= max_height
+        wet = start_wet and end_d <= radius and end_z <= max_height
+        if row["labellum_on_food"] is not start_wet or trace["mouth_wet"] is not wet:
+            raise ValueError(f"Mouth contact disagrees with the live geometry at sample {i}")
+        if source == previous_source and any(
+            not math.isclose(start, end, rel_tol=0, abs_tol=1e-9)
+            for start, end in zip((start_d, start_z), previous_end, strict=True)
+        ):
+            raise ValueError(f"Discontinuous mouth geometry at sample {i}")
+        previous_source, previous_end = source, (end_d, end_z)
+        counts = row["spike_counts"]
+        if any(
+            type(counts.get(cell)) is not int or counts[cell] < 0 for cell in fill_ids + empty_ids
+        ):
+            raise ValueError(f"Missing or invalid pharyngeal motor spikes at sample {i}")
+        fill = any(counts[cell] for cell in fill_ids)
+        empty = any(counts[cell] for cell in empty_ids)
+        if trace["fill_effort"] is not fill or trace["empty_effort"] is not empty:
+            raise ValueError(f"Pharyngeal effort disagrees with the recorded brain at sample {i}")
+
+        liquid_before = pump.liquid_in_chamber
+        aspirated_before = pump.aspirated
+        swallowed = pump.advance(dt, fill_effort=fill, empty_effort=empty, mouth_wet=wet)
+        for key, value in (
+            ("chamber", pump.chamber),
+            ("liquid_in_chamber", pump.liquid_in_chamber),
+            ("swallowed", swallowed),
+        ):
+            if not math.isclose(trace[key], value, rel_tol=0, abs_tol=1e-12):
+                raise ValueError(f"Live pharyngeal {key} disagrees with replay at sample {i}")
+        drawn = pump.aspirated - aspirated_before
+        inventory[source] += drawn
+        intake[source] += drawn
+        # Compression expels the same fraction of fluid from each source in the mixed chamber.
+        fraction = swallowed / liquid_before if swallowed else 0.0
+        delivered = [amount * fraction for amount in inventory]
+        inventory = [amount - out for amount, out in zip(inventory, delivered, strict=True)]
+        deliveries.append(delivered)
+        wet_steps.append(wet)
+
+    total = manifest["metrics"]["pharyngeal_transport_chambers"]
+    if any(
+        not math.isclose(total[key], getattr(pump, key), rel_tol=0, abs_tol=1e-12)
+        for key in ("aspirated", "swallowed")
+    ):
+        raise ValueError("Pharyngeal totals disagree with live trace")
+    steps = math.ceil(round(cfg["eat_s"] / dt, 9))
+    bouts = []
+    for time_s in meals:
+        i = round(time_s / dt)
+        source = rows[i]["food_index"]
+        wet_count = sum(wet_steps[i : i + steps])
+        amount = math.fsum(volume[source] for volume in deliveries[i : i + steps])
+        bouts.append(
+            {
+                "start_s": time_s,
+                "serving": source,
+                "wet_steps": wet_count,
+                "swallowed_from_serving": amount,
+                "transport_verified": wet_count == steps and amount > 1e-12,
+            }
+        )
+    return {
+        "samples": len(rows),
+        "wet_samples": sum(wet_steps),
+        "aspirated_by_serving": intake,
+        "swallowed_by_serving": [math.fsum(col) for col in zip(*deliveries, strict=True)],
+        "bouts": bouts,
+        "transport_verified_bouts": sum(bout["transport_verified"] for bout in bouts),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folders", nargs="+", type=Path)
-    parser.add_argument(
-        "--include-published-leading", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--audit-live", action="store_true", help="Audit live transport by serving.")
+    mode.add_argument(
+        "--include-published-leading",
+        action="store_true",
         help="Include the recorded, published MaleCNS MN12V match in the offline replay.",
     )
     args = parser.parse_args()
     for folder in args.folders:
-        result = replay(folder, include_published_leading=args.include_published_leading)
+        result = (
+            audit_live(folder)
+            if args.audit_live
+            else replay(folder, include_published_leading=args.include_published_leading)
+        )
         print(json.dumps({"trial": folder.name, **result}))
 
 

@@ -236,7 +236,7 @@ def test_neural_control_rejects_external_behavior_overrides(override):
         validate_food_config(config | {override: True})
 
 
-@pytest.mark.parametrize("transport", (False, True))
+@pytest.mark.parametrize("transport", ("off", "live", "carryover"))
 def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     tmp_path, monkeypatch, transport
 ):
@@ -250,6 +250,9 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     from fly_reembodiment.parts import LegSweetReceptors
     from fly_reembodiment.pharynx import PharyngealMotorReadout
     from fly_reembodiment.proboscis import NeckPitchReadout, ProboscisReadout
+
+    carryover = transport == "carryover"
+    use_transport = transport != "off"
 
     class Body:
         proboscis = True
@@ -275,6 +278,8 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
             )
 
         def labellum_tip_mm(self):
+            if carryover and self.time > 0.485:
+                return (5, 0, 0.02)
             return (0, 0, 0.02)
 
         def feet_mm(self):
@@ -294,7 +299,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     class Brain:
         def __init__(self):
             self.readout_ids = ["extend", "pump", "walk", "neck_left", "neck_right"]
-            if transport:
+            if use_transport:
                 self.readout_ids.append("fill")
             self.metadata = {}
             self.stimuli = []
@@ -302,13 +307,16 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
         def step(self, dt, stimulus):
             self.stimuli.append(stimulus)
             sugar = "sugar" in stimulus
+            sample = len(self.stimuli)
+            compress = (4 <= sample <= 15 or sample >= 27) if carryover else sample >= 4
             self.last_spike_counts = {
                 "extend": int(sugar),
-                "pump": int(sugar and len(self.stimuli) > 3),
+                "pump": int(sugar and compress),
                 "neck_left": int(sugar),
             }
-            if transport:
-                self.last_spike_counts["fill"] = int(sugar and len(self.stimuli) <= 3)
+            if use_transport:
+                fill = sample == 24 if carryover else sample <= 3
+                self.last_spike_counts["fill"] = int(sugar and fill)
             return {"walk": 25.0}
 
     sides = {"left": [], "right": []}
@@ -341,13 +349,13 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     config.update(
         navigation="odor",
         neural_neck_pitch=True,
-        max_duration_s=0.8,
+        max_duration_s=1.2 if carryover else 0.8,
         foods_mm=[[0, 0], [5, 0]],
         food_meals_per_patch=1,
         reflected_stride_turns=False,
         record_feet_on_food=True,
     )
-    if transport:
+    if use_transport:
         config.update(connectome="malecns-v1.0", native_pharyngeal_transport=True)
         monkeypatch.setattr(malecns, "annotations", lambda _: None)
         monkeypatch.setattr(malecns, "circuit", lambda _: {"steering_ids": sides})
@@ -361,7 +369,7 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     handoff = next(i for i, row in enumerate(rows) if row["food_index"] == 1)
     assert handoff == 24
     assert all(row["labellum_on_food"] and not row["eating"] for row in rows[:3])
-    assert metrics["food_bouts_remaining"] == [0, 1]
+    assert metrics["food_bouts_remaining"] == ([0, 0] if carryover else [0, 1])
     assert all(row["decided_drive"][0] > 0 for row in rows if row["eating"])
     assert rows[handoff]["command_hz"] > rows[handoff - 1]["command_hz"]
     assert rows[handoff]["proboscis_extension"] > 0
@@ -371,14 +379,34 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     )
     assert brain.stimuli[0]["left_foot"] == 50.0 and "right_foot" not in brain.stimuli[0]
     assert "left_foot" not in brain.stimuli[handoff]
-    if transport:
+    if use_transport:
+        monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+        from analyze_pharyngeal_transport import audit_live
+
         assert manifest["pharyngeal_motors"]["fill_ids"] == ["fill"]
         assert all(row["pharynx"]["swallowed"] == 0 for row in rows[:3])
+        evidence = audit_live(output)
+        assert evidence["swallowed_by_serving"] == pytest.approx(
+            [metrics["pharyngeal_transport_chambers"]["swallowed"], 0]
+        )
+        if carryover:
+            assert len(evidence["bouts"]) == 2
+            assert evidence["transport_verified_bouts"] == 0
+            assert not any(row["pharynx"]["swallowed"] for row in rows[:handoff])
+            assert any(row["pharynx"]["swallowed"] for row in rows[handoff:])
+            return
         assert sum(row["pharynx"]["swallowed"] for row in rows[3:handoff]) == pytest.approx(
             metrics["pharyngeal_transport_chambers"]["aspirated"]
         )
         assert metrics["pharyngeal_transport_chambers"]["swallowed"] > 0
         assert not rows[handoff]["pharynx"]["mouth_wet"]
+        assert evidence["transport_verified_bouts"] == 1
+        rows[1]["pharynx"]["contact_geometry_mm"]["end_height"] = 0.2
+        (output / "trace.jsonl").write_text(
+            "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+        )
+        with pytest.raises(ValueError, match="Mouth contact disagrees"):
+            audit_live(output)
     else:
         assert "pharynx" not in rows[0]
 

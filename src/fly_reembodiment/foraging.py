@@ -1840,7 +1840,8 @@ def run_food_seeking(
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
                 if pharynx is not None:
-                    wet = ctx.extra["labellum_on_food"] and labellum.physical_contact(body, food)[0]
+                    end_contact, end_distance, end_height = labellum.physical_contact(body, food)
+                    wet = ctx.extra["labellum_on_food"] and end_contact
                     swallowed = pharynx.advance(
                         dt,
                         fill_effort=signals["pharyngeal_fill"],
@@ -1848,6 +1849,12 @@ def run_food_seeking(
                         mouth_wet=wet,
                     )
                     row["pharynx"] = {
+                        "contact_geometry_mm": {
+                            "start_distance": labellum.distance_mm,
+                            "start_height": labellum.tip_height_mm,
+                            "end_distance": end_distance,
+                            "end_height": end_height,
+                        },
                         "mouth_wet": wet,
                         "fill_effort": signals["pharyngeal_fill"],
                         "empty_effort": signals["pharyngeal_empty"],

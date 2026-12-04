@@ -767,6 +767,14 @@ independent kinematic calibration target. A per-spike gain requires a
 shared spike-rate calibration between the two experiments.
 [CvN7 validation dataset](https://bitbucket.org/stephenhuston/code_data_gorko_et_al/src/master/figure_2/2fg/)
 
+The validation file marks the light-on interval from 0 to 304 ms. Its
+near-neutral stimulus/control pitch difference was still 10.22° at
+600 ms. A kinematic fit put the release time against its two-second
+search bound. The current simulated response was 5.80° RMS from the
+held-out median curve from 0 to 600 ms. The validation file contains
+head trajectories and light timing. Estimating muscle release would
+also require the corresponding CvN7 spike train after light offset.
+
 #### Wind-related over-hyperpolarization
 
 The 24405 replay held recorded forefoot contact and odor constant and
@@ -1043,7 +1051,11 @@ samples. No meal was verified. The leading cells received zero logged
 GNG174 excitation, and their largest negative input totals during
 contact came from GNG116 and GNG099. These input totals weight spikes
 by synaptic strength and omit membrane integration. The matched arm
-restoring the published leading-cell transmitter remains queued.
+restoring the published leading-cell transmitter completed. It agreed
+with the control at all 100 samples in position, heading, motor
+commands, mouth contact, serving state, recorded spike counts and the
+full pump trace, including exact spike offsets. Both fills stayed
+silent and both transport replays returned zero swallowed liquid.
 
 An offline transport replay that includes the published MN12V recording
 (`scripts/analyze_pharyngeal_transport.py --include-published-leading`)
@@ -1078,6 +1090,22 @@ the registered contact-and-pump endpoint. Intake requires physical
 mouth contact at both ends of the body step. The checkpoint preserves
 chamber state, including any remaining liquid.
 [Swallowing mechanics and motor roles](https://elifesciences.org/articles/88614)
+
+`python scripts/analyze_pharyngeal_transport.py --audit-live RUN_FOLDER`
+checks the registered motor and contact evidence, then reconstructs
+liquid transport from recorded spikes and unrounded mouth geometry at
+both ends of each step. It traces liquid to the serving where it entered
+the chamber. A reported bout has separate transport evidence when all
+its steps maintain contact and the fly swallows liquid from that serving
+during the bout. The carryover regression keeps the old serving's
+liquid assigned to that serving after a food change. The audit also
+rejects a mouth trace contradicted by its end-of-step geometry.
+
+The live chamber pilot on seed 24405 reproduced the original 100 pose,
+command, mouth and motor samples and the full pump recording. The audit
+confirmed five 20 ms windows with contact at both ends. No filling
+motor fired during those windows. Aspiration and swallowing were zero
+for both servings.
 
 #### Search from outside tarsal reach
 
@@ -1118,6 +1146,13 @@ spike threshold is −45 mV. The direct 10 Hz Bolt diagnostic generated
 308–335 spikes over one second and recruited both descending groups.
 These findings distinguish the missing downstream response from silence
 in the upstream Bolt population in this expanded subgraph.
+
+In the one-second active whole-fly trial on seed 24411, AN07B004 emitted
+49 spikes. All 32 recorded Bolt candidates and both descending walking
+groups were silent. Replaying the same 49 spikes into the isolated model
+reproduced that result using two allocations of spike times within the
+20 ms samples. The mixed whole-fly inputs and exact within-window times
+remain unresolved by those replays.
 
 The pinned graph also links midleg tactile and proprioceptive afferents
 to Bolt candidates through the ascending AN04B001 and AN07B004 groups.
