@@ -1093,6 +1093,23 @@ fills final signed arrays directly in source order, and the new
 slow-synapse development trial uses a one-process limit.
 The four partial development traces remain archived.
 
+An isolated 78-cell circuit test used four-second presynaptic pulses
+and kept the graph's existing fast excitation and inhibition. With an
+assumed 40 Hz Poisson input to PFG, the slow PFG connection produced
+148 hDeltaK spikes in the four seconds after pulse offset, compared
+with zero in the fast-only circuit. Direct FB6A/D pulses still left
+hDeltaK inhibited with only the slow PFG connection restored.
+Adding a parallel slow FB6A/D input using the same kinetics and
+assumed current per contact yielded two hDeltaK spikes after the
+40 Hz pulse and 606 after the 80 Hz pulse, compared with zero at
+both rates in the fast-only circuit. The comparison exercises the
+reported slow excitation alongside the existing fast inhibition.
+The selected stimulus rates and per-contact current are diagnostic
+parameters. The slice has no body, simulated odor, or meal score.
+The whole-fly odor-intact and odor-blind development comparison
+uses only endogenous spikes and is queued under the one-process
+memory limit. [Measured circuit responses](https://doi.org/10.1038/s41586-026-11144-9)
+
 #### Foreleg proprioception candidate
 
 Oh et al. found that foreleg CxHP8 was required for the observed
