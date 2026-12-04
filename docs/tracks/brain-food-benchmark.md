@@ -3272,3 +3272,72 @@ groups alone preserved six spikes. The replay identifies upstream
 excitation contributing to the silent extensor response in this
 seed. The live controller, scoring and held-out trials were untouched.
 [MaleCNS GNG226](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/GNG226.html)
+
+#### Brain-driven backward walking in the wide-heading development trial
+
+The current body has a reverse stride for turning, while its native
+speed readout binds forward commands from DNg97 and DNg100. In the
+archived wide-heading trial, the four moonwalker descending neurons
+(MDNs) had a mean rate above 20 Hz in 62 of 150 windows, computed from
+the preceding 250 ms of recorded spikes. The first qualifying window
+was at 0.28 s and the peak was 62 Hz. Published patch-clamp recordings
+associate higher MDN rates with backward walking and show tonic
+activity at rest. [Liessem et al., Figure 5](https://doi.org/10.1016/j.cub.2026.06.045)
+
+The bounded public-data extract contained three complete FlyID
+segments of 221, 117 and 271 seconds. With 250 ms bins and the 3 mV
+spike-prominence cutoff, the three stationary median rates were 8,
+16 and zero Hz. The median rates during retreat faster than 0.5 mm/s
+were 44, 20 and 20 Hz. The cutoff sensitivity checks used 2–4 mV
+with a 5 ms minimum spike interval. We used the first recording's
+stationary 90th-percentile rate of 20 Hz and a fitted linear slope of
+0.01217 mm/s per Hz above it, capped at 1.279 mm/s. On the other two
+complete recordings, the fixed mapping's correlation with signed
+speed was 0.40 and 0.23, and its RMSE improved by 0.026 and 0.007 mm/s
+over zero speed. This small observational check supports the direction
+of the mapping and shows substantial rate variability across flies.
+[Public recording and analysis code](https://doi.org/10.6084/m9.figshare.29625239.v1)
+
+In a separate food-free body test, equal bilateral reverse drives
+of −0.05, −0.10 and −0.15 produced average reverse speeds of 0.062,
+0.778 and 1.656 mm/s over the last 0.6 seconds. Mirroring the leg
+commands at a mean drive of −0.20 produced about −20.4° and +19.8°
+rotation over the same interval, with reverse translation in both
+cases. The experimental readout used the measured speed curve to
+convert the recent MDN spike rate into an opposing stride request.
+It retained the existing forward and yaw readouts. The new actuator
+received only its past spike counts and the calibration. It received
+no sensory labels, food location, or search state.
+
+The archived descending census covered 14–18% of each MDN's signed
+excitatory anatomical contacts and 7–9% of its inhibitory contacts.
+DNpe023 accounted for the largest observed excitatory contacts
+weighted by spikes. Its total during 0.28–1.50 s was 51,696 in the
+thorax-frame wind recording and 35,796 in the head-plane recording.
+The stronger late head-plane MDN activity coincided with the larger
+late DNpe023 total. These counts identify a candidate input for an
+exact replay. The much larger unobserved parent population prevents
+attributing the recorded MDN activity from these counts alone.
+[MaleCNS DNpe023 annotation](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/DNpe023.html)
+
+The live three-second diagnostic used development seed 24411 with
+the same archived stock source and input settings. The first 14
+recorded physical and neural windows matched the stock reference
+exactly after excluding two recorder-only fields. All 150 forward,
+backward and yaw commands independently reconstructed from spike
+counts, including their application in the following physics window.
+The first reverse command appeared at 0.28 s. Twenty decisions had
+a backward component. The change also recruited three forward-readout
+spikes, while the stock trace had zero. Filtering extended those
+three spikes into 116 windows with a positive command over 0.00001.
+The applied common drive peaked at 0.057, with 12 windows at or above
+0.05. The existing food-free body calibration measured 0.037 mm/s of
+forward motion at a bilateral drive of 0.05.
+
+Closest antenna distance increased from 10.109 to 10.476 mm. Net
+yaw fell from 14.38° to 0.60° and signed forward displacement was
+−0.119 mm in the stock run and −0.024 mm in the experimental run.
+Both trials finished with zero foot contact, oral contact, and verified
+servings. Binding this single reverse command altered the closed-loop
+behavior and did not improve approach in this layout. The experimental
+binding remains outside the native controller and frozen benchmark.
