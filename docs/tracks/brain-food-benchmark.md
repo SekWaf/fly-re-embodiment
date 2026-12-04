@@ -3158,3 +3158,60 @@ inlet that reaches liquid during a live pump stroke. Sharing the
 same leg, head and lobe outputs left both requirements unmet in
 the body tests. The static witnesses supply no duration or feeding
 credit.
+
+#### Premotor inputs to the labellar opener
+
+An exact replay of MN7, MN8 and the extension motors reproduced
+the causal seed 24405 motor spikes. A new observation-only run
+recorded the upstream circuit and matched the 150 original body,
+neural and oral probe samples. That run again recorded zero physical
+mouth contact and no ingestion.
+
+During 1.96–2.34 s, the left MN7 pair emitted three spikes and
+the right pair emitted zero. Removing the direct GNG164 and GNG298
+inputs in the recorded slice raised the left count to eight. Removing
+all direct inhibition raised it to 12. Both right-side cells stayed
+silent. Removing the GNG472 pathway into MN7 eliminated all 40 left
+spikes over the three seconds. Exchanging the left and right GNG472
+spike trains left the right MN7 cells silent. Using the female
+FlyWire side proportions while preserving the total male weight of
+those connections yielded four left spikes and zero right spikes.
+These comparisons identify an excitatory recruitment deficit on the
+right under the tested model and recorded inputs.
+[MaleCNS GNG472](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/GNG472.html)
+· [Female FlyWire v783](https://zenodo.org/records/10676866)
+
+Sternum (GNG585) makes 244 contacts onto GNG472 in the pinned
+graph, matching the published pathway. In the causal recording,
+removing those contacts and its direct MN7 contacts left 40 left
+MN7 spikes, with a one-spike redistribution between the two cells.
+GNG557 supplied most of the recorded GNG472 excitation. Removing
+its input in the recurrent slice silenced GNG472 and both labellar
+motor groups, while both extension groups kept their recorded
+counts. Removing just the 97 recurrent contacts between the GNG472
+cells reduced their combined spike count from 300 to 230 and MN7
+from 40 to three. This identifies the pathway supplying the dry
+trace's opening activity. No recorded neuron was disabled in the
+live controller.
+[Published taste pathway, Figure 6J](https://doi.org/10.1016/j.cell.2026.08.016)
+· [MaleCNS GNG557](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/GNG557.html)
+
+Separate replays substituted naturally recorded oral receptor events
+from the earlier 24405 trial over 2.34–3.00 s, including its four
+wet windows. All recorded incoming weights from the substituted cell
+types were covered in the selected slice. The 187 bristle events
+raised left MN7 from 11 to 19 spikes. The 434 sweet-afferent events
+recruited 32 GNG042 spikes, while GNG015 and right MN7 remained
+silent. Adding both receptor streams and the five recorded Sternum
+spikes yielded 20 left MN7 spikes and zero right MN7 spikes. The
+selected circuit's maximum exact sampled state error was
+7.11 × 10⁻¹⁴ mV. The result isolates the response to actual wet-trace
+inputs in a slice with other activity fixed. It measured no new
+physical contact or ingestion.
+
+The two MN6 labellar extensor cells were also silent throughout
+both causal wind traces. The earlier recorded body emitted eight
+MN6 spikes, all before its first wet window, during 1.96–2.34 s.
+This gives a specific additional recruitment discrepancy at the
+mouth. The current geometry has lobe spreading actuators and no
+independent elongation actuator for MN6.
