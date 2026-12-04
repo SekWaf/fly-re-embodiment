@@ -2549,3 +2549,78 @@ motion remains unverified.
 [Feeding experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7896327/)
 [Coxa physiology](https://doi.org/10.1038/s41467-026-69333-z)
 [BANC data](https://doi.org/10.7910/DVN/7WTH1N)
+
+#### Forward activity across the 30-second development trial
+
+The active 24411 development trial completed 1,500 windows. The
+thorax traveled 24.19 mm along its planar path and ended 1.15 mm
+from the start. The nearest antenna stayed at least 9.36 mm from
+the food. Neither mouth contact nor consumption occurred. DNg97
+and DNg100 produced nine and ten spikes respectively. The last
+spike in each group occurred in the 6.66 s input window. From 10 to
+30 s the applied forward component never exceeded 0.00001 drive,
+while the bilateral turn difference did in 594 of 1,000 windows.
+The frozen-source matched odor-blind development arm is running.
+
+#### Spike-frequency adaptation in recorded circuits
+
+Two recurrent replays started from the recorded search and
+near-food traces. Their intact cases reproduced every recorded
+spike before raising the threshold of each simulated neuron after
+its own spikes. At 0.05 mV per spike with 0.2 s decay, search-trace
+DNge129 and SMP163 fell from 463 and 78 spikes to 448 and 76.
+DNg97 fell from four to three and DNg100 stayed at four. In the
+near-food capture, GNG116 fell from 210 to 200 spikes and MN7
+from 40 to 39. The fill and empty motor neurons stayed silent.
+Increasing the threshold jump to 0.10 and 0.20 mV further reduced
+several active inhibitory groups and still produced no increase in
+the forward or pump outputs. The 0.05 mV setting comes from a
+separate simulation and has no cell-specific calibration here.
+The recorded inputs from outside each slice and all body motion
+were held fixed. [Adaptation model](https://elichen.github.io/fly-brain/index.html)
+
+#### Descending recruitment of the published leg circuit
+
+An offline replay recovered the first parameter set from the
+authors' MaleCNS walking-circuit checkpoint. The published signed
+connections uniquely identified the front-left E1, E2 and I2
+neurons in the archived weight matrix. The replay retained the
+three-cell circuit and the checkpoint's 130 leg motor neurons.
+It used archived gain, threshold, rate limit and time constants.
+With the observed DNg100 rates alone, seven motor cells exceeded
+5 Hz at some point over 105 ms, and output decayed to zero.
+With the recorded descending inputs to the three interneurons,
+17 motor cells exceeded 5 Hz and at least one did so during
+2.57 of the 3.00 s. Removing DNg97 and DNg100 from that replay
+retained 2.56 s of activity and 14 motor cells above 5 Hz.
+The peak motor rate was 117.25 Hz in both comparisons. The
+direct descending inputs to the three interneurons used pinned
+MaleCNS v1.0 weights with 20 ms recorded counts. Direct input
+to the motor pool was retained only for the identified DNg100.
+This establishes alternative neural recruitment in an isolated
+rate model. It leaves agonist-antagonist coordination, stable
+gait and closed-loop behavior unverified.
+[Walking circuit study](https://doi.org/10.1038/s41586-026-11195-y) ·
+[Authors' checkpoint archive](https://zenodo.org/records/22260924)
+
+DNge012, DNge027 and the grooming-related DNg62 contributed the
+largest direct excitatory weighted spike counts to E1. Removing
+the recorded DNg12 and DNg62 groups still left 2.54 s with a motor
+cell above 5 Hz. That result does not assign a walking function
+to the remaining active neurons. The full CNS still needs a
+direct leg motor recording to distinguish this reduced model's
+recruitment from the activity in the live simulation.
+
+#### Exact eligibility check in the full CNS solver
+
+A prototype cached the first tick when each cell can fire or
+receive input within its current coupling window. The comparison
+ran both kernels from the same state and sensory input for the
+first 0.4 s of a live development fly with the full pinned
+connectome. At every window the checkpoint arrays, all recorded
+spike times and returned readouts matched exactly. Over the 18
+warmed windows, the reference used 24.52 CPU seconds and the
+prototype 21.53 CPU seconds, a 12.2% reduction. Total wall times
+for the calls were 24.56 and 21.66 seconds. This is a startup
+measurement with full-spike instrumentation. The trial runner
+still uses the reference solver.
