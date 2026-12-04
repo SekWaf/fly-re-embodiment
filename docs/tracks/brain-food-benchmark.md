@@ -447,7 +447,10 @@ mouth. Including both LgLG4 and LgAG2 at 50 Hz increased left foreleg AN01B004 o
 spikes in Bract I/II, Roundup, the extension group or the pharyngeal pump. The downloaded
 graph contains 378 and 245 synapses from AN01B004 to Bract I and II, 319 from Bract II to
 Roundup and 381 from Roundup to MN9 across the corresponding types. The wiring is present
-and the model failed to recruit the pathway with the tested sensory inputs. The ordinary
+and the model failed to recruit the pathway with the tested sensory inputs. Driving both
+foreleg receptor groups together and raising the per-cell rate from 50 to 80 Hz increased
+relay activity up to 52 spikes, with Bract I/II, Roundup, extension and pump still silent.
+The ordinary
 12-second MaleCNS development trial also had zero contacts and zero meals.
 [Taste circuit and receptor mapping](https://doi.org/10.1016/j.cell.2026.08.016)
 · [Gr61a cell responses to sugars](https://doi.org/10.1371/journal.pone.0056304)
