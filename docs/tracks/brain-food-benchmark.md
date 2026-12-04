@@ -662,3 +662,20 @@ forefeet stayed on sugar for all 100 samples. Minimum labellar heights were
 0.308 and 0.309 mm, respectively. Both runs had zero pump spikes, zero
 mouth contacts and zero meals. The effect seen with direct receptor
 stimulation did not carry over to the same seed in the embodied loop.
+
+A separate headless replay held the recorded tarsal contact sequence fixed
+and added the recorded antenna intensities, with wind absent in all arms.
+Over the late 0.40 s, the intact brain produced 177 extension motor spikes
+without odor and 254 with odor. Pump counts were six and two, respectively.
+Silencing Roundup during the replay increased late pump counts to 153 and
+160. Both physical trials had eight extension spikes in the first 0.40 s
+and none in the late window, with no pump spikes. Odor alone did not
+reproduce the loss of extension in the embodied trial.
+
+In a second replay of the first 0.40 s, both arms received the same recorded
+tarsal contacts and odor. Adding the recorded wind rates reduced extension
+spikes from 215 to eight and pump spikes from seven to zero. The 20 ms
+extension totals matched the intact physical trial in all 20 bins. Wind
+rates were replayed at the trace's 0.01 Hz precision. This identifies a
+wind-dependent suppression in this seed and model. Whether the responsible
+pathway reflects fly physiology or the wind encoder remains open.
