@@ -1107,6 +1107,27 @@ confirmed five 20 ms windows with contact at both ends. No filling
 motor fired during those windows. Aspiration and swallowing were zero
 for both servings.
 
+#### Labellar bristle input
+
+The native body model currently drives labellar chemical receptors from
+mouth contact and leaves the bristle mechanoreceptors undriven. Zhou et al.
+found that a coverslip could elicit opening of the labellar lobes after
+proboscis extension. In pinned MaleCNS v1.0, 40 `BM_Taste` mechanoreceptors
+have 211 annotated cholinergic contacts onto MN7, 41 onto MN12D, five onto
+MN8, and four onto MN1. [Zhou et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)
+
+An isolated signed 524-cell slice preserved direct and two-hop paths from
+bristle, labellar sugar and leg sugar cells to the feeding motors. In the
+24405 contact replay, an imposed 20 Hz bristle input during the five wet
+windows recruited two MN7 spikes in each of four repeats. An imposed 60 Hz
+input produced one MN12D spike during contact in two of four repeats. Both
+leading MN12V cells and the MN11D/V emptying groups were silent throughout
+these replay conditions. The bare-surface bristle pulse also failed to
+recruit MN7 in this slice. The bristle rates were sensitivity probes, and
+the wet windows only bounded their timing. Actual deflection, labellar
+movement and closed-loop liquid intake remain unverified. These results
+carry no confirmation score.
+
 #### Search from outside tarsal reach
 
 The native L1/L2 vision active pilot on development seed 24411 finished
