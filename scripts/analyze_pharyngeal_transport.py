@@ -244,6 +244,8 @@ def audit_live(folder):
     stretch_hz = cfg.get("native_pharyngeal_stretch_hz")
     physical_inlet = cfg.get("native_labellar_inlet", False)
     surface_contact = cfg.get("native_labellar_surface_contact", False)
+    previous_effort = False, False
+    causal_feeding = cfg.get("native_motor_timing") == "next_window"
     for i, row in enumerate(rows):
         if not math.isclose(row["input_time_s"], i * dt, rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Discontinuous pharyngeal trace at sample {i}")
@@ -301,8 +303,9 @@ def audit_live(folder):
             type(counts.get(cell)) is not int or counts[cell] < 0 for cell in fill_ids + empty_ids
         ):
             raise ValueError(f"Missing or invalid pharyngeal motor spikes at sample {i}")
-        fill = any(counts[cell] for cell in fill_ids)
-        empty = any(counts[cell] for cell in empty_ids)
+        requested = any(counts[cell] for cell in fill_ids), any(counts[cell] for cell in empty_ids)
+        fill, empty = previous_effort if causal_feeding else requested
+        previous_effort = requested
         if trace["fill_effort"] is not fill or trace["empty_effort"] is not empty:
             raise ValueError(f"Pharyngeal effort disagrees with the recorded brain at sample {i}")
         if stretch_hz is not None:

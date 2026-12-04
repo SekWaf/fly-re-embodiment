@@ -70,6 +70,29 @@ def test_native_audit_rejects_an_externally_forced_stop(sequence):
         benchmark.audit_neural_motor([row | {"spike_counts": {"pump": 0}}], config, pump)
 
 
+def test_native_audit_rejects_same_window_feeding_commands(sequence):
+    benchmark = importlib.import_module("brain_food_benchmark")
+    config = {
+        "native_motor_timing": "next_window", "reflected_stride_turns": True, "coupling_s": 0.02,
+        "neural_neck_pitch": True, "native_labellar_abduction": True,
+    }
+    signals = {
+        "forward": 0.0, "turn_delta": [0.0, 0.0], "proboscis": 0.6, "eat": False,
+        "neck_pitch_rad": 0.15, "labellar_abduction": [0.0, 0.3],
+    }
+    row = {
+        "neural_motor": signals, "drive": [0.0, 0.0], "decided_drive": [0.0, 0.0],
+        "proboscis_extension": 0.0, "applied_neck_pitch_rad": 0.0,
+        "labella": {"motor_activation": [0.0, 0.0]}, "eating": False, "spike_counts": {"pump": 0},
+    }
+    following = row | {"proboscis_extension": 0.6, "applied_neck_pitch_rad": 0.15,
+                       "labella": {"motor_activation": [0.0, 0.3]}}
+    pump = {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
+    benchmark.audit_neural_motor([row, following], config, pump)
+    with pytest.raises(ValueError, match="at sample 0"):
+        benchmark.audit_neural_motor([following], config, pump)
+
+
 def test_stationary_curve_audit_checks_neural_turn_source_and_applied_drive(sequence):
     benchmark = importlib.import_module("brain_food_benchmark")
     motor = importlib.import_module("fly_reembodiment.motor")

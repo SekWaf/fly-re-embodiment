@@ -69,6 +69,7 @@ CHECKPOINT_VERSION = 2  # 2026-11-28: parts-based loop; version 1 runs continue 
 FOOT_GROUND_MM = 0.15  # a foot this low stands on the ground (resting feet sit at 0.06-0.09)
 # Settings that may differ between a saved run and its continuation.
 CONTINUE_FREE = ("max_duration_s", "resume_from", "checkpoint_path", "video")
+STEERING_TIMING = "sense at t; steering command applies to body [t+dt,t+2dt)"
 
 
 def _settings(config: dict) -> str:
@@ -98,7 +99,10 @@ def load_checkpoint(path: Path, config: dict) -> dict:
             f"{path}: checkpoint version {state.get('version')} is not supported "
             "(runs saved before 2026-11-28 continue on commit 13c9c6c)"
         )
-    if state["settings"] != _settings(config):
+    legacy = config.copy()
+    if legacy.pop("native_motor_timing", None) == "next_window":
+        legacy["timing"] = STEERING_TIMING
+    if state["settings"] not in (_settings(config), _settings(legacy)):
         raise ValueError(f"{path}: the run's settings differ from the saved run's")
     return state
 
@@ -1597,8 +1601,16 @@ def run_food_seeking(
                 else ""
             )
         ),
-        timing="sense at t; steering command applies to body [t+dt,t+2dt)",
+        timing=STEERING_TIMING,
     )
+    if neural_control:
+        config["native_motor_timing"] = "next_window"
+        config["timing"] = "sense at t; neural motor commands apply over [t+dt,t+2dt)"
+    saved = load_checkpoint(config["resume_from"], config) if config.get("resume_from") else None
+    if saved is not None and saved["settings"] != _settings(config):
+        config.pop("native_motor_timing")
+        config["timing"] = STEERING_TIMING
+    causal_motors = config.get("native_motor_timing") == "next_window"
     dt = config["coupling_s"]
     reflected_strides = None
     if config.get("reflected_stride_turns"):
@@ -1684,6 +1696,10 @@ def run_food_seeking(
             primary = parts.steering if brain_mode else parts.handmade
             groom_pending = 0.0
             last_signals = {}
+            feeding_rest = {
+                "proboscis": 0.0, "labellar_abduction": (0.0, 0.0), "neck_pitch_rad": 0.0,
+                "pharyngeal_fill": False, "pharyngeal_empty": False,
+            }
             last_mouth_on = None  # labellum on the target food in the last step (None: no sense)
             pending_meal = None
             pharynx = CibarialPump() if config.get("native_pharyngeal_transport") else None
@@ -1709,11 +1725,10 @@ def run_food_seeking(
             initial = body.observe()
             target, pending = 0, (0.0, 0.0)
             first, prior_loop_wall_s = 0, 0.0
-            if config.get("resume_from"):
+            if saved is not None:
                 # Continue a saved run exactly: same settings, every changing state restored.
                 import mujoco
 
-                saved = load_checkpoint(config["resume_from"], config)
                 first, rows, found = saved["next_index"], saved["rows"], saved["found"]
                 if remaining is not None:
                     for event in found:
@@ -1884,6 +1899,7 @@ def run_food_seeking(
                 if approaching:
                     signals["feeding_approach"] = True
                     signals["forward"] = tarsal_approach.forward
+                feeding_motors = (last_signals or feeding_rest) if causal_motors else signals
                 lower = config.get("lower_on_sugar")
                 if lower and chooser.brake is not None:
                     # Stand-in (owner decision 2026-11-30): a fly stopped on sugar lowers its
@@ -1899,7 +1915,7 @@ def run_food_seeking(
                     body, "proboscis", False
                 ):  # the brain's motor neurons move the mouthpart
                     brain_ext = (
-                        signals["proboscis"] if neural_control else signals.get("proboscis", 0.0)
+                        feeding_motors["proboscis"] if neural_control else signals.get("proboscis", 0.0)
                     )
                     extension = (
                         leg_drive.extension(brain_ext) if leg_drive is not None else brain_ext
@@ -1908,9 +1924,10 @@ def run_food_seeking(
                         extension = max(extension, leg_drive.level)
                     body.set_proboscis(extension)
                 if labellar_abduction:
-                    body.set_labellar_abduction(signals["labellar_abduction"])
+                    abduction = feeding_motors["labellar_abduction"]
+                    body.set_labellar_abduction(abduction)
                 if neural_neck_pitch:
-                    body.set_aim(0.0, signals["neck_pitch_rad"], 0.0)
+                    body.set_aim(0.0, feeding_motors["neck_pitch_rad"], 0.0)
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
                 if neural_control:
                     if "forward" not in signals or "turn_delta" not in signals:
@@ -1965,13 +1982,14 @@ def run_food_seeking(
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
                 if labellar_abduction:
-                    row["labella"] = {**body.labellar_pose(), "motor_activation": signals["labellar_abduction"]}
+                    row["labella"] = {**body.labellar_pose(), "motor_activation": abduction}
                 if pharynx is not None:
                     end_lobes = body.labellar_contact_geometry() if labellum.articulated_contact else None
                     end_contact, end_distance, end_height = labellum.physical_contact(body, food, lobes=end_lobes)
                     wet = ctx.extra["labellum_on_food"] and end_contact
                     pump_effort = {
-                        "fill_effort": signals["pharyngeal_fill"], "empty_effort": signals["pharyngeal_empty"],
+                        "fill_effort": feeding_motors["pharyngeal_fill"],
+                        "empty_effort": feeding_motors["pharyngeal_empty"],
                     }
                     transport = {}
                     if labellar_inlet:
@@ -2019,6 +2037,8 @@ def run_food_seeking(
                     row["neural_motor"] = {
                         key: signals[key] for key in ("forward", "turn_delta", "proboscis", "eat")
                     }
+                    if labellar_abduction and causal_motors:
+                        row["neural_motor"]["labellar_abduction"] = signals["labellar_abduction"]
                     if neural_neck_pitch:
                         row["neural_motor"]["neck_pitch_rad"] = signals["neck_pitch_rad"]
                         row["applied_neck_pitch_rad"] = body.neck_pitch_command_rad

@@ -1796,6 +1796,32 @@ fixed and provide no biological basis for changing
 the tested synaptic signs or dropping those inputs.
 [Experimental axonal input study](https://pubmed.ncbi.nlm.nih.gov/42063566/)
 
+The native loop applies extension, neck pitch, labellar
+abduction and both pharyngeal motor efforts from the last
+completed neural window. This aligns their timing with the
+walking outputs and avoids applying later spikes to an
+earlier part of the body trajectory. The motor and transport
+auditors check the applied controls independently. Native
+traces record the timing convention and separate requested
+from applied abduction. Historical runs and checkpoints
+retain their original timing for audit and exact resume.
+
+The 0.1 ms physical replay of the 150-window calibrated
+near-food run matched both archived geometry edges in every
+window. All four boundary-certified exterior contact windows
+had uninterrupted contact at physics cadence. Two inlet
+openings between samples lasted 1.8 and 2.0 ms. The two pump
+muscles were inactive throughout this run. Relative to the
+single-sample encoder, the physics-cadence bristle proxy
+recorded lower total input on both sides and found input in
+five previously silent windows per side. Replaying the same
+recorded feeding requests one window later gave six complete
+surface contact windows and 5.0 ms of open-inlet contact.
+Neither fixed-command replay moved liquid. These replays do
+not test the closed-loop effect of the timing change. The
+registered contact and transport criteria still apply.
+[Labellar reflex timing experiments](https://doi.org/10.1126/sciadv.aaw5141)
+
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°
 from it. The active and matched odor-blind 30-second trials use the

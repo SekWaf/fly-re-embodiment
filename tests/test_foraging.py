@@ -1,6 +1,7 @@
 import json
 import math
 import tomllib
+from itertools import pairwise
 from pathlib import Path
 
 import pandas as pd
@@ -360,8 +361,10 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
                 "walk": 1,
             }
             if use_transport:
-                fill = sample == 24 if carryover else sample <= 3 and transport != "inlet_no_swallow"
+                fill = sample == 23 if carryover else sample <= 3 and transport != "inlet_no_swallow"
                 self.last_spike_counts["fill"] = int(sugar and fill)
+            if use_inlet:
+                self.last_spike_counts["mn7_left"] = int(sugar and sample == 1)
             return {"walk": self.last_spike_counts["walk"] / dt}
 
     config = tomllib.loads((ROOT / "configs/food_neural.toml").read_text(encoding="utf-8"))
@@ -422,6 +425,21 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     manifest = json.loads((output / "manifest.json").read_text())
     assert manifest["pump_readout"] == {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
     assert manifest["speed_readout"] == {"ids": ["walk"]}
+    assert manifest["config"]["native_motor_timing"] == "next_window"
+    assert rows[0]["proboscis_extension"] == rows[0]["applied_neck_pitch_rad"] == 0
+    for previous, row in pairwise(rows):
+        assert row["proboscis_extension"] == round(previous["neural_motor"]["proboscis"], 4)
+        assert row["applied_neck_pitch_rad"] == previous["neural_motor"]["neck_pitch_rad"]
+        if use_transport:
+            assert row["pharynx"]["fill_effort"] is bool(previous["spike_counts"]["fill"])
+            assert row["pharynx"]["empty_effort"] is bool(previous["spike_counts"]["pump"])
+        if use_inlet:
+            assert row["labella"]["motor_activation"] == previous["neural_motor"]["labellar_abduction"]
+    if use_transport:
+        assert not any(rows[0]["pharynx"][action] for action in ("fill_effort", "empty_effort"))
+    if use_inlet:
+        assert rows[0]["neural_motor"]["labellar_abduction"][0] > 0
+        assert rows[0]["labella"]["motor_activation"] == [0.0, 0.0]
     if transport in {"inlet_closed", "inlet_no_swallow"}:
         monkeypatch.syspath_prepend(str(ROOT / "scripts"))
         from analyze_pharyngeal_transport import audit_live
@@ -439,9 +457,6 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     assert rows[handoff]["command_hz"] > rows[handoff - 1]["command_hz"]
     assert rows[handoff]["proboscis_extension"] > 0
     assert rows[handoff]["applied_neck_pitch_rad"] > 0
-    assert all(
-        row["applied_neck_pitch_rad"] == row["neural_motor"]["neck_pitch_rad"] for row in rows
-    )
     assert brain.stimuli[0]["left_foot"] == 50.0 and "right_foot" not in brain.stimuli[0]
     assert "left_foot" not in brain.stimuli[handoff]
     if use_transport:

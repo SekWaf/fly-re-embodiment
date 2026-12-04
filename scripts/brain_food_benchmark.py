@@ -278,10 +278,18 @@ def serving_times(rows, config, verified_meals):
 def audit_neural_motor(rows, config, pump, steering=None, speed=None):
     """Recompute actuator requests and feeding output from the recorded brain trace."""
     previous = [0.0, 0.0]
+    previous_feeding = {}
+    timing = config.get("native_motor_timing")
+    if timing not in (None, "next_window"):
+        raise ValueError("Unrecognized native motor timing")
+    causal_feeding = timing == "next_window"
     neck = config.get("neural_neck_pitch", False)
+    abduction = causal_feeding and config.get("native_labellar_abduction", False)
     required = {"forward", "turn_delta", "proboscis", "eat"}
     if neck:
         required.add("neck_pitch_rad")
+    if abduction:
+        required.add("labellar_abduction")
     if not pump or not pump["ids"] or pump["threshold"] < 1 or pump["window_s"] <= 0:
         raise ValueError("Missing or invalid native pump readout binding")
     pump_ids = set(pump["ids"])
@@ -349,18 +357,22 @@ def audit_neural_motor(rows, config, pump, steering=None, speed=None):
                 config["max_reverse"],
                 forward_only=config.get("forward_only_turns", False),
             )
+        feeding = previous_feeding if causal_feeding else signals
         if (
             row["drive"] != previous
             or row["decided_drive"] != list(drive)
-            or row["proboscis_extension"] != round(signals["proboscis"], 4)
+            or row["proboscis_extension"] != round(feeding.get("proboscis", 0.0), 4)
             or signals["eat"] != pump_active
             or (row["eating"] and not (signals["eat"] and row["labellum_on_food"]))
-            or (neck and row.get("applied_neck_pitch_rad") != signals["neck_pitch_rad"])
+            or (neck and row.get("applied_neck_pitch_rad") != feeding.get("neck_pitch_rad", 0.0))
+            or (abduction and row.get("labella", {}).get("motor_activation")
+                != list(feeding.get("labellar_abduction", (0.0, 0.0))))
         ):
             raise ValueError(
                 f"Actuation or feeding disagrees with the neural readout at sample {i}"
             )
         previous = list(drive)
+        previous_feeding = signals
 
 
 def score(folder, config, arm):
@@ -400,7 +412,7 @@ def score(folder, config, arm):
         speed = manifest.get("speed_readout")
         if config.get("seed") in NATIVE_CONFIRMATION and (steering is None or speed is None):
             raise ValueError(f"Native confirmation is missing steering or walking bindings: {folder}")
-        audit_neural_motor(rows, config, manifest.get("pump_readout"), steering, speed)
+        audit_neural_motor(rows, manifest["config"], manifest.get("pump_readout"), steering, speed)
     contact = next(
         (a["input_time_s"] for a, b in pairwise(rows) if a["feet_on_food"] and b["feet_on_food"]),
         None,
