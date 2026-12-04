@@ -569,3 +569,30 @@ reached 15° but mouth extension stayed below 0.075. Minimum mouth height was
 The combined setup therefore separates the two unresolved stages. Forefoot
 input still fails to recruit reliable reach. The simulated pump can respond
 when the mapped labellar receptors receive sugar.
+
+The next sensitivity test used the identified ascending taste relay AN01B004.
+Scaling its outgoing synapses fourfold in the measured-lobe model left the
+clean-air motor groups silent. Left forefoot sucrose recruited 48 MN9 spikes
+and 67 MN4a spikes. Right forefoot sucrose recruited five MN9 spikes and zero
+MN4a spikes. Bilateral taste recruited 80 and 106, respectively. These are
+model responses to a 0.5 s pulse in development seed 24402.
+
+The MaleCNS dataset has 348 synapses from right Roundup to left MN9 and 25
+in the mirrored route. FlyWire has 472 and 424 for the homologous routes.
+This is an anatomical difference between the two reconstructions with a
+plausible effect on handedness. It does not establish which precise edges,
+if any, account for the simulated response difference.
+[Mapping of the ascending leg-taste circuit](https://doi.org/10.1016/j.cell.2026.08.016)
+
+At the same within-reach position as the earlier body diagnostic, the relay
+gain with measured antennal-lobe exclusions reached a minimum mouth height
+of 0.223 mm. Adding electrical coupling reached 0.158 mm. Both arms finished
+2.00 s with zero verified meals. The gain remains a sensitivity experiment
+because the right-foot response was incomplete and the body result failed.
+
+Deterministic replay reproduced the sampled labellum heights and recorded the
+actual joint angles. At the 0.158 mm minimum the physical neck was pitched
+18.2° down, with rostrum and haustellum at −50.6° and 60.5°. The nearest
+pose thus already had substantial neck pitch. It fell short during partial
+mouth extension, without the sustained full extension of the earlier physical
+envelope check.
