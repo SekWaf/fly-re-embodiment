@@ -820,4 +820,49 @@ excitatory-only unit test reproduced the original spike counts and
 voltages exactly. With the same combined taste, odor and wind
 replay it produced 17 extension spikes and zero pump spikes, with an
 MN9 minimum of −67.3 mV. This verifies a partial motor response with
-the original excitation. The matched physical run is in progress.
+the original excitation. In the matched two-second physical trial,
+both forefeet remained on sugar at every sample. The variant generated
+59 extension spikes. The two pump spikes fell in a single 20 ms input
+window at 1.62 s when the mouth landmark was 0.418 mm high. The minimum
+height was 0.103 mm. The trial produced zero mouth contacts and meals.
+
+A full-conductance replay normalized the same edges at the model's
+−45 mV spike threshold. Taste and odor without wind recruited 110
+extension and two pump spikes in 0.50 s, compared with one and zero
+for the rest-matched conductance replay and 258 and nine for the
+original current replay. With wind present, threshold matching gave
+24 extension spikes, zero pump spikes and an MN9 minimum of −66.6 mV.
+Matching near threshold restored part of the positive control and
+still left the pump silent with all sensory inputs.
+
+The matched 24405 physical sensitivity test used 0.82 of the original
+wind-receptor drive with the arena airflow and odor field held fixed.
+Both front feet stayed on the patch for all 100 samples. Extension
+increased from eight to 96 spikes over two seconds. The minimum mouth
+landmark height fell from 0.308 to 0.104 mm. The trial finished with
+zero mouth contacts, pump spikes and meals. This receptor-dose test
+and the other within-reach diagnostics are excluded from confirmation.
+
+#### Foreleg proprioception candidate
+
+Oh et al. found that foreleg CxHP8 was required for the observed
+enhancement of taste-driven extension by yeast odor. Pratt et al.
+measured stronger CxHP8 calcium responses near the anterior limits of
+coxa rotation and adduction. They traced the foreleg axons through
+the ventral prothoracic nerve. The BANC supplement lists eight CoHP8
+annotations per side in that nerve and nine additional CoHP8 labels
+in the prothoracic leg nerve. MaleCNS v1.0 lists seven left and five
+right SNpp45 cells in the ventral prothoracic nerve. The cross-dataset
+match for one of the extra BANC labels in the prothoracic leg nerve
+points to an untyped MaleCNS hair-plate cell in another nerve. The
+crosswalk therefore does not establish a one-to-one population map.
+The 12 candidate cells have no direct edges to the tested extension,
+pump, or CvN7 motor groups. An excitatory two-hop route through
+AN10B009 aggregates six upstream candidate synapses and one outgoing
+synapse to MN11D. The larger downstream projection from that relay
+is to the GNG120 extension pathway, with 170 synapses. These counts
+identify a route to test. Functional recruitment from physical joint
+motion remains unverified.
+[Feeding experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7896327/)
+[Coxa physiology](https://doi.org/10.1038/s41467-026-69333-z)
+[BANC data](https://doi.org/10.7910/DVN/7WTH1N)
