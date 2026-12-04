@@ -419,9 +419,23 @@ def test_neural_control_does_not_stop_or_reset_motor_readouts_at_a_meal(
     if use_surfaces:
         config.update(native_labellar_surface_contact=True)
 
+    class Replay:
+        def __init__(self):
+            self.rows = []
+            self.spikes = []
+
+        def attach(self, body):
+            assert body.time == 0
+
+        def record_brain(self, observed_brain):
+            assert len(self.spikes) == len(self.rows)
+            self.spikes.append(observed_brain.last_spike_counts.copy())
+
+    replay = Replay()
     output = tmp_path / "run"
-    metrics = foraging.run_food_seeking(config, output, body_factory=Body)
+    metrics = foraging.run_food_seeking(config, output, body_factory=Body, replay=replay)
     rows = [json.loads(line) for line in (output / "trace.jsonl").read_text().splitlines()]
+    assert [row["spike_counts"] for row in rows] == replay.spikes
     manifest = json.loads((output / "manifest.json").read_text())
     assert manifest["pump_readout"] == {"ids": ["pump"], "window_s": 0.2, "threshold": 1}
     assert manifest["speed_readout"] == {"ids": ["walk"]}

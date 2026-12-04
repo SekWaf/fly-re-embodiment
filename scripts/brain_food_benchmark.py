@@ -39,6 +39,7 @@ SEQUENCE_DEVELOPMENT = range(23000, 23004)
 SEQUENCE_CONFIRMATION = range(23100, 23112)
 NATIVE_DEVELOPMENT = range(24000, 24004)
 NATIVE_CONFIRMATION = range(24100, 24112)
+NATIVE_REPLAY_SEEDS = tuple(NATIVE_CONFIRMATION[:3])
 PILOT = {1800: (-60, 1.5), 1801: (60, -1.5), 1802: (-105, -3), 1803: (105, 3)}
 HEADINGS = (-120, -90, -60, 60, 90, 120)
 OFFSETS = (-3, -1.5, 1.5, 3)
@@ -151,6 +152,12 @@ def run(arm, seed, pilot_seconds, motor, *, pfl2=False):
 
 
 def run_config(arm, config, destination, dataset=find_food_test.DATASET):
+    replay = None
+    if config.get("neural_control") and arm == "active" and config["seed"] in NATIVE_REPLAY_SEEDS:
+        from watch_fly import Session
+
+        replay = Session("food", config, window=False)
+        replay.brain_dataset = dataset
     with ExitStack() as interventions:
         if not config.get("neural_control"):
             interventions.enter_context(
@@ -161,7 +168,11 @@ def run_config(arm, config, destination, dataset=find_food_test.DATASET):
             )
         if arm == "no-yaw":
             interventions.enter_context(patch.object(MeasuredSteeringReadout, "read", disconnected))
-        foraging.run_food_seeking(config, destination, dataset)
+        if replay is None:
+            foraging.run_food_seeking(config, destination, dataset)
+        else:
+            metrics = foraging.run_food_seeking(config, destination, dataset, replay=replay)
+            replay.finish_compute(destination, metrics["setup_wall_s"] + metrics["loop_wall_s"])
     print(score(destination, config, arm), flush=True)
 
 

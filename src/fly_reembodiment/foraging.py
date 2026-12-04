@@ -1441,7 +1441,7 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
 
 
 def run_food_seeking(
-    config: dict, output: Path, dataset: Path = DEFAULT_DATASET, *, body_factory=None
+    config: dict, output: Path, dataset: Path = DEFAULT_DATASET, *, body_factory=None, replay=None
 ):
     """Walk to each food patch in turn; the next patch appears once one is eaten."""
     from .physics import FlyGymBody
@@ -1691,6 +1691,8 @@ def run_food_seeking(
             reflected_stride_curves=reflected_strides,
             **mouth_options,
         ) as body:
+            if replay is not None:
+                replay.attach(body)
             for part in parts.all():
                 attach(part, brain, body)
             primary = parts.steering if brain_mode else parts.handmade
@@ -1735,6 +1737,8 @@ def run_food_seeking(
                         remaining[event["food"]] -= 1
                 for row in rows:
                     recorder.append(row)
+                    if replay is not None:
+                        replay.rows.append(row)
                 target, chooser = saved["target"], saved["chooser"]
                 if target >= len(foods):
                     raise ValueError("this run already found every food; nothing to continue")
@@ -1885,6 +1889,8 @@ def run_food_seeking(
                             eating = ctx.eating = False
                             chooser.eating_until = pending_meal = None
                     rates = brain.step(dt, stimulus)
+                    if replay is not None:
+                        replay.record_brain(brain)
                     seen = ReadoutContext(
                         t, dt, eating and not neural_control, brain.last_spike_counts
                     )
@@ -2067,6 +2073,8 @@ def run_food_seeking(
                     }
                 recorder.append(row)
                 rows.append(row)
+                if replay is not None:
+                    replay.rows.append(row)
                 pending = decided
                 last_signals = signals
                 if "labellum_on_food" in ctx.extra:

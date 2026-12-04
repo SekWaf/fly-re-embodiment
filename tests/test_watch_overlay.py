@@ -1,4 +1,5 @@
 import importlib.util
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -107,3 +108,25 @@ def test_malecns_activity_replay_saves_aligned_brain_coordinates(tmp_path, monke
     image, firing_now = replay.brain_raster(0.0, 92, 44, layout)
     assert firing_now == 1
     assert np.any(np.asarray(image)[..., 0] > 200)
+
+
+def test_replay_rebuilds_native_labellar_joints(tmp_path, monkeypatch):
+    config = {
+        "seed": 24405, "foods_mm": [[1, 0]], "coupling_s": 0.02, "max_duration_s": 30,
+        "proboscis": True, "neural_neck_pitch": True, "proboscis_anatomical_hinge": True,
+        "native_labellar_abduction": True, "native_labellar_floor_contact": True,
+    }
+    session = watch_fly.Session("food", config, window=False)
+    session.frames = [(0.0, np.zeros(4))]
+    session.rows = [{}]
+    monkeypatch.setattr(watch_fly.Session, "load", lambda folder, *, window: (session, 0.0))
+    monkeypatch.setattr(session, "bind", lambda body: None)
+    monkeypatch.setattr(session, "render_video", lambda path, **options: path)
+
+    @contextmanager
+    def body_factory(*, labellar_abduction, labellar_floor_contact, **kwargs):
+        assert labellar_abduction and labellar_floor_contact
+        yield SimpleNamespace(sim=SimpleNamespace(mj_data=SimpleNamespace(qpos=np.zeros(4))))
+
+    monkeypatch.setattr(watch_fly, "PLAIN_BODY", body_factory)
+    assert watch_fly.replay_saved(tmp_path, None, None, video=tmp_path / "replay.mp4", eye_view=False) == 0

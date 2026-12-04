@@ -2467,6 +2467,8 @@ def replay_saved(
         proboscis=bool(SESSION.config.get("proboscis")),  # saved poses include its joints
         head_aim=bool(SESSION.config.get("neural_neck_pitch") or SESSION.config.get("proboscis_head_aim")),
         anatomical_hinge=bool(SESSION.config.get("proboscis_anatomical_hinge")),
+        labellar_floor_contact=bool(SESSION.config.get("native_labellar_floor_contact")),
+        labellar_abduction=bool(SESSION.config.get("native_labellar_abduction")),
     ) as body:
         SESSION.bind(body)
         if body.sim.mj_data.qpos.size != SESSION.frames[0][1].size:

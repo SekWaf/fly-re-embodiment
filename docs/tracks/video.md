@@ -50,3 +50,12 @@ in the simulated trial. A 0.24 s MaleCNS smoke clip verified both labeled
 eye views and the outlined brain activity panel at 1280 × 720. That clip
 checks rendering. The three native verification videos require the
 held-out feeding benchmark to pass.
+
+The native benchmark saves poses and whole-brain spike windows from the
+same simulation for the three preselected active seeds 24100, 24101 and
+24102. These files allow the final videos to be rendered from the scored
+runs. The replay uses the native labellar joint and contact settings,
+including the two independent distal mouth hinges. A short offscreen
+fixture with the articulated 80-coordinate body rendered at 1280 × 720
+and 60 fps with the eye labels and brain outlines visible. The fixture
+checks rendering and does not measure feeding performance.

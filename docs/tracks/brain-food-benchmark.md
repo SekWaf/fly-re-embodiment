@@ -2802,3 +2802,26 @@ depression. On a synthetic 60,000-cell, 2.8-million-edge graph, four
 alternating comparisons reduced median CPU time from 1.352 to
 1.141 seconds with the same 17,197 spikes. That timing measures the
 neural kernel and does not estimate full trial speed.
+
+The second emitter was tested independently in 24 fresh development
+layouts, with a stationary concentration probe at the first serving's
+center. The original puff field was continuous at the emitter switch.
+Concentration from the new source exceeded both residual old odor and
+0.01 simulator units for three successive samples in all 24 layouts.
+The first qualifying interval began 0.12–0.64 s after the switch, with
+a median of 0.18 s. Original puffs could persist elsewhere for 0.94–0.98 s.
+This measures the physical availability of odor from the second serving
+and leaves navigation after feeding untested.
+
+In the two 24405 traces, the seeded plume and archived antenna poses
+reproduced the recorded odor concentrations within 9e−16 units. The
+geometry can be partitioned into planar thorax movement, thorax yaw,
+and antenna displacement relative to that yaw frame. Each contribution
+was averaged across the six possible orders of substituting those
+components. From 0.34 to 0.96 s, the relative antenna movement accounted
+for 93.5% of the summed absolute concentration changes. From 0.96 to
+1.96 s, its share fell to 4.0% as thorax translation and yaw dominated.
+The relative component includes head motion and thorax roll and pitch.
+Both complete precontact input replays reproduced the original sampled
+spikes and voltages through 2.34 s. The odor and wind substitutions are
+separate circuit tests and do not determine live feeding performance.
