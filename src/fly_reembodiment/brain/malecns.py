@@ -8,7 +8,7 @@ import pyarrow as pa
 
 from . import antennal_lobe
 from .data import sha256_file
-from .fast import FastBrain
+from .fast import EDGE_BLOCK_ROWS, FastBrain
 
 SOURCE = "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/"
 FILES = {
@@ -170,9 +170,13 @@ def _configure_antennal_lobe(
     table = table.rename(columns={"class": "cell_class"})
     receptor = table.cell_type.str.startswith("ORN_", na=False).to_numpy(dtype=bool)
     local_or_relay = table.cell_class.isin(antennal_lobe.AL_LOCAL_CLASSES).to_numpy()
-    relevant = np.flatnonzero(
-        receptor[pre] | receptor[post] | (local_or_relay[pre] & local_or_relay[post])
-    )
+    relevant_blocks = []
+    for start in range(0, len(pre), EDGE_BLOCK_ROWS):
+        stop = start + EDGE_BLOCK_ROWS
+        left, right = pre[start:stop], post[start:stop]
+        relevant = receptor[left] | receptor[right] | (local_or_relay[left] & local_or_relay[right])
+        relevant_blocks.append(start + np.flatnonzero(relevant))
+    relevant = np.concatenate(relevant_blocks)
     ids = table.index.to_numpy()
     rows = pd.DataFrame(
         {
@@ -186,10 +190,8 @@ def _configure_antennal_lobe(
         rows, table, variant, receptor_factor, feedback_scale
     )
     if (variant, receptor_factor, feedback_scale) != ("source", 1.0, 1.0):
-        weights = np.ones(len(pre))
-        weights[relevant] = factors
-        brain.scale_all_weights(
-            weights,
+        brain.scale_weight_rows(
+            relevant, factors,
             label=(
                 f"MaleCNS antennal lobe {variant}, receptor output x{receptor_factor:g}, "
                 f"remaining feedback x{feedback_scale:g}"

@@ -1121,6 +1121,18 @@ fills final signed arrays directly in source order, and the new
 slow-synapse development trial uses a one-process limit.
 The four partial development traces remain archived.
 
+The native model used by the turning trials contains 24,559,135
+signed connections. A 12-million-connection allocation test
+compared the previous dense setup with a stable source grouping,
+32-bit edge indices, in-place synchronization in bounded blocks
+and sparse weight calibration. The incremental peak Windows
+commit above the input arrays fell from 599.0 to 376.4 MiB.
+The edge targets, row pointers, weights and weight checkpoint
+hashes matched exactly. The result measures graph setup and
+calibration allocations on synthetic connections. A 12 GiB
+development preflight now permits one worker under the same
+shared lock, with the existing 16 GiB default for other callers.
+
 An isolated 78-cell circuit test used four-second presynaptic pulses
 and kept the graph's existing fast excitation and inhibition. With an
 assumed 40 Hz Poisson input to PFG, the slow PFG connection produced

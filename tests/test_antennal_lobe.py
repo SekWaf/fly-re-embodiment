@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 from fly_reembodiment.brain import antennal_lobe as al
@@ -120,10 +121,11 @@ def test_feedback_scale_multiplies_only_the_remaining_feedback():
     assert report["feedback_scale"] == 0.1
 
 
-def test_malecns_calibrates_the_original_signed_edge_rows():
+def test_malecns_calibrates_the_original_signed_edge_rows(monkeypatch):
     class Brain:
-        def scale_all_weights(self, factors, *, label):
-            self.factors = factors
+        def scale_weight_rows(self, rows, factors, *, label):
+            self.factors = np.ones(len(ROWS))
+            self.factors[rows] = factors
 
         def add_gap_junctions(self, pairs, strengths, *, label):
             self.coupling = (pairs, strengths)
@@ -133,6 +135,7 @@ def test_malecns_calibrates_the_original_signed_edge_rows():
     post = table.index.get_indexer(ROWS.post)
     counts = ROWS.synapses.where(ROWS.excitatory, -ROWS.synapses).to_numpy()
     brain = Brain()
+    monkeypatch.setattr(malecns, "EDGE_BLOCK_ROWS", 3)
 
     malecns._configure_antennal_lobe(
         brain,

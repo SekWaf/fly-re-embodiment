@@ -15,6 +15,7 @@ turns this off (unit tests use tiny synthetic brains). A batch can set
 ``FLY_BRAIN_MAX_CONCURRENT`` to a lower process limit while using the same shared slots.
 """
 
+import math
 import os
 import sys
 import time
@@ -134,17 +135,23 @@ def _stderr(message: str) -> None:
     print(message, file=sys.stderr, flush=True)
 
 
-def acquire_brain_slot(label: str = "", poll_s: float = 15.0, log=_stderr) -> None:
-    """Block until this process may run a whole brain; idempotent within a process."""
+def acquire_brain_slot(
+    label: str = "", poll_s: float = 15.0, log=_stderr, *, min_free_gb: float = MIN_FREE_GB,
+) -> None:
+    """Wait for a shared slot and memory headroom. An explicit single worker can use a lower floor."""
     if _held or os.environ.get("FLY_BRAIN_SLOTS") == "0":
         return
     max_concurrent = int(os.environ.get("FLY_BRAIN_MAX_CONCURRENT", MAX_SLOTS))
     if not 1 <= max_concurrent <= MAX_SLOTS:
         raise ValueError(f"FLY_BRAIN_MAX_CONCURRENT must be between 1 and {MAX_SLOTS}")
+    if not math.isfinite(min_free_gb) or min_free_gb <= 0:
+        raise ValueError("min_free_gb must be positive and finite")
+    if min_free_gb < MIN_FREE_GB and max_concurrent != 1:
+        raise ValueError("A smaller memory threshold requires a single worker")
     SLOT_DIR.mkdir(parents=True, exist_ok=True)
     said = False
     while True:
-        if not HOLD_FILE.exists() and _free_gb() >= MIN_FREE_GB:
+        if not HOLD_FILE.exists() and _free_gb() >= min_free_gb:
             free, holders, newest = _slots()
             unslotted = _heavy_pids(holders) - holders
             mine = None

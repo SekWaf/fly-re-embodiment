@@ -45,11 +45,24 @@ REFRACTORY_STEPS = 22  # 2.2 ms / 0.1 ms
 # A neuron within 1e-6 mV of rest in both v and g is set exactly to rest and skipped until its
 # next input (Brian2 keeps integrating it; the difference is far below the 7 mV to threshold).
 SNAP_MV = 1e-6
+EDGE_BLOCK_ROWS = 1 << 20
 
 
 @numba.njit(cache=True)
 def _seed(seed):
     np.random.seed(seed)
+
+
+@numba.njit(cache=True)
+def _stable_source_order(pre, indptr, order):
+    for source in pre:
+        indptr[source + 1] += 1
+    for source in range(1, len(indptr)):
+        indptr[source] += indptr[source - 1]
+    next_row = indptr[:-1].copy()
+    for row, source in enumerate(pre):
+        order[next_row[source]] = row
+        next_row[source] += 1
 
 
 @numba.njit(cache=True)
@@ -299,12 +312,18 @@ class FastBrain:
         self._validate_ids(self.readout_ids, self._index)
         self._readout_idx = np.array([self._index[r] for r in self.readout_ids], dtype=np.int64)
         n = len(selected_ids)
+        if len(pre) and (pre.min() < 0 or pre.max() >= n):
+            raise ValueError("Presynaptic edge index is outside the neuron list")
         self._pre, self._post = pre, post
-        self._order = np.argsort(pre, kind="stable")
+        order_dtype = np.int32 if len(pre) <= np.iinfo(np.int32).max else np.int64
+        self._order = np.empty(len(pre), dtype=order_dtype)
         self._indptr = np.zeros(n + 1, dtype=np.int64)
-        np.cumsum(np.bincount(pre, minlength=n), out=self._indptr[1:])
-        self._csr_post = post[self._order].astype(np.int32)
+        # Group by source without allocating a second whole-graph integer array for sorting.
+        # Preserve the input row order inside each source so summation is bit-for-bit stable.
+        _stable_source_order(pre, self._indptr, self._order)
+        self._csr_post = post[self._order].astype(np.int32, copy=False)
         self._w0 = weights * W_SCALE_MV
+        self._csr_w = np.empty_like(self._w0)
         self.dt_s = 0.0001
         self._seed = int(seed)
         self.metadata = {
@@ -333,7 +352,9 @@ class FastBrain:
         return self._t * self.dt_s
 
     def _sync_weights(self):
-        self._csr_w = self._w[self._order]
+        for start in range(0, len(self._order), EDGE_BLOCK_ROWS):
+            block = slice(start, start + EDGE_BLOCK_ROWS)
+            self._csr_w[block] = self._w[self._order[block]]
 
     def reset(self, seed=None):
         """Clear all activity, delay queue, silencing, model changes and counts; reseed."""
@@ -403,14 +424,14 @@ class FastBrain:
             "seed": self._seed,
             "last_spike_counts": dict(self.last_spike_counts),
             "rng": _helperlib.rnd_get_state(_helperlib.rnd_get_np_state_ptr()),
-            "weights_sha256": hashlib.sha256(self._w.tobytes()).hexdigest(),
+            "weights_sha256": hashlib.sha256(self._w).hexdigest(),
         }
         return state
 
     def set_state(self, state: dict) -> None:
         from numba import _helperlib
 
-        if hashlib.sha256(self._w.tobytes()).hexdigest() != state["weights_sha256"]:
+        if hashlib.sha256(self._w).hexdigest() != state["weights_sha256"]:
             raise ValueError("The saved brain state belongs to different weights")
         for name in self._STATE_ARRAYS:
             if getattr(self, name).shape != state[name].shape:
@@ -609,6 +630,30 @@ class FastBrain:
                 "rows": int(np.sum(factors != 1.0)),
                 "factor_min": float(factors.min()),
                 "factor_max": float(factors.max()),
+            }
+        )
+
+    def scale_weight_rows(self, rows, factors, *, label):
+        """Scale selected rows with the same metadata as a full vector of factors."""
+        rows = np.asarray(rows)
+        factors = np.asarray(factors, dtype=float)
+        if rows.ndim != 1 or rows.dtype.kind not in "iu" or rows.shape != factors.shape:
+            raise ValueError("rows and factors must be matching vectors of indices and weights")
+        if len(rows) and (
+            rows[0] < 0 or rows[-1] >= len(self._w) or np.any(rows[1:] <= rows[:-1])
+        ):
+            raise ValueError("rows must be unique ascending connection indices")
+        if not np.isfinite(factors).all() or np.any(factors < 0):
+            raise ValueError("factors must be finite and nonnegative")
+        self._w[rows] *= factors
+        self._sync_weights()
+        has_untouched = 1.0 if len(rows) < len(self._w) or not len(rows) else None
+        self.metadata["scaled_connections"].append(
+            {
+                "label": label,
+                "rows": int(np.count_nonzero(factors != 1.0)),
+                "factor_min": float(factors.min(initial=has_untouched)),
+                "factor_max": float(factors.max(initial=has_untouched)),
             }
         )
 
