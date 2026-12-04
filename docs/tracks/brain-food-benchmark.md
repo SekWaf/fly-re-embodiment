@@ -2846,8 +2846,7 @@ same zone C/E projection. The existing rates and antennal axis are
 used with the projected magnitude. This geometry follows the
 measured effect of wind acting on the arista and assumes negligible
 response to airflow normal to the head plane. That last assumption
-has no walking-fly calibration here. Matched live development trials
-are testing the change before it can contribute to any benchmark claim.
+has no walking-fly calibration here.
 [Antennal displacement study](https://doi.org/10.1016/j.neuron.2019.03.012)
 
 Recomputing both wind encoders on the same 150 verified physical
@@ -2858,3 +2857,47 @@ a 90th-percentile apparent wind-bearing change of 0.17° from antenna
 translation during 0.34–0.96 s. It rose to 2.66° from 0.96–1.96 s.
 These values describe the recorded motion and airflow model. They
 do not calibrate receptor responses to antenna motion.
+
+The matched three-second live wind trials completed under one source
+hash with only `native_head_frame_wind` differing. The original arm
+reproduced all 150 archived samples. The head-plane arm reduced MN9/MN4a
+from 9/8 to 2/0 spikes and raised the minimum tip height from 0.195 to
+0.402 mm. Both arms retained at least one foot on sugar throughout.
+Both had zero sustained oral contact, zero pump spikes and zero verified
+meals. The head-plane option remains a development perturbation.
+
+A static search at the verified physical poses varied existing oral
+joint angles while preserving the rest of the body. Candidate poses
+had to satisfy the actual wet lobe and open inlet tests without crossing
+the floor. Changing only the pooled extension yielded witnesses at 2
+of 150 causal reference poses. Allowing both lobes to open gave 115,
+and also allowing pitch in the 0–15° command range gave 143. At the
+original neck angles one lobe alone gave 111 left-side and 112 right-side
+witnesses. In the head-plane trial, either lobe alone gave 129 witnesses.
+The lowest tested extension needed for a unilateral witness was 0.725
+in the original arm and 0.700 in the head-plane arm. The largest live
+requests were 0.694 and 0.148, respectively. Each static witness may
+use a different joint position. The search gives no contact duration,
+pump activity or verified meal credit.
+
+The RIKEN source trajectories contain 75 sucrose trials. At a sustained
+100° haustellum threshold, 31 trials from 15 tethered females met the
+analysis criteria. Median 10–90% rises across per-fly medians were 0.195
+and 0.248 s in the 0.25% and 1% sucrose groups. Quartile ranges were
+0.091–0.297 and 0.223–0.370 s, respectively. Sampling was every 50 ms.
+The current pooled command needs about 0.330 s for that rise under a
+saturating target, before any additional body response. The recorded
+joint angles bound the time scale and do not identify muscle constants
+or motor spike rates in walking males.
+[Published trajectory dataset](https://doi.org/10.60178/cbs.20250801-001)
+
+A body replay then reduced the pooled rise constant from 0.15 to
+0.10 s using the same recorded motor spikes and the same causal
+command timing. The unmodified replay reproduced all 150 positions,
+labellar surfaces and inlet records. Faster rise increased the peak
+extension request from 0.694 to 0.816 and lowered the closest tip
+height from 0.195 to 0.153 mm. Both variants had zero wet windows.
+Against the original fixed-pose reach scan, the faster command
+reduced the smallest gap to a sampled feasible extension from 0.143
+to 0.044 but never reached it at the required time. The rate change
+alone remains insufficient in this development replay.
