@@ -4053,3 +4053,99 @@ swallowing. The measured increase in bristle drive advanced filling
 into the first sustained contact interval on this development trace.
 Opening and transport remain unresolved. Production defaults and
 the frozen 30-second cohort are unchanged.
+
+#### Loss of forward command despite odor and upwind alignment
+
+In the archived 30-second active 24411 development trace, the fly
+spent 165 of the final 1,000 windows within 30° of upwind. The
+longest continuous interval was 26.74–30.00 s, with a median
+concentration of 0.1246 in simulation units on the stronger antenna.
+Applied forward drive stayed at zero throughout that interval. The
+matched blind development fly never reached the same heading band
+in the final 20 s and registered 27 forward windows during that
+period. The active trace therefore contains a sustained failure to
+advance even with odor present and a usable body heading. The two
+arms follow different trajectories, so this comparison cannot isolate
+an effect of odor on the forward cells.
+
+The archived heading-cell readout contained at least five EPG
+spikes in 17 of 30 one-second bins and in three of the final 15
+bins. The average left–right phase agreement cosine was 0.117
+across the 13 bins with spikes on both sides. The reconstruction
+used the pinned atlas bridge labels and the published EPG ordering.
+This trace provides too little late activity to establish heading
+tracking accuracy or attribute the forward outage to the compass.
+[Published EPG ordering](https://pmc.ncbi.nlm.nih.gov/articles/PMC10759448/)
+
+An observation-only repeat from the archived whole-CNS source
+snapshot recorded incoming spikes at the original 0.1 ms resolution.
+In the first 125 matched body and neural windows, a recurrent replay
+reproduced every DNg97 and DNg100 spike with maximum sampled state
+error of 2.84 × 10⁻¹³ mV. With the upstream spike trains fixed,
+omitting the VES089 pair's direct input to the four forward cells
+removed all four early DNg100 spikes and two of the four DNg97
+spikes. Omitting the VES005 input alone removed the isolated 2.1717 s
+DNg97 spike. This establishes a contribution from those inputs in
+the recorded local circuit. The replay made no changes to the live
+controller or the benchmark.
+
+In the pinned graph, the strongest excitatory input type to both
+VES089 cells was CL319, and LC18 supplied 444 and 614 predicted
+cholinergic contacts to the left and right CL319 cells. The selected
+compass groups also had two-edge excitatory routes to VES089,
+including PFL3 through LAL193. PFL3 supplied 324 right and 377 left
+cholinergic contacts directly to VES005. The selected DM1/2/4 odor
+projection types and three lateral-horn groups had no direct or
+two-edge route to VES089 at the search threshold of five contacts
+per edge. These anatomical paths identify candidate inputs and
+leave their late functional recruitment open.
+[VES089 atlas](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/VES089.html)
+· [CL319 atlas](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/CL319.html)
+
+In the adjacent 4.68–6.68 s and 6.68–8.68 s intervals, DM1_lPN
+spikes rose from 454 to 535, LHPD2a1 from 142 to 184, VES089 from
+two to three, and CL319 from five to eight. DNg97 and DNg100
+went from one and two spikes to zero in both groups. The summed
+excitation changed by −2.9% for DNg97 and +4.2% for DNg100.
+Summed modeled inhibition fell by 2.3% and 2.1%, respectively.
+VES089 remained active after the cutoff and accounted for 463.4
+units of summed DNg100 excitation in the second interval. These
+counts and weights leave the timing and target cell of each input to
+be tested at the neural integration step.
+
+The completed 10 s repeat matched all 500 archived windows, including
+position, yaw, sensory inputs, applied drive, and the original spike
+counts. A recurrent replay of all monitored cells matched the exact
+spikes with a maximum sampled state error of 7.39 × 10⁻¹³ mV. Across
+the full four-cell replay, omission of VES089 alone reduced DNg97
+from nine spikes to two and DNg100 from ten to one. Thus VES089
+contributed strongly to the early bursts even though it kept firing
+after the walking command cut out.
+
+A 0.1 ms state reconstruction found paired VES089 arrivals at
+6.6704 and 6.6707 s, immediately before the last burst of both DNg100
+cells. Another pair arrived at 8.5838 and 8.5850 s. Across the 20 ms
+following the first arrival in that later pair, the DNg100 voltages
+peaked at −57.65 and −56.90 mV, well below the −45 mV threshold.
+At the second late arrival, both cells' modeled inhibitory states
+were over six times their values at the second arrival in the last
+successful pair. This is a momentary effect at the receiving cells
+despite a small fall in summed inhibition across the two-second
+interval.
+
+Substituting recorded excitation, inhibition, or both from the
+earlier two-second interval did not recover any forward spikes in
+the inner 1.96 s of the later interval. Omitting direct modeled
+negative inputs from GABA-tagged cells in that later interval gave
+22 DNg97 and four DNg100 spikes. Omitting the corresponding
+glutamate-tagged inputs in isolation yielded zero. In a recurrent
+four-cell replay, omitting GNG127, GNG114, GNG031, and AN00A006
+inhibitory inputs together after the cutoff restored one spike in
+each of the four forward cells following the 8.58 s paired arrival.
+No individually tested input omission restored either DNg100 cell.
+These fixed-upstream perturbations test whether the late inputs are
+sufficient to hold the walking neurons below threshold in this
+model. The interventions supply neither a physiological correction
+nor evidence that the fly is walking or finishing a meal. The next
+step is to test the inhibitory timing or its recruitment against
+independent evidence before changing the live controller.
