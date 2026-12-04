@@ -1685,6 +1685,38 @@ AN04B001 spikes and zero AN07B004 spikes. These exploratory inputs
 establish propagation depth for the modeled sensory paths.
 [MaleCNS AN04B001 atlas entry](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/AN04B001.html)
 
+Liessem et al. identified DopaMeander as a dopaminergic pair
+whose activation promotes forward walking with more turning.
+The published FlyWire type AVLP476 maps to MaleCNS 10898
+and 529811. The male atlas has 15,328 annotated outgoing
+contacts from the pair. Of those, 122 reach the 21 cells
+typed as the FlyWire match AN_AVLP_51, part of MaleCNS
+AN10B045. Among the two bound walking types, one direct
+contact reaches DNg100. The fast graph loads incoming signed connections to
+AVLP476 and omits all outgoing dopamine contacts. The paper
+establishes the behavioral effect of activating these cells.
+Their postsynaptic receptor-specific effects and time scales
+remain unresolved.
+[Walking experiments](https://pubmed.ncbi.nlm.nih.gov/42442357/) ·
+[Published cell-type crosswalk](https://github.com/MertErginkaya/DopaMeander/blob/main/DopaMeander_connectivity.R#L67-L75)
+
+An observation-only run reproduced all 150 trace windows
+of the calibrated seed 24411 trial. Its AVLP476 cells emitted
+three and one spikes respectively, and all 31 observed
+AN10B045 cells were silent. The selected recurrent circuit
+reproduced the exact spike times and matched its recorded
+states to within 5.7 × 10⁻¹² model units. Both AVLP078 cells,
+which provide the largest number of anatomical inputs to
+AVLP476, were silent. With the other recorded inputs fixed,
+withholding any of the three largest active inhibitory groups
+or all three together yielded four or five AVLP476 spikes.
+Withholding all incoming inhibition onto AVLP476 yielded
+99 spikes. AN10B045 and the bound walking outputs remained
+unchanged in these replays because AVLP476 output has no
+fast synaptic representation in the model. The result
+distinguishes weak ongoing recruitment from missing
+transmission after recruitment.
+
 The sequential layout sampler generated fresh development seed 24411
 with the first source 10.90 mm away and an initial heading 66.61°
 from it. The active and matched odor-blind 30-second trials use the
