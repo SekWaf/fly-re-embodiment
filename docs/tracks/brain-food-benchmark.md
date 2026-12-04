@@ -1199,8 +1199,12 @@ A real-body regression confirms that rolling the mounted mouth equally
 left and right swaps the clearances. Replaying the 150 recorded 24405
 poses exactly changed four of 19 wet input windows. The mean left/right
 rate went from 54.87/49.68 Hz to 49.71/49.68 Hz. This measures the sensory
-correction on the captured trajectory. Its effect on live feeding is
-pending.
+correction on the captured trajectory. The corrected live development run
+had 16 wet windows versus 19 in the original, two wet MN12D spikes versus
+one, and zero wet MN7, MN8, GNG174, and MN12V spikes in both. Neither
+completed a bout. The original swallowed its chamber liquid after contact
+ended and the corrected run aspirated no liquid. Both used a shared
+external random stream, which can diverge after a receptor changes input.
 
 A headless replay reproduced the recorded body poses and both mouth-height
 measurements at every coupling window on 24405. The candidate sensor
@@ -1375,6 +1379,18 @@ monitored. They produced 837 spikes over 19 wet windows. MN7 and MN8 had
 were silent during the wet windows. A labellar actuator would be needed
 to turn that precontact motor activity into measured lobe motion in the
 simulation.
+
+The opt-in `native_labellar_abduction` adds a physical hinge and servo
+to each labellar lobe. Two pinned MN7 cells on each side drive only that
+side through a 25 ms activation filter, with full target at 100 pooled
+Hz. Outer touch uses the moving lobe surfaces. The inner surface points
+and actual hinge angles are recorded with the motor command. The lobe
+shapes approximate the existing distal mouth envelope. The shape, travel,
+and muscle dynamics are development parameters. A headless body check
+demonstrates unilateral opening and relaxation after the spikes cease.
+The matched embodied development assay keeps this geometry in both arms
+and disconnects only the labellar servo command in its control. [Labellar
+abductor experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC7316511/)
 
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command

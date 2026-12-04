@@ -81,6 +81,16 @@ def pharyngeal_fill_ids(table: pd.DataFrame) -> tuple[str, ...]:
     return (*dorsal, leading)
 
 
+def labellar_abductor_ids(table: pd.DataFrame) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Return the ipsilateral labellar abductor motor cells in left/right order."""
+    motors = table.loc[table.type.eq("MN7") & table.flywireType.eq("CB0762") & table.exitNerve.eq("MxLbN")]
+    left = tuple(motors.index[motors.somaSide.eq("L")])
+    right = tuple(motors.index[motors.somaSide.eq("R")])
+    if len(left) != 2 or len(right) != 2:
+        raise ValueError("The pinned MaleCNS dataset must identify two MN7 abductor cells per side")
+    return left, right
+
+
 def model(
     dataset: Path,
     table: pd.DataFrame,

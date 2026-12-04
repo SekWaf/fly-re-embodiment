@@ -50,6 +50,8 @@ ROSTRUM_SIGN = -1.0
 HAUSTELLUM_SIGN = +1.0
 
 PROBOSCIS_JOINTS = ("c_head-c_rostrum-pitch", "c_rostrum-c_haustellum-pitch")
+LABELLAR_LOBES = ("labellar_left", "labellar_right")
+LABELLAR_SPREAD_RAD = 0.55  # development travel, pending quantitative abduction measurements
 
 # Head and mouth aim (opt-in ``head_aim``): a fly that tastes sugar with a leg aims the proboscis
 # at the touched spot and moves its head toward the sugar (McKellar et al. 2020 eLife 9:e54978,
@@ -102,11 +104,13 @@ def _move_haustellum_hinge(fly) -> None:
 
 
 def make_proboscis_fly(
-    name: str = "fly", colorize: bool = True, head_aim: bool = False, anatomical_hinge: bool = False
+    name: str = "fly", colorize: bool = True, head_aim: bool = False, anatomical_hinge: bool = False,
+    labellar_abduction: bool = False,
 ):
     """FlyGym's legs-only locomotion fly plus the two proboscis joints and their actuators;
     ``head_aim`` also frees the head (yaw, pitch) and the haustellum's sideways swing;
-    ``anatomical_hinge`` keeps the haustellum hinge at its stock place (see above)."""
+    ``anatomical_hinge`` keeps the haustellum hinge at its stock place (see above).
+    ``labellar_abduction`` mounts the paired labellar hinges."""
     from flygym.anatomy import (
         PASSIVE_TARSAL_LINKS,
         ActuatedDOFPreset,
@@ -143,6 +147,8 @@ def make_proboscis_fly(
         kp=45.0,
         forcerange=(-65.0, 65.0),
     )
+    if labellar_abduction:
+        _add_labellar_lobes(fly)
     if not anatomical_hinge:
         _move_haustellum_hinge(fly)
     proboscis = [d for d in made if d.name in PROBOSCIS_JOINTS]
@@ -160,6 +166,36 @@ def make_proboscis_fly(
     if anatomical_hinge:
         _add_joint_membrane(fly)
     return fly
+
+
+def _add_labellar_lobes(fly) -> None:
+    """Mount a pair of independently actuated lobes on the distal haustellum."""
+    import mujoco
+
+    spec = fly.mjcf_root
+    mouth = spec.body("c_haustellum")
+    # Ellipsoids approximate the distal mesh envelope in the bundled FlyGym model.
+    for name, side in zip(LABELLAR_LOBES, (1.0, -1.0), strict=True):
+        lobe = mouth.add_body(name=name, pos=(0.24, side * 0.055, -0.115))
+        joint = lobe.add_joint(
+            name=f"{name}_hinge", type=mujoco.mjtJoint.mjJNT_HINGE, axis=(0.0, 0.0, side),
+            limited=True, range=(0.0, LABELLAR_SPREAD_RAD), stiffness=0.0001,
+        )
+        lobe.add_geom(
+            name=name, type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
+            size=(0.064, 0.052, 0.039), pos=(0.035, side * 0.034, -0.025),
+            mass=0.0000003, contype=0, conaffinity=0, group=2, material=mouth.geoms[0].material,
+        )
+        lobe.add_site(
+            name=f"{name}_inner", pos=(0.067, -side * 0.008, -0.04),
+            size=(0.003, 0.003, 0.003), rgba=(0.0, 0.0, 0.0, 0.0),
+        )
+        motor = spec.add_actuator(
+            name=f"{name}_motor", target=joint.name, trntype=mujoco.mjtTrn.mjTRN_JOINT,
+            ctrllimited=True, ctrlrange=(0.0, LABELLAR_SPREAD_RAD),
+            forcelimited=True, forcerange=(-0.0004, 0.0004),
+        )
+        motor.set_to_position(kp=0.001, dampratio=1.0)
 
 
 def _add_joint_membrane(fly) -> None:
@@ -247,6 +283,46 @@ def labellum_tip_local(mj_model, haustellum_body_id: int) -> np.ndarray:
     """The labellum tip in the haustellum body frame, averaged over its distal vertices."""
     vertices, _ = distal_labellum_surface_local(mj_model, haustellum_body_id)
     return vertices.mean(axis=0)
+
+
+@dataclass
+class LabellarAbductionReadout:
+    """Bilateral muscle activation driven by the corresponding native MN7 spikes."""
+
+    ids_by_side: tuple[tuple[str, ...], tuple[str, ...]]
+    name: str = "labellar_abduction"
+    activation: tuple[float, float] = field(default=(0.0, 0.0), init=False)
+    provenance = Provenance(
+        "brain", "Ipsilateral MN7 spikes drive the labellar hinges. The 100 Hz full effort, "
+        "25 ms activation time constant, joint travel, and reduced lobe shapes are development assumptions.",
+        "McKellar et al. 2020, doi:10.7554/eLife.54978, Figure 9 (MN7 abduction)",
+    )
+
+    def __post_init__(self):
+        left, right = self.ids_by_side
+        if not left or not right or len({*left, *right}) != len(left) + len(right):
+            raise ValueError("Labellar abduction needs distinct left and right MN7 cells")
+
+    @property
+    def readout_ids(self) -> list[str]:
+        return [cell for side in self.ids_by_side for cell in side]
+
+    def read(self, _rates, ctx) -> dict:
+        blend = -math.expm1(-ctx.dt / 0.025)
+        targets = (
+            min(1.0, sum(ctx.spike_counts.get(cell, 0) for cell in cells) / (100 * ctx.dt))
+            for cells in self.ids_by_side
+        )
+        self.activation = tuple(
+            level + blend * (target - level) for level, target in zip(self.activation, targets, strict=True)
+        )
+        return {"labellar_abduction": self.activation}
+
+    def row(self) -> dict:
+        return {}
+
+    def reset(self) -> None:
+        self.activation = (0.0, 0.0)
 
 
 @dataclass

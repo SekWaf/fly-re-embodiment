@@ -473,6 +473,10 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
         raise ValueError("native_pharyngeal_stretch_hz requires live brain feeding and a rate in (0, 10000] Hz")
     if config.get("native_labellar_floor_contact") and not (male_cns and config.get("proboscis")):
         raise ValueError("native_labellar_floor_contact requires MaleCNS and a movable proboscis")
+    if config.get("native_labellar_abduction") and not (
+        male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"
+    ):
+        raise ValueError("native_labellar_abduction requires MaleCNS with a brain-driven proboscis")
     bristles = config.get("native_labellar_bristles")
     if bristles is not None:
         if not (male_cns and config.get("proboscis") and config.get("eating_rule") == "brain"):
@@ -1241,7 +1245,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             LabellumTasteSense,
         )
         from .feeding import load_manifest as feeding_manifest
-        from .proboscis import ProboscisReadout
+        from .proboscis import LabellarAbductionReadout, ProboscisReadout
 
         fm = (
             circuit
@@ -1298,6 +1302,10 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
             from .brain.malecns import pharyngeal_fill_ids
 
             parts.readouts.append(PharyngealMotorReadout(pharyngeal_fill_ids(table), tuple(pump_ids)))
+        if config.get("native_labellar_abduction"):
+            from .brain.malecns import labellar_abductor_ids
+
+            parts.readouts.append(LabellarAbductionReadout(labellar_abductor_ids(table)))
         if (stretch_hz := config.get("native_pharyngeal_stretch_hz")) is not None:
             receptors = table.loc[table.type.isin(PHARYNGEAL_STRETCH_TYPES) & table.entryNerve.eq("aPhN")]
             if set(receptors.type) != set(PHARYNGEAL_STRETCH_TYPES):
@@ -1402,7 +1410,9 @@ def world_ledger(config: dict, plume_mode: bool, wind_mode: bool) -> list[Proven
     if config.get("native_labellar_floor_contact"):
         rows.append(
             Provenance(
-                "hand-made", "Haustellum mesh collides with the flat substrate using FlyGym contacts"
+                "hand-made", "Mouth surfaces collide with the flat substrate using FlyGym contacts"
+                if config.get("native_labellar_abduction") else
+                "Haustellum mesh collides with the flat substrate using FlyGym contacts"
             )
         )
     return rows
@@ -1614,9 +1624,12 @@ def run_food_seeking(
         eyes = parts.needs_eyes
         marks = [(f.x_mm, f.y_mm, f.radius_mm) for f in foods] if eyes else None
         neural_neck_pitch = config.get("neural_neck_pitch", False)
-        mouth_collision = (
+        mouth_options = (
             {"labellar_floor_contact": True} if config.get("native_labellar_floor_contact") else {}
         )
+        labellar_abduction = bool(config.get("native_labellar_abduction"))
+        if labellar_abduction:
+            mouth_options["labellar_abduction"] = True
         with (body_factory or FlyGymBody)(
             seed=config["seed"],
             render=config["video"],
@@ -1627,7 +1640,7 @@ def run_food_seeking(
             anatomical_hinge=bool(config.get("proboscis_anatomical_hinge")),
             spawn_yaw_deg=float(config.get("spawn_yaw_deg", 0.0)),
             reflected_stride_curves=reflected_strides,
-            **mouth_collision,
+            **mouth_options,
         ) as body:
             for part in parts.all():
                 attach(part, brain, body)
@@ -1855,6 +1868,8 @@ def run_food_seeking(
                     if holding or approaching:
                         extension = max(extension, leg_drive.level)
                     body.set_proboscis(extension)
+                if labellar_abduction:
+                    body.set_labellar_abduction(signals["labellar_abduction"])
                 if neural_neck_pitch:
                     body.set_aim(0.0, signals["neck_pitch_rad"], 0.0)
                 # Behaviour chooser (hand-made priority): eat > groom > walk.
@@ -1909,6 +1924,8 @@ def run_food_seeking(
                 }
                 for part in [*parts.senses, *parts.readouts]:
                     row |= part.row()
+                if labellar_abduction:
+                    row["labella"] = {**body.labellar_pose(), "motor_activation": signals["labellar_abduction"]}
                 if pharynx is not None:
                     end_contact, end_distance, end_height = labellum.physical_contact(body, food)
                     wet = ctx.extra["labellum_on_food"] and end_contact

@@ -165,6 +165,27 @@ def test_labellar_bristle_clearance_reflects_with_the_mouth_pose():
 
 
 @pytest.mark.integration
+def test_native_mn7_spikes_open_the_ipsilateral_labellar_hinge():
+    from fly_reembodiment.physics import FlyGymBody
+
+    readout = pb.LabellarAbductionReadout((("left",), ("right",)))
+    with FlyGymBody(seed=1, proboscis=True, anatomical_hinge=True, labellar_abduction=True) as body:
+        body.advance(0.12, (0.0, 0.0))
+        resting_aperture = np.linalg.norm(np.diff(body.labellar_pose()["inner_surface_mm"], axis=0))
+        for step in range(16):
+            spikes = {"left": 2} if step < 8 else {}
+            signals = readout.read({}, ReadoutContext(step * 0.02, 0.02, False, spikes))
+            body.set_labellar_abduction(signals["labellar_abduction"])
+            body.advance(0.02, (0.0, 0.0))
+            if step == 7:
+                pose = body.labellar_pose()
+                left, right = pose["angles_rad"]
+                assert left > 0.35 and abs(right) < 0.04
+                assert np.linalg.norm(np.diff(pose["inner_surface_mm"], axis=0)) > resting_aperture + 0.02
+        assert all(abs(angle) < 0.04 for angle in body.labellar_pose()["angles_rad"])
+
+
+@pytest.mark.integration
 def test_labellar_floor_contact_uses_the_haustellum_geom():
     import mujoco
 

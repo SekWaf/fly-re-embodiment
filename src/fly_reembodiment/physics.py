@@ -33,6 +33,7 @@ class FlyGymBody:
         spawn_yaw_deg: float = 0.0,
         reflected_stride_curves: dict | None = None,
         labellar_floor_contact: bool = False,
+        labellar_abduction: bool = False,
     ):
         """``vision`` adds FlyGym's compound eyes; ``food_marks`` adds (x, y, radius_mm)
         yellow food blobs that only the eyes render (geom group 3, no collisions).
@@ -41,7 +42,8 @@ class FlyGymBody:
         ``anatomical_hinge`` (needs ``proboscis``) keeps the haustellum hinge where the anatomy
         puts it (proboscis.py). ``reflected_stride_curves`` gives reverse steps their own
         foot path while keeping gait phase advancing forward. ``labellar_floor_contact``
-        lets the movable haustellum mesh collide with the flat substrate."""
+        lets the mouth collide with the flat substrate. ``labellar_abduction``
+        adds two independent hinges at the distal mouth."""
         from flygym import Simulation
         from flygym.anatomy import BodySegment, ContactBodiesPreset
         from flygym.compose import FlatGroundWorld
@@ -55,22 +57,25 @@ class FlyGymBody:
 
         if head_aim and not proboscis:
             raise ValueError("head_aim needs proboscis = True")
-        if labellar_floor_contact and not proboscis:
-            raise ValueError("labellar_floor_contact needs proboscis = True")
+        if (labellar_floor_contact or labellar_abduction) and not proboscis:
+            raise ValueError("Labellar movement and contact require proboscis = True")
         self.proboscis = proboscis
         self.head_aim = head_aim
         self._reflected_stride_curves = reflected_stride_curves
         self._proboscis_extension = 0.0
+        self._labellar_control = (0.0, 0.0)
+        self._labellar_actuators = None
         self._aim = {}
         # Lowering the body (stand-in, owner decision 2026-11-30): every tibia flexed by
         # ``_lower_rad`` x level; the level follows its target with ``_lower_tau_s``.
         self._lower_target, self._lower_level = 0.0, 0.0
         self._lower_rad, self._lower_tau_s = 0.0, 0.15
         if proboscis:
-            from .proboscis import HEAD_AIM_JOINTS, make_proboscis_fly
+            from .proboscis import HEAD_AIM_JOINTS, LABELLAR_LOBES, make_proboscis_fly
 
             self.fly = make_proboscis_fly(
-                name="fly", head_aim=head_aim, anatomical_hinge=anatomical_hinge
+                name="fly", head_aim=head_aim, anatomical_hinge=anatomical_hinge,
+                labellar_abduction=labellar_abduction,
             )
             self._aim = dict.fromkeys(HEAD_AIM_JOINTS, 0.0) if head_aim else {}
         else:
@@ -114,21 +119,30 @@ class FlyGymBody:
 
             # Static-body fusion can reorder the geom IDs stored by an explicit mouth pair.
             # A dedicated mask follows the actual mouth and ground geoms through compilation.
-            mouth = world.mjcf_root.geom(f"{self.fly.name}/c_haustellum")
-            mouth.contype |= LABELLAR_FLOOR_CONTACT_MASK
             world.ground_geom.conaffinity |= LABELLAR_FLOOR_CONTACT_MASK
             contact = ContactParams()
-            mouth.priority = 1
-            mouth.friction = [
-                contact.sliding_friction,
-                contact.torsional_friction,
-                contact.rolling_friction,
-            ]
-            mouth.solref = contact.get_solref_tuple()
-            mouth.solimp = contact.get_solimp_tuple()
-            mouth.margin = contact.margin
+            for name in LABELLAR_LOBES if labellar_abduction else ("c_haustellum",):
+                mouth = world.mjcf_root.geom(f"{self.fly.name}/{name}")
+                mouth.contype |= LABELLAR_FLOOR_CONTACT_MASK
+                mouth.priority = 1
+                mouth.friction = [
+                    contact.sliding_friction,
+                    contact.torsional_friction,
+                    contact.rolling_friction,
+                ]
+                mouth.solref = contact.get_solref_tuple()
+                mouth.solimp = contact.get_solimp_tuple()
+                mouth.margin = contact.margin
         self.sim = Simulation(world)
         import mujoco
+
+        if labellar_abduction:
+            model = self.sim.mj_model
+            names = [f"{self.fly.name}/{name}" for name in LABELLAR_LOBES]
+            self._labellar_geoms = np.array([model.geom(name).id for name in names])
+            self._labellar_sites = np.array([model.site(f"{name}_inner").id for name in names])
+            self._labellar_qpos = np.array([model.joint(f"{name}_hinge").qposadr[0] for name in names])
+            self._labellar_actuators = np.array([model.actuator(f"{name}_motor").id for name in names])
 
         self._food_geoms = [
             mujoco.mj_name2id(self.sim.mj_model, mujoco.mjtObj.mjOBJ_GEOM, name)
@@ -258,6 +272,8 @@ class FlyGymBody:
                 np.concatenate([action.joint_angles, mouth]), action.adhesion_onoff
             )
         apply_locomotion_action(self.sim, self.fly.name, action)
+        if self._labellar_actuators is not None:
+            self.sim.mj_data.ctrl[self._labellar_actuators] = self._labellar_control
 
     def set_lowering(self, level: float, tibia_rad: float, tau_s: float = 0.15) -> None:
         """Lower the body: target level 0 (normal) .. 1 (every tibia flexed by ``tibia_rad``,
@@ -278,6 +294,27 @@ class FlyGymBody:
         if not math.isfinite(extension):
             raise ValueError("proboscis extension must be finite")
         self._proboscis_extension = min(1.0, max(0.0, float(extension)))
+
+    def set_labellar_abduction(self, activation: tuple[float, float]) -> None:
+        """Apply left and right abductor activation to the mouth hinges."""
+        from .proboscis import LABELLAR_SPREAD_RAD
+
+        if self._labellar_actuators is None:
+            raise RuntimeError("The body has no labellar hinges")
+        left, right = activation
+        if not all(math.isfinite(value) and 0.0 <= value <= 1.0 for value in (left, right)):
+            raise ValueError("Labellar abductor activation must be in [0, 1]")
+        self._labellar_control = left * LABELLAR_SPREAD_RAD, right * LABELLAR_SPREAD_RAD
+
+    def labellar_pose(self) -> dict:
+        """Actual joint angles and inner surfaces in world coordinates."""
+        if self._labellar_actuators is None:
+            raise RuntimeError("The body has no labellar hinges")
+        data = self.sim.mj_data
+        return {
+            "angles_rad": data.qpos[self._labellar_qpos].tolist(),
+            "inner_surface_mm": data.site_xpos[self._labellar_sites].tolist(),
+        }
 
     def set_aim(self, head_yaw: float, head_pitch: float, mouth_yaw: float) -> None:
         """Command the head's turn and nod and the mouth's sideways swing (rad, joint frames;
@@ -324,6 +361,11 @@ class FlyGymBody:
         if self._tip_local is None:
             raise RuntimeError("Body constructed without a proboscis")
         d = self.sim.mj_data
+        if self._labellar_actuators is not None:
+            vertical = d.geom_xmat[self._labellar_geoms].reshape(2, 3, 3)[:, 2]
+            sizes = self.sim.mj_model.geom_size[self._labellar_geoms]
+            support = np.linalg.norm(vertical * sizes, axis=1)
+            return tuple((d.geom_xpos[self._labellar_geoms, 2] - support - reach_mm).tolist())
         b = self._haustellum_body
         vertical = d.xmat[b].reshape(3, 3)[2]
         z = d.xpos[b, 2]
