@@ -2627,6 +2627,14 @@ still uses the reference solver.
 
 #### Live leg motor output and body load
 
+The matched 30-second odor-blind development trial for seed 24411 also
+completed. Both arms used the same source and input configuration apart
+from the assigned arm and odor disconnection. Neither arm made oral
+contact or finished a serving. Closest antenna-midpoint distances were
+9.36 mm with odor and 9.83 mm without. The last DNg97/DNg100 spikes were
+at 6.66 s with odor and 7.82 s without. This single matched seed establishes
+that late loss of forward drive also occurs with odor input disconnected.
+
 In the completed thirty-second active development trace, the antennae
 continued recording odor after the forward-readout cells stopped
 spiking. The mean of the larger of the two antenna concentrations was
