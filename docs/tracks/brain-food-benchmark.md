@@ -2958,3 +2958,25 @@ Against the original fixed-pose reach scan, the faster command
 reduced the smallest gap to a sampled feasible extension from 0.143
 to 0.044 but never reached it at the required time. The rate change
 alone remains insufficient in this development replay.
+
+#### Causal oral actuation at the neural tick
+
+The baseline applies mouth and neck commands at the next 20 ms
+coupling boundary. A diagnostic replay instead used the actual
+0.1 ms spike timestamps. It retained the 20 ms rate window and
+the same activation constants, updating both causally at each
+physics step after the corresponding neural tick. Leg commands
+and the world were fixed. The original replay reproduced all
+150 body and mouth poses, odor samples and foot-contact labels.
+
+The timestamped mouth-only arm used 17 extension and 40 left
+abduction spikes. Its minimum tip height was 0.1984 mm, compared
+with 0.1955 mm in the reference. Including the 81 exactly recorded
+neck spikes gave 0.1983 mm. Neither variant touched liquid at a
+sample boundary. Adding neck timing changed antenna concentration
+by a mean absolute 0.00239 plume units, with a maximum of 0.01981
+at 2.04 s and one changed foot-contact sample. In the earlier
+0.34–0.96 s interval the mean difference was 0.000134 plume units.
+This body-only result measures reach and changed sensory input
+under the recorded commands. The effect of that input on live
+brain recruitment requires a closed-loop comparison.
