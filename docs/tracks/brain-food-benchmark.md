@@ -679,3 +679,49 @@ extension totals matched the intact physical trial in all 20 bins. Wind
 rates were replayed at the trace's 0.01 Hz precision. This identifies a
 wind-dependent suppression in this seed and model. Whether the responsible
 pathway reflects fly physiology or the wind encoder remains open.
+
+#### Replication in the embodied loop
+
+Both forefeet remained on sugar in all 100 samples of each matched 2 s
+development run. The control removed receptor drive from Johnston's
+organ while retaining the same wind field, odor and brain. Pump totals
+include every MN11D/V spike in the trial.
+
+| Seed | Wind receptors | Minimum landmark height (mm) | Longest mouth contact (s) | Pump spikes | Verified meals |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 24407 | Active | 0.495 | 0.00 | 0 | 0 |
+| 24407 | Disconnected | 0.056 | 0.06 | 32 | 0 |
+| 24408 | Active | 0.486 | 0.00 | 0 | 0 |
+| 24408 | Disconnected | 0.059 | 0.02 | 39 | 0 |
+
+The deterministic body replay reproduced the logged heights within
+0.00051 mm at all 200 samples of the disconnected trials. At the 24407
+minimum, the neck pitched down 18.23°. The angle fell to 15.05° at the
+first missed sample after contact while the two mouth joint angles
+changed by less than 0.12°. In 24408 the neck pitched down 14.51° at
+contact and 13.76° at the next sample, again with nearly constant mouth
+joint angles. Head and body pose require attention even when the
+proboscis is almost fully extended.
+
+The annotated model drives 157 left and 110 right zone-E cells and 46 left
+and 22 right zone-C cells. The public dataset also lists seven left and 95
+right Johnston's organ cells with an unresolved zone. The driven-count
+asymmetry alone cannot distinguish anatomy from incomplete typing.
+No mapped C/E neuron connects directly to the measured taste groups or
+mouth motor neurons. Three-edge candidates include pIP1 through DNge031,
+GNG582 and DNg90 toward extension circuits, and GNG494 through GNG063
+and MNx01 toward the pump. In the 24405 wind replay, cutting the named
+pIP1 outputs raised extension counts from eight to 17 in the first
+0.40 s. Cutting the named GNG494 outputs reproduced the intact counts.
+Both cuts left the pump silent.
+[MaleCNS pIP1 connectivity](https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/types/pIP1_L.html)
+
+Yorozu et al. Figure 5b puts zone-E population calcium at about 0.28 at
+0.01 m/s, 0.47 at 0.05 m/s and 0.52 at 0.5 m/s. The model plume uses
+0.04 m/s downwind before crosswind meander. The figure supports a
+substantial response at this speed and gives no absolute rate per cell.
+In a fresh-seed onset replay, applying an illustrative 0.82 multiplier
+for the interpolated relative response gave 71 extension spikes versus
+35 at the current wind setting. Both had zero pump spikes. This test
+does not calibrate the conversion from calcium to spikes.
+[Wind-receptor measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755041/)
