@@ -1696,13 +1696,18 @@ zero mouth contacts and zero meals. The brief comparison identifies an
 effect on motor recruitment at this start without establishing search
 or feeding performance.
 
-On fresh development seed 24412, the temporal arm started with a heading
-120.86° from the first patch bearing and completed 150 samples over three
-seconds. Horizontal displacement was 0.103 mm, the closest recorded
-antenna distance from the food was 12.20 mm, and there were zero mouth
-contacts or meals. The instantaneous arm is pending. This observation
-shows that the filtered input alone did not produce a search trajectory
-from this spawn.
+On fresh development seed 24412, both arms started 120.86° from the first
+patch bearing and completed 150 samples over three seconds. Both recorded
+positive odor at one or both antennae in every sample. The temporal arm
+recorded one DNg97 and two DNg100 spikes. The instantaneous arm recorded
+one DNg97 spike and zero DNg100 spikes. Their peak normalized forward
+commands were 0.0614 and 0.0205, respectively. Each fly ended less than
+0.04 mm from its first recorded horizontal position, and neither antenna
+came within 12.18 mm of the food. Both arms scored zero mouth contacts
+and zero meals. The manifests matched in source fingerprint and settings
+apart from the vision encoder. The temporal change increased peak drive
+in this short diagnostic, and both arms failed to initiate sustained
+walking toward food. No held-out layout was used.
 
 In the replay of the first two seconds of the original search,
 only three right-midleg windows in the odor-intact arm crossed
@@ -1713,6 +1718,16 @@ a foreleg study. It leaves open the extent of tonic input from
 position-sensitive claws, which remains distinct from the
 movement-sensitive hooks in behaving flies.
 [Leg feedback recordings](https://doi.org/10.1038/s41586-025-09554-2)
+
+The pinned MaleCNS graph contains 89 SNpp50/51 candidates with midleg or
+hindleg nerve entry. Eighty-eight carry a proprioceptive annotation and
+one is listed as unknown sensory. No candidate made a direct connection
+to the mapped DNg97 or DNg100 walking cells. In the left midleg, SNpp50
+has eight contacts to an excitatory AN10B021 relay with 14 and 11 contacts
+to two DNg100 cells. The candidate groups also have routes through
+inhibitory relays to DNg100 and DNg97. The connection signs alone cannot
+predict whether normal joint feedback helps initiate walking. The sensor
+mapping, joint-angle response and closed-loop effect remain unverified.
 
 #### Foreleg proprioception candidate
 
