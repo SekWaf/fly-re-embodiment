@@ -41,3 +41,12 @@ uv run --frozen python scripts/watch_fly.py --replay RUN --layout brain --camera
 ## Result
 
 Default rendered as a full 30 s MP4 (60 frames per second, 1280 x 720): `docs/results/2026-11-28-fly-video-new-camera.mp4` (not in git).
+
+The native MaleCNS replay retains the recorded neck joints and stores
+the matching brain soma coordinates alongside the spike windows. The
+brain panel plots MaleCNS IDs in their own anatomical coordinates.
+The eye views remain labeled as replay images when vision was disabled
+in the simulated trial. A 0.24 s MaleCNS smoke clip verified both labeled
+eye views and the outlined brain activity panel at 1280 × 720. That clip
+checks rendering. The three native verification videos require the
+held-out feeding benchmark to pass.

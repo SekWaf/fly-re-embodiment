@@ -1802,13 +1802,14 @@ class Session:
         cam = mujoco.MjvCamera()
         self.setup_camera(cam)
         cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+        camera_name = self.camera_style.name if self.camera_style is not None else "classic"
+        tag = f"{self.layout}-{camera_name}" if self.friendly else self.mode
         paths = []
         for t in times:
             self.set_state(t)
             if self.scene == "walk":
                 cam.lookat[:] = self.data.xpos[self.thorax_id]  # free camera: re-aim each still
             frame = self.render_frame(renderer, cam, float(t), width, height)
-            tag = f"{self.layout}-{self.camera_style.name}" if self.friendly else self.mode
             path = folder / f"{self.scene}-{tag}-{t:.2f}s.png"
             Image.fromarray(frame).save(path)
             paths.append(path)
