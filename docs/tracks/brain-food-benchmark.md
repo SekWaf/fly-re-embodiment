@@ -956,6 +956,18 @@ emptying spikes. The fly's motion, neural motor commands, contacts,
 and remaining food matched the baseline at every sample. Both arms
 scored zero meals. The ablation is excluded from the benchmark.
 
+A reduced cibarial chamber replays the recorded MN12 expansion and
+MN11 compression with liquid intake possible only during physical
+mouth contact. The model uses approximate 91 ms filling and 54 ms
+emptying strokes from the wild-type data. It conserves liquid and
+uses chamber volumes as its unit. Saturating active bins for the
+diagnostic gave zero transferred volume for the intact arm. The
+ablation gave zero with concurrent effort and 0.110 chamber volumes
+when either motor phase was assigned the first half of a shared
+20 ms bin. These estimates depend on the assumed within-bin effort
+and order. The replay is observational and leaves meal scoring alone.
+[Measured pump phases](https://elifesciences.org/reviewed-preprints/88614v2/figures)
+
 #### Search from outside tarsal reach
 
 The sequential layout sampler generated fresh development seed 24411
@@ -1032,6 +1044,16 @@ the existing pooled live output and applies no position or odor input
 to the motor mapping. The exact curve is recorded in both new matched
 development manifests. Their behavioral comparison is pending.
 [Activation study and source data](https://doi.org/10.1038/s41586-024-07854-7)
+
+The existing 199°/s gain was originally measured on steady turns
+after forward walking. It overpredicts weak opposed-stride turns
+from rest. At bilateral drive differences of 0.20 and 0.30, measured
+settled turn rates averaged 3.42°/s and 6.92°/s over mirrored signs,
+versus 39.8°/s and 59.7°/s under the current mapping. One second of
+the active development trace contains a signed request of 19.91°
+and 0.77° of actual yaw. This identifies a body calibration mismatch.
+The measured-pivot replay tests a new mapping on the same recorded
+neural command in an empty arena.
 
 #### Foreleg proprioception candidate
 
