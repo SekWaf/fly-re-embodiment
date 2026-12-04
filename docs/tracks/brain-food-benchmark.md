@@ -997,7 +997,23 @@ loading the connection rows. It uses the existing negative sign
 assumption at central targets and preserves contacts, timing,
 sensory input and motor decoding. A synthetic graph verified
 restoration of omitted output and the sign change while preserving
-an unrelated inhibitory input. The matched body result is pending.
+an unrelated inhibitory input. In the matched two-second body
+trial, the variant made zero mouth-contact samples and emitted two
+MN11D spikes and zero MN11V or MN12D spikes. The intact trial made
+seven mouth-contact samples and emitted 253 MN11D/V spikes and
+zero MN12D spikes. The two earliest MN11D spikes appeared in both
+trials. The corrected trial's exact timestamps were 64.8 and
+65.5 ms. The neck command diverged at 0.18 s, before the first
+mouth contact in the intact trial. The lowest mouth height was
+0.148 mm with the variant and 0.014 mm in the intact trial. Both
+scored zero meals and zero swallowed volume in the reduced replay.
+Applying the model's negative glutamate sign across these motor
+outputs did not restore reach or pumping under these conditions.
+Neither early MN11D cell directly targets the measured extension
+or neck motor groups. The two signed two-hop paths with at least
+five contacts on each leg both run through inhibitory GNG001 to
+MN9. No single direct anatomical path explains the early change
+in neck output.
 [Motor transmitter and receptor measurements](https://doi.org/10.1038/s41593-026-02412-y)
 
 #### Search from outside tarsal reach
@@ -1157,6 +1173,35 @@ parameters. The slice has no body, simulated odor, or meal score.
 The whole-fly odor-intact and odor-blind development comparison
 uses only endogenous spikes and is queued under the one-process
 memory limit. [Measured circuit responses](https://doi.org/10.1038/s41586-026-11144-9)
+
+#### Recorded commands through the walking circuit
+
+The three left front-leg interneurons in the most frequent MaleCNS
+pruning result of Pugliese et al. all map directly to the pinned
+v1.0 dataset. An isolated signed graph retained those cells, both
+pairs of DNg100 and DNg97 descending neurons, and 66 annotated
+left foreleg motor neurons. The native solver replayed exactly the
+ten DNg100 and six DNg97 spikes across the six seconds of the
+four-hour hunger development trace. Their within-window timing
+was inferred from recorded 20 ms counts and tested at two
+placements in each interval. Both placements yielded two motor
+spikes and no sustained motor output. A direct isolated 50 Hz
+Poisson input to the left DNg100 produced 45 motor spikes and one
+motor cell with a 12.75 Hz spectral peak. The published work
+tested broader leg motor pools and examined optogenetic walking
+in live flies. This comparison shows sparse
+recruitment by the recorded descending signal in this slice.
+[Walking circuit study](https://doi.org/10.1038/s41586-026-11195-y)
+
+In the replay of the first two seconds of the original search,
+only three right-midleg windows in the odor-intact arm crossed
+50°/s in either direction after the first 0.2 s. Neither midleg
+in the blind arm crossed that speed after settling. This uses
+the 20 ms body samples and a diagnostic velocity threshold from
+a foreleg study. It leaves open the extent of tonic input from
+position-sensitive claws, which remains distinct from the
+movement-sensitive hooks in behaving flies.
+[Leg feedback recordings](https://doi.org/10.1038/s41586-025-09554-2)
 
 #### Foreleg proprioception candidate
 
