@@ -2160,6 +2160,31 @@ interrupted mouth contacts. This fixed-body comparison holds the
 inputs from the rest of the brain at their recorded values. It leaves
 open the effect of finer sensing on the fly's closed-loop posture.
 
+The exact body replay also located every contact loss during the
+zero-forward pivot. At all four exits the lowest labellar points
+were still within 0.83 mm of the center of the 1.5 mm patch, and
+the entire mouth surface was above the liquid film. In the last
+5 ms before each loss, vertical torso translation raised the lowest
+lobe by 16.5, 28.7, 12.6, and 6.9 µm, respectively. It was also the
+largest upward contribution over the 1 ms and 10 ms comparisons.
+In the replay with feeding commands delayed one window, torso lift
+dominated the first two losses and proboscis retraction dominated
+the last two over the 5 ms comparison. These are kinematic
+decompositions of the archived motion.
+
+The reverse leg trajectory was originally fitted at drive amplitude
+0.43 and scaled in joint space. At amplitude 0.20 the vertical
+foot-target error across six legs and 192 phases was 4.83 µm RMS,
+with a maximum positive error of 25.25 µm. A fixed-command body
+replay instead interpolated fits calculated at eight positive
+amplitudes. Over 2.30–2.60 s, the torso's peak-to-peak vertical
+motion decreased from 129.5 to 122.1 µm and yaw changed from
+2.69° to 2.55°. The longest contact increased from 64.9 to
+66.8 ms, and both versions still lost contact four times. The
+off-amplitude reflection error accounts for little of the loss
+on this trace. The replay used the same neural recordings
+and supplied no food information to the gait controller.
+
 #### A missing recurrent path for sustained walking
 
 Lanz et al. found that slow recurrent excitation from PFG to
