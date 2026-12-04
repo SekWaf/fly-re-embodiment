@@ -3484,3 +3484,75 @@ coactivation with DNg100 improved stepping frequency and tripod
 coordination. Pairing DNg100 with DNg97 produced the largest speed gain.
 These results support checking joint recruitment when walking resumes.
 [Optogenetic coactivation experiments, Figure 4](https://doi.org/10.64898/2026.04.29.721658)
+
+#### Timing checks and an identified sensory configuration bug
+
+Exact-input replays shifted the entire excitatory stream by −40 to
++40 ms and separately dispersed presynaptic phase by ±5 ms across 12
+draws. Every timing variant preserved each target's excitatory
+impulse. Reported spike counts exclude the first and last 40 ms. The
+wide-start stock layout produced at most one DNg97 spike under any
+variant and never a DNg100 spike. Both groups stayed silent in the
+leg-feedback layout. The 0.8-second temporal-vision development
+recording of seed 24412 provided a positive timing check. Its one
+DNg97 spike and two DNg100 spikes ranged from zero to six and zero to
+seven, respectively, under the pooled shifts. The effect of these
+timing changes depended on the recorded circuit state.
+
+Separate decay constants were tested with peak-matched and
+charge-matched events. The 1.7 and 2.8 ms excitatory anchors come from
+cultured pupal neurons and adult Kenyon-cell input, respectively. The
+2.67, 5.4, and 9.3 ms inhibitory examples come from pupal and embryonic
+cell cultures. These recording types delimit a sensitivity screen.
+The walking and oral motor neurons' own constants remain unmeasured.
+No wide-start arm produced more than one walking spike under any
+variant. In the dry near-food replay, both tested pump groups remained
+silent, and charge-matched variants reached at most 14 MN9 and 15 MN4a
+spikes from the nine and eight stock spikes. This screen supplies no
+working change to walking or ingestion.
+[Adult excitatory recordings](https://doi.org/10.1152/jn.01283.2007) ·
+[Pupal synaptic currents](https://doi.org/10.1523/JNEUROSCI.23-27-09246.2003) ·
+[Embryonic inhibitory recordings](https://doi.org/10.1523/JNEUROSCI.23-11-04625.2003)
+
+Kim et al. identified PD2a1/b1 and PV5a1 as sustained and transient
+outputs of the same DM1 projection neurons, with different roles in
+upwind walking. Reanalysis of the public paired recordings reproduced
+recovery constants of 0.672 and 1.791 s, respectively, and facilitation
+decay of 84.6 ms for PV5a1. The population amplitude fits had R² of
+0.906 and 0.800 across four and six recorded pairs. The pinned MaleCNS
+atlas provides direct DM1 input to all three named types. Their routes
+to the selected forward-walking neurons extend beyond the immediate
+descending layer in this atlas.
+[Paired recordings and walking perturbations](https://doi.org/10.1016/j.cub.2025.05.051) ·
+[Source data](https://doi.org/10.5281/zenodo.15625190)
+
+The observation-only run reproduced all 150 archived wide-start
+samples and recorded the two DM1 projection neurons and 25 lateral
+horn neurons. The mean DM1 firing per neuron was 128–199 Hz across
+half-second bins. The stock PD2a1/b1 cells remained active throughout.
+PV5a1 fired twice in the first half-second and was subsequently silent.
+Applying the fitted DM1 synaptic dynamics to the same recorded inputs
+increased the first-bin PV5a1 count to 42. Using the authors' measured
+conductance scale per mean matched contact also reduced later
+PD2a1/b1 output to one spike over the remaining 2.5 seconds. A separate
+equal-integral replay preserved sustained PD2a1/b1 output. The
+calibration needs a realistic upstream spike train before live
+deployment.
+
+The native MaleCNS loader built the brain and returned before applying
+the configured `orn_depression` option. The existing FlyWire path
+applied it. A test demonstrated the missing native call. Both loaders
+now use the same receptor selection and configuration function when
+the option is provided. The archived controller and frozen layouts
+leave the option unset. A matched three-second development test used
+the published 0.22 resource use and 0.893-second recovery fit from DM6
+and VM2 as a shared setting across 2,635 ORNs. The two DM1 relay cells
+went from 199 to 29 combined spikes in the first half-second and were
+silent for the rest of the diagnostic. Each of the two forward readout
+groups produced two spikes, all within the same half-second. The
+minimum antenna-to-food distance was 10.08 mm versus 10.11 mm in the
+matched reference. Neither arm contacted food or ate. This leaves the
+stock configuration in place and supplies no held-out benchmark result.
+The measured depression fit is from two receptor channels. Applying it
+to every ORN and every outgoing synapse was a development assumption.
+[Measured ORN synaptic depression, Figure 1C](https://doi.org/10.1038/nn.3895)

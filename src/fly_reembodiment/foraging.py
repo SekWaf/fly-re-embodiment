@@ -265,11 +265,23 @@ def orn_spontaneous(config: dict, dataset: Path, brain) -> dict:
     return orn_resting_rates(dataset, brain, float(config.get("orn_spontaneous_hz", 0.0)))
 
 
+def _configure_orn_depression(brain, annotations, depression):
+    simulated = set(brain.neuron_ids)
+    receptors = annotations.index[annotations.cell_type.str.startswith("ORN_", na=False)]
+    brain.set_depression(
+        [cell for cell in receptors if cell in simulated],
+        float(depression[0]),
+        float(depression[1]),
+        label="ORN output depression",
+    )
+
+
 def make_brain(config: dict, dataset: Path, extra_readouts=()):
     """The whole brain with the model variants ``config`` asks for, and its circuit
     manifest. Readouts: the circuit's, grooming's, feeding's (with taste) and ``extra``."""
     from .brain import FlyWireBrain
 
+    depression = config.get("orn_depression")
     if config.get("connectome") == "malecns-v1.0":
         from .brain import malecns
 
@@ -286,6 +298,8 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
             al_feedback_scale=float(config.get("al_feedback_scale", 1.0)),
             al_gap_total=float(config.get("al_gap_total", 0.0)),
         )
+        if depression:
+            _configure_orn_depression(brain, table, depression)
         return brain, circuit
 
     circuit = json.loads(Path(config["circuit"]).read_text(encoding="utf-8"))
@@ -361,23 +375,13 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
         rows = antennal_lobe.load_rows(dataset)
         pairs, strengths = antennal_lobe.gap_junction_strengths(rows, table, gap)
         brain.add_gap_junctions(pairs, strengths, label=f"eLN-PN gap junctions, total {gap:g}")
-    depression = config.get("orn_depression")
     if depression:
         # Measured receptor-to-relay short-term depression (Kazama & Wilson 2009).
         if config.get("engine", "brian2") != "fast":
             raise ValueError("orn_depression needs engine = 'fast'")
         from .brain import antennal_lobe
 
-        table = antennal_lobe.load_annotations(dataset)
-        simulated = set(brain.neuron_ids)
-        orns = [
-            i
-            for i in table.index[table.cell_type.fillna("").str.startswith("ORN_")]
-            if i in simulated
-        ]
-        brain.set_depression(
-            orns, float(depression[0]), float(depression[1]), label="ORN output depression"
-        )
+        _configure_orn_depression(brain, antennal_lobe.load_annotations(dataset), depression)
     relay = float(config.get("relay_junction_scale", 1.0))
     if not math.isfinite(relay) or relay < 0:
         raise ValueError("relay_junction_scale must be finite and nonnegative")

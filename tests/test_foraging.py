@@ -252,6 +252,30 @@ def test_labellar_bristles_require_native_movable_mouth_and_valid_dose():
     assert validate_food_config(native | floor_contact)
 
 
+@pytest.mark.parametrize("depression", [None, [0.22, 0.893]])
+def test_malecns_applies_configured_depression_to_simulated_olfactory_receptors(monkeypatch, depression):
+    from types import SimpleNamespace
+
+    from fly_reembodiment.brain import malecns
+    from fly_reembodiment.foraging import make_brain
+
+    table = pd.DataFrame({"cell_type": ["ORN_DM1", "ORN_VM2", "DM1_lPN", None]}, index=["1", "2", "3", "4"])
+    calls = []
+    brain = SimpleNamespace(
+        neuron_ids=("1", "3", "4"),
+        set_depression=lambda ids, u, tau_s, *, label: calls.append((ids, u, tau_s)),
+    )
+    monkeypatch.setattr(malecns, "annotations", lambda _: table)
+    monkeypatch.setattr(malecns, "circuit", lambda _: {"readout_ids": ["3"]})
+    monkeypatch.setattr(malecns, "model", lambda *args, **kwargs: brain)
+
+    config = {"connectome": "malecns-v1.0", "engine": "fast", "seed": 3, "orn_depression": depression}
+    result, _ = make_brain(config, Path("unused"))
+
+    assert result is brain
+    assert calls == ([] if depression is None else [(["1"], *depression)])
+
+
 @pytest.mark.parametrize(
     "transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow", "inlet_surfaces"),
 )
