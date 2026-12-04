@@ -1045,6 +1045,22 @@ contact came from GNG116 and GNG099. These input totals weight spikes
 by synaptic strength and omit membrane integration. The matched arm
 restoring the published leading-cell transmitter remains queued.
 
+An offline transport replay that includes the published MN12V recording
+(`scripts/analyze_pharyngeal_transport.py --include-published-leading`)
+also produced zero modeled liquid transport from the 100 archived samples.
+There were no filling spikes from either recorded fill group. When spike
+timing required contact at both ends of the integration window, there were
+also no compression spikes in the sustained-contact windows. The replay
+is offline and excluded from benchmark scoring.
+
+The pinned signed MaleCNS graph contains 205 annotated cholinergic
+ENS1-to-GNG174 contacts and 451 inhibitory GNG099-to-GNG174 contacts.
+PhG9 contributes 425 annotated cholinergic contacts to GNG174. This is an
+internal pharyngeal group from the dorsal cibarial sense organ that the
+atlas places in a putative aversive cluster. Assigning its physiological
+input during feeding requires evidence beyond connectivity.
+[Gustatory connectome, Figures 3 and 5](https://www.repository.cam.ac.uk/bitstreams/083e8179-a073-4ab3-8f32-68391534ff49/download)
+
 #### Search from outside tarsal reach
 
 The sequential layout sampler generated fresh development seed 24411

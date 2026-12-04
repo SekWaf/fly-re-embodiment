@@ -9,18 +9,23 @@ from pathlib import Path
 from fly_reembodiment.pharynx import CibarialPump
 
 
+EMPTY_MOTORS = ("MN11V", "MN11D")
+DORSAL_FILL_MOTORS = ("MN12D",)
+PUBLISHED_LEADING_MOTOR = "MN12V_published"
+
+
 def read_rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-def spike_timing(trace, motors):
+def spike_timing(trace, motors, fill_motors=DORSAL_FILL_MOTORS):
     """Measure motor order where consecutive samples both record physical mouth contact."""
-    motor_types = ("MN12D", "MN11V", "MN11D")
+    motor_types = (*fill_motors, *EMPTY_MOTORS)
     if not any("spike_offsets_ms" in step["groups"]["MN12D"] for step in motors):
         return None
     totals = dict.fromkeys(motor_types, 0)
     wet_totals = dict.fromkeys(motor_types, 0)
-    delays = dict.fromkeys(motor_types[1:])
+    delays = dict.fromkeys(EMPTY_MOTORS)
     previous_wet = False
     last_fill = None
     for row, step in zip(trace, motors, strict=True):
@@ -41,7 +46,7 @@ def spike_timing(trace, motors):
         if not wet:
             last_fill = None
         for time_ms, kind in sorted(events):
-            if kind == "MN12D":
+            if kind in fill_motors:
                 last_fill = time_ms
             elif last_fill is not None and time_ms > last_fill:
                 delay = time_ms - last_fill
@@ -54,7 +59,7 @@ def spike_timing(trace, motors):
     }
 
 
-def replay(folder):
+def replay(folder, *, include_published_leading=False):
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     if manifest["config"].get("tastant", "sugar") not in {"sugar", "both"}:
         raise ValueError("This replay requires a sugar trial with recorded mouth contact")
@@ -62,6 +67,11 @@ def replay(folder):
     motors = read_rows(folder / "pump-inputs.jsonl")
     if not trace or len(trace) != len(motors):
         raise ValueError("Each contact sample requires its recorded motor sample")
+    fill_motors = DORSAL_FILL_MOTORS
+    if include_published_leading:
+        if any(PUBLISHED_LEADING_MOTOR not in step["groups"] for step in motors):
+            raise ValueError("This replay requires a recorded published MN12V motor group")
+        fill_motors = (*fill_motors, PUBLISHED_LEADING_MOTOR)
 
     concurrent, fill_first, empty_first = CibarialPump(), CibarialPump(), CibarialPump()
     wet_fill_time = 0.0
@@ -74,8 +84,8 @@ def replay(folder):
         groups = record["groups"]
         dt = record["duration_s"]
         wet = observation["labellum_on_food"]
-        fill = bool(sum(groups["MN12D"]["spikes"]))
-        empty = bool(sum(groups["MN11D"]["spikes"]) + sum(groups["MN11V"]["spikes"]))
+        fill = any(any(groups[kind]["spikes"]) for kind in fill_motors)
+        empty = any(any(groups[kind]["spikes"]) for kind in EMPTY_MOTORS)
         wet_samples += wet
         simultaneous_samples += fill and empty
         if wet and fill:
@@ -106,7 +116,9 @@ def replay(folder):
             "empty_first": empty_first.swallowed,
         },
     }
-    timing = spike_timing(trace, motors)
+    if include_published_leading:
+        result["fill_motor_groups"] = fill_motors
+    timing = spike_timing(trace, motors, fill_motors)
     if timing is not None:
         result["recorded_spike_timing"] = timing
     return result
@@ -115,9 +127,14 @@ def replay(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folders", nargs="+", type=Path)
+    parser.add_argument(
+        "--include-published-leading", action="store_true",
+        help="Include the recorded, published MaleCNS MN12V match in the offline replay.",
+    )
     args = parser.parse_args()
     for folder in args.folders:
-        print(json.dumps({"trial": folder.name, **replay(folder)}))
+        result = replay(folder, include_published_leading=args.include_published_leading)
+        print(json.dumps({"trial": folder.name, **result}))
 
 
 if __name__ == "__main__":

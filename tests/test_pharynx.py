@@ -1,4 +1,5 @@
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -71,3 +72,28 @@ def test_recorded_spike_order_does_not_cross_a_contact_gap(monkeypatch):
     timing = spike_timing(trace, motors)
     assert timing["spikes_between_wet_samples"] == dict.fromkeys(motor_types, 1)
     assert timing["shortest_fill_to_empty_delay_ms"] == {"MN11V": 21.0, "MN11D": None}
+
+
+def test_transport_replay_uses_published_leading_motor_when_requested(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    replay = importlib.import_module("analyze_pharyngeal_transport").replay
+    (tmp_path / "manifest.json").write_text('{"config": {}}', encoding="utf-8")
+    traces, motors = [], []
+    for i, spiking in enumerate((None, "MN12V_published", "MN11D")):
+        traces.append({"input_time_s": i * 0.02, "labellum_on_food": True})
+        groups = {}
+        for kind in ("MN12D", "MN12V_published", "MN11V", "MN11D"):
+            groups[kind] = {
+                "spikes": [int(kind == spiking)],
+                "spike_offsets_ms": [[2] if kind == spiking else []],
+            }
+        motors.append({"input_time_s": i * 0.02, "duration_s": 0.02, "groups": groups})
+    for name, rows in (("trace", traces), ("pump-inputs", motors)):
+        (tmp_path / f"{name}.jsonl").write_text(
+            "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+        )
+
+    assert replay(tmp_path)["swallowed_chambers"]["concurrent"] == 0
+    leading = replay(tmp_path, include_published_leading=True)
+    assert leading["swallowed_chambers"]["concurrent"] > 0
+    assert leading["recorded_spike_timing"]["shortest_fill_to_empty_delay_ms"]["MN11D"] == 20
