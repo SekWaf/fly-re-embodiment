@@ -1434,6 +1434,18 @@ recompute surface contact from it. A continuous feeding bout still
 requires live feeding output and positive swallow from the active
 serving. The aperture and pump models are independent of this change.
 
+The matched three-second rerun with this contact rule reproduced the
+body positions, motor outputs and recorded spike counts for the first
+119 samples. Surface taste registered at 2.38, 2.42 and 2.46 s. Through
+the remaining 0.62 s, the LB3b and LB3c groups emitted 48 and 121 spikes,
+respectively, compared with zero in the paired reference. No sample had
+wet exterior contact at both edges. Neither arm recruited GNG174,
+MN12D, the published MN12V cell, or either MN11 group after 2.38 s.
+The aperture admitted no liquid and the live transport audit confirmed
+zero swallowing and zero qualifying bouts. Replaying the exact recorded
+arrivals into the selected oral groups matched their sampled states
+within 1.43 × 10⁻¹³ model units in both arms.
+
 The expanded capture reproduced all 150 earlier body and pump windows
 and replayed the exact arrivals to the added oral motor and command
 neurons. The two external sweet groups LB3b and LB3c fired 333 and 668
