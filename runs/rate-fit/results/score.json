@@ -1,0 +1,531 @@
+{
+ "per_seed": {
+  "0": {
+   "10": {
+    "dLEFT": {
+     "left": 0.01,
+     "right": 0.0
+    },
+    "dRIGHT": {
+     "left": 0.0,
+     "right": 0.01
+    },
+    "pass": false
+   },
+   "30": {
+    "dLEFT": {
+     "left": 0.12,
+     "right": -0.03
+    },
+    "dRIGHT": {
+     "left": -0.04,
+     "right": 0.11
+    },
+    "pass": false
+   },
+   "60": {
+    "dLEFT": {
+     "left": 0.36,
+     "right": -0.08
+    },
+    "dRIGHT": {
+     "left": -0.07,
+     "right": 0.34
+    },
+    "pass": false
+   },
+   "final_fit_loss": {
+    "it": 599,
+    "total": 0.2863,
+    "olsen": 0.1919,
+    "gaudry": 0.0371,
+    "rest": 0.0169,
+    "sat": 0.0298,
+    "reg": 0.0106,
+    "scale": 0.00045,
+    "max_rate": 200.0,
+    "frac>100": 0.00012,
+    "s": 909
+   },
+   "rest_DNa02": {
+    "DNa02 left": 0.24,
+    "DNa02 right": 0.22,
+    "DNa01 left": 0.0,
+    "DNa01 right": 0.0
+   }
+  },
+  "1": {
+   "10": {
+    "dLEFT": {
+     "left": 0.02,
+     "right": 0.0
+    },
+    "dRIGHT": {
+     "left": 0.0,
+     "right": 0.02
+    },
+    "pass": false
+   },
+   "30": {
+    "dLEFT": {
+     "left": 0.12,
+     "right": -0.04
+    },
+    "dRIGHT": {
+     "left": -0.04,
+     "right": 0.11
+    },
+    "pass": false
+   },
+   "60": {
+    "dLEFT": {
+     "left": 0.37,
+     "right": -0.09
+    },
+    "dRIGHT": {
+     "left": -0.08,
+     "right": 0.34
+    },
+    "pass": false
+   },
+   "final_fit_loss": {
+    "it": 599,
+    "total": 0.2806,
+    "olsen": 0.1871,
+    "gaudry": 0.0368,
+    "rest": 0.0163,
+    "sat": 0.0299,
+    "reg": 0.0104,
+    "scale": 0.00046,
+    "max_rate": 200.0,
+    "frac>100": 0.00012,
+    "s": 976
+   },
+   "rest_DNa02": {
+    "DNa02 left": 0.23,
+    "DNa02 right": 0.21,
+    "DNa01 left": 0.0,
+    "DNa01 right": 0.0
+   }
+  },
+  "2": {
+   "10": {
+    "dLEFT": {
+     "left": 0.02,
+     "right": 0.0
+    },
+    "dRIGHT": {
+     "left": -0.01,
+     "right": 0.02
+    },
+    "pass": false
+   },
+   "30": {
+    "dLEFT": {
+     "left": 0.1,
+     "right": -0.03
+    },
+    "dRIGHT": {
+     "left": -0.04,
+     "right": 0.11
+    },
+    "pass": false
+   },
+   "60": {
+    "dLEFT": {
+     "left": 0.34,
+     "right": -0.09
+    },
+    "dRIGHT": {
+     "left": -0.08,
+     "right": 0.31
+    },
+    "pass": false
+   },
+   "final_fit_loss": {
+    "it": 599,
+    "total": 0.2694,
+    "olsen": 0.1899,
+    "gaudry": 0.0422,
+    "rest": 0.0144,
+    "sat": 0.0124,
+    "reg": 0.0104,
+    "scale": 0.00045,
+    "max_rate": 200.0,
+    "frac>100": 0.00012,
+    "s": 830
+   },
+   "rest_DNa02": {
+    "DNa02 left": 0.21,
+    "DNa02 right": 0.19,
+    "DNa01 left": 0.0,
+    "DNa01 right": 0.0
+   }
+  },
+  "3": {
+   "10": {
+    "dLEFT": {
+     "left": 0.02,
+     "right": 0.0
+    },
+    "dRIGHT": {
+     "left": -0.01,
+     "right": 0.02
+    },
+    "pass": false
+   },
+   "30": {
+    "dLEFT": {
+     "left": 0.13,
+     "right": -0.04
+    },
+    "dRIGHT": {
+     "left": -0.05,
+     "right": 0.11
+    },
+    "pass": false
+   },
+   "60": {
+    "dLEFT": {
+     "left": 0.39,
+     "right": -0.09
+    },
+    "dRIGHT": {
+     "left": -0.08,
+     "right": 0.36
+    },
+    "pass": false
+   },
+   "final_fit_loss": {
+    "it": 599,
+    "total": 0.2809,
+    "olsen": 0.1872,
+    "gaudry": 0.0379,
+    "rest": 0.0157,
+    "sat": 0.0297,
+    "reg": 0.0104,
+    "scale": 0.00046,
+    "max_rate": 200.0,
+    "frac>100": 0.00012,
+    "s": 1376
+   },
+   "rest_DNa02": {
+    "DNa02 left": 0.21,
+    "DNa02 right": 0.19,
+    "DNa01 left": 0.0,
+    "DNa01 right": 0.0
+   }
+  },
+  "4": {
+   "10": {
+    "dLEFT": {
+     "left": 0.01,
+     "right": 0.0
+    },
+    "dRIGHT": {
+     "left": -0.01,
+     "right": 0.02
+    },
+    "pass": false
+   },
+   "30": {
+    "dLEFT": {
+     "left": 0.11,
+     "right": -0.03
+    },
+    "dRIGHT": {
+     "left": -0.04,
+     "right": 0.1
+    },
+    "pass": false
+   },
+   "60": {
+    "dLEFT": {
+     "left": 0.35,
+     "right": -0.09
+    },
+    "dRIGHT": {
+     "left": -0.08,
+     "right": 0.33
+    },
+    "pass": false
+   },
+   "final_fit_loss": {
+    "it": 599,
+    "total": 0.2666,
+    "olsen": 0.1871,
+    "gaudry": 0.0419,
+    "rest": 0.0146,
+    "sat": 0.0125,
+    "reg": 0.0106,
+    "scale": 0.00046,
+    "max_rate": 200.0,
+    "frac>100": 0.00012,
+    "s": 1354
+   },
+   "rest_DNa02": {
+    "DNa02 left": 0.24,
+    "DNa02 right": 0.22,
+    "DNa01 left": 0.0,
+    "DNa01 right": 0.0
+   }
+  }
+ },
+ "olsen": {
+  "olsen DM1 10": {
+   "target": 13.7,
+   "left": [
+    13.7,
+    0.1
+   ],
+   "right": [
+    13.4,
+    0.2
+   ]
+  },
+  "olsen DM1 30": {
+   "target": 51.0,
+   "left": [
+    41.1,
+    0.4
+   ],
+   "right": [
+    40.1,
+    0.5
+   ]
+  },
+  "olsen DM1 100": {
+   "target": 110.8,
+   "left": [
+    137.0,
+    1.4
+   ],
+   "right": [
+    133.8,
+    1.6
+   ]
+  },
+  "olsen DM4 10": {
+   "target": 55.2,
+   "left": [
+    22.6,
+    0.7
+   ],
+   "right": [
+    21.2,
+    0.7
+   ]
+  },
+  "olsen DM4 30": {
+   "target": 121.4,
+   "left": [
+    79.8,
+    1.2
+   ],
+   "right": [
+    69.9,
+    1.6
+   ]
+  },
+  "olsen DM4 100": {
+   "target": 159.5,
+   "left": [
+    102.3,
+    0.1
+   ],
+   "right": [
+    107.5,
+    0.2
+   ]
+  },
+  "olsen DL5 10": {
+   "target": 73.2,
+   "left": [
+    10.4,
+    0.3
+   ],
+   "right": [
+    10.3,
+    0.3
+   ]
+  },
+  "olsen DL5 30": {
+   "target": 134.0,
+   "left": [
+    31.3,
+    0.8
+   ],
+   "right": [
+    30.9,
+    0.7
+   ]
+  },
+  "olsen DL5 100": {
+   "target": 160.5,
+   "left": [
+    104.3,
+    2.5
+   ],
+   "right": [
+    103.2,
+    2.5
+   ]
+  },
+  "olsen VM7d 10": {
+   "target": 68.5,
+   "left": [
+    46.9,
+    0.4
+   ],
+   "right": [
+    43.6,
+    0.4
+   ]
+  },
+  "olsen VM7d 30": {
+   "target": 128.8,
+   "left": [
+    140.5,
+    1.3
+   ],
+   "right": [
+    128.8,
+    0.9
+   ]
+  },
+  "olsen VM7d 100": {
+   "target": 156.2,
+   "left": [
+    188.0,
+    0.1
+   ],
+   "right": [
+    190.9,
+    0.6
+   ]
+  },
+  "olsen DM4 30 + public 20": {
+   "target": 40.3,
+   "left": [
+    51.5,
+    0.2
+   ],
+   "right": [
+    55.8,
+    0.1
+   ]
+  }
+ },
+ "gaudry": {
+  "gaudry DM1 30 left": {
+   "target": 1.86,
+   "ratio": [
+    1.54,
+    0.05
+   ]
+  },
+  "gaudry DM1 30 right": {
+   "target": 1.86,
+   "ratio": [
+    1.38,
+    0.02
+   ]
+  },
+  "gaudry DM1 100 left": {
+   "target": 1.86,
+   "ratio": [
+    1.63,
+    0.02
+   ]
+  },
+  "gaudry DM1 100 right": {
+   "target": 1.86,
+   "ratio": [
+    1.43,
+    0.0
+   ]
+  },
+  "gaudry DM6 30 left": {
+   "target": 1.47,
+   "ratio": [
+    1.53,
+    0.01
+   ]
+  },
+  "gaudry DM6 30 right": {
+   "target": 1.47,
+   "ratio": [
+    1.19,
+    0.02
+   ]
+  },
+  "gaudry DM6 100 left": {
+   "target": 1.47,
+   "ratio": [
+    1.7,
+    0.0
+   ]
+  },
+  "gaudry DM6 100 right": {
+   "target": 1.47,
+   "ratio": [
+    1.22,
+    0.01
+   ]
+  }
+ },
+ "n_pass_A30": 0,
+ "VERDICT": "FAIL",
+ "n_pass_A10": 0,
+ "mean_sd": {
+  "A10 dLEFT DNa02 left": [
+   0.02,
+   0.01
+  ],
+  "A10 dLEFT DNa02 right": [
+   0.0,
+   0.0
+  ],
+  "A10 dRIGHT DNa02 left": [
+   -0.01,
+   0.01
+  ],
+  "A10 dRIGHT DNa02 right": [
+   0.02,
+   0.0
+  ],
+  "A30 dLEFT DNa02 left": [
+   0.12,
+   0.01
+  ],
+  "A30 dLEFT DNa02 right": [
+   -0.03,
+   0.01
+  ],
+  "A30 dRIGHT DNa02 left": [
+   -0.04,
+   0.0
+  ],
+  "A30 dRIGHT DNa02 right": [
+   0.11,
+   0.0
+  ],
+  "A60 dLEFT DNa02 left": [
+   0.36,
+   0.02
+  ],
+  "A60 dLEFT DNa02 right": [
+   -0.09,
+   0.0
+  ],
+  "A60 dRIGHT DNa02 left": [
+   -0.08,
+   0.0
+  ],
+  "A60 dRIGHT DNa02 right": [
+   0.34,
+   0.02
+  ]
+ },
+ "n_pass_A60": 0
+}

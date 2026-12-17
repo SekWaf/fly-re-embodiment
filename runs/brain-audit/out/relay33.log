@@ -1,0 +1,28 @@
+cells 1192 types 284 share of their input that comes from receptors or these cells: 0.84
+0 1.6622 1.6622 1 s
+100 0.1907 0.1907 73 s
+200 0.133 0.133 136 s
+300 0.1154 0.1154 195 s
+400 0.108 0.108 254 s
+500 0.088 0.088 318 s
+best 0.08212539553642273
+   DM1 13.7 13.6
+   DM1 51.0 48.2
+   DM1 110.8 117.2
+   DM4 55.2 52.9
+   DM4 121.4 122.7
+   DM4 159.5 176.5
+   DL5 73.2 51.0
+   DL5 134.0 152.9
+   DL5 160.5 189.8
+   VM7d 68.5 66.8
+   VM7d 128.8 116.9
+   VM7d 156.2 189.6
+   DM4 40.3 40.2
+drift if run 2 s: 0.14568328857421875 Hz max
+vinegar (never fitted) DM1 15.5
+vinegar (never fitted) DM2 24.0
+vinegar (never fitted) DM4 57.4
+vinegar (never fitted) VA2 29.9
+vinegar (never fitted) VM7d 147.7
+vinegar (never fitted) DM5 -3.0

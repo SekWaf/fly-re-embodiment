@@ -6,7 +6,8 @@ as it travels. The concentration at a point is the sum of Gaussian puffs, each
 keeping its mass (peak falls as 1 / radius^2). The structure follows the filament
 model of Farrell et al. 2002 as implemented in PomPy (Poisson puff release, linear
 growth of the squared radius, advection by wind plus noise); every number here is
-hand-set for a millimetre-scale arena, not fitted to a measured plume.
+hand-set for a millimetre-scale arena, not fitted to a measured plume, except the wind
+speed, which is the measured walking-plume main flow (150 mm/s, Demir et al. 2020).
 
 ``WindNavigator`` is the navigation model of Álvarez-Salvado et al. 2018 (eLife
 7:e37815), transcribed from the authors' code (github.com/nagellab/
@@ -33,7 +34,9 @@ class PuffPlume:
     source_mm: tuple
     wind_to_rad: float
     seed: int = 0
-    wind_mm_s: float = 40.0
+    # Measured walking-plume wind: 150 mm/s main flow (Demir et al. 2020, eLife 9:e57524, Fig. 1);
+    # owner 2026-12-07 "Use the better wind speed" (was a hand-set 40 mm/s). Other numbers stay hand-set.
+    wind_mm_s: float = 150.0
     release_hz: float = 60.0
     puff_radius_mm: float = 0.4
     spread_mm2_s: float = 30.0

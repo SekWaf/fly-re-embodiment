@@ -4149,3 +4149,318 @@ model. The interventions supply neither a physiological correction
 nor evidence that the fly is walking or finishing a meal. The next
 step is to test the inhibitory timing or its recruitment against
 independent evidence before changing the live controller.
+
+#### Inhibitory onset and synaptic state across spikes
+
+The four-cell walking replay and the near-food mouth-motor replay
+matched the original spikes and sampled neural states before changing
+the modeled timing. Advancing all direct inhibition by 1, 2, or 5 ms,
+or delaying it by 1 or 2 ms, left both forward types silent after
+6.68 s and both the MN7 openers and filling neurons silent during
+sustained physical contact. A uniform 5 ms delay produced one new
+bilateral walking burst near 8.59 s. Applying the delay to only
+GNG127, GNG114, GNG031, and AN00A006 also recovered that burst and
+one later DNg97 spike. With the 5 ms delay in the oral circuit, the
+causal next-window motor times were 2.1732 s for the new opener and
+2.2469 s for the new filling spike, about 74 ms apart. Filling began
+7.9 ms after the first sustained contact interval ended. These tests
+move the recorded inputs while retaining their count and summed
+weight. The 5 ms setting serves as a sensitivity limit for these
+recordings.
+
+Cultured embryonic fly neurons had a mean 10–90% GABA current rise
+time of 0.88 ms in the published wild-type comparison. A two-stage
+filter matched that rise with the existing 5 ms decay. Reshaping the
+recorded GABA-tagged inhibitory inputs this way yielded zero late
+walking spikes and zero oral openings or filling spikes during
+contact. This held both when matching the integral of an isolated
+event and when matching its peak. Other transmitter streams were
+unchanged. The measurements define a sensitivity test in the absence
+of direct kinetics for these adult neurons.
+[Fly GABA recordings, Table 1](https://doi.org/10.1523/JNEUROSCI.23-11-04625.2003)
+
+The Shiu reset rule also clears incoming synaptic state on a spike
+and discards arrivals during the 2.2 ms refractory period. The
+comparison let incoming synaptic state evolve through that period
+while still clamping the membrane. Retaining only excitation in a
+recurrent slice yielded five late DNg100 spikes and no late DNg97
+spikes. Late DM1 spike count rose from 667 to 2,352 in the same
+replay. Retaining both excitation and inhibition yielded zero late
+forward spikes. All variants left MN7 and the filling neurons
+silent throughout the first 0.4868 s of sustained exterior contact.
+These diagnostic results give no basis for a global reset change.
+[Connectome point-neuron model](https://doi.org/10.1038/s41586-024-07763-9)
+· [Synaptic conductance kinetics](https://doi.org/10.1162/neco.1994.6.1.14)
+
+#### Under-traced mouth motor neurons in MaleCNS v1.0 (2026-12-04)
+
+The live controller uses MaleCNS v1.0. Its own tracing labels mark several
+oral motor neurons as incomplete, and their input synapse counts are far
+below their other-side twins. Totals from the pinned weights table, all
+partners: right MN7 openers 560 and 717 against 4,308 and 4,131 on the
+left (both right cells "RT Hard to trace"); right MN9 633 against 6,358;
+left MN11D 546 against 11,900 and 12,163; right MN11V 373 against 1,907;
+left MN12D 807 and 753 against 10,094 and 1,032; right MNx02 (the
+published MN12V match's twin) 2,003 against 6,510. The descending walking
+and steering cells and the GNG premotor cells checked (DNg100, DNg97,
+DNa01/02, CvN7, VES089, GNG054/170/174/462/472/557/585) are symmetric
+within 25%.
+
+FlyWire v783 has the same motor types nearly complete on both sides
+(MN7/CB0762 5,688 and 6,468 left, 3,927 and 3,990 right; MN9/CB0701 5,886
+and 5,579; MN11D/CB0700 6,813 and 6,223). FlyWire's deficit lies
+elsewhere: its 37 right `BM_Taste` labellar bristle afferents have 4,784
+output synapses against 34,816 for the 35 left ones, while the other
+labellar mechanosensory classes (`BM_InOm`, `BM_Vib`, `BM_Ant`, `BM_Fr`)
+are balanced. MaleCNS's right `BM_Taste` cells have 44,353 outputs. The
+two atlases therefore lose different components on the right, which
+explains why both showed fewer bristle-to-right-opener contacts (202 vs 5;
+748 vs 45). These are tracing gaps, not evidence of a one-sided opener.
+[MaleCNS v1.0](https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/)
+· [FlyWire v783](https://zenodo.org/records/10676866)
+
+`malecns_mirror_repair` (on by default since the owner's 2026-12-04 approval, D-FLY-1: "if not traced, it's fine to mirror"; set it to false for the map as published) gives each oral motor
+neuron whose input total is below half the mean of its same-type
+contralateral twins the twins' input edges, mirrored: each presynaptic
+cell is replaced by its contralateral same-group cells (weight split
+evenly) or kept when unpaired. Thirteen cells qualify: both right MN7,
+right MN9, MN8, MN4a, MNx02 and MN11V, and left MN11D, both left MN12D,
+MN4b, MN5 and MN10. Their totals after repair equal the twin means. The
+owner approved the rule on 2026-12-04 (D-FLY-1).
+
+A matched 3 s development pair on seed 24405 used the 140 Hz bristle
+development settings on the plain published model (no diagnostic
+presynaptic gains, standard synapses; `runs/mirror-repair/`). As
+published, the left MN7 pair fired 82 spikes and the right pair zero;
+the right lobe stayed at 0.004 rad. With `malecns_mirror_repair` the
+left pair fired 104 and the right 118, and the lobes reached 0.309 and
+0.356 rad. Neither arm brought the labellum onto the sugar: MN9 fired
+once on the left and never on the right, so the proboscis did not
+extend, and no pump or filling motor fired. Both arms opened the lobes
+repeatedly without any mouth contact, which is itself unverified against
+real behaviour. The earlier development runs that did reach the sugar
+used the `numba diagnostic variant` backend with 2–4x gains on GNG232,
+DNge080, LgLG3/4, LgAG2 and AN01B004; without them this scene gives no
+mouth contact in 3 s. Picture: `docs/results/2026-12-04-mirror-repair-lips.png`.
+
+#### Leg sugar does not reach proboscis extension (2026-12-04)
+
+Brain-only probe, MaleCNS with the mirror repair, seed 1, 1 s of
+Poisson input, no body (`runs/proboscis-probe/`). MN9 spikes (both
+cells): no input 0; both foreleg LgLG4+LgAG2 at 120 Hz 0; all six legs
+1; labellar LB3b/c at 100 Hz 46; forelegs plus labellum 60. Along the
+published leg route (Tastekin et al. 2025 Fig. 9B: LgLG4 -> AN01B004 ->
+Bract II -> Sink/Synch -> Roundup -> MN9) the foreleg input drove 2 of
+6 AN01B004 cells (101 spikes) and stopped there: Bract I/II
+(DNge174/DNge173), Sink (DNg61) and Roundup (GNG108) were silent. All
+six legs also recruited GABAergic cells that inhibit MN9 (GNG130, 123
+spikes; GNG180; GNG184).
+
+Tastekin et al. propose LgLG3 (28-31 cells per foreleg, the most
+numerous leg type besides LgLG1/2) as Gr5a sugar GRNs because their top
+partner is Dandelion (AN13B002), a known sugar relay; the circuit binds
+only LgLG4 and LgAG2. Adding LgLG3 did not help: forelegs
+LgLG3+LgLG4+LgAG2 at 120 Hz gave 0 MN9 spikes; all six legs gave 4.
+Source text read via Europe PMC (PPR1072256); bioRxiv blocks automated
+reading.
+
+Starvation: Inagaki et al. 2012 (Cell 148:583, PMC3295637, read) show
+that starvation and dopamine raise sucrose-evoked calcium in Gr5a
+terminals via DopEcR without changing GRN spike rates; bath dopamine
+gave about 1.3-1.4x at 400 mM sucrose (Fig. 6F-G). The 1-day
+wet-starved vs fed integrated response, read by eye from Fig. 6E, is
+about 15 vs 5 at 25 mM, 123 vs 27 at 100 mM (ratio about 4.5) and 195
+vs 160 at 400 mM, where the indicator saturates. Figure saved under
+`~/.cache/fly-reembodiment/data/papers/inagaki2012/`.
+
+Brain-only sensitivity (gain on every output row of the sweet GRNs;
+note that `FastBrain.reset()` restores published weights, so a gain
+must be applied after each reset): foreleg LgLG4+LgAG2 gave 0 MN9
+spikes per second at 1.4x and 2x, and 10 at 4x. All six legs for 2 s
+gave 1 (1x), 11 (1.4x) and 158 (2x). Adding LgLG3 lowered these
+responses (its top partner, Dandelion, is inhibitory in MaleCNS), so the
+circuit keeps the two types Tastekin et al. place in the appetitive
+cluster.
+
+#### Measured hunger restores leg-triggered proboscis extension
+
+`taste_hunger_hours = 24` applies the Fig. 6E 100 mM ratio (4.5) to
+every output synapse of LB3b/c, LgLG4 and LgAG2 (`hunger.py`; the leg
+neurons sharing the labellar gain is an assumption). Shorter starvation
+is refused because only the 1-day point is measured. Brain-only, 2 s,
+measured input rates (120 Hz tarsal f5s, 80 Hz labellar L8), spikes in
+MN9 / MN9+MN4a+MN6 / MN7 / MN11D+V / MN12D+MNx02:
+
+| Sugar on | fed (1x) | 24 h (4.5x) |
+|---|---|---|
+| nothing | 0/0/0/0/0 | 0/0/0/0/0 |
+| left foreleg | 0/0/0/0/0 | 76/118/0/0/0 |
+| both forelegs | 0/0/0/0/0 | 37/64/30/6/127 |
+| all six legs | 1/1/105/3/48 | 375/548/4/0/223 |
+| labellum | 42/80/9/0/0 | 495/986/329/1297/24 |
+
+The owner's choice of starvation time is card D-FLY-2 (default one
+day).
+
+#### Wind input reaches the mouth (2026-12-04)
+
+Live 2 s near-food runs on development seed 24405 with the 24 h sweet
+gain (`runs/taste-hunger/`): removing the labellar bristles or the odor
+left MN9 at 1 spike and MN7 at 60-75 per side; setting
+`wind_sense_hz = 0` silenced MN7 and raised MN9 to 17. In 6 s without
+wind the proboscis reached 0.67 extension and the labellum came to
+0.19 mm above the floor at 0.8 s, then the burst faded and the fly
+turned in place; no contact.
+
+Brain-only (seed 1, 2 s, 24 h sweet gain): JO zone E at 45 Hz alone gave
+MN7 146 and GNG130 317 spikes. The route runs through antennal
+grooming/head cells (DNge027, DNg12, DNge019, DNge044) to GNG557, which
+drives GNG472 -> MN7 and GNG130 (GABA, the main MN9 inhibitor, CB0465 in
+FlyWire). Dose (front wind / front wind + foreleg sugar), MN9 MN7
+GNG130: 5 Hz 10 6 7 / 33 2 126; 10 Hz 10 32 88 / 21 73 205; 20 Hz 3 136
+290 / 7 120 258; 30 Hz 2 152 301 / 8 135 300. DNa02 stayed at 0-10
+spikes at every dose and direction. Yorozu et al. 2009 (Nature 458:201,
+read) give zone E calcium responses from 0.005 m/s and wind-induced
+walking arrest at 0.7-1.6 m/s, but no JO spike rates; the encoder rate
+remains hand-set. Owner card D-FLY-3.
+
+Walking on development seed 24411 (6 s, plain model, repair, 24 h sweet
+gain): path 1.03 mm with wind, 1.58 mm without; the forward drive was
+above 0.01 in 7 and 46 of 300 windows. Walking toward a food 10 mm away
+remains the main gap.
+
+#### With all feet on sugar the brain reaches, opens and pumps, but never fills (2026-12-04)
+
+Development layout (seed 24405, first serving moved under the fly so all
+six feet start on it, wind input off, 24 h sweet gain, 6 s): the
+labellum was on the food in 199 of 300 windows, the mouth and inlet were
+wet in 198 and 189, MN9 fired 465 times, MN7 959, MN11D/V 2,729, but
+MN12D/MNx02 only 29 (fill active in 10 windows) and nothing was
+swallowed. Brain-only (labellum + all legs, 24 h gain), filling fired
+18 spikes in the first 0.1 s and then stopped while the pump stayed
+tonic (40-90 per 0.1 s); adding the attractive pharyngeal GRNs PhG1a-c
+and PhG10 (Tastekin et al.: Gr64e, VCSO/LSO #7) at a borrowed 80 Hz did
+not restore filling. The published cycle (MN12V, MN12D, MN11V, MN11D;
+doi:10.1038/s41593-026-02412-y) needs a repeating rhythm the silent LIF
+model does not generate.
+
+#### Walking diagnostic with tonic Bolt input (not a result)
+
+An independent read (helper, read-only) found that DNg97/DNg100 receive
+balanced anatomy but no active excitation: their excitatory partners
+(Bolt CL203/208/210, PLP300m, PVLP137, VES089, LLPC1, VES005) are silent
+without vision, leg feedback, compass activity or resting firing, while
+the wind encoder drives DNge129 (GABA, the largest DNg100 inhibitor),
+GNG031 and the moonwalker MDN. Diagnostic 30 s on seed 24411 with a
+hand-set 10 Hz tonic input to the 32 Bolt candidates and wind input off:
+path 14.6 mm, net approach 0.9 mm (10.53 -> 9.64 mm), forward drive
+above 0.05 in 4% of windows, no upwind or odour-directed turning. Owner
+card D-FLY-4.
+
+#### Scoring the decision to eat, not swallowing (owner, 2026-12-04)
+
+Owner: "You don't need to model swallowing. The only goal is to let fly
+use brain to find food and decide to eat it, not how to eat". A meal is
+therefore the existing brain eating rule (MN11D/V pump command with
+sustained labellar contact for `eat_s`), without `native_pharyngeal_*`,
+`native_labellar_inlet` or `native_labellar_surface_contact`.
+Development layout as above (seed 24405, all feet on the first serving,
+wind input off, 24 h sweet gain, 6 s): 4 verified meals at 3.22-4.82 s,
+first serving finished; in all 80 eating windows the labellum tip was
+on the patch (0.036-0.055 mm high, at most 0.54 mm from the centre).
+
+#### Owner's success definition and the chemical-signal rule (2026-12-05)
+
+Owner: "It counts if the fly receives sensory info in the sane way a real
+one does when arriving the brain (what is before that doesn't matter,
+still good to be realistic), and the brain able to sends order to legs."
+Then: "chemical signals instead of created activities is right." Hunger
+therefore enters only as real chemical signals at their real targets
+with measured sizes; a tonic push into walk-start cells (the Bolt
+diagnostic above) is excluded.
+
+Literature check (helper, PMC full texts partly read): no measurement
+of a hunger signal acting on DNa02, oDN1, BDN2, P9 or MDN was found.
+Yu et al. 2016 (eLife, PMC5042652) and Yang et al. 2015 (PNAS,
+PMC4413307) show starvation hyperactivity needs AKH acting on 2-4
+octopaminergic SEZ neurons per side and octopamine, but give no firing
+or calcium change and no downstream targets. Tsao et al. 2018 (eLife,
+PMC5910021) give signs of hunger changes in MBON and DAN odour responses
+(magnitudes in figures only). Sayin et al. 2019 (Neuron, PMC6839618):
+24 h starved flies track odour 122 s vs 13 s fed; octopaminergic VPM4
+suppresses tracking.
+
+`hunger_hours` now also applies the measured smell gains (`hunger.py`,
+Root 2011 / Ko 2015: DM1, DM2, DM4 up, DM5 down) to the MaleCNS receptor
+neurons. Seed 24411, 6 s, wind input off, smell + sweet hunger 24 h:
+forward drive above 0.05 in 62 of 300 windows (7-46 without smell
+hunger), distance to food 10.53 -> 9.59 mm.
+
+#### Hungry walking toward odour, 30 s matched pairs (development seeds)
+
+Plain MaleCNS + mirror fill-in, measured smell + sweet hunger 24 h, wind
+input off, no swallowing flags; distance to the first serving start ->
+end, path length:
+
+| Trial | With odour | Odour-blind |
+|---|---|---|
+| 24411 (walking-dropout layout) | 10.53 -> 7.61 mm, path 16.8 | 10.53 -> 10.23 mm, path 3.1 |
+| 24000 (`sequential_settings`) | 10.14 -> 7.79 mm, path 13.8 | 10.14 -> 10.11 mm, path 2.3 |
+| 24411 + lamina vision | 10.53 -> 6.99 mm, path 17.1 | not run |
+
+Odour alone drives the walking: DNg97/DNg100 fired 92-109 spikes over
+30 s with odour and 0 without. Mean speed was 0.46-0.56 mm/s, heading
+toward the food on average (mean cos of heading minus food bearing
+0.38-0.44). Real starved flies run about 12 mm/s during vinegar
+(Sayin et al. 2019, Fig. 1B, mixed state). The DN-rate-to-speed
+conversion (`span_hz` 25 Hz) is hand-set; no published rate exists for
+these cells, so it was not changed. No meals: the fly did not reach
+the food in 30 s.
+
+Seed 24001 (`sequential_settings`): with odour 12.35 -> 17.11 mm (path
+16.9), odour-blind 12.35 -> 12.44 mm (path 1.9). The odour makes the fly
+walk but it barely turns: heading drifted from 1 to 18 degrees while
+the food lay at about -135 degrees, so the approach on 24000/24411 came
+from an initial heading that already pointed roughly at the food.
+Steering toward the odour source is the missing piece.
+
+Development test, labelled: the owner-approved separate compass model
+(`cx_model.py`, now able to load MaleCNS annotations) writing into the
+brain's PFL3 cells, with the wind sensors at a hand-set 5 Hz full scale
+(D-FLY-3 option B), seed 24001, 30 s. The model computed a goal near the
+wind direction and drove PFL3 left/right at about 11 vs 16 Hz, but the
+fly turned only about 20 degrees in 8 s and ended 24.78 mm from the food
+(initially 12.35). The PFL3 rates in that model are hand-set; Westeinde
+et al. 2024 publish no firing rates in the text read (data on request).
+The native-loop guard still forbids `cx_model`; the test added the parts
+from outside and changes nothing by default.
+
+Full development pilot (seeds 24000-24003, `runs/hungry-pilot/`,
+picture `docs/results/2026-12-05-hungry-fly-smell-vs-blind.png`):
+
+| Seed | With odour (mm, path) | Odour-blind (mm, path) |
+|---|---|---|
+| 24000 | 10.14 -> 7.79, 13.8 | 10.14 -> 10.11, 2.3 |
+| 24001 | 12.35 -> 17.11, 16.9 | 12.35 -> 12.44, 1.9 |
+| 24002 | 12.57 -> 15.08, 15.1 | 12.57 -> 12.82, 1.2 |
+| 24003 | 10.42 -> 11.31, 16.5 | 10.42 -> 10.27, 2.4 |
+
+Odour reliably makes the fly walk (13.8-16.9 mm vs 1.2-2.4 mm) but the
+direction is set by where it happened to face; net approach 1 of 4. No
+meals in any trial.
+
+### Turn cells during the hungry pilot (2026-12-05)
+
+The body does turn the fly from the brain's turn cells (left minus right
+DNa01+DNa02 firing, Rayshubskiy et al. yaw mapping). In the four odour runs
+(seeds 24000-24003, 30 s) the left DNa02 fired 28-42 spikes and the right
+DNa02 0-4, whatever the left/right smell difference at the antennae (mean
+contrast +0.16 to -0.01). Blind runs: 0-1 spikes. Observation, not a test
+(AGENTS.md "Unbiased tests"): spikes were summed over moving runs, the smell
+contrast changed throughout, there was no mirrored arm, and the left/right
+smell input was not checked. It suggests odour switches on a weak (about
+1 Hz) left-side turn signal; whether the brain compares the two antennae
+needs the held-still left-only / right-only / both / none assay, not yet run
+on MaleCNS. The left and right turn cells are equally traced in the map
+(DNa02 input synapses 24,527 left vs 24,830 right), so the bias is not a
+half-traced turn cell.

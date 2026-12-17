@@ -1,0 +1,46 @@
+Brain slot acquired. Available physical/commit headroom: 41.34 GiB.
+C:\My Projects (AW)\fly-re-embodiment\src\fly_reembodiment\recording.py:141: UserWarning: constrained_layout not applied because axes sizes collapsed to zero.  Try making figure larger or Axes decorations smaller.
+  fig.savefig(path, dpi=160)
+{"simulated_s": 1.0, "setup_wall_s": 32.44449170000735, "loop_wall_s": 23.705476399991312, "real_time_factor": 0.042184345217393164, "foods": 1, "foods_found": 0, "found_events": [], "path_length_mm": 3.018087271339471, "displacement_mm": [2.4346296154142686, 0.40919346581990557, -0.1411636569286725], "upright_fraction": 1.0, "yaw_change_rad": 0.217480671397377, "neural_computation": true, "success_definition": "brain feeding with continuous physical labellar sugar contact", "all_found": false, "verified_meals": 0, "foods_eaten": 0, "all_eaten": false, "steering_spikes": {"left": 8, "right": 2}}
+Equivalence PASS (50 identical trace rows)
+Stage 1 off setup 34.69 wall s
+stage_1 off-left-61046001 11.26 wall s per simulated s
+stage_1 off-right-61046001 15.09 wall s per simulated s
+stage_1 off-none-61046001 14.08 wall s per simulated s
+stage_1 off-left-61046002 12.03 wall s per simulated s
+stage_1 off-right-61046002 13.99 wall s per simulated s
+stage_1 off-none-61046002 14.57 wall s per simulated s
+stage_1 off-left-61046003 18.44 wall s per simulated s
+stage_1 off-right-61046003 15.87 wall s per simulated s
+stage_1 off-none-61046003 14.17 wall s per simulated s
+stage_1 off-left-61046004 18.60 wall s per simulated s
+stage_1 off-right-61046004 18.80 wall s per simulated s
+stage_1 off-none-61046004 49.93 wall s per simulated s
+stage_1 off-left-61046005 32.90 wall s per simulated s
+stage_1 off-right-61046005 15.38 wall s per simulated s
+stage_1 off-none-61046005 16.61 wall s per simulated s
+stage_1 off-left-61046006 19.97 wall s per simulated s
+stage_1 off-right-61046006 16.98 wall s per simulated s
+stage_1 off-none-61046006 18.59 wall s per simulated s
+waiting for a brain slot mirror left ORNs held-still
+brain slot taken mirror left ORNs held-still
+Stage 1 on setup 48.84 wall s
+stage_1 on-left-61046001 15.46 wall s per simulated s
+stage_1 on-right-61046001 12.98 wall s per simulated s
+stage_1 on-none-61046001 9.69 wall s per simulated s
+stage_1 on-left-61046002 10.65 wall s per simulated s
+stage_1 on-right-61046002 11.73 wall s per simulated s
+stage_1 on-none-61046002 10.86 wall s per simulated s
+stage_1 on-left-61046003 12.21 wall s per simulated s
+stage_1 on-right-61046003 12.78 wall s per simulated s
+stage_1 on-none-61046003 10.60 wall s per simulated s
+stage_1 on-left-61046004 9.78 wall s per simulated s
+stage_1 on-right-61046004 10.51 wall s per simulated s
+stage_1 on-none-61046004 9.96 wall s per simulated s
+stage_1 on-left-61046005 11.08 wall s per simulated s
+stage_1 on-right-61046005 9.58 wall s per simulated s
+stage_1 on-none-61046005 10.13 wall s per simulated s
+stage_1 on-left-61046006 9.77 wall s per simulated s
+stage_1 on-right-61046006 9.15 wall s per simulated s
+stage_1 on-none-61046006 10.89 wall s per simulated s
+Stage 1 FAIL

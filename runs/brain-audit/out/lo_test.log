@@ -1,0 +1,14 @@
+ring order [np.str_('R7'), np.str_('L2'), np.str_('R8'), np.str_('L1'), np.str_('R1'), np.str_('L8'), np.str_('R2'), np.str_('L7'), np.str_('R3'), np.str_('L6'), np.str_('R4'), np.str_('L5'), np.str_('R5'), np.str_('L4'), np.str_('R6'), np.str_('L3')]
+{'PFL3': 24, 'PFL2': 12, 'hDK': 32, 'hDC': 22, 'PFG': 18, 'PFNaL': 29, 'mpL': 177, 'PFNaR': 29, 'mpR': 177} cells 3080 types 291
+steering-cell goal table: cells 20 range 0.30386191606521606 55.136260986328125 goal-cell columns [34.0, 79.0, 124.0, 169.0, 214.0, 259.0, 304.0, 349.0]
+outside check: this sub-model against the whole brain, median |diff| 0.32900571823120117 max 192.6111297607422 {'goal': 0.964, 'PFL3': 0.704, 'PFL2': 0.097, 'PFNa': 0.408, 'PFNa_peak': 0.06, 'PFNmp': 0.021, 'PFNd': 0.029, 'PFNv': 0.002, 'hDelta': 0.491, 'hD_size': 3.182, 'ER': 0.002, 'high': 0.313, 'push': 241.362, 'shared': 0.603, 'brake': 2.276, 'reg': 0.001}
+0 234.805 best 1000.0 resets 0 {'goal': 1.015, 'PFL3': 0.775, 'PFL2': 0.102, 'PFNa': 0.408, 'PFNa_peak': 0.061, 'PFNmp': 0.023, 'PFNd': 0.029, 'PFNv': 0.004, 'hDelta': 0.093, 'hD_size': 3.175, 'ER': 0.002, 'high': 0.319, 'push': 225.814, 'shared': 0.641, 'brake': 2.301, 'reg': 0.001, 'drift': 0.043} 5 s
+25 45.119 best 132.675 resets 0 {'goal': 4.855, 'PFL3': 6.004, 'PFL2': 0.909, 'PFNa': 0.558, 'PFNa_peak': 0.006, 'PFNmp': 2.341, 'PFNd': 0.008, 'PFNv': 0.671, 'hDelta': 2.628, 'hD_size': 0.848, 'ER': 0.052, 'high': 3.41, 'push': 16.347, 'shared': 2.348, 'brake': 2.348, 'reg': 0.036, 'drift': 1.75} 145 s
+after 3 s: 49 48.568 best 48.568 at 49
+50 48.408 best 46.763 resets 0 {'goal': 5.034, 'PFL3': 5.996, 'PFL2': 1.828, 'PFNa': 1.003, 'PFNa_peak': 1.347, 'PFNmp': 2.605, 'PFNd': 1.443, 'PFNv': 0.359, 'hDelta': 1.943, 'hD_size': 1.824, 'ER': 0.072, 'high': 12.739, 'push': 4.634, 'shared': 4.714, 'brake': 2.804, 'reg': 0.061, 'drift': 0.001} 187 s
+after 3 s: 59 48.895 best 48.568 at 49
+best 48.5678596496582 {'goal': 5.034, 'PFL3': 5.918, 'PFL2': 1.862, 'PFNa': 0.996, 'PFNa_peak': 1.35, 'PFNmp': 2.635, 'PFNd': 1.448, 'PFNv': 0.409, 'hDelta': 2.037, 'hD_size': 1.82, 'ER': 0.071, 'high': 12.734, 'push': 4.675, 'shared': 4.708, 'brake': 2.803, 'reg': 0.061} drift over 3 s more: max 3.4 Hz, cells > 5 Hz: 0
+PFL3 sorted [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 3.0] target [2.0, 2.0, 3.0, 6.0, 11.0, 20.0, 35.0, 47.0]
+{'hDK': [9.6, 9.8, 9.6, 9.2], 'hDC': [0.3, 0.6, 0.3, 0.6], 'PFG': [0.3, 0.3, 0.3, 0.3], 'PFL3': [2.8, 0.7, 2.8, 0.0], 'PFNaL': [1.6, 13.4, 1.5, 13.3], 'PFNaR': [1.6, 0.0, 1.4, 0.0]}
+ring strengths PFG, ExR3, FB6A/D [2.1700000762939453, 0.6899999976158142, 0.75] push effects on hDeltaK {'FB6M': -32.4, 'FB5V': -22.8, 'ExR3': 17.1, 'FB6AD': 30.7} brakes clean / smell [(1.6, 1.5), (1.3, 1.6)]
+saved

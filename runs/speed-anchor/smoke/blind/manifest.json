@@ -1,0 +1,852 @@
+{
+  "status": "complete",
+  "created_at_utc": "2026-12-10T20:28:49.613728+00:00",
+  "config": {
+    "neural_control": true,
+    "steering": "brain",
+    "engine": "fast",
+    "circuit": "configs/circuits/olfactory_vinegar6_v783.json",
+    "seed": 24390,
+    "video": false,
+    "coupling_s": 0.02,
+    "max_duration_s": 0.2,
+    "odor_length_mm": 2.0,
+    "rate_max_hz": 150.0,
+    "steer_scale_hz": 20.0,
+    "steer_tau_s": 0.3,
+    "base_drive": 0.43,
+    "max_reverse": 0.4,
+    "reach_mm": 1.3,
+    "eat_s": 0.4,
+    "senses": [
+      "smell"
+    ],
+    "orn_model": "measured",
+    "orn_spontaneous_hz": 8.0,
+    "navigation": "plume",
+    "wind_to_deg": -89.9987331468864,
+    "wind_sense_hz": 0.0,
+    "motor_mapping": "measured",
+    "speed_mapping": "measured",
+    "speed_span_hz": 2.2857142857142856,
+    "reflected_stride_turns": true,
+    "eating_rule": "brain",
+    "tastant": "sugar",
+    "proboscis": true,
+    "proboscis_anatomical_hinge": true,
+    "proboscis_touch_height_mm": 0.06,
+    "record_feet_on_food": true,
+    "food_radius_mm": 1.5,
+    "foods_mm": [
+      [
+        0.5528919609973303,
+        11.99987414968543
+      ]
+    ],
+    "spawn_yaw_deg": 0.0,
+    "connectome": "malecns-v1.0",
+    "neural_neck_pitch": true,
+    "sucrose_sensillum_rates": true,
+    "speed_cell_types": [
+      "DNg97",
+      "DNg100"
+    ],
+    "native_forward_curve": {
+      "actuator_drive": [
+        0,
+        0.2128,
+        0.43
+      ],
+      "speed_mm_s": [
+        0,
+        2.62,
+        8
+      ]
+    },
+    "native_stationary_yaw_curve": {
+      "yaw_deg_s": [
+        0.0,
+        3.4193355426595096,
+        6.919638098195762,
+        12.201973397058254,
+        25.32691607095945,
+        72.91333161299328,
+        102.14170954148591,
+        148.79084278373506
+      ],
+      "drive_difference": [
+        0.0,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.7,
+        0.8,
+        1.0
+      ]
+    },
+    "antennal_lobe": "measured",
+    "al_gap_total": 0.0,
+    "dataset_path": "runs\\brain-feeding\\native-controller-pilot\\malecns-v1.0",
+    "malecns_mirror_repair": true,
+    "taste_hunger_hours": 24.0,
+    "hunger_hours": 24.0,
+    "benchmark_arm": "blind",
+    "steer_pilot_bearing": "left",
+    "keep_last_patch": true,
+    "odor_blind": true,
+    "leg_mechanosensation": true,
+    "speed_ceiling": 1.0,
+    "resting_firing": [
+      {
+        "type": "CB0257",
+        "hz": 6.0,
+        "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+      }
+    ],
+    "mode": "food_brain_steering",
+    "biological_connectivity": true,
+    "neural_computation": true,
+    "neural_scope": "full_brain",
+    "steering_rule": "measured DNa02/DNa01 (Rayshubskiy et al.) left-minus-right firing -> yaw rate with 150 ms lag, converted to leg drives by the body's calibration (motor.py)",
+    "sensory_encoding": "hand-designed odor intensity to Poisson drive: log compression",
+    "forward_drive": "filtered spike rate of the bound walking-command neurons scaled to bilateral drive. Weak requests use the inverse of food-free body measurements.",
+    "vision_encoding": "hand-designed: eye band brightness x vision_rate_max_hz",
+    "taste_encoding": "local labellar taste and leg-specific tarsal sweet receptor input",
+    "stationary_turn": "Inverse of the no-food paired yaw measurements when live forward drive is zero. The curve uses the magnitude of the live yaw request and preserves its direction.",
+    "feeding_rule": "MN11D/V pump output and sustained physical labellar contact",
+    "odor_model": "puff plume carried by wind toward -89.9987 deg in world coordinates (hand-set parameters, Farrell/PomPy-style); only the current food releases odor",
+    "timing": "sense at t; neural motor commands apply over [t+dt,t+2dt)",
+    "native_motor_timing": "next_window"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "sys_platform": "win32",
+    "mujoco_gl": null,
+    "machine": "AMD64",
+    "python": "3.12.13",
+    "packages": {
+      "fly-reembodiment": "0.1.0",
+      "flygym": "2.1.0",
+      "mujoco": "3.9.0",
+      "brian2": "2.10.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pyarrow": "24.0.0"
+    },
+    "lock_sha256": "cae7055daf8af14ee3c9a2969c97b9817e3102d3cbcf5f1426490395f377645f",
+    "source": {
+      "tree_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "files_sha256": {
+        "configs/baseline.toml": "83d1c6ee12e103eb87207a514b4642ef7705d693bbc6d9f5a458de694700338b",
+        "configs/circuits/dust_jo_ce_both_v783.json": "7d7d3d2bdd061d5d3e6a2641b1e33e3834fd2483168dac361ed5878406969f80",
+        "configs/circuits/eye_map_v783.json": "8a492aa2dd2bcdb83ab946befa01769d5f2e52919e5aad9af3df9029520dbdf0",
+        "configs/circuits/feeding_v783.json": "27c203cc5aeb7904337f8f7ab2db761a95cf7c1196b964e15f3d1bae47d4c567",
+        "configs/circuits/flyvis_columns_v783.json": "5f1b7f36fdee652d4d6aced1a3df7218462a970a9295891d0749e3cc4391f0e2",
+        "configs/circuits/flyvis_gains_v783.json": "820a5179fd02782983e6c8eb99402542c7004266b5697d65a9c5f6f51570675a",
+        "configs/circuits/flyvis_nodes.json": "63e24de1d55567433487c0528d976e46c2e8fd7a56f41cde11c9ca7a0c704689",
+        "configs/circuits/grooming_ce_v783.json": "f40f3b102cdab9e65889192dce1e72e525c63885b872a1cea309213278c32ed2",
+        "configs/circuits/leg_taste_v783.json": "064a41607d69f57b1c59f80d1cebf5dfb4fa46ba3501ed0ac1a0a5dd2eb1bda8",
+        "configs/circuits/native_lamina_flash_filters.json": "b4631e6b8a859022daace98aabc4f03cc660eb7aa293ead4ab25462127a48f76",
+        "configs/circuits/olfactory_vinegar6_v783.json": "fa3ed3f7ec749b2615e96071ecf31279b9c49e2abef15346f4a08461a83f3817",
+        "configs/circuits/olfactory_vinegar_v783.json": "310a8d84f8d4eec361d604ebae8dae718a52404279d860cc3187878bb6d77892",
+        "configs/circuits/orn_responses_acv_v783.json": "cc7a12735004e1a99ad248147e99768d8d00c4af12991e0a8dcc0dbbfd03f962",
+        "configs/circuits/senses_v783.json": "693681814bef21f42fd14a41b61a5081b8e86c1c5637d68f633b78101fc4f2d4",
+        "configs/food.toml": "f285be2f311d3608c7c9c6e38d63f0f5d76b01c057b4e691f2d3fbfbe6de30e7",
+        "configs/food_brain.toml": "2b6b9b1eae0b308a399103f04f4166008628e0a00517fb25c4d92908ae63dfc4",
+        "configs/food_neural.toml": "f54449b26ee5f3d2923a7857d7b218a16456a81da627f78beec50ef5d4cfdad5",
+        "configs/grooming.toml": "bdb010611d752bc9c85fd720f29c65453183274fc0ac3b595ca9076e84b47b26",
+        "configs/hardware.toml": "fca8492caf77b5640fd60824e8f5b675dd2e8ed8ece79cd78b70c9ffcd770ac6",
+        "scripts/al_calibration.py": "9a57e4b46db086da09b46d9ec180ae1b212adbd6e75525513a04b291f929e1ac",
+        "scripts/al_calibration_summary.py": "dd9c67d5302b9be4b1209229afeb411039ea1f93925fde2d450d3d20218283ba",
+        "scripts/al_depression_summary.py": "cab2a4522a2bec360dd5ddc3ad34f0dd9d5a55a730f105a6df0e73dfc7b5fa7b",
+        "scripts/al_depression_test.py": "b4d69e6be3a6c1d4421efd52abd352b93e77b2c9758456399f7417e0bfaf7467",
+        "scripts/al_measured_closed.py": "772cf1427f63dd6f78f4939e42648ae1e64885c9c6cef078fbcb544f8579198a",
+        "scripts/al_measured_summary.py": "8ebc7d6b8eab88732e114e8ed0ac22e639fbffbc336ea47232b9f5ced993d9b2",
+        "scripts/al_measured_test.py": "9e8b4f3aacfa5cdb60ac27c6cd4826f461502ab290059b9a83910589be451d65",
+        "scripts/analyze_pharyngeal_transport.py": "8a321f49f5bbb5eb008fc8081e66c7301e58a3125cb3dd77d8cd48f6ea2baab1",
+        "scripts/arena_replay.py": "33180febce0c42bc43b8bc9d223c98537cdfcc963ba861da9e6a84b891c2e0b5",
+        "scripts/arena_replay_score.py": "63e9a9f1caa25a063881397d49986bd3833727d56a960ceb942a3fc324425f63",
+        "scripts/ascending_test.py": "47ae9f9735d048fe0ad52e17addbce1c574ee4e50210b6cd3d073e7299ba68fa",
+        "scripts/balance_point_png.py": "e65b045a0a79d5d0d8b93d0f2eee23cee6797348e8b01751d2b12759c7647385",
+        "scripts/balance_point_score.py": "92cdc38d66652f2dc1b6fb84dfb1c7c3b3fe45319a5780c634facd77f2083493",
+        "scripts/brain_controls.py": "838f3018097dc7b9f306e1980b41f959a9d833e9157c511e954d0aeae777d366",
+        "scripts/brain_food_benchmark.py": "368a80b20c09328ad8dedf1a6833941377188626f65216675564a7708c62237e",
+        "scripts/brake_calib_read.py": "997cf2db9574d1c03175f760e811388a02876315f1911a1dc17bf9afcb4e69cc",
+        "scripts/brake_calib_replay.py": "d9793fd9e0fd286555b3f146bd8947acfd8053d796f50dc735506d2806b91723",
+        "scripts/build_dust_manifest.py": "7951784cb4f1c5eb0add0df7b894afb6b91863b3eb8b13a7e78aba3e80ceacb7",
+        "scripts/build_eye_map.py": "54673a986a94722bace3a7d43f8c810040ec6c1cc4f0ab8b45fbbbe28e885e42",
+        "scripts/build_feeding_manifest.py": "b4aa3db5aa1e115296bf1fb6b71776fd8d41e9a6bb2272a1e893e3a13c73b604",
+        "scripts/build_flyvis_columns.py": "1c98556fa49dbc554efe235f3229163f595ab9cd93c72f831bee8c0199cc1ff2",
+        "scripts/build_leg_taste_manifest.py": "7e7afe9d5901555fac07d867300215a3d572595cace94350230ba09c5713dfc4",
+        "scripts/build_malecns_eye_map.py": "dc430b227318d874d70e03fb6636f2dca2911094d66c12c88c80528a9491d85f",
+        "scripts/build_orn_responses.py": "7c9499855ab1f3f7694bfd2d88596d7147f5ccd5f84353218a485c02ba50320f",
+        "scripts/build_senses_manifest.py": "f8ba30a2ddf7385317522bdfefcbd7761b9304c28adda51dd292e43cba77facc",
+        "scripts/build_vinegar_manifest.py": "26c8b8373a686ffc44dc5b198367213b01445967e9c17280a965964e1f44fe5f",
+        "scripts/capture_leg_trace.py": "4189d0933ccddc0b1467b6a3695903334465cdae0cfe3f3d83905e4835eb39cc",
+        "scripts/cb0683_inputs.py": "a9495d239d07ae6f0652d8e73505a3ee61b42a25fd62b9f9de8d40912ae23e51",
+        "scripts/cb0683_score.py": "66ad9862d9faf81f4551c423a2933bc58113f46dee194343e6355e48fc45231e",
+        "scripts/chain_test.py": "c99981aada97120272a72d0cee708a6a0a3535000c809eb449555cccc16352c9",
+        "scripts/check_reference_parity.py": "88d9fbfb9d4875755ab48456583c4d220439433e5efe724d49e7f992e32f26d6",
+        "scripts/cx_link_test.py": "6a9d2bbf90f5f8f6497083326447ecc34d36f29e725f3eec3614d5e5b89b1e60",
+        "scripts/dna02_dual_gain.py": "f77cf45aee89c2285106cc5030269bce7933485b6458c483cb0097f9d417af91",
+        "scripts/dna02_hidden_route.py": "b8f4640a48ebeaeb97df0909f1daa48618eea069656336ba478cf876bfdb86de",
+        "scripts/dna02_input_audit_graph.py": "77d44131128076268d78311aefb2334c82a11165cae46c4b1886928085af6682",
+        "scripts/dna02_input_audit_rates.py": "c583708f52082726a8d0dc561b9aa49895c455160da3b6d54559cc3a78d40c0c",
+        "scripts/dna02_inputs_png.py": "500093e0491998997967da2556e74b9bdf7fcaf2200a2c52c442293bc0c1a110",
+        "scripts/dna02_rest_rate.py": "02a7c62bec3558660cace7c6a0ef67aa8043f952930c352451aba13c21a53d45",
+        "scripts/dp1m_balance_png.py": "b42adff472ee744dc4077d90db44e5b7d87f601253afb27b1b75e93662d3cc64",
+        "scripts/dp1m_balance_score.py": "e1492f591f3c4e333c4559bf49684c0e26a19c78803eda31a522b7bd2ea44aa8",
+        "scripts/dp1m_calib.py": "d4d5c65f10f37c9b3a50aaf1abe218541db3efe5d566e63161963fd463a334a2",
+        "scripts/dp1m_check.py": "aea8bc99074ecc993620ecc8fda8a8f32b2f1b1242a4b54556adee51d4bc856d",
+        "scripts/dp1m_inputs.py": "bc550041dcd3b32d76fb53d62145ccc7a58dbcff52e1a46641d7620e4285fdb0",
+        "scripts/eon_scene_tally.py": "e8479d815594c8ef6078bacb8877cdfdf11f32f14149b3ee6808e1f6df094937",
+        "scripts/feed_brake_test.py": "fc6661a31b0eabd76715eb6e9e5728fadf0ddfcab5804dc64e66ab2ce2b597c1",
+        "scripts/feed_calibration.py": "cc2b4f5ba3808896e7d31e39230261a879410e5b28a439ff896ab8859e48b574",
+        "scripts/feed_closed_test.py": "1c981120c3fc5a0c720cefe0029b56cc5d1ab0975ee9fd48233931caae647836",
+        "scripts/feed_proboscis_test.py": "588f4de967407742b3c37abb56c38743180446c894b5a194db5a78bc5589e9cb",
+        "scripts/feed_timing.py": "99be62baf17dee2908bc2ff419dfd838490591ee396c9fed2b72db0e09696c79",
+        "scripts/female_lean_trace.py": "906453349b75eb99d73eed0da964f3412863dfa611ff1bc3dc9f843b4e08cccd",
+        "scripts/female_loop_check.py": "9ac6cec5852582faeb5a1f9c35d01795b68716b3b2adf058d16fa62becc55e5b",
+        "scripts/female_loop_check_rest.py": "f8967d4f808e3f06730f674ea3d8756521d6f8232322bc534875e28160afb276",
+        "scripts/fetch_connectome.py": "3c3ee48c5fcc75bc0c4173891a30c5bc80c3c662c5e37b639761071013fef091",
+        "scripts/fictive_odor_test.py": "68d9f0b79848f3bb1657afe9daeae43fb4394c4f43f2d6a9db145278cf16d44b",
+        "scripts/find_food_test.py": "9840318c9489d11bc1e0fe528dab3c03e31ca5271a562d788aa03f57f26c157b",
+        "scripts/flybody_proboscis_reach.py": "f9c44ec72630f3f1422b65c316f1ee24d7bc27fd0cb02744e76c40da397a2d25",
+        "scripts/flyvis_calibrate.py": "3bcacc39dd3968523a4f6e649c8b4455d4b40a8066288df9a576f0d408c81188",
+        "scripts/flywire_sides_png.py": "c7bc6a80cbb4c388c07065edcc1f12dcf145d11e44e751598d8955439f6a6a4d",
+        "scripts/flywire_sides_run.py": "7aba72dd8fe313a1926efa82c624593bca059c0fc29e9f9ab5fe93e797e26e2b",
+        "scripts/flywire_sides_score.py": "306f23582a2a04ea57612663682e89ecf115f000f91eb1b91fa0e9aa0dd104ca",
+        "scripts/food_approach_stats.py": "da2e070bec00ed5a2ea419a42fa2b5aca2ae00bec7c27d7c253ae5d9b2126449",
+        "scripts/food_paths_compare.py": "2abe863389c4fcef507853c84e338195b4c630a993bf55a839d51f8d76dba039",
+        "scripts/foot_to_mouth_test.py": "fcaa667279b7b314198a0af5c4fd98c8633fa33beced6571ed4a5921130cacf5",
+        "scripts/goal_criteria_diagram.py": "f9175d57ea340ee3902d95bec241a35d09bfda114f64b808fe45ea52a586ae0c",
+        "scripts/jo_to_mdn_paths.py": "9878c8e2ccd8431c444ce051eb656d7cbd39c8a08c5822f843a2b03544dc0e91",
+        "scripts/jo_to_mdn_paths_female.py": "5d7b9a98e38862d7e5f715bfd97cfe0dc78ae4ae4dd49ba21c77dc7b77d72223",
+        "scripts/lateral_signal_trace.py": "b7fb6b78d321c34922bd120daca55566c759fdebd4a2aa555c6de5cbc06879d1",
+        "scripts/lean_audit_inputs.py": "954b0e3ccd3362fe49ba6c1543da6b6f381ec6a3a5c639580f84dcc91c06430f",
+        "scripts/lean_audit_ratio.py": "53eb90003934c342b3abb2f0d93bbc6249c9044c83c21e1922826081c1883f74",
+        "scripts/lean_audit_run.py": "78d27fba77f9395d130577ea9960db8ca906b495bc2fc70f1275c7e7b70a7c69",
+        "scripts/lean_audit_score.py": "6d4453b834d76197b7aa19ee088c1d7f63a561fb373b2e48ec21688b05311197",
+        "scripts/left_lean_stage1.py": "ec4b0f0fb41ec463bb8a4b5d4b7b809d2a194e4c8912908437725456fe27e6d2",
+        "scripts/left_lean_stage2.py": "357d9c370a4303218e10d2f6c86a04b824c6e3eba2e72f2484d044f548f0284f",
+        "scripts/leg_loop_png.py": "27b7fc81270fb15ab8570ceba250607838d8815ca4189a2ab0671ebab0bf5e01",
+        "scripts/leg_senses_png.py": "b95aaa198de6a3aeff93acc948b07319a650dd53f1044b5a3f578c14fbc9b986",
+        "scripts/leg_senses_run.py": "c034965aa8961a12ad68a16a9c7cbff9e0f5bb270dec627ba80398e3b8571b46",
+        "scripts/leg_senses_score.py": "4f9532516c8dc40213e4d4a6c5d8a28fc55653940a7481cfaee1b12377cc3226",
+        "scripts/leg_taste_screen.py": "5e228b70eef5f1816aaa38a01d6abf67faffccdc00a952a1ae2e1b26b6ae4718",
+        "scripts/leg_taste_screen_summary.py": "dfb094a0482ac3c09cfcaee627542a832aa4eb0f220de7246651b9191b703e7f",
+        "scripts/leg_touch_sweep_png.py": "70a8404b5dbe52fed870c6cb2e29428373dfaa75eb336ffa1a8a04c20048f1ef",
+        "scripts/leg_touch_sweep_run.py": "8817983c243b58c72c41f9fae403c3b4f0f8c4e8033498bfb054859baa2936ec",
+        "scripts/leg_touch_sweep_score.py": "4ae4b7f72a00e6a4f6256be4082b3750ae5b81664be15243ecc3453011b79d37",
+        "scripts/lh_exchange_run.py": "8804947887c3e502d3224995d32c21066f1d2529c6249bb21705299038fe9b15",
+        "scripts/lh_exchange_score.py": "d6d51cf915f88dd1579c6df5b300c35645b3d6caf24f61a3abe3f77d45e776df",
+        "scripts/loop_parity.py": "d65108ecce64e0d63f31c8b4fe1bd5e2329bc894da34b997c84993fd5980fc1f",
+        "scripts/loop_rest_checks.py": "38cc40a27c39954693b0dc2bc3ec1e8dd25b5fe1d9f4d1a93b47fb0fe42b023d",
+        "scripts/low_balance_png.py": "d235b4ae399a3b7ca2427060ecd485860555e012226b73569d2bbc0d2dce1d99",
+        "scripts/meal_mouth_audit.py": "e6b72d4ca81f8bf4052e28561b4569db0295248d9ac2925616591f5bc86fe813",
+        "scripts/mirror_backtrace.py": "73d5515cb34a4eeb6317916c3d0a9a2c95968594abcea52789720a920f18b9b1",
+        "scripts/mirror_break_trace.py": "601a75a74cee84f0b7f306c7f55f4e089177ed6d8a54f9885be54318f07a2b63",
+        "scripts/mirror_dilution_checks.py": "c3f553120146c23ded68c5fe03511bfab53cce78aee230b0b8fe9fffa4516730",
+        "scripts/mirror_extra_anatomy.py": "9deff94b482841c163bdcf71107a2fb5ea3bf3b06a091c2572c591b83d3e9330",
+        "scripts/mirror_extra_run.py": "4091d3a6897b8a923c644886220c7f5672b2547b8cdb0c3c763b79ae0bb14f9b",
+        "scripts/mirror_extra_score.py": "35f972603373eda67109ffd2b552ef10c665c8badd2e3872240b16ed7f584847",
+        "scripts/mirror_extra_smoke.py": "050c651b0f72d199dd543f01ce45ae7ea0c58ee1c07203fcf7b78358a1916960",
+        "scripts/mirror_hop1_check.py": "18734b908b1d261919ea58cd1910f187e3b5a5a714a65302d9ca44894f910bf7",
+        "scripts/mirror_layer_trace.py": "669b28e6d02ce89c2a0f4bbcb6c445f5b375b30545998f131d0bfc814eb71201",
+        "scripts/mirror_match.py": "d4e4350040aeeb859b8f4796aa3f5e40747a6b09c67ed12864b097397ed54f0a",
+        "scripts/mirrored_cb0683_png.py": "e3ed408a048e3514df9f32fc5edc9b8badc564da6e39bea96a5c6306f5532d21",
+        "scripts/mirrored_cb0683_score.py": "027baae4000da1b8b82704b2cfb6c198fdc0c92a43041c5ed76305180026d440",
+        "scripts/motor_screen.py": "cb057f7b39b9f57de735b0a36cc8879c9d44ca2c9ee394e9a2309b4c06b8715b",
+        "scripts/motor_speed_test.py": "511c5221353b14727978024deee853f008d64f291db0d44874d597635e2908a2",
+        "scripts/motor_steer_test.py": "605bc209baef786264c8c91991543f049a896176490b50665143d881a786c19e",
+        "scripts/mouth_closeup.py": "040b5bdf577c407378f109200a094c689540fd802c7e8182bc9d14ae0734f82e",
+        "scripts/nav_compass_test.py": "28a94609e04f8082228259cf898136aff1842d38504b948532d2263305d13477",
+        "scripts/nav_cx_calibrate.py": "019316475ee0f27e9a1f22d29a2f67d1026cab9740c9418327063e507489fa7e",
+        "scripts/nav_loop_test.py": "24fc4b2b2965c60f34d6a76f872458b2e3ad6a9394511fe9daf29266de1531ac",
+        "scripts/nav_map.py": "2a07e119c83cf19f747255ee4f61254005896155da3b2e1b5fe551a8792a00a8",
+        "scripts/nav_odor_wind_test.py": "eb09561ca89de22cf2eb2941f101b5c8621e77ad87756583f48e93aa1ee74516",
+        "scripts/nav_phased_explore.py": "94b23fcd0522d5cdb8fb1f01cd8cee90e43dffc4b6f5e71574527ad5aba91a61",
+        "scripts/nav_phased_test.py": "df13583e8ca29a94c1e7c2111e0570bf73f57d91df0dce5eede9a70d2a50fa90",
+        "scripts/odor_dn_trace.py": "a69f5ad2b1b0e99171c53d74934a9aabf5ba741c8b4b07c425199b0ccb062f4b",
+        "scripts/olfactory_dose_summary.py": "7d3fbdbedf49ebfd3f17202e3b975d50cd3a46287da0e6185c6ad28d79ced8f3",
+        "scripts/olfactory_side_figure.py": "f5d1813b38119b3045c9295b326c4805d450865b75ee70c397022bacb71797bb",
+        "scripts/olfactory_steering_test.py": "feffb9ba3ca7ef570331de31ae852169d6de462224ecc18ccc4ba533e53691fb",
+        "scripts/olfactory_trace.py": "5da9a7e3362ff826064fca24f9c4da07e77ba411df985c335d515f2467592027",
+        "scripts/olfactory_trace_summary.py": "97f8d6d8dd6a0d12f412775b636d35a1d0cf418275cd0e1e44bceb9de2f6725f",
+        "scripts/olfactory_wiring_check.py": "4e9f80cf6e80180acdb6ff82c0dad0c73e18020569430d0a56b57fee2dbe493f",
+        "scripts/outside_audit_png.py": "5ebdd854e114733ce8196a55951a95d2e46c5c1ff19c017740c709ac02d1fb38",
+        "scripts/owner_video_path_png.py": "378bd51fabbf818d6e5f65d6ae51482be498680b56aa52a2cb6088de847ac1ca",
+        "scripts/plume_speed_png.py": "7dc75899f9a7f8bd4f08d07e398e4cf9c01fe59a221130c29dca634a000118a5",
+        "scripts/plume_stats.py": "75e8fce032b8714fa980296f65a16bfced9343537c217420b0d026a76990ff54",
+        "scripts/proboscis_closeup.py": "1358fdcc534c797a2a2b681fc02abc967ad634c5e162f60f4ee2ae9c29a6d712",
+        "scripts/ps059_input_change.py": "34045f730035b597e5a53b7eb70de7329b3d9ec92451c41f40916d970a6e9473",
+        "scripts/ps059_path_trace.py": "e4f5879da5eaad5f2c8679f781e7b5206a2cf6c020645bebae99b4b95e5514c2",
+        "scripts/ps059_rest_inputs.py": "39a02f4525617cd4f8850d41647d09a0287029f3521b16c3c658961c8d5add60",
+        "scripts/real_arrival_analysis.py": "2116e469491eafdab95e4b5086e9790e871746ebf3376fdcb04d42db4a340f70",
+        "scripts/real_feeding_head_distance.py": "8179ce63fb8dc0f47bde3a965c77bf7f6c5fa2d4ccf19e2a23a014edd864ef59",
+        "scripts/real_reach_rate.py": "8f878005417a534760e56e840a3a5b37c11df00547f930f1c155c33d56ce668f",
+        "scripts/real_stop_outside_reach.py": "022e93711fbb3742f62dd6440f57f965e0cbe8e7fbeb98f04a1be64d863cef8e",
+        "scripts/render_eye_views.py": "001368157ecd5858b1a36e6e1e5e1824f4409b5a5d8f715f4596664de664d528",
+        "scripts/replay_receptor_input.py": "187f20eb5605160c13a4f83d8aafb1fe80011b2afede528ed16ff4a050cc0a0d",
+        "scripts/right_input_deficit.py": "fbdabc48d6f40d4ba7971f85c5825d5dda360c6d89c411223d34754d196142bd",
+        "scripts/rrn_rest_png.py": "52d215560059f99aee1eb52232efc2e87c8e128c188709c191330f1592af7aa4",
+        "scripts/rrn_smell_trace_png.py": "f50f0cda278f7f3cb2f8bef69d155947590515080c62c12ec88a172f8676c79d",
+        "scripts/run_batch.py": "7e08e68a8cff1be35407b6f71dc945d451c807c77dd38316e43146c6aa741dfa",
+        "scripts/senses_check.py": "dd3adc1d89390f75a96f00975011e248186541b9f56f6f679158aa78142876dd",
+        "scripts/sensor_fix_png.py": "f0e0b7e72ca057700f9e6e7e76f58b8299712938b38ad723b70c2f434a3cf9ec",
+        "scripts/sensor_fix_score.py": "5a5a758ed32216fa6ea1e193a83abdd06ff7647f6fc5928f096bcb548d433542",
+        "scripts/sensor_side_png.py": "92049de534248b178b4aa041580c658c7b3f4a8295f3331a3e253d81521ebaa9",
+        "scripts/sensor_side_score.py": "3b3cb321a547adca05a3fc5197617956bfef3eeddb0ecb148a93631045293c88",
+        "scripts/sensory_fragments_audit.py": "c5540cf5d61af339df6e538a4b2eaf5188c3af4a2c5bd8503dba0f9d55554b8d",
+        "scripts/side_chain_gain.py": "5f6ccd0c0ee48aa0a24e82ac70bac4da31c90ff19eaf8beb5c5aa1c6729ca975",
+        "scripts/side_signal_paths.py": "5bdf75b1f104332afd26859273457ce8a295c71c043e9001508ac09662d8bcb1",
+        "scripts/side_sweep_summary.py": "636dca912d3cb0ae4a7841757bd1fb591c40fac386de6c477d5b82452232459b",
+        "scripts/sight_test_summary.py": "633031231b3d0455b3b04b5488e1e2c27397c8a6444415e66c58e992565c1825",
+        "scripts/smell_contrast_replay.py": "05f2d360e1fef9265af6bc0d19cf95b9b20ff4f80546deeaf2a9716a6374b176",
+        "scripts/spont_closed_summary.py": "5a7cfb13aa67b3c177cc52dfe2530796f3fc4131132790c0c9677f2b9695c6d4",
+        "scripts/spont_confirm_summary.py": "c50ebf0b336a3a0d08d6d7abc2a538c4734d671842b014abc8ba87b948c2e368",
+        "scripts/spont_paths_png.py": "122739cfd0f16400d24851d7c7f6f8d567e0246c0031e3071c8de0d7319f8f08",
+        "scripts/steer_pilot_png.py": "3926d6e20ca4eaab4b3c6d87d505e095051360507dae7a8f9c6406f942c3316a",
+        "scripts/steer_pilot_run.py": "57676aa9cc5a806a10a860811a32aa1a064940e0ba8b25198ae5abd5dc485066",
+        "scripts/steer_pilot_score.py": "abdfc6cfb3d48e92485f42c1285d1b6d2c3bba67652960d43e649ef317d00783",
+        "scripts/steer_pilot_smoke.py": "4f516938b46a3bf882e840ed9cb3b6a21cfbcec52d670e62428e289cbca95d52",
+        "scripts/steering_lean.py": "146ef9dedb93205aa6cea4ad3bc7d8709b46affc2fe7557167cc5b9f8d5a4cec",
+        "scripts/still_fly_smell_sides.py": "d4000ac0d72c3c7c95bd21bb6ceed9c7a5ffc07e72d563af1ba72e116cab72c0",
+        "scripts/still_fly_smell_sides_summary.py": "20ce77f90d8c7c21646270440ca914a8894ea6c036699b4eedb22e0a2a28bb9f",
+        "scripts/taste_side_test.py": "ca1f72900748fa3acc7c3578575ca2a83199736832f3a196583b3ade8c0427b6",
+        "scripts/tunnel_scorecard_png.py": "211c7729bd8dcfbd7403be24321acda68cde0e74aec0b47aa8fd60f6cf6e8679",
+        "scripts/tunnel_test.py": "a7086b25c3f9774e459018543d64d1a2d4034a7b3721316dd7f0189ff2c02563",
+        "scripts/video_contact_sheet.py": "02b71580d258d9dc898e78895a6eaa44be8deecfb2ca4c44c985960726016300",
+        "scripts/vision_diagnose.py": "c843f892d3bfad86478feef64bb3a86bc486c45e8035dab71c2df27ed5796349",
+        "scripts/vision_loom_summary.py": "806e6f3a2a2851b8b32ad9eedfeae6011e39f8650c4299a2063f561378d281c9",
+        "scripts/vision_loom_test.py": "eeb31586a7e0d2cc5d91ba8e2029ccb1253991d3b0889d614d58da34a351fe70",
+        "scripts/walkmode_entry_png.py": "4bbea2c1461b897845f81695e33700a3fa30b83973c98d200f89aae22fc0a981",
+        "scripts/walkmode_entry_run.py": "bfed6d116797c20159c6983fbb401c993a08f63a4dd87558adead3416c04aabf",
+        "scripts/walkmode_entry_score.py": "c49bf16c00a11faddf4449ff98c74b310167e6779f1f069c2a8faf2dccb21a9e",
+        "scripts/walkmode_gain_png.py": "0ed454b0bb90df85c0c6a17d6c185481566ea3146019c3e12a96019c7114e1f3",
+        "scripts/walkmode_gain_run.py": "e2f28ebe10f2c4c3666534eac8bb20227b369864c4310c888b63e3a19e64d9bd",
+        "scripts/walkmode_gain_score.py": "b3f745f2414197d3ea0026ffe678676c2e893bf281348fdcdbd6497663c95c8e",
+        "scripts/walkmode_groups_png.py": "2f1bd7332acba35e0ba18442c01f1207795e6e40109d96acda5386b41af44a17",
+        "scripts/walkmode_groups_run.py": "2081ea9e95e51f35ab4f2cc8ac92bc1b8d39c06f0a8f09b025d1a9598c682b2a",
+        "scripts/walkmode_groups_score.py": "fa106a34bd33c9e19fe4c62affc8fbe53b23da6cf5107575887405d7dfed6e2a",
+        "scripts/walkmode_input_trace.py": "e5dc0d42109ae6c46399db05c3c0434d99260b3b26dc5c5950d32ed70805a4d0",
+        "scripts/walkmode_mirror_run.py": "f7b71e406b0d684691f45caaaf56c6879dd2c38e2ec7fff0f952b86faccc7a3a",
+        "scripts/walkmode_mirror_score.py": "08e19e31c58f53c78546b0124b1ff61e3121689b0eed1063b45868362b474834",
+        "scripts/walkmode_png.py": "319eeb5e74661f37f0d0afa105e9d7f8577863ed07919e537208cae6167919f5",
+        "scripts/walkmode_run.py": "9bc5e5e791ac2394f33b31264c74974a8e7bf2f57e6ca81a310aa8c3e842ee57",
+        "scripts/walkmode_score.py": "0d4f33789ebf1a37e0c1ea3b64c9677c59fd4f35fbba7c155062cc834678ceb9",
+        "scripts/walkmode_silence_png.py": "cfd5ad7499e4f49c67a7c337f44ab614acf8a0b829473d7845af0dcecc827350",
+        "scripts/walkmode_silence_run.py": "4e6ac2f5c22e27810c40a863a39aa1359b321b7008e70436050947c6cd751d25",
+        "scripts/walkmode_silence_score.py": "008c32de2705a40ee80bddaeab64aaf01e44121b910eeffafe791c0bb3ddd82e",
+        "scripts/walkmode_smellgate_png.py": "2f63fde767e4d5b5120760c3b8e5eb2c810c82d184533b37577cf31043d404bb",
+        "scripts/walkmode_smellgate_run.py": "7318359f0acaf9bf418c5ceaececbe9c1cbb34855ea4c104d69f841803d6fb15",
+        "scripts/walkmode_smellgate_score.py": "7b546eafaf270488f13de81fa960608fbc0f26f062db914d6eb010f977803258",
+        "scripts/walkmode_upstream.py": "8de865e25f61e75693c7f7eb83fb41bf9b6f06ec9dde6d4af98a85cd8abd5dd3",
+        "scripts/watch_fly.py": "b57b49ddba2ff429b2f6dff1ba9c6dfbe10a36edbb0d6127980b4d2dc1f33bf6",
+        "scripts/wind_baseline_test.py": "32dbeeb25ea92601fc3dadb2229ad0386cc9bdeb68c489edbb72175c7f9e9160",
+        "scripts/wind_still_png.py": "9f84cd0be1d2b3cd6c8731ec15f0c439a42efcefaf852be9e184914828f17279",
+        "scripts/wind_still_run.py": "e11c3974befd7e82f107bba0d7d3b93068545447a8d4c36a6bec775e9894d45f",
+        "scripts/wind_still_score.py": "df89960f3bc5e206ffb4f76dc6baaea1f0f5f57338cfa4fd17806ee93a2ee415",
+        "scripts/wind_still_smoke.py": "a9a0fe1eaf58b95fce007aa005962ae9a62b0ac1a310055cfa7cc5b8734d5522",
+        "scripts/wind_sub_test.py": "55f253386e204bdf0e8af92bde1247ba3fcd55878ccffc2bb3bc20f3dcb70a56",
+        "scripts/wind_trace_run.py": "b45721f8cd9173c7fe6a2aae4cff79e7eb7f12c4bb9c4a901ac2e6135a842ec2",
+        "src/fly_reembodiment/__init__.py": "98cc97cfe28c5465928278647c3cab2007b5b732d8fbe52c8e4ef4cbcd1af757",
+        "src/fly_reembodiment/ascending.py": "6372fb5d0ded9b3cfe6d14d737c0876fd957ae06b7d3b4ff8fb8c12904375d1c",
+        "src/fly_reembodiment/brain/__init__.py": "0810d1fe16d3b1e2953d532a2af2f10118cb9a55dc409496b9206a851a0c1410",
+        "src/fly_reembodiment/brain/adapter.py": "04bb01875e09c6eca74ebc46a050a36cb44c0c0d6bfaa928436ac2f941003d0f",
+        "src/fly_reembodiment/brain/antennal_lobe.py": "b3229ce583f4dd6a3f53e69182d978ab63803eacccc7d472e2712de6be799e40",
+        "src/fly_reembodiment/brain/compass.py": "004f9724b7928ec8d7251232fc41ea44d969f51f2ec3635a050d6a6746e3a9fc",
+        "src/fly_reembodiment/brain/data.py": "d8b98a8d0887917b682384980062e629f9204b9c41bb48f4f83b4f9ba3afe2cc",
+        "src/fly_reembodiment/brain/fast.py": "2fff40cf2633be3229248d1192c1f0f1067e51141b35a0da1d5e674ecfea1a87",
+        "src/fly_reembodiment/brain/malecns.py": "2fcf0f6a331e93fd35f4b24b333ac91cb8edca5a5bc4591b24812487e0d8ad9e",
+        "src/fly_reembodiment/brain/symmetry.py": "12b9720227150661f507b10b18676f40374b51819d0d6751d2b7a127d3585d3d",
+        "src/fly_reembodiment/camera.py": "ce623836749f5eec06ff79f3d8b2c349b86afa249b42243d73b0ca9ce9dfafa1",
+        "src/fly_reembodiment/cli.py": "c581e6ee2cff0043e5863bbe15dda9cbc927bed238afab85b5e7c35becfe1f97",
+        "src/fly_reembodiment/control.py": "e955a9314e99e1f6c4424acbb56e0be7dc70dcf2326b2167d7fcca4547a78b0e",
+        "src/fly_reembodiment/cx_model.py": "3e3e6a7f954ced8b9866aa8813d69fc94321df81909c137308592c1db9b7aea0",
+        "src/fly_reembodiment/experiment.py": "7220049d708fb3996930341b061cd6d3f1ef389282330c6ed8e518f6206dd65c",
+        "src/fly_reembodiment/feeding.py": "77a34f962ba2fa02bde97e1aa283a0fb4ef5ef7b5a0c940c649687b30182c78a",
+        "src/fly_reembodiment/flyvis_worker.py": "2e4790403e9b1800d9e957f5b4559638898d50e080f456fe1735589efa27773a",
+        "src/fly_reembodiment/foraging.py": "950a93e027e2ae7e08c601b527259ac5cea975081ab44f3316598c2625018bbc",
+        "src/fly_reembodiment/hardware.py": "d41ff36c6b6aae3d477c29c543bf5ba3facdc890c9f84599fe014193c9e74007",
+        "src/fly_reembodiment/hunger.py": "a766418a5e5f7d297fe87c02b93cc15618e209b1461da96a9f0266114d3ddc0f",
+        "src/fly_reembodiment/interfaces.py": "cd0bdb7df467462316aef49d8af0def5281ee6c1c077cde00acb2879271ece85",
+        "src/fly_reembodiment/leg_feedback.py": "7d87f95ecc4b0a5cfe205c2f4de9b6fbfad4b42b75154e267f3cc20be335df1a",
+        "src/fly_reembodiment/leg_senses.py": "d80fa078fa83887dbd1e2537461d988f3481817466af728a7c28cd05eef77145",
+        "src/fly_reembodiment/motor.py": "3188dcaf677667edfea6520021734fdc4a14d2c9988c1d0f5dd229d346539037",
+        "src/fly_reembodiment/mouth_geometry.py": "05f61d4bcafc2e3b53a56a079a900bc63aa69f718aadc663d1c11d89932dc013",
+        "src/fly_reembodiment/navigation.py": "de1dc0be4fdfa85f49cd7077766bb59c7595e30a3d18152795ef43c543f47537",
+        "src/fly_reembodiment/orn.py": "ed8c66136f04fbfd4ed636a8d899d0c0260f1b1656a2f7a01d298ee19d45b933",
+        "src/fly_reembodiment/parts.py": "214c42ee0a5f963bc2e266ce0694a45beedfe7e8b3a45243bae409181f69361a",
+        "src/fly_reembodiment/pharynx.py": "f1b247ff37e437b3cbcf683829064fc58761ff03c45c0bc537cf11832a196d4f",
+        "src/fly_reembodiment/physics.py": "4f3631ff2d5a0252ddc7c8db4f8323d824c3b9f5875249e6f5bbae1211b7e3b2",
+        "src/fly_reembodiment/pipeline.py": "990229ae35d738b3ab669a439332a01f893a841f8e6c7e405ef8a8f4dd6de2b2",
+        "src/fly_reembodiment/plume.py": "2fcf1ffff5bd85a348038dffd73683079cee5736aa70256ea6341c68cec3871a",
+        "src/fly_reembodiment/plume_return.py": "347972b56bdd2869823436c7363a7ff83a48b813a7a1b3d393fa3320425d7823",
+        "src/fly_reembodiment/proboscis.py": "619799b3f764246cd5597a74de70e543f450d811b843f34d558ce019ebb62f3a",
+        "src/fly_reembodiment/recording.py": "ab75c3d936baaba854bf72ff221e6104cd7b9c7d44cb817355c1ad6e868f604e",
+        "src/fly_reembodiment/senses.py": "b9e5533bef78d9c04a3bbc520e7e380db47def22c430fce15576c11eb5e9f065",
+        "src/fly_reembodiment/slots.py": "0b91e3abd41d0f708755fd82a4da88f1adf8e4d8ff452e167ddd70ddca1a84f4",
+        "src/fly_reembodiment/stride_geometry.py": "6fb9eea599c07f30be36a23d69b71edad6497cc55d1936f59b5a2dae95ebd193",
+        "src/fly_reembodiment/vision_flyvis.py": "966cdae18d8710fcd6c85900b51b653f2639d466de44d027403e65fba0ec3123",
+        "src/fly_reembodiment/vision_stimuli.py": "48b3b89b6dc4198d32fc734673307c39095c833a1226db7081a771ec53f0cb07"
+      }
+    }
+  },
+  "brain": {
+    "backend": "numba-fast (same equations as brian2-runtime; scripts/fast_brain_check.py)",
+    "numba_version": "0.68.0",
+    "dataset_kind": "published_malecns_v1.0_signed_model",
+    "provenance": {
+      "kind": "published_malecns_v1.0_signed_model",
+      "source": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/",
+      "files_sha256": {
+        "body-annotations-male-cns-v1.0-minconf-0.5.feather": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+        "body-neurotransmitters-male-cns-v1.0.feather": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+        "connectome-weights-male-cns-v1.0-minconf-0.5.feather": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1"
+      },
+      "transmitter_signs": {
+        "acetylcholine": 1,
+        "gaba": -1,
+        "glutamate": -1,
+        "histamine": -1
+      },
+      "omitted_annotated_edges_without_fast_sign": 1023803,
+      "license": "CC BY 4.0",
+      "mirror_repair": {
+        "rule": "oral motor neurons (MN4a, MN4b, MN5, MN6, MN7, MN8, MN9, MN10, MN11D, MN11V, MN12D, MN13, MNx02) with total input below 0.5 x the mean of their contralateral same-type twins get the twins' inputs, each presynaptic cell replaced by its own contralateral same-group cells (kept when it has none), weights averaged over twins",
+        "repaired": [
+          {
+            "cell": "14237",
+            "type": "MN12D",
+            "side": "L",
+            "status": "Roughly traced",
+            "input_before": 669.0,
+            "twins": [
+              "10619",
+              "440899"
+            ],
+            "twin_mean_input": 4736.5,
+            "input_after": 4736.5
+          },
+          {
+            "cell": "16949",
+            "type": "MN9",
+            "side": "R",
+            "status": "RT Hard to trace",
+            "input_before": 522.0,
+            "twins": [
+              "10331"
+            ],
+            "twin_mean_input": 5876.0,
+            "input_after": 5876.0
+          },
+          {
+            "cell": "17495",
+            "type": "MN7",
+            "side": "R",
+            "status": "RT Hard to trace",
+            "input_before": 431.0,
+            "twins": [
+              "16134",
+              "16892"
+            ],
+            "twin_mean_input": 3674.5,
+            "input_after": 3674.5
+          },
+          {
+            "cell": "20173",
+            "type": "MN8",
+            "side": "R",
+            "status": "Prelim Roughly traced",
+            "input_before": 274.0,
+            "twins": [
+              "16827"
+            ],
+            "twin_mean_input": 1408.0,
+            "input_after": 1408.0
+          },
+          {
+            "cell": "26137",
+            "type": "MNx02",
+            "side": "R",
+            "status": "RT Hard to trace",
+            "input_before": 1823.0,
+            "twins": [
+              "10047"
+            ],
+            "twin_mean_input": 6023.0,
+            "input_after": 6023.0
+          },
+          {
+            "cell": "27938",
+            "type": "MN4a",
+            "side": "R",
+            "status": "RT Hard to trace",
+            "input_before": 483.0,
+            "twins": [
+              "18295",
+              "36368"
+            ],
+            "twin_mean_input": 1204.5,
+            "input_after": 1204.5
+          },
+          {
+            "cell": "32092",
+            "type": "MN7",
+            "side": "R",
+            "status": "RT Hard to trace",
+            "input_before": 610.0,
+            "twins": [
+              "16134",
+              "16892"
+            ],
+            "twin_mean_input": 3674.5,
+            "input_after": 3674.5
+          },
+          {
+            "cell": "518650",
+            "type": "MN4b",
+            "side": "L",
+            "status": "Roughly traced",
+            "input_before": 787.0,
+            "twins": [
+              "11450"
+            ],
+            "twin_mean_input": 1919.0,
+            "input_after": 1919.0
+          },
+          {
+            "cell": "533967",
+            "type": "MN12D",
+            "side": "L",
+            "status": "Roughly traced",
+            "input_before": 635.0,
+            "twins": [
+              "10619",
+              "440899"
+            ],
+            "twin_mean_input": 4736.5,
+            "input_after": 4736.5
+          },
+          {
+            "cell": "535501",
+            "type": "MN5",
+            "side": "L",
+            "status": "Prelim Roughly traced",
+            "input_before": 433.0,
+            "twins": [
+              "13359"
+            ],
+            "twin_mean_input": 2591.0,
+            "input_after": 2591.0
+          },
+          {
+            "cell": "551398",
+            "type": "MN11D",
+            "side": "L",
+            "status": "RT Hard to trace",
+            "input_before": 425.0,
+            "twins": [
+              "11269",
+              "11393"
+            ],
+            "twin_mean_input": 10977.5,
+            "input_after": 10977.5
+          },
+          {
+            "cell": "925726",
+            "type": "MN10",
+            "side": "L",
+            "status": "Prelim Roughly traced",
+            "input_before": 264.0,
+            "twins": [
+              "11861",
+              "515060"
+            ],
+            "twin_mean_input": 1601.5,
+            "input_after": 1601.5
+          },
+          {
+            "cell": "492462351",
+            "type": "MN11V",
+            "side": "R",
+            "status": "Reviewed",
+            "input_before": 298.0,
+            "twins": [
+              "49829"
+            ],
+            "twin_mean_input": 1719.0,
+            "input_after": 1719.0
+          }
+        ]
+      },
+      "mirror_missing": {
+        "rule": "cell types (CB0683) present on one side only get a new contralateral cell whose inputs and outputs mirror the existing cell's: each partner replaced by its contralateral same-group cells (same type when it has no group; kept when it has none), synapses split evenly over the counterparts, so per-cell differences among a partner's counterparts are averaged (owner 2026-12-06)",
+        "added": [
+          {
+            "type": "CB0683",
+            "from": "527409",
+            "new": "9000527409",
+            "new_side": "right",
+            "input_synapses": 2603.0,
+            "output_synapses": 3629.0,
+            "input_after": 2603.0,
+            "output_after": 3628.9999999999995
+          }
+        ]
+      }
+    },
+    "neuron_count": 166701,
+    "edge_count": 24563067,
+    "full_neuron_count": 166701,
+    "induced_subgraph": false,
+    "dt_s": 0.0001,
+    "synaptic_delay_s": 0.0018000000000000002,
+    "seed": 24390,
+    "shuffled_seed": null,
+    "silencing": "spike suppression and zero incident weights",
+    "stimulus": "per-neuron independent Bernoulli Poisson voltage drive, 68.75 mV per event",
+    "silenced_ids": [],
+    "scaled_connections": [
+      {
+        "label": "MaleCNS antennal lobe measured, receptor output x1, remaining feedback x1",
+        "rows": 137463,
+        "factor_min": 0.0,
+        "factor_max": 1.0
+      },
+      {
+        "label": "hunger 24 h: sweet receptor release x4.5 (Inagaki 2012 Fig 6E)",
+        "rows": 4934,
+        "factor_min": 1.0,
+        "factor_max": 4.5
+      },
+      {
+        "label": "hunger 24 h: ORN_DM1 release x1.76 (Root 2011, Ko 2015)",
+        "rows": 9300,
+        "factor_min": 1.0,
+        "factor_max": 1.7599999984335233
+      },
+      {
+        "label": "hunger 24 h: ORN_DM2 release x1.60 (Root 2011, Ko 2015)",
+        "rows": 4784,
+        "factor_min": 1.0,
+        "factor_max": 1.599999998763308
+      },
+      {
+        "label": "hunger 24 h: ORN_DM4 release x2.20 (Root 2011, Ko 2015)",
+        "rows": 2675,
+        "factor_min": 1.0,
+        "factor_max": 2.199999997526616
+      },
+      {
+        "label": "hunger 24 h: ORN_DM5 release x0.38 (Root 2011, Ko 2015)",
+        "rows": 1802,
+        "factor_min": 0.3800000012779152,
+        "factor_max": 1.0
+      }
+    ],
+    "drive_weights": [],
+    "clamped_inputs": [],
+    "short_term_depression": [],
+    "gap_junctions": []
+  },
+  "parts": [
+    {
+      "part": "resting_firing",
+      "kind": "measured",
+      "what": "CB0257 resting firing target 6 Hz per cell; independent Poisson drive",
+      "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+    },
+    {
+      "part": "smell",
+      "kind": "measured",
+      "what": "odor -> every receptor type's response to ACV components (DoOR), with filter, divisive and subtractive adaptation, resting rate 8 Hz; half-maximal concentration and adaptation time constants hand-set",
+      "source": "DoOR 2.0 (Muench & Galizia 2016); Nagel & Wilson 2011; Gorur-Shandilya et al. 2017; Martelli et al. 2013; Faucher et al. 2013 for the components"
+    },
+    {
+      "part": "labellum_taste",
+      "kind": "measured",
+      "what": "local contact -> 80 Hz sugar and 40 Hz bitter; sugar uses one representative sensillum across the mapped cells. Bitter rate is assumed",
+      "source": "Wang et al. 2022, eLife 11:e81703, Figure 3 supplement 1"
+    },
+    {
+      "part": "leg_sugar_receptors",
+      "kind": "measured",
+      "what": "sugar at each tarsus -> its LgLG4 and LgAG2 receptor groups at 120 Hz, based on one representative foreleg sensillum",
+      "source": "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016 and Wang et al. 2022, eLife 11:e81703, Figure 3 supplement 1"
+    },
+    {
+      "part": "leg_mechanosensation",
+      "kind": "stand-in",
+      "what": "FlyGym FeTi angle, signed rate and prior-window front tarsus contact. Measured claw shape and bristle train with borrowed scales and subtype assumptions.",
+      "source": "docs/tracks/leg-senses-PLAN.md"
+    },
+    {
+      "part": "feeding",
+      "kind": "brain",
+      "what": "eat when MN11D/V pharyngeal pumps fires >= 3 spikes in 0.2 s; additional readout hold 0 s",
+      "source": ""
+    },
+    {
+      "part": "proboscis",
+      "kind": "brain",
+      "what": "proboscis extension from the 8 proboscis motor neurons' spike rate (full at 40 Hz; lag 0.15/0.2 s: hand-set); joint ranges from the flybody model, spring return; MN9/MN4a/MN6 drive one shared extension channel",
+      "source": "flybody joints.yaml; McKellar et al. 2020 eLife 9:e54978 (motor neuron names)"
+    },
+    {
+      "part": "neck_pitch",
+      "kind": "brain",
+      "what": "CvN7 spike output biases the pitch servo from neutral toward 15 degrees down; the linear scale saturates at 40 pooled Hz and uses a 0.135 s filter. This is a one-axis approximation to the measured proprioceptive convergence",
+      "source": "Gorko et al. 2024 Nat 628:596, Fig. 1 and Extended Data Fig. 5"
+    },
+    {
+      "part": "leg_spike_monitor",
+      "kind": "brain",
+      "what": "Bilateral spike counts for mapped leg afferents and relays.",
+      "source": ""
+    },
+    {
+      "part": "steering",
+      "kind": "measured",
+      "what": "yaw rate = DNa02 4 and DNa01 1 (deg/s per spike/s) x filtered left-minus-right rate (150 ms lag, gamma kernels), then legs from the body's calibration (199 deg/s per unit of outer-minus-inner drive); the DN gains were read by eye from figures, kernel shapes matched by eye",
+      "source": "Rayshubskiy et al. eLife 102230 Figs 1E, 2D, 3C; Yang et al. 2024 PMC12778575 Fig. 4"
+    },
+    {
+      "part": "speed",
+      "kind": "brain",
+      "what": "forward drive = base x (1 + (mean rate of DNg97+DNg100 - 2.28571 Hz rest) / 2.28571 Hz), clipped to [0, 1] (span, floor and ceiling hand-set; which neurons and the sign are from the literature or model screen)",
+      "source": "Dallmann et al. bioRxiv 2026.01.04.697356 (RRN); Bidaye et al. 2020 Neuron (P9, BPN); Sapkal et al. 2024 (oDN1)"
+    },
+    {
+      "part": "eating_rule",
+      "kind": "brain",
+      "what": "eating starts on the brain's eat signal (feeding motor neurons); meal length 0.4 s scoring interval",
+      "source": "runs/feed-calibration (threshold), Sapkal et al. 2024 (halting is in the nerve cord)"
+    },
+    {
+      "part": "world",
+      "kind": "hand-made",
+      "what": "odor: puff plume carried by wind (hand-set parameters)",
+      "source": ""
+    },
+    {
+      "part": "world",
+      "kind": "stand-in",
+      "what": "joint trajectories: FlyGym six-leg pattern generator driven by decoded leg drives",
+      "source": ""
+    }
+  ],
+  "initial_yaw_rad": 2.211075797167979e-05,
+  "pump_readout": {
+    "ids": [
+      "11269",
+      "11393",
+      "49829",
+      "551398",
+      "492462351"
+    ],
+    "window_s": 0.2,
+    "threshold": 3
+  },
+  "speed_readout": {
+    "ids": [
+      "10045",
+      "10056",
+      "13805",
+      "230783"
+    ]
+  },
+  "steering_readout": {
+    "steering_ids": {
+      "left": [
+        "10442",
+        "523769"
+      ],
+      "right": [
+        "10360",
+        "10760"
+      ]
+    },
+    "motor_ids": {
+      "DNa01": {
+        "left": [
+          "10442"
+        ],
+        "right": [
+          "10760"
+        ]
+      },
+      "DNa02": {
+        "left": [
+          "523769"
+        ],
+        "right": [
+          "10360"
+        ]
+      },
+      "DNg13": {
+        "left": [
+          "11074"
+        ],
+        "right": [
+          "512006"
+        ]
+      },
+      "P9": {
+        "left": [
+          "10783",
+          "519771"
+        ],
+        "right": [
+          "11159",
+          "11177"
+        ]
+      },
+      "oDN1": {
+        "left": [
+          "13805"
+        ],
+        "right": [
+          "230783"
+        ]
+      },
+      "RRN": {
+        "left": [
+          "558868"
+        ],
+        "right": [
+          "525015"
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "simulated_s": 0.2,
+    "setup_wall_s": 36.46421750000445,
+    "loop_wall_s": 4.990868799999589,
+    "real_time_factor": 0.04007318325018211,
+    "foods": 1,
+    "foods_found": 0,
+    "found_events": [],
+    "path_length_mm": 0.8964539720364029,
+    "displacement_mm": [
+      0.8523396864694857,
+      0.022648133175724318,
+      -0.2340568311711133
+    ],
+    "upright_fraction": 1.0,
+    "yaw_change_rad": -0.0250517284989099,
+    "neural_computation": true,
+    "success_definition": "brain feeding with continuous physical labellar sugar contact",
+    "all_found": false,
+    "verified_meals": 0,
+    "foods_eaten": 0,
+    "all_eaten": false,
+    "steering_spikes": {
+      "left": 4,
+      "right": 3
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+ "equivalence_on_vs_stage1": true,
+ "on": {
+  "lambda": {
+   "mean": 0.984,
+   "sd": 0.084,
+   "n": 6
+  },
+  "T_left": {
+   "mean": 34.667,
+   "sd": 4.926,
+   "n": 6
+  },
+  "T_right": {
+   "mean": 94.167,
+   "sd": 11.839,
+   "n": 6
+  },
+  "same_left": {
+   "mean": 28,
+   "sd": 4.147,
+   "n": 6
+  },
+  "same_right": {
+   "mean": 60,
+   "sd": 6.356,
+   "n": 6
+  },
+  "opp_left": {
+   "mean": 6.667,
+   "sd": 2.066,
+   "n": 6
+  },
+  "opp_right": {
+   "mean": 34.167,
+   "sd": 6.338,
+   "n": 6
+  },
+  "orn_stim_left": {
+   "mean": 5691.833,
+   "sd": 46.705,
+   "n": 6
+  },
+  "orn_stim_right": {
+   "mean": 5585.667,
+   "sd": 49.975,
+   "n": 6
+  },
+  "orn_opp_left": {
+   "mean": -10.333,
+   "sd": 1.366,
+   "n": 6
+  },
+  "orn_opp_right": {
+   "mean": -4.167,
+   "sd": 1.941,
+   "n": 6
+  },
+  "dna02_lr_left": {
+   "mean": 4.667,
+   "sd": 7.23,
+   "n": 6
+  },
+  "dna02_lr_right": {
+   "mean": 2.5,
+   "sd": 3.146,
+   "n": 6
+  },
+  "input_check": true
+ },
+ "swapL": {
+  "lambda": {
+   "mean": -0.048,
+   "sd": 0.085,
+   "n": 6
+  },
+  "T_left": {
+   "mean": 132.333,
+   "sd": 8.618,
+   "n": 6
+  },
+  "T_right": {
+   "mean": 126.5,
+   "sd": 13.722,
+   "n": 6
+  },
+  "same_left": {
+   "mean": 76,
+   "sd": 3.633,
+   "n": 6
+  },
+  "same_right": {
+   "mean": 80.833,
+   "sd": 5.845,
+   "n": 6
+  },
+  "opp_left": {
+   "mean": 56.333,
+   "sd": 5.68,
+   "n": 6
+  },
+  "opp_right": {
+   "mean": 45.667,
+   "sd": 9.136,
+   "n": 6
+  },
+  "orn_stim_left": {
+   "mean": 5546.667,
+   "sd": 70.133,
+   "n": 6
+  },
+  "orn_stim_right": {
+   "mean": 5591.5,
+   "sd": 53.429,
+   "n": 6
+  },
+  "orn_opp_left": {
+   "mean": -6.5,
+   "sd": 5.958,
+   "n": 6
+  },
+  "orn_opp_right": {
+   "mean": -9.833,
+   "sd": 10.666,
+   "n": 6
+  },
+  "dna02_lr_left": {
+   "mean": 1.667,
+   "sd": 1.211,
+   "n": 6
+  },
+  "dna02_lr_right": {
+   "mean": 1.667,
+   "sd": 0.816,
+   "n": 6
+  },
+  "input_check": true,
+  "paired_drop": {
+   "mean": 1.032,
+   "sd": 0.092,
+   "n": 6
+  },
+  "drop_beyond_sd": true
+ },
+ "swapR": {
+  "lambda": {
+   "mean": 1.354,
+   "sd": 0.421,
+   "n": 6
+  },
+  "T_left": {
+   "mean": 6.333,
+   "sd": 2.422,
+   "n": 6
+  },
+  "T_right": {
+   "mean": 26.167,
+   "sd": 6.113,
+   "n": 6
+  },
+  "same_left": {
+   "mean": 4.667,
+   "sd": 1.862,
+   "n": 6
+  },
+  "same_right": {
+   "mean": 25.5,
+   "sd": 6.253,
+   "n": 6
+  },
+  "opp_left": {
+   "mean": 1.667,
+   "sd": 1.211,
+   "n": 6
+  },
+  "opp_right": {
+   "mean": 0.667,
+   "sd": 0.516,
+   "n": 6
+  },
+  "orn_stim_left": {
+   "mean": 4474,
+   "sd": 28.355,
+   "n": 6
+  },
+  "orn_stim_right": {
+   "mean": 4545.833,
+   "sd": 57.115,
+   "n": 6
+  },
+  "orn_opp_left": {
+   "mean": -6.833,
+   "sd": 4.834,
+   "n": 6
+  },
+  "orn_opp_right": {
+   "mean": -2.5,
+   "sd": 3.834,
+   "n": 6
+  },
+  "dna02_lr_left": {
+   "mean": 3,
+   "sd": 2.098,
+   "n": 6
+  },
+  "dna02_lr_right": {
+   "mean": 4.167,
+   "sd": 1.472,
+   "n": 6
+  },
+  "input_check": true,
+  "paired_drop": {
+   "mean": -0.37,
+   "sd": 0.423,
+   "n": 6
+  },
+  "drop_beyond_sd": false
+ },
+ "verdict": "MIXED / UNRESOLVED"
+}

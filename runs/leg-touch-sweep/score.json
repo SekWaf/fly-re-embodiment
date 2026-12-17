@@ -1,0 +1,608 @@
+{
+  "seeds": [
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+  ],
+  "input_checks": {
+    "w1_encoder_all_active_cells_present": true,
+    "w1_encoder_zero_touch_at_k0": true,
+    "w1_encoder_each_window_matches_frozen_rates": true,
+    "w1_encoder_non_touch_rates_unchanged": true,
+    "w1_settings_match_baseline": true,
+    "w1_repeat_identical": true,
+    "w2_encoder_all_active_cells_present": true,
+    "w2_encoder_zero_touch_at_k0": true,
+    "w2_encoder_each_window_matches_frozen_rates": true,
+    "w2_encoder_non_touch_rates_unchanged": true,
+    "w2_settings_match_baseline": true,
+    "w2_repeat_identical": true,
+    "SNta29_spikes_zero_at_k0": true,
+    "SNta29_spikes_increase_at_every_step": true,
+    "k0.0_exact_per_seed_reproduction": true,
+    "k1.0_exact_per_seed_reproduction": true
+  },
+  "endpoint_matches_by_seed": {
+    "0.0": {
+      "169": true,
+      "170": true,
+      "171": true,
+      "172": true,
+      "173": true,
+      "174": true,
+      "175": true,
+      "176": true,
+      "177": true,
+      "178": true,
+      "179": true,
+      "180": true
+    },
+    "1.0": {
+      "169": true,
+      "170": true,
+      "171": true,
+      "172": true,
+      "173": true,
+      "174": true,
+      "175": true,
+      "176": true,
+      "177": true,
+      "178": true,
+      "179": true,
+      "180": true
+    }
+  },
+  "SNta29_recruitment": {
+    "0.0->0.1": {
+      "paired_spikes_by_side": {
+        "left": {
+          "n": 12,
+          "mean": 1958.6666666666667,
+          "sd": 42.640853934254466,
+          "se": 12.309354248708665,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 1523.1666666666667,
+          "sd": 20.202760087461193,
+          "se": 5.832034487434574,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "both_sides_increased_seeds": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    "0.1->0.25": {
+      "paired_spikes_by_side": {
+        "left": {
+          "n": 12,
+          "mean": 2940.5833333333335,
+          "sd": 58.21661483137131,
+          "se": 16.805689122100492,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 2261.1666666666665,
+          "sd": 54.93108630296912,
+          "se": 15.857238731948895,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "both_sides_increased_seeds": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    "0.25->0.5": {
+      "paired_spikes_by_side": {
+        "left": {
+          "n": 12,
+          "mean": 4834.833333333333,
+          "sd": 103.33514172415653,
+          "se": 29.83028594559495,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 3751.0833333333335,
+          "sd": 39.354931153041115,
+          "se": 11.360790047573738,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "both_sides_increased_seeds": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    "0.5->1.0": {
+      "paired_spikes_by_side": {
+        "left": {
+          "n": 12,
+          "mean": 9490.333333333334,
+          "sd": 71.0317897248489,
+          "se": 20.505111459331207,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 7332.5,
+          "sd": 92.17325583328979,
+          "se": 26.608127033717054,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "both_sides_increased_seeds": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ]
+    }
+  },
+  "predictions": {
+    "P1": "passes",
+    "P2": "robustness criterion not met"
+  },
+  "P1_adjacent_reduced_dose_contrasts_hz": {
+    "0.1->0.25": {
+      "n": 12,
+      "mean": 1.0138888888888888,
+      "sd": 0.6334861591263963,
+      "se": 0.1828717022497635,
+      "positive": 11,
+      "negative": 1
+    },
+    "0.25->0.5": {
+      "n": 12,
+      "mean": 8.416666666666666,
+      "sd": 1.0062933283224442,
+      "se": 0.2904918619953438,
+      "positive": 12,
+      "negative": 0
+    }
+  },
+  "descriptive_spearman_by_seed": {
+    "169": 0.9999999999999999,
+    "170": 0.9999999999999999,
+    "171": 0.8999999999999998,
+    "172": 0.8999999999999998,
+    "173": 0.9746794344808963,
+    "174": 0.9999999999999999,
+    "175": 0.8999999999999998,
+    "176": 0.6,
+    "177": 0.8999999999999998,
+    "178": 0.9999999999999999,
+    "179": 0.9746794344808963,
+    "180": 0.8207826816681234
+  },
+  "P2_by_dose": {
+    "0.1": {
+      "paired_increase_vs_k0_hz": {
+        "n": 12,
+        "mean": -0.055555555555555546,
+        "sd": 0.995782351511861,
+        "se": 0.28745760434982576,
+        "positive": 4,
+        "negative": 6
+      },
+      "seeds_at_or_above_6_1_hz": 0,
+      "qualifies": false
+    },
+    "0.25": {
+      "paired_increase_vs_k0_hz": {
+        "n": 12,
+        "mean": 0.9583333333333334,
+        "sd": 1.020311400277069,
+        "se": 0.2945385308036049,
+        "positive": 10,
+        "negative": 1
+      },
+      "seeds_at_or_above_6_1_hz": 0,
+      "qualifies": false
+    },
+    "0.5": {
+      "paired_increase_vs_k0_hz": {
+        "n": 12,
+        "mean": 9.375,
+        "sd": 0.80755585853021,
+        "se": 0.23312129615403804,
+        "positive": 12,
+        "negative": 0
+      },
+      "seeds_at_or_above_6_1_hz": 12,
+      "qualifies": true
+    },
+    "1.0": {
+      "paired_increase_vs_k0_hz": {
+        "n": 12,
+        "mean": 27.06944444444444,
+        "sd": 1.0455734817428697,
+        "se": 0.30183106557089007,
+        "positive": 12,
+        "negative": 0
+      },
+      "seeds_at_or_above_6_1_hz": 12,
+      "qualifies": true
+    }
+  },
+  "P2_qualifying_doses": [
+    0.5,
+    1.0
+  ],
+  "P2_smallest_qualifying_dose": 0.5,
+  "P2_nonmonotonic_crossings": false,
+  "k_closest_to_19_9_hz": 0.5,
+  "arms": {
+    "0.0": {
+      "DNa02_mean_hz": {
+        "n": 12,
+        "mean": 2.1805555555555554,
+        "sd": 0.5836939722137391,
+        "se": 0.16849793599098212,
+        "positive": 12,
+        "negative": 0
+      },
+      "DNa02_left_minus_right_hz": {
+        "n": 12,
+        "mean": 1.9722222222222223,
+        "sd": 1.2264618845315798,
+        "se": 0.35404904959256167,
+        "positive": 11,
+        "negative": 1
+      },
+      "SNta29_spikes": {
+        "left": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "AN03A008_hz": {
+        "left": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "yaw_deg_s": {
+        "n": 12,
+        "mean": 7.18891895913879,
+        "sd": 4.75376673647425,
+        "se": 1.3722942524840487,
+        "positive": 11,
+        "negative": 1
+      }
+    },
+    "0.1": {
+      "DNa02_mean_hz": {
+        "n": 12,
+        "mean": 2.1249999999999996,
+        "sd": 0.5418123347254158,
+        "se": 0.15640774865198923,
+        "positive": 12,
+        "negative": 0
+      },
+      "DNa02_left_minus_right_hz": {
+        "n": 12,
+        "mean": 2.527777777777778,
+        "sd": 1.2264618845315798,
+        "se": 0.35404904959256167,
+        "positive": 12,
+        "negative": 0
+      },
+      "SNta29_spikes": {
+        "left": {
+          "n": 12,
+          "mean": 1958.6666666666667,
+          "sd": 42.640853934254466,
+          "se": 12.309354248708665,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 1523.1666666666667,
+          "sd": 20.202760087461193,
+          "se": 5.832034487434574,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "AN03A008_hz": {
+        "left": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "yaw_deg_s": {
+        "n": 12,
+        "mean": 10.289712127272216,
+        "sd": 4.936806380664419,
+        "se": 1.4251332464068323,
+        "positive": 12,
+        "negative": 0
+      }
+    },
+    "0.25": {
+      "DNa02_mean_hz": {
+        "n": 12,
+        "mean": 3.138888888888889,
+        "sd": 0.6065023642535269,
+        "se": 0.17508215163295912,
+        "positive": 12,
+        "negative": 0
+      },
+      "DNa02_left_minus_right_hz": {
+        "n": 12,
+        "mean": 4.555555555555555,
+        "sd": 1.5591588857382146,
+        "se": 0.4500904011951776,
+        "positive": 12,
+        "negative": 0
+      },
+      "SNta29_spikes": {
+        "left": {
+          "n": 12,
+          "mean": 4899.25,
+          "sd": 61.06498029297822,
+          "se": 17.627941405105084,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 3784.3333333333335,
+          "sd": 62.36451982764987,
+          "se": 18.003086155187706,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "AN03A008_hz": {
+        "left": {
+          "n": 12,
+          "mean": 1.9999999999999998,
+          "sd": 0.6816498108607268,
+          "se": 0.19677535089674908,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 0.027777777777777776,
+          "sd": 0.09622504486493763,
+          "se": 0.02777777777777778,
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "yaw_deg_s": {
+        "n": 12,
+        "mean": 18.205394763223143,
+        "sd": 6.585923979492013,
+        "se": 1.9011924912110627,
+        "positive": 12,
+        "negative": 0
+      }
+    },
+    "0.5": {
+      "DNa02_mean_hz": {
+        "n": 12,
+        "mean": 11.555555555555557,
+        "sd": 0.6975184488828855,
+        "se": 0.2013562321136321,
+        "positive": 12,
+        "negative": 0
+      },
+      "DNa02_left_minus_right_hz": {
+        "n": 12,
+        "mean": 4.222222222222222,
+        "sd": 1.546147596632479,
+        "se": 0.44633436556132733,
+        "positive": 12,
+        "negative": 0
+      },
+      "SNta29_spikes": {
+        "left": {
+          "n": 12,
+          "mean": 9734.083333333334,
+          "sd": 135.4537548278736,
+          "se": 39.1021309063092,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 7535.416666666667,
+          "sd": 77.63253574411057,
+          "se": 22.410582704867743,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "AN03A008_hz": {
+        "left": {
+          "n": 12,
+          "mean": 14.194444444444445,
+          "sd": 0.9583058845432227,
+          "se": 0.2766390802035161,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 9.833333333333334,
+          "sd": 0.7849596270902194,
+          "se": 0.22659832600176322,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "yaw_deg_s": {
+        "n": 12,
+        "mean": 14.690620867997183,
+        "sd": 6.259792834328946,
+        "se": 1.807046538985554,
+        "positive": 12,
+        "negative": 0
+      }
+    },
+    "1.0": {
+      "DNa02_mean_hz": {
+        "n": 12,
+        "mean": 29.25,
+        "sd": 0.9626877358560653,
+        "se": 0.2779040117210253,
+        "positive": 12,
+        "negative": 0
+      },
+      "DNa02_left_minus_right_hz": {
+        "n": 12,
+        "mean": 7.388888888888889,
+        "sd": 1.8248195335337494,
+        "se": 0.5267800244540988,
+        "positive": 12,
+        "negative": 0
+      },
+      "SNta29_spikes": {
+        "left": {
+          "n": 12,
+          "mean": 19224.416666666668,
+          "sd": 145.43630804228255,
+          "se": 41.98384579907859,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 14867.916666666666,
+          "sd": 121.34657977974668,
+          "se": 35.02974025053857,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "AN03A008_hz": {
+        "left": {
+          "n": 12,
+          "mean": 38.19444444444445,
+          "sd": 0.7844232692366183,
+          "se": 0.22644349282618395,
+          "positive": 12,
+          "negative": 0
+        },
+        "right": {
+          "n": 12,
+          "mean": 26.33333333333334,
+          "sd": 0.6195469181897233,
+          "se": 0.17884778999621992,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "yaw_deg_s": {
+        "n": 12,
+        "mean": 26.768465400323745,
+        "sd": 7.127946803223853,
+        "se": 2.0576610028053124,
+        "positive": 12,
+        "negative": 0
+      }
+    }
+  },
+  "cannot_show": "Real touch strength, correctness of bristle location, closed-loop behaviour, effects of other leg sensor scales, or generalization beyond one leg trace."
+}

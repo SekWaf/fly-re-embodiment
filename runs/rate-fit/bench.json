@@ -1,0 +1,20 @@
+{
+ "cells": 166700,
+ "edges": 24559135,
+ "types": 13945,
+ "B1": {
+  "forward wall s per sim s (dt 5 ms)": 0.286,
+  "fwd+bwd wall s per sim s (0.4s run)": 0.783,
+  "peak GPU GB fwd+bwd": 0.51
+ },
+ "B8": {
+  "forward wall s per sim s (dt 5 ms)": 0.925,
+  "fwd+bwd wall s per sim s (0.4s run)": 1.917,
+  "peak GPU GB fwd+bwd": 1.28
+ },
+ "B32": {
+  "forward wall s per sim s (dt 5 ms)": 1.243,
+  "fwd+bwd wall s per sim s (0.4s run)": 2.652,
+  "peak GPU GB fwd+bwd": 3.92
+ }
+}

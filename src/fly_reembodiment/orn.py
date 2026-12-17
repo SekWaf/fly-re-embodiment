@@ -125,7 +125,9 @@ class OrnSense:
     def attach(self, brain, body) -> None:
         from .brain import antennal_lobe
 
-        ann = (self.annotation_loader or antennal_lobe.load_annotations)(self.dataset)
+        ann = getattr(brain, "mirrored_orn_annotations", None)
+        if ann is None:
+            ann = (self.annotation_loader or antennal_lobe.load_annotations)(self.dataset)
         simulated = set(brain.neuron_ids)
         types = ann.cell_type.fillna("")
         self.types = sorted({t[4:] for t in types if t.startswith("ORN_")})

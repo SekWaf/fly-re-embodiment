@@ -1,0 +1,74 @@
+{
+  "seed": 24204,
+  "bearing": "left",
+  "seconds": 0.2,
+  "rows": 10,
+  "original_fields_byte_equal": true,
+  "removed_fields": [
+    "leg_spikes",
+    "leg_input"
+  ],
+  "baseline_trace_sha256": "209c92b9628703379291349bdab9f438ecc3c6a8b826c585034980de5479cc44",
+  "scored_off_trace_sha256": "71224f5b75783da660d9040d2170e55e124dafc381963bcf8a46378e75b8d94e",
+  "projected_trace_sha256": "209c92b9628703379291349bdab9f438ecc3c6a8b826c585034980de5479cc44",
+  "source_sha256": [
+    "1c775f4f88a719c54065c317de5677434d018cf91ddd8b9f293ea94947020c4c",
+    "4fe3a11678028b301a187f034f29b1daba766908bdb5c23dfdac8171738f81d5"
+  ],
+  "scored_off": {
+    "drive_matches_replay": true,
+    "expected_drive_hz_sum_left_right": {
+      "hook": [
+        0.0,
+        0.0
+      ],
+      "claw": [
+        0.0,
+        0.0
+      ],
+      "club": [
+        0.0,
+        0.0
+      ],
+      "touch": [
+        0.0,
+        0.0
+      ]
+    },
+    "walking": {
+      "walking_s": 0.1,
+      "mean_horizontal_speed_mm_s": 1.3029104577596033,
+      "mean_walking_speed_mm_s": 2.1489733141432836,
+      "DNa02_left_walking_hz": 0.0,
+      "DNa02_right_walking_hz": 0.0
+    }
+  },
+  "on": {
+    "drive_matches_replay": true,
+    "expected_drive_hz_sum_left_right": {
+      "hook": [
+        1950.0,
+        2900.0
+      ],
+      "claw": [
+        2925.514284697339,
+        2498.338823222879
+      ],
+      "club": [
+        3885.0,
+        4326.0
+      ],
+      "touch": [
+        46060.0,
+        36260.0
+      ]
+    },
+    "walking": {
+      "walking_s": 0.06,
+      "mean_horizontal_speed_mm_s": 1.0806813660237589,
+      "mean_walking_speed_mm_s": 2.759513850151911,
+      "DNa02_left_walking_hz": 0.0,
+      "DNa02_right_walking_hz": 0.0
+    }
+  }
+}

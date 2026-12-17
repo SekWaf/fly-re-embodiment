@@ -1,0 +1,770 @@
+{
+ "R|31|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "R|31|relay": {
+  "corr": {
+   "vinegar 0.04": 0.9939169302486205,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.9522697578654202,
+   "E2-hexenal": 0.4424380235227379,
+   "geranyl acetate": 0.1883733993628016,
+   "4-methylcyclohexanol": 0.4482807992069264,
+   "3-octanol": 0.36932319854526857,
+   "isopentyl acetate": 0.5976443071439381,
+   "ethyl acetate": 0.8804659270307816
+  },
+  "size": {
+   "vinegar 0.04": 0.32952311635017395,
+   "vinegar 0.135": 1.2128081321716309,
+   "vinegar 0.4": 2.716031074523926,
+   "E2-hexenal": 4.865971088409424,
+   "geranyl acetate": 2.267230987548828,
+   "4-methylcyclohexanol": 2.078341484069824,
+   "3-octanol": 3.529813528060913,
+   "isopentyl acetate": 3.912358283996582,
+   "ethyl acetate": 3.832263231277466
+  }
+ },
+ "R|31|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.991203779952159,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.7019976363179322,
+   "E2-hexenal": 0.6711136140908185,
+   "geranyl acetate": 0.4970243270659371,
+   "4-methylcyclohexanol": 0.5255402500354563,
+   "3-octanol": 0.26501725366013273,
+   "isopentyl acetate": 0.35269859250786123,
+   "ethyl acetate": 0.6390958170777202
+  },
+  "size": {
+   "vinegar 0.04": 0.2685943841934204,
+   "vinegar 0.135": 1.0086253881454468,
+   "vinegar 0.4": 3.307659149169922,
+   "E2-hexenal": 3.7683393955230713,
+   "geranyl acetate": 2.8959639072418213,
+   "4-methylcyclohexanol": 2.522305965423584,
+   "3-octanol": 2.7459912300109863,
+   "isopentyl acetate": 3.2233896255493164,
+   "ethyl acetate": 3.2286994457244873
+  }
+ },
+ "R|31|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.004886886022470793,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.7653688889884301,
+   "E2-hexenal": 0.7781429257921314,
+   "geranyl acetate": 0.8797615201201017,
+   "4-methylcyclohexanol": 0.754321193841249,
+   "3-octanol": 0.736439582296562,
+   "isopentyl acetate": 0.7328237402125343,
+   "ethyl acetate": 0.7427601584245058
+  },
+  "size": {
+   "vinegar 0.04": 0.011106017045676708,
+   "vinegar 0.135": 2.0875766277313232,
+   "vinegar 0.4": 21.813220977783203,
+   "E2-hexenal": 21.091384887695312,
+   "geranyl acetate": 15.218817710876465,
+   "4-methylcyclohexanol": 22.44445037841797,
+   "3-octanol": 23.444671630859375,
+   "isopentyl acetate": 23.653396606445312,
+   "ethyl acetate": 23.09697914123535
+  }
+ },
+ "R|32|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "R|32|relay": {
+  "corr": {
+   "vinegar 0.04": 0.799601205010737,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.8923340869161571,
+   "E2-hexenal": 0.31511029965345183,
+   "geranyl acetate": 0.3088248038249019,
+   "4-methylcyclohexanol": 0.4350427779447492,
+   "3-octanol": 0.3384033970643077,
+   "isopentyl acetate": 0.4920719825089173,
+   "ethyl acetate": 0.7789632039135388
+  },
+  "size": {
+   "vinegar 0.04": 0.35359543561935425,
+   "vinegar 0.135": 0.8544265031814575,
+   "vinegar 0.4": 3.0069000720977783,
+   "E2-hexenal": 5.171480178833008,
+   "geranyl acetate": 2.0586092472076416,
+   "4-methylcyclohexanol": 2.1448211669921875,
+   "3-octanol": 3.594233512878418,
+   "isopentyl acetate": 4.2620368003845215,
+   "ethyl acetate": 4.303264141082764
+  }
+ },
+ "R|32|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.7370752409090663,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9280071686289728,
+   "E2-hexenal": 0.9087400367172698,
+   "geranyl acetate": 0.7717887636332834,
+   "4-methylcyclohexanol": 0.929902329578507,
+   "3-octanol": 0.7911398904130511,
+   "isopentyl acetate": 0.743459445156272,
+   "ethyl acetate": 0.8942376942249152
+  },
+  "size": {
+   "vinegar 0.04": 0.30096104741096497,
+   "vinegar 0.135": 1.7717705965042114,
+   "vinegar 0.4": 2.971954822540283,
+   "E2-hexenal": 3.3434674739837646,
+   "geranyl acetate": 2.311697006225586,
+   "4-methylcyclohexanol": 2.4621622562408447,
+   "3-octanol": 2.6789581775665283,
+   "isopentyl acetate": 3.5014567375183105,
+   "ethyl acetate": 3.072748899459839
+  }
+ },
+ "R|32|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.08745436415364295,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9586295756833577,
+   "E2-hexenal": 0.9623305172534407,
+   "geranyl acetate": 0.8766494675201822,
+   "4-methylcyclohexanol": 0.9599481951664651,
+   "3-octanol": 0.9564172624120003,
+   "isopentyl acetate": 0.9526456169847645,
+   "ethyl acetate": 0.9555192433136936
+  },
+  "size": {
+   "vinegar 0.04": 0.030811596661806107,
+   "vinegar 0.135": 20.715402603149414,
+   "vinegar 0.4": 24.853294372558594,
+   "E2-hexenal": 24.61556053161621,
+   "geranyl acetate": 14.048759460449219,
+   "4-methylcyclohexanol": 24.776351928710938,
+   "3-octanol": 25.001590728759766,
+   "isopentyl acetate": 25.234312057495117,
+   "ethyl acetate": 25.046112060546875
+  }
+ },
+ "R|33|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "R|33|relay": {
+  "corr": {
+   "vinegar 0.04": 0.7352683407335604,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.8724741762066277,
+   "E2-hexenal": 0.3245434616461926,
+   "geranyl acetate": 0.2498746187019457,
+   "4-methylcyclohexanol": 0.438578943225008,
+   "3-octanol": 0.3607099501286917,
+   "isopentyl acetate": 0.4830909635830516,
+   "ethyl acetate": 0.7629461278076202
+  },
+  "size": {
+   "vinegar 0.04": 0.32329806685447693,
+   "vinegar 0.135": 0.8089749813079834,
+   "vinegar 0.4": 2.796236991882324,
+   "E2-hexenal": 5.163647174835205,
+   "geranyl acetate": 2.1477956771850586,
+   "4-methylcyclohexanol": 2.100651741027832,
+   "3-octanol": 3.5529088973999023,
+   "isopentyl acetate": 4.135079383850098,
+   "ethyl acetate": 4.140956878662109
+  }
+ },
+ "R|33|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.3818762827887072,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.8963847095172373,
+   "E2-hexenal": 0.7371970963236307,
+   "geranyl acetate": 0.7116471947622619,
+   "4-methylcyclohexanol": 0.9400306902527571,
+   "3-octanol": 0.8414176751073281,
+   "isopentyl acetate": 0.7808108083121048,
+   "ethyl acetate": 0.857055914290874
+  },
+  "size": {
+   "vinegar 0.04": 0.18974363803863525,
+   "vinegar 0.135": 1.7761878967285156,
+   "vinegar 0.4": 2.964165210723877,
+   "E2-hexenal": 3.8090157508850098,
+   "geranyl acetate": 2.657501459121704,
+   "4-methylcyclohexanol": 2.3828930854797363,
+   "3-octanol": 2.9009034633636475,
+   "isopentyl acetate": 3.5264105796813965,
+   "ethyl acetate": 3.0923502445220947
+  }
+ },
+ "R|33|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.03772676802628446,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9995423709318016,
+   "E2-hexenal": 0.9982348717977608,
+   "geranyl acetate": 0.9041046936465612,
+   "4-methylcyclohexanol": 0.9988956555046713,
+   "3-octanol": 0.9925595234070363,
+   "isopentyl acetate": 0.98827781170557,
+   "ethyl acetate": 0.9945125739987327
+  },
+  "size": {
+   "vinegar 0.04": 0.01423816941678524,
+   "vinegar 0.135": 21.169782638549805,
+   "vinegar 0.4": 21.54496192932129,
+   "E2-hexenal": 20.341184616088867,
+   "geranyl acetate": 15.333884239196777,
+   "4-methylcyclohexanol": 21.767459869384766,
+   "3-octanol": 22.793893814086914,
+   "isopentyl acetate": 23.21868896484375,
+   "ethyl acetate": 22.575603485107422
+  }
+ },
+ "R|34|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "R|34|relay": {
+  "corr": {
+   "vinegar 0.04": 0.8017490557000919,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.903352446346807,
+   "E2-hexenal": 0.32659027762574755,
+   "geranyl acetate": 0.23403873315415502,
+   "4-methylcyclohexanol": 0.42071299507418747,
+   "3-octanol": 0.3206548916437552,
+   "isopentyl acetate": 0.47598860326926123,
+   "ethyl acetate": 0.8066476658585237
+  },
+  "size": {
+   "vinegar 0.04": 0.3519483804702759,
+   "vinegar 0.135": 0.8388515710830688,
+   "vinegar 0.4": 2.8874704837799072,
+   "E2-hexenal": 4.868912696838379,
+   "geranyl acetate": 2.04805064201355,
+   "4-methylcyclohexanol": 2.090651512145996,
+   "3-octanol": 3.5751821994781494,
+   "isopentyl acetate": 4.109368801116943,
+   "ethyl acetate": 3.983593463897705
+  }
+ },
+ "R|34|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.5571748414079533,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9055742377006522,
+   "E2-hexenal": 0.8475379297018226,
+   "geranyl acetate": 0.6803091816545302,
+   "4-methylcyclohexanol": 0.8978409219292475,
+   "3-octanol": 0.780734335931096,
+   "isopentyl acetate": 0.7277809387704296,
+   "ethyl acetate": 0.8622020768745193
+  },
+  "size": {
+   "vinegar 0.04": 0.26833653450012207,
+   "vinegar 0.135": 1.6252102851867676,
+   "vinegar 0.4": 3.093661308288574,
+   "E2-hexenal": 3.597764730453491,
+   "geranyl acetate": 2.8459084033966064,
+   "4-methylcyclohexanol": 2.387592315673828,
+   "3-octanol": 2.9821908473968506,
+   "isopentyl acetate": 3.800489664077759,
+   "ethyl acetate": 3.2302091121673584
+  }
+ },
+ "R|34|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.011183972059653885,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.9992790901019861,
+   "E2-hexenal": 0.9999262699645628,
+   "geranyl acetate": 0.9201008030596294,
+   "4-methylcyclohexanol": 0.9992917032504056,
+   "3-octanol": 0.9976259316168689,
+   "isopentyl acetate": 0.99640747316455,
+   "ethyl acetate": 0.9972322236354094
+  },
+  "size": {
+   "vinegar 0.04": 0.008270882070064545,
+   "vinegar 0.135": 22.85392189025879,
+   "vinegar 0.4": 23.32136344909668,
+   "E2-hexenal": 22.765716552734375,
+   "geranyl acetate": 16.99466896057129,
+   "4-methylcyclohexanol": 23.30390167236328,
+   "3-octanol": 23.76218032836914,
+   "isopentyl acetate": 23.998464584350586,
+   "ethyl acetate": 23.853689193725586
+  }
+ },
+ "T|31|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "T|31|relay": {
+  "corr": {
+   "vinegar 0.04": 0.9950155590582791,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9981587818194761,
+   "E2-hexenal": 0.4977464414965514,
+   "geranyl acetate": 0.3662651349260785,
+   "4-methylcyclohexanol": 0.4978380862828284,
+   "3-octanol": 0.41011810683997424,
+   "isopentyl acetate": 0.6267497430272384,
+   "ethyl acetate": 0.889997305188703
+  },
+  "size": {
+   "vinegar 0.04": 0.35363247990608215,
+   "vinegar 0.135": 1.304384469985962,
+   "vinegar 0.4": 4.052622318267822,
+   "E2-hexenal": 6.399834156036377,
+   "geranyl acetate": 3.098731517791748,
+   "4-methylcyclohexanol": 2.6946985721588135,
+   "3-octanol": 4.419225215911865,
+   "isopentyl acetate": 4.877313613891602,
+   "ethyl acetate": 4.789534091949463
+  }
+ },
+ "T|31|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.9872387996667387,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9372656744266058,
+   "E2-hexenal": 0.8865826640164248,
+   "geranyl acetate": 0.631721985562208,
+   "4-methylcyclohexanol": 0.8073262956931151,
+   "3-octanol": 0.5983736160146735,
+   "isopentyl acetate": 0.6188267310332517,
+   "ethyl acetate": 0.9023621024940426
+  },
+  "size": {
+   "vinegar 0.04": 0.3315689265727997,
+   "vinegar 0.135": 1.2893238067626953,
+   "vinegar 0.4": 4.42721700668335,
+   "E2-hexenal": 4.3737688064575195,
+   "geranyl acetate": 3.1074323654174805,
+   "4-methylcyclohexanol": 1.9424060583114624,
+   "3-octanol": 2.375565767288208,
+   "isopentyl acetate": 3.416902542114258,
+   "ethyl acetate": 3.7457737922668457
+  }
+ },
+ "T|31|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.98751966865816,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.9834975976166735,
+   "E2-hexenal": 0.620124549075157,
+   "geranyl acetate": 0.031149550107499147,
+   "4-methylcyclohexanol": 0.8873733539621323,
+   "3-octanol": 0.8965566149278728,
+   "isopentyl acetate": 0.9028058626690196,
+   "ethyl acetate": 0.9562033817135531
+  },
+  "size": {
+   "vinegar 0.04": 0.021455474197864532,
+   "vinegar 0.135": 0.07291018962860107,
+   "vinegar 0.4": 0.21204349398612976,
+   "E2-hexenal": 0.1957874596118927,
+   "geranyl acetate": 0.7538464069366455,
+   "4-methylcyclohexanol": 0.28796595335006714,
+   "3-octanol": 0.4223976731300354,
+   "isopentyl acetate": 0.5292854905128479,
+   "ethyl acetate": 0.3279213011264801
+  }
+ },
+ "T|32|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "T|32|relay": {
+  "corr": {
+   "vinegar 0.04": 0.9955405867929153,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9988758332963436,
+   "E2-hexenal": 0.40428273743954846,
+   "geranyl acetate": 0.37023520828384643,
+   "4-methylcyclohexanol": 0.4699015609932316,
+   "3-octanol": 0.40873280746880347,
+   "isopentyl acetate": 0.678472508460522,
+   "ethyl acetate": 0.8821608716699201
+  },
+  "size": {
+   "vinegar 0.04": 0.3326919972896576,
+   "vinegar 0.135": 1.2275727987289429,
+   "vinegar 0.4": 3.809856653213501,
+   "E2-hexenal": 6.471990585327148,
+   "geranyl acetate": 2.7227320671081543,
+   "4-methylcyclohexanol": 2.768648386001587,
+   "3-octanol": 4.388728141784668,
+   "isopentyl acetate": 5.08804988861084,
+   "ethyl acetate": 5.0205559730529785
+  }
+ },
+ "T|32|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.9827651127177143,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9841593985120111,
+   "E2-hexenal": 0.8796853175603343,
+   "geranyl acetate": 0.5074003380773302,
+   "4-methylcyclohexanol": 0.7751842183848399,
+   "3-octanol": 0.6481557521182413,
+   "isopentyl acetate": 0.7344992579382832,
+   "ethyl acetate": 0.9322136316110344
+  },
+  "size": {
+   "vinegar 0.04": 0.2960508167743683,
+   "vinegar 0.135": 1.206226110458374,
+   "vinegar 0.4": 3.602226495742798,
+   "E2-hexenal": 3.6394083499908447,
+   "geranyl acetate": 1.8762751817703247,
+   "4-methylcyclohexanol": 1.8743976354599,
+   "3-octanol": 2.430342197418213,
+   "isopentyl acetate": 4.078714370727539,
+   "ethyl acetate": 3.5160324573516846
+  }
+ },
+ "T|32|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.9828577177007474,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9882482939730093,
+   "E2-hexenal": 0.7455538218380235,
+   "geranyl acetate": 0.41532634050481265,
+   "4-methylcyclohexanol": 0.902879378915733,
+   "3-octanol": 0.8969502797309471,
+   "isopentyl acetate": 0.9021806043445243,
+   "ethyl acetate": 0.9434213580668781
+  },
+  "size": {
+   "vinegar 0.04": 0.036027003079652786,
+   "vinegar 0.135": 0.11089044064283371,
+   "vinegar 0.4": 0.3169274628162384,
+   "E2-hexenal": 0.2900901436805725,
+   "geranyl acetate": 0.35400447249412537,
+   "4-methylcyclohexanol": 0.3711715042591095,
+   "3-octanol": 0.4831707179546356,
+   "isopentyl acetate": 0.5558816194534302,
+   "ethyl acetate": 0.437305748462677
+  }
+ },
+ "T|33|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "T|33|relay": {
+  "corr": {
+   "vinegar 0.04": 0.9952632344056319,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.9982110202939211,
+   "E2-hexenal": 0.45106180591087774,
+   "geranyl acetate": 0.34524393857764574,
+   "4-methylcyclohexanol": 0.5151672904904852,
+   "3-octanol": 0.4628348017948887,
+   "isopentyl acetate": 0.6967316142480041,
+   "ethyl acetate": 0.9008954613241225
+  },
+  "size": {
+   "vinegar 0.04": 0.3210846781730652,
+   "vinegar 0.135": 1.20474112033844,
+   "vinegar 0.4": 3.7494916915893555,
+   "E2-hexenal": 6.642862796783447,
+   "geranyl acetate": 2.8005497455596924,
+   "4-methylcyclohexanol": 2.7344090938568115,
+   "3-octanol": 4.454568386077881,
+   "isopentyl acetate": 5.102484703063965,
+   "ethyl acetate": 4.995956897735596
+  }
+ },
+ "T|33|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.9892001276214099,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9724477499858263,
+   "E2-hexenal": 0.8615783208456852,
+   "geranyl acetate": 0.6482840887571039,
+   "4-methylcyclohexanol": 0.7017839021255291,
+   "3-octanol": 0.7857612891825628,
+   "isopentyl acetate": 0.7663518541336581,
+   "ethyl acetate": 0.9232020291192262
+  },
+  "size": {
+   "vinegar 0.04": 0.2436177134513855,
+   "vinegar 0.135": 0.9391276836395264,
+   "vinegar 0.4": 3.316675901412964,
+   "E2-hexenal": 4.141141891479492,
+   "geranyl acetate": 2.700408697128296,
+   "4-methylcyclohexanol": 1.7561484575271606,
+   "3-octanol": 2.761371612548828,
+   "isopentyl acetate": 3.9971346855163574,
+   "ethyl acetate": 3.5463027954101562
+  }
+ },
+ "T|33|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.5085272289271776,
+   "vinegar 0.135": 0.9999999999999999,
+   "vinegar 0.4": 0.9000580692326928,
+   "E2-hexenal": 0.64504197511296,
+   "geranyl acetate": 0.16370496084590444,
+   "4-methylcyclohexanol": 0.8255764681274634,
+   "3-octanol": 0.8062197428709669,
+   "isopentyl acetate": 0.8132432244637925,
+   "ethyl acetate": 0.8363374512853929
+  },
+  "size": {
+   "vinegar 0.04": 0.001858832431025803,
+   "vinegar 0.135": 0.021649731323122978,
+   "vinegar 0.4": 0.14489904046058655,
+   "E2-hexenal": 0.11167033761739731,
+   "geranyl acetate": 0.33962640166282654,
+   "4-methylcyclohexanol": 0.21132820844650269,
+   "3-octanol": 0.31721946597099304,
+   "isopentyl acetate": 0.4228660762310028,
+   "ethyl acetate": 0.23081356287002563
+  }
+ },
+ "T|34|smell cells": {
+  "corr": {
+   "vinegar 0.04": 0.9999999999998095,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9999999999999348,
+   "E2-hexenal": 0.4167747227990134,
+   "geranyl acetate": 0.24224914836583436,
+   "4-methylcyclohexanol": 0.300154838196284,
+   "3-octanol": 0.27295987282000617,
+   "isopentyl acetate": 0.5178964250813104,
+   "ethyl acetate": 0.8213319102966058
+  },
+  "size": {
+   "vinegar 0.04": 1.5782618522644043,
+   "vinegar 0.135": 5.326613903045654,
+   "vinegar 0.4": 15.782483100891113,
+   "E2-hexenal": 24.97997283935547,
+   "geranyl acetate": 13.978994369506836,
+   "4-methylcyclohexanol": 11.370157241821289,
+   "3-octanol": 21.60443687438965,
+   "isopentyl acetate": 26.80450439453125,
+   "ethyl acetate": 22.25323486328125
+  }
+ },
+ "T|34|relay": {
+  "corr": {
+   "vinegar 0.04": 0.9976600783372047,
+   "vinegar 0.135": 0.9999999999999998,
+   "vinegar 0.4": 0.9988018983823144,
+   "E2-hexenal": 0.475294792952535,
+   "geranyl acetate": 0.530532645096543,
+   "4-methylcyclohexanol": 0.4796253933142227,
+   "3-octanol": 0.45186569814425526,
+   "isopentyl acetate": 0.6696891484094739,
+   "ethyl acetate": 0.8957539319619934
+  },
+  "size": {
+   "vinegar 0.04": 0.42260846495628357,
+   "vinegar 0.135": 1.4818730354309082,
+   "vinegar 0.4": 4.440650463104248,
+   "E2-hexenal": 6.466336250305176,
+   "geranyl acetate": 3.216398239135742,
+   "4-methylcyclohexanol": 2.69795298576355,
+   "3-octanol": 4.560615062713623,
+   "isopentyl acetate": 5.236736297607422,
+   "ethyl acetate": 5.2091803550720215
+  }
+ },
+ "T|34|lateral horn": {
+  "corr": {
+   "vinegar 0.04": 0.9840502631090711,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9828417089135596,
+   "E2-hexenal": 0.7855777190842045,
+   "geranyl acetate": 0.7050185138394948,
+   "4-methylcyclohexanol": 0.6365178436486959,
+   "3-octanol": 0.7654572456559287,
+   "isopentyl acetate": 0.7857155681976947,
+   "ethyl acetate": 0.9656703874342647
+  },
+  "size": {
+   "vinegar 0.04": 0.4297003149986267,
+   "vinegar 0.135": 1.6152905225753784,
+   "vinegar 0.4": 5.263399124145508,
+   "E2-hexenal": 4.873526096343994,
+   "geranyl acetate": 3.5948526859283447,
+   "4-methylcyclohexanol": 2.163900136947632,
+   "3-octanol": 3.35733699798584,
+   "isopentyl acetate": 5.274334907531738,
+   "ethyl acetate": 5.04669189453125
+  }
+ },
+ "T|34|memory (Kenyon)": {
+  "corr": {
+   "vinegar 0.04": 0.993503045885106,
+   "vinegar 0.135": 1.0,
+   "vinegar 0.4": 0.9943943794549754,
+   "E2-hexenal": 0.682087840764422,
+   "geranyl acetate": 0.12513679751476653,
+   "4-methylcyclohexanol": 0.8833572750212084,
+   "3-octanol": 0.87209585495195,
+   "isopentyl acetate": 0.9041037116571191,
+   "ethyl acetate": 0.9320151277400716
+  },
+  "size": {
+   "vinegar 0.04": 0.026900894939899445,
+   "vinegar 0.135": 0.09099849313497543,
+   "vinegar 0.4": 0.26259303092956543,
+   "E2-hexenal": 0.20023848116397858,
+   "geranyl acetate": 0.47125133872032166,
+   "4-methylcyclohexanol": 0.34597286581993103,
+   "3-octanol": 0.46370160579681396,
+   "isopentyl acetate": 0.6176946759223938,
+   "ethyl acetate": 0.36975187063217163
+  }
+ }
+}

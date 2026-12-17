@@ -1,0 +1,25 @@
+ring order [np.str_('R7'), np.str_('L2'), np.str_('R8'), np.str_('L1'), np.str_('R1'), np.str_('L8'), np.str_('R2'), np.str_('L7'), np.str_('R3'), np.str_('L6'), np.str_('R4'), np.str_('L5'), np.str_('R5'), np.str_('L4'), np.str_('R6'), np.str_('L3')]
+Q31 {'strength': 0, 'back': 1.0, 'gain_hDK': 0.98, 'sd': 0.28, 'gain_PFG': 0.82, 'err_hDK': 11, 'hDK': 4.2, 'PFG': 11.2, 'hDK_max': 19.0, 'types_over_100': 5, 'types_moved_10': 0}
+Q31 {'strength': 1, 'back': 1.0, 'gain_hDK': 0.36, 'sd': 1.1, 'gain_PFG': 0.78, 'err_hDK': 57, 'hDK': 12.5, 'PFG': 12.4, 'hDK_max': 40.0, 'types_over_100': 5, 'types_moved_10': 0}
+Q31 {'strength': 2, 'back': 1.0, 'gain_hDK': -0.03, 'sd': 0.82, 'gain_PFG': 0.75, 'err_hDK': 113, 'hDK': 24.0, 'PFG': 14.0, 'hDK_max': 71.0, 'types_over_100': 5, 'types_moved_10': 1}
+Q31 {'strength': 4, 'back': 1.0, 'gain_hDK': 0.11, 'sd': 0.53, 'gain_PFG': 0.68, 'err_hDK': 169, 'hDK': 54.9, 'PFG': 18.1, 'hDK_max': 161.0, 'types_over_100': 5, 'types_moved_10': 1}
+Q31 {'strength': 8, 'back': 1.0, 'gain_hDK': 0.34, 'sd': 0.25, 'gain_PFG': 0.58, 'err_hDK': 173, 'hDK': 133.4, 'PFG': 28.1, 'hDK_max': 200.0, 'types_over_100': 6, 'types_moved_10': 7}
+Q31 {'strength': 16, 'back': 1.0, 'gain_hDK': 0.23, 'sd': 0.5, 'gain_PFG': 0.9, 'err_hDK': 152, 'hDK': 195.9, 'PFG': 35.7, 'hDK_max': 200.0, 'types_over_100': 6, 'types_moved_10': 15}
+Q32 {'strength': 0, 'back': 1.0, 'gain_hDK': 0.93, 'sd': 0.16, 'gain_PFG': 0.91, 'err_hDK': 6, 'hDK': 17.4, 'PFG': 14.6, 'hDK_max': 33.0, 'types_over_100': 2, 'types_moved_10': 0}
+Q32 {'strength': 1, 'back': 1.0, 'gain_hDK': 0.42, 'sd': 1.33, 'gain_PFG': 0.84, 'err_hDK': 39, 'hDK': 30.8, 'PFG': 18.0, 'hDK_max': 42.0, 'types_over_100': 2, 'types_moved_10': 1}
+Q32 {'strength': 2, 'back': 1.0, 'gain_hDK': -0.11, 'sd': 0.53, 'gain_PFG': 0.74, 'err_hDK': 133, 'hDK': 49.9, 'PFG': 22.8, 'hDK_max': 75.0, 'types_over_100': 2, 'types_moved_10': 1}
+Q32 {'strength': 4, 'back': 1.0, 'gain_hDK': 0.41, 'sd': 0.59, 'gain_PFG': 0.54, 'err_hDK': 156, 'hDK': 120.2, 'PFG': 40.3, 'hDK_max': 200.0, 'types_over_100': 3, 'types_moved_10': 7}
+Q32 {'strength': 8, 'back': 1.0, 'gain_hDK': 0.0, 'sd': 1.09, 'gain_PFG': 0.81, 'err_hDK': 153, 'hDK': 200.0, 'PFG': 62.0, 'hDK_max': 200.0, 'types_over_100': 3, 'types_moved_10': 8}
+Q32 {'strength': 16, 'back': 1.0, 'gain_hDK': 0.0, 'sd': 0.0, 'gain_PFG': 0.81, 'err_hDK': 90, 'hDK': 200.0, 'PFG': 62.0, 'hDK_max': 200.0, 'types_over_100': 3, 'types_moved_10': 8}
+Q33 {'strength': 0, 'back': 1.0, 'gain_hDK': 0.97, 'sd': 0.09, 'gain_PFG': 1.06, 'err_hDK': 4, 'hDK': 13.3, 'PFG': 14.0, 'hDK_max': 25.0, 'types_over_100': 9, 'types_moved_10': 0}
+Q33 {'strength': 1, 'back': 1.0, 'gain_hDK': 0.99, 'sd': 0.17, 'gain_PFG': 1.05, 'err_hDK': 8, 'hDK': 18.3, 'PFG': 14.3, 'hDK_max': 30.0, 'types_over_100': 9, 'types_moved_10': 0}
+Q33 {'strength': 2, 'back': 1.0, 'gain_hDK': 1.02, 'sd': 0.29, 'gain_PFG': 1.05, 'err_hDK': 14, 'hDK': 23.5, 'PFG': 14.7, 'hDK_max': 36.0, 'types_over_100': 9, 'types_moved_10': 1}
+Q33 {'strength': 4, 'back': 1.0, 'gain_hDK': 0.69, 'sd': 1.12, 'gain_PFG': 1.04, 'err_hDK': 34, 'hDK': 34.5, 'PFG': 15.5, 'hDK_max': 50.0, 'types_over_100': 9, 'types_moved_10': 1}
+Q33 {'strength': 8, 'back': 1.0, 'gain_hDK': -0.12, 'sd': 0.25, 'gain_PFG': 1.02, 'err_hDK': 124, 'hDK': 59.3, 'PFG': 17.1, 'hDK_max': 85.0, 'types_over_100': 9, 'types_moved_10': 1}
+Q33 {'strength': 16, 'back': 1.0, 'gain_hDK': -0.05, 'sd': 0.61, 'gain_PFG': 0.95, 'err_hDK': 147, 'hDK': 123.5, 'PFG': 21.3, 'hDK_max': 183.0, 'types_over_100': 10, 'types_moved_10': 1}
+Q34 {'strength': 0, 'back': 1.0, 'gain_hDK': 1.0, 'sd': 0.11, 'gain_PFG': 1.0, 'err_hDK': 5, 'hDK': 18.0, 'PFG': 7.6, 'hDK_max': 30.0, 'types_over_100': 5, 'types_moved_10': 0}
+Q34 {'strength': 1, 'back': 1.0, 'gain_hDK': -0.16, 'sd': 1.04, 'gain_PFG': 0.88, 'err_hDK': 102, 'hDK': 29.7, 'PFG': 10.2, 'hDK_max': 45.0, 'types_over_100': 5, 'types_moved_10': 1}
+Q34 {'strength': 2, 'back': 1.0, 'gain_hDK': 0.26, 'sd': 0.22, 'gain_PFG': 0.6, 'err_hDK': 168, 'hDK': 49.9, 'PFG': 14.6, 'hDK_max': 96.0, 'types_over_100': 5, 'types_moved_10': 1}
+Q34 {'strength': 4, 'back': 1.0, 'gain_hDK': 0.15, 'sd': 0.24, 'gain_PFG': 0.45, 'err_hDK': 168, 'hDK': 126.8, 'PFG': 32.8, 'hDK_max': 200.0, 'types_over_100': 6, 'types_moved_10': 9}
+Q34 {'strength': 8, 'back': 1.0, 'gain_hDK': 0.0, 'sd': 0.55, 'gain_PFG': 0.46, 'err_hDK': 148, 'hDK': 182.4, 'PFG': 46.2, 'hDK_max': 200.0, 'types_over_100': 6, 'types_moved_10': 11}
+Q34 {'strength': 16, 'back': 1.0, 'gain_hDK': 0.0, 'sd': 0.78, 'gain_PFG': 0.0, 'err_hDK': 114, 'hDK': 200.0, 'PFG': 50.5, 'hDK_max': 200.0, 'types_over_100': 6, 'types_moved_10': 11}

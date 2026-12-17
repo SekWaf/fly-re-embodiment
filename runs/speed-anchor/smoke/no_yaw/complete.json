@@ -1,0 +1,20 @@
+{
+  "kind": "SMOKE",
+  "arm": "no_yaw",
+  "seed": 24390,
+  "bearing": "left",
+  "simulated_s": 0.2,
+  "rows": 10,
+  "wall_s": 49.6224618999986,
+  "wall_s_per_simulated_s": 248.112309499993,
+  "anchor_sha256": "7ef5226e6436f34c109252c46f8e163803540f2c2fb625268619873b5bf245f9",
+  "trace_sha256": "69996015173a1cbc696e53d3846bd41268fc62f82b52a53c35b6f310ba009ff5",
+  "readouts": [
+    "command_hz",
+    "command_hz_exact",
+    "forward_request",
+    "roadrunner_spikes",
+    "labellum_on_sugar",
+    "body_qpos"
+  ]
+}

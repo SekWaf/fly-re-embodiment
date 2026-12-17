@@ -1,0 +1,39 @@
+{
+  "seed": 24204,
+  "bearing": "left",
+  "duration_s": 0.2,
+  "rows": 10,
+  "absent_equals_off": true,
+  "absent_off_sha256": "209c92b9628703379291349bdab9f438ecc3c6a8b826c585034980de5479cc44",
+  "absent_off_bytes": 35576,
+  "on_spikes_left_right": {
+    "hook": [
+      37,
+      57
+    ],
+    "claw": [
+      63,
+      48
+    ],
+    "club": [
+      83,
+      81
+    ],
+    "touch": [
+      932,
+      699
+    ],
+    "DNa02": [
+      3,
+      3
+    ],
+    "AN03A008": [
+      5,
+      3
+    ],
+    "AN04B003": [
+      0,
+      0
+    ]
+  }
+}

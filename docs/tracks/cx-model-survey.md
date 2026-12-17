@@ -1,7 +1,7 @@
 # Central-complex (CX) model survey for the walking fly (2026-11-28)
 
 Method: read source code and paper full text (Europe PMC XML, GitHub API) where marked READ; anything else is UNVERIFIED.
-Repos downloaded (all small, public, under 100 MB) to C:\Users\chese\.cache\fly-reembodiment\data\cx-models\ :
+Repos downloaded (all small, public, under 100 MB) to ~\.cache\fly-reembodiment\data\cx-models\ :
 - DiscreteRingAttractor\            (4.7 MB, MIT)   Noorman 2024 MATLAB
 - eLife_Pisokas_Heinze_Webb_2019\   (1.5 MB, MIT)   Pisokas 2020 + Kakaria 2017 MATLAB
 - WesteindeWilson_AnalysisCode\     (5.7 MB, no licence file)  Westeinde 2024 model notebook (Python)

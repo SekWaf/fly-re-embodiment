@@ -1,0 +1,5 @@
+{'nothing': 0, 'FB6A+FB6D': 8, 'ExR3': 2, 'PFG': 18, 'FB6M': 4, 'FB5V': 18} hDeltaK 32
+Q31 hDeltaK mean Hz at rest 0.9 | change when switched on: {'FB6A+FB6D': -0.9, 'ExR3': 0.0, 'PFG': 0.0, 'FB6M': -0.9, 'FB5V': -0.9}
+Q32 hDeltaK mean Hz at rest 6.7 | change when switched on: {'FB6A+FB6D': -6.7, 'ExR3': 0.0, 'PFG': 0.0, 'FB6M': -6.7, 'FB5V': -6.6}
+Q33 hDeltaK mean Hz at rest 5.0 | change when switched on: {'FB6A+FB6D': -4.9, 'ExR3': 0.0, 'PFG': 0.0, 'FB6M': -4.3, 'FB5V': -2.8}
+Q34 hDeltaK mean Hz at rest 12.4 | change when switched on: {'FB6A+FB6D': -12.4, 'ExR3': 0.0, 'PFG': 0.0, 'FB6M': -12.4, 'FB5V': -11.1}

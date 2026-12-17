@@ -1,0 +1,1947 @@
+{
+  "worker": 2,
+  "smoke": false,
+  "duration_s": 3.0,
+  "window_s": 0.02,
+  "odour": 0.0,
+  "wind_hz": 0.0,
+  "dn_drive_hz": 0.0,
+  "free_ram_gib": 31.87554168701172,
+  "manifest_sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5",
+  "weights_sha256": "da70ed916f2493da4fb64226d03d1e7018e5023e05bbc4c2f6a7366cdbeb792c",
+  "trace_sha256": {
+    "stand": "9d5cb5a06bc13ec91f80ba84877cbb3a9fb50a31c72e21982db8a0561f64e954",
+    "straight": "f1cb18b91067221499be8fcce8b5a0d91a036120ef23dff4b9f30a98776db55f",
+    "left": "1142a86689d1a3fad15e1e660ec3f1f68e6d9a3c4217f24dbb377da550d961c5",
+    "right": "f00f2e6823d4ae3127ff53e2ea7eb06c018b3122c14eb925f7461704dec13bb0"
+  },
+  "repeat_of": 2,
+  "replicate_identical": true,
+  "rows": [
+    {
+      "seed": 175,
+      "arm": "off",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "stand",
+      "yaw_deg_s": -1.666666666666667,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 976,
+          "right": 870
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "straight",
+      "yaw_deg_s": 32.42387762110971,
+      "spikes": {
+        "DNa02": {
+          "left": 103,
+          "right": 76
+        },
+        "AN04B003": {
+          "left": 6,
+          "right": 6
+        },
+        "AN03A008": {
+          "left": 116,
+          "right": 80
+        },
+        "hook": {
+          "left": 1906,
+          "right": 2517
+        },
+        "claw": {
+          "left": 817,
+          "right": 690
+        },
+        "club": {
+          "left": 4457,
+          "right": 4057
+        },
+        "touch": {
+          "left": 19297,
+          "right": 14780
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "left_only",
+      "yaw_deg_s": 121.44851295938734,
+      "spikes": {
+        "DNa02": {
+          "left": 98,
+          "right": 2
+        },
+        "AN04B003": {
+          "left": 1,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 112,
+          "right": 0
+        },
+        "hook": {
+          "left": 1772,
+          "right": 0
+        },
+        "claw": {
+          "left": 756,
+          "right": 864
+        },
+        "club": {
+          "left": 4414,
+          "right": 0
+        },
+        "touch": {
+          "left": 19077,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "right_only",
+      "yaw_deg_s": -87.2324288121434,
+      "spikes": {
+        "DNa02": {
+          "left": 1,
+          "right": 68
+        },
+        "AN04B003": {
+          "left": 2,
+          "right": 4
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 77
+        },
+        "hook": {
+          "left": 0,
+          "right": 2699
+        },
+        "claw": {
+          "left": 940,
+          "right": 697
+        },
+        "club": {
+          "left": 0,
+          "right": 4098
+        },
+        "touch": {
+          "left": 0,
+          "right": 15078
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": 7.332976644897059,
+      "spikes": {
+        "DNa02": {
+          "left": 9,
+          "right": 3
+        },
+        "AN04B003": {
+          "left": 8,
+          "right": 25
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1919,
+          "right": 2727
+        },
+        "claw": {
+          "left": 837,
+          "right": 667
+        },
+        "club": {
+          "left": 4385,
+          "right": 3880
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "straight_touch",
+      "yaw_deg_s": 39.013135398770515,
+      "spikes": {
+        "DNa02": {
+          "left": 105,
+          "right": 72
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 115,
+          "right": 77
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19342,
+          "right": 14661
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "left_turn",
+      "yaw_deg_s": 57.709995960590135,
+      "spikes": {
+        "DNa02": {
+          "left": 118,
+          "right": 69
+        },
+        "AN04B003": {
+          "left": 5,
+          "right": 14
+        },
+        "AN03A008": {
+          "left": 133,
+          "right": 70
+        },
+        "hook": {
+          "left": 1866,
+          "right": 2631
+        },
+        "claw": {
+          "left": 771,
+          "right": 711
+        },
+        "club": {
+          "left": 4321,
+          "right": 4123
+        },
+        "touch": {
+          "left": 21299,
+          "right": 13628
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "right_turn",
+      "yaw_deg_s": 7.634889216646367,
+      "spikes": {
+        "DNa02": {
+          "left": 93,
+          "right": 87
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 11
+        },
+        "AN03A008": {
+          "left": 108,
+          "right": 91
+        },
+        "hook": {
+          "left": 1978,
+          "right": 2559
+        },
+        "claw": {
+          "left": 768,
+          "right": 700
+        },
+        "club": {
+          "left": 4412,
+          "right": 3857
+        },
+        "touch": {
+          "left": 18474,
+          "right": 16851
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "off",
+      "yaw_deg_s": -0.3333333333333334,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "stand",
+      "yaw_deg_s": -1.666666666666667,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 959,
+          "right": 893
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "straight",
+      "yaw_deg_s": 28.206385570156055,
+      "spikes": {
+        "DNa02": {
+          "left": 97,
+          "right": 73
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 11
+        },
+        "AN03A008": {
+          "left": 115,
+          "right": 77
+        },
+        "hook": {
+          "left": 1868,
+          "right": 2603
+        },
+        "claw": {
+          "left": 781,
+          "right": 714
+        },
+        "club": {
+          "left": 4412,
+          "right": 4055
+        },
+        "touch": {
+          "left": 19367,
+          "right": 14878
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "left_only",
+      "yaw_deg_s": 129.3650670931561,
+      "spikes": {
+        "DNa02": {
+          "left": 103,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 2,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 111,
+          "right": 0
+        },
+        "hook": {
+          "left": 1927,
+          "right": 0
+        },
+        "claw": {
+          "left": 850,
+          "right": 886
+        },
+        "club": {
+          "left": 4373,
+          "right": 0
+        },
+        "touch": {
+          "left": 19180,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "right_only",
+      "yaw_deg_s": -84.44643126963655,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 65
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 3
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 78
+        },
+        "hook": {
+          "left": 0,
+          "right": 2612
+        },
+        "claw": {
+          "left": 990,
+          "right": 714
+        },
+        "club": {
+          "left": 0,
+          "right": 4011
+        },
+        "touch": {
+          "left": 0,
+          "right": 15150
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": 4.486212914044539,
+      "spikes": {
+        "DNa02": {
+          "left": 12,
+          "right": 7
+        },
+        "AN04B003": {
+          "left": 14,
+          "right": 14
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1865,
+          "right": 2584
+        },
+        "claw": {
+          "left": 861,
+          "right": 695
+        },
+        "club": {
+          "left": 4350,
+          "right": 4006
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "straight_touch",
+      "yaw_deg_s": 37.81459880833468,
+      "spikes": {
+        "DNa02": {
+          "left": 107,
+          "right": 76
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 117,
+          "right": 77
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19359,
+          "right": 14800
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "left_turn",
+      "yaw_deg_s": 54.630525361033044,
+      "spikes": {
+        "DNa02": {
+          "left": 114,
+          "right": 70
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 6
+        },
+        "AN03A008": {
+          "left": 127,
+          "right": 69
+        },
+        "hook": {
+          "left": 1847,
+          "right": 2627
+        },
+        "claw": {
+          "left": 750,
+          "right": 726
+        },
+        "club": {
+          "left": 4171,
+          "right": 4153
+        },
+        "touch": {
+          "left": 21075,
+          "right": 13512
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "arm": "right_turn",
+      "yaw_deg_s": 13.151849952371407,
+      "spikes": {
+        "DNa02": {
+          "left": 87,
+          "right": 77
+        },
+        "AN04B003": {
+          "left": 9,
+          "right": 13
+        },
+        "AN03A008": {
+          "left": 103,
+          "right": 89
+        },
+        "hook": {
+          "left": 2033,
+          "right": 2604
+        },
+        "claw": {
+          "left": 773,
+          "right": 748
+        },
+        "club": {
+          "left": 4456,
+          "right": 3857
+        },
+        "touch": {
+          "left": 17923,
+          "right": 16461
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "off",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "stand",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 965,
+          "right": 866
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "straight",
+      "yaw_deg_s": 38.128383571740095,
+      "spikes": {
+        "DNa02": {
+          "left": 103,
+          "right": 73
+        },
+        "AN04B003": {
+          "left": 5,
+          "right": 11
+        },
+        "AN03A008": {
+          "left": 116,
+          "right": 79
+        },
+        "hook": {
+          "left": 1940,
+          "right": 2636
+        },
+        "claw": {
+          "left": 777,
+          "right": 701
+        },
+        "club": {
+          "left": 4517,
+          "right": 3928
+        },
+        "touch": {
+          "left": 19219,
+          "right": 14983
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "left_only",
+      "yaw_deg_s": 126.34826704755585,
+      "spikes": {
+        "DNa02": {
+          "left": 100,
+          "right": 2
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 112,
+          "right": 0
+        },
+        "hook": {
+          "left": 1945,
+          "right": 0
+        },
+        "claw": {
+          "left": 815,
+          "right": 864
+        },
+        "club": {
+          "left": 4468,
+          "right": 0
+        },
+        "touch": {
+          "left": 19145,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "right_only",
+      "yaw_deg_s": -87.6882177289563,
+      "spikes": {
+        "DNa02": {
+          "left": 1,
+          "right": 69
+        },
+        "AN04B003": {
+          "left": 1,
+          "right": 10
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 81
+        },
+        "hook": {
+          "left": 0,
+          "right": 2667
+        },
+        "claw": {
+          "left": 1037,
+          "right": 716
+        },
+        "club": {
+          "left": 0,
+          "right": 4033
+        },
+        "touch": {
+          "left": 0,
+          "right": 15110
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": 15.476169927717292,
+      "spikes": {
+        "DNa02": {
+          "left": 13,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 5,
+          "right": 24
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1888,
+          "right": 2695
+        },
+        "claw": {
+          "left": 850,
+          "right": 697
+        },
+        "club": {
+          "left": 4462,
+          "right": 4010
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "straight_touch",
+      "yaw_deg_s": 44.286761302663535,
+      "spikes": {
+        "DNa02": {
+          "left": 111,
+          "right": 76
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 117,
+          "right": 80
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19298,
+          "right": 14843
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "left_turn",
+      "yaw_deg_s": 48.14210161801077,
+      "spikes": {
+        "DNa02": {
+          "left": 112,
+          "right": 71
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 7
+        },
+        "AN03A008": {
+          "left": 129,
+          "right": 72
+        },
+        "hook": {
+          "left": 1879,
+          "right": 2679
+        },
+        "claw": {
+          "left": 816,
+          "right": 666
+        },
+        "club": {
+          "left": 4120,
+          "right": 4031
+        },
+        "touch": {
+          "left": 21080,
+          "right": 13556
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "arm": "right_turn",
+      "yaw_deg_s": 3.8197151434691423,
+      "spikes": {
+        "DNa02": {
+          "left": 89,
+          "right": 85
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 11
+        },
+        "AN03A008": {
+          "left": 104,
+          "right": 90
+        },
+        "hook": {
+          "left": 1963,
+          "right": 2560
+        },
+        "claw": {
+          "left": 767,
+          "right": 705
+        },
+        "club": {
+          "left": 4548,
+          "right": 3931
+        },
+        "touch": {
+          "left": 17921,
+          "right": 16336
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "off",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "stand",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 1006,
+          "right": 888
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "straight",
+      "yaw_deg_s": 30.026294317776664,
+      "spikes": {
+        "DNa02": {
+          "left": 101,
+          "right": 77
+        },
+        "AN04B003": {
+          "left": 2,
+          "right": 12
+        },
+        "AN03A008": {
+          "left": 112,
+          "right": 78
+        },
+        "hook": {
+          "left": 1888,
+          "right": 2613
+        },
+        "claw": {
+          "left": 860,
+          "right": 675
+        },
+        "club": {
+          "left": 4379,
+          "right": 3988
+        },
+        "touch": {
+          "left": 19027,
+          "right": 14830
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "left_only",
+      "yaw_deg_s": 135.26489372529687,
+      "spikes": {
+        "DNa02": {
+          "left": 107,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 111,
+          "right": 0
+        },
+        "hook": {
+          "left": 1845,
+          "right": 0
+        },
+        "claw": {
+          "left": 861,
+          "right": 878
+        },
+        "club": {
+          "left": 4423,
+          "right": 0
+        },
+        "touch": {
+          "left": 19446,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "right_only",
+      "yaw_deg_s": -95.77679236604371,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 74
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 7
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 78
+        },
+        "hook": {
+          "left": 0,
+          "right": 2695
+        },
+        "claw": {
+          "left": 1048,
+          "right": 744
+        },
+        "club": {
+          "left": 0,
+          "right": 4133
+        },
+        "touch": {
+          "left": 0,
+          "right": 15178
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": -2.470063872343863,
+      "spikes": {
+        "DNa02": {
+          "left": 5,
+          "right": 6
+        },
+        "AN04B003": {
+          "left": 8,
+          "right": 25
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1898,
+          "right": 2619
+        },
+        "claw": {
+          "left": 830,
+          "right": 725
+        },
+        "club": {
+          "left": 4414,
+          "right": 3989
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "straight_touch",
+      "yaw_deg_s": 36.21415596252493,
+      "spikes": {
+        "DNa02": {
+          "left": 105,
+          "right": 76
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 118,
+          "right": 78
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19415,
+          "right": 14583
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "left_turn",
+      "yaw_deg_s": 51.37490577251303,
+      "spikes": {
+        "DNa02": {
+          "left": 108,
+          "right": 66
+        },
+        "AN04B003": {
+          "left": 1,
+          "right": 9
+        },
+        "AN03A008": {
+          "left": 125,
+          "right": 71
+        },
+        "hook": {
+          "left": 1740,
+          "right": 2645
+        },
+        "claw": {
+          "left": 787,
+          "right": 688
+        },
+        "club": {
+          "left": 4229,
+          "right": 4081
+        },
+        "touch": {
+          "left": 21295,
+          "right": 13710
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "arm": "right_turn",
+      "yaw_deg_s": 10.868511463623191,
+      "spikes": {
+        "DNa02": {
+          "left": 90,
+          "right": 80
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 11
+        },
+        "AN03A008": {
+          "left": 106,
+          "right": 89
+        },
+        "hook": {
+          "left": 1947,
+          "right": 2544
+        },
+        "claw": {
+          "left": 817,
+          "right": 671
+        },
+        "club": {
+          "left": 4508,
+          "right": 3969
+        },
+        "touch": {
+          "left": 18139,
+          "right": 16640
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "off",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "stand",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 948,
+          "right": 882
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "straight",
+      "yaw_deg_s": 22.56686156715327,
+      "spikes": {
+        "DNa02": {
+          "left": 99,
+          "right": 79
+        },
+        "AN04B003": {
+          "left": 5,
+          "right": 7
+        },
+        "AN03A008": {
+          "left": 115,
+          "right": 77
+        },
+        "hook": {
+          "left": 1929,
+          "right": 2487
+        },
+        "claw": {
+          "left": 815,
+          "right": 722
+        },
+        "club": {
+          "left": 4337,
+          "right": 3954
+        },
+        "touch": {
+          "left": 19354,
+          "right": 14950
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "left_only",
+      "yaw_deg_s": 122.69436301156847,
+      "spikes": {
+        "DNa02": {
+          "left": 98,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 2,
+          "right": 1
+        },
+        "AN03A008": {
+          "left": 111,
+          "right": 0
+        },
+        "hook": {
+          "left": 1855,
+          "right": 0
+        },
+        "claw": {
+          "left": 853,
+          "right": 840
+        },
+        "club": {
+          "left": 4459,
+          "right": 0
+        },
+        "touch": {
+          "left": 19250,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "right_only",
+      "yaw_deg_s": -83.2159541563569,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 66
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 7
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 74
+        },
+        "hook": {
+          "left": 0,
+          "right": 2694
+        },
+        "claw": {
+          "left": 951,
+          "right": 710
+        },
+        "club": {
+          "left": 0,
+          "right": 3984
+        },
+        "touch": {
+          "left": 0,
+          "right": 15082
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": 10.071744750639663,
+      "spikes": {
+        "DNa02": {
+          "left": 10,
+          "right": 1
+        },
+        "AN04B003": {
+          "left": 15,
+          "right": 28
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1943,
+          "right": 2608
+        },
+        "claw": {
+          "left": 820,
+          "right": 692
+        },
+        "club": {
+          "left": 4418,
+          "right": 4008
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "straight_touch",
+      "yaw_deg_s": 37.60341209522002,
+      "spikes": {
+        "DNa02": {
+          "left": 107,
+          "right": 78
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 114,
+          "right": 80
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19370,
+          "right": 14864
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "left_turn",
+      "yaw_deg_s": 61.74026495801874,
+      "spikes": {
+        "DNa02": {
+          "left": 114,
+          "right": 64
+        },
+        "AN04B003": {
+          "left": 5,
+          "right": 9
+        },
+        "AN03A008": {
+          "left": 122,
+          "right": 70
+        },
+        "hook": {
+          "left": 1799,
+          "right": 2745
+        },
+        "claw": {
+          "left": 789,
+          "right": 676
+        },
+        "club": {
+          "left": 4164,
+          "right": 4124
+        },
+        "touch": {
+          "left": 21032,
+          "right": 13664
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "arm": "right_turn",
+      "yaw_deg_s": -3.2057429349401416,
+      "spikes": {
+        "DNa02": {
+          "left": 82,
+          "right": 84
+        },
+        "AN04B003": {
+          "left": 9,
+          "right": 7
+        },
+        "AN03A008": {
+          "left": 105,
+          "right": 86
+        },
+        "hook": {
+          "left": 1955,
+          "right": 2580
+        },
+        "claw": {
+          "left": 778,
+          "right": 731
+        },
+        "club": {
+          "left": 4605,
+          "right": 3990
+        },
+        "touch": {
+          "left": 18048,
+          "right": 16653
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "off",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "stand",
+      "yaw_deg_s": 0.0,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 978,
+          "right": 866
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "straight",
+      "yaw_deg_s": 30.060447967170198,
+      "spikes": {
+        "DNa02": {
+          "left": 107,
+          "right": 82
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 2
+        },
+        "AN03A008": {
+          "left": 119,
+          "right": 83
+        },
+        "hook": {
+          "left": 1966,
+          "right": 2549
+        },
+        "claw": {
+          "left": 787,
+          "right": 703
+        },
+        "club": {
+          "left": 4387,
+          "right": 3981
+        },
+        "touch": {
+          "left": 19433,
+          "right": 14904
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "left_only",
+      "yaw_deg_s": 133.44953192500256,
+      "spikes": {
+        "DNa02": {
+          "left": 105,
+          "right": 0
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 117,
+          "right": 0
+        },
+        "hook": {
+          "left": 1840,
+          "right": 0
+        },
+        "claw": {
+          "left": 814,
+          "right": 886
+        },
+        "club": {
+          "left": 4470,
+          "right": 0
+        },
+        "touch": {
+          "left": 19383,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "right_only",
+      "yaw_deg_s": -91.46293041903148,
+      "spikes": {
+        "DNa02": {
+          "left": 0,
+          "right": 72
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 8
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 81
+        },
+        "hook": {
+          "left": 0,
+          "right": 2625
+        },
+        "claw": {
+          "left": 1028,
+          "right": 727
+        },
+        "club": {
+          "left": 0,
+          "right": 4122
+        },
+        "touch": {
+          "left": 0,
+          "right": 15074
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "straight_hook_claw_club",
+      "yaw_deg_s": 9.244781492139182,
+      "spikes": {
+        "DNa02": {
+          "left": 12,
+          "right": 4
+        },
+        "AN04B003": {
+          "left": 16,
+          "right": 21
+        },
+        "AN03A008": {
+          "left": 0,
+          "right": 0
+        },
+        "hook": {
+          "left": 1901,
+          "right": 2557
+        },
+        "claw": {
+          "left": 821,
+          "right": 703
+        },
+        "club": {
+          "left": 4488,
+          "right": 3991
+        },
+        "touch": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "straight_touch",
+      "yaw_deg_s": 29.964701818065933,
+      "spikes": {
+        "DNa02": {
+          "left": 102,
+          "right": 77
+        },
+        "AN04B003": {
+          "left": 0,
+          "right": 0
+        },
+        "AN03A008": {
+          "left": 112,
+          "right": 79
+        },
+        "hook": {
+          "left": 0,
+          "right": 0
+        },
+        "claw": {
+          "left": 0,
+          "right": 0
+        },
+        "club": {
+          "left": 0,
+          "right": 0
+        },
+        "touch": {
+          "left": 19240,
+          "right": 14943
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "left_turn",
+      "yaw_deg_s": 47.2164111514874,
+      "spikes": {
+        "DNa02": {
+          "left": 106,
+          "right": 66
+        },
+        "AN04B003": {
+          "left": 4,
+          "right": 9
+        },
+        "AN03A008": {
+          "left": 125,
+          "right": 68
+        },
+        "hook": {
+          "left": 1842,
+          "right": 2661
+        },
+        "claw": {
+          "left": 784,
+          "right": 685
+        },
+        "club": {
+          "left": 4197,
+          "right": 4052
+        },
+        "touch": {
+          "left": 21270,
+          "right": 13289
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "arm": "right_turn",
+      "yaw_deg_s": 6.197450257005375,
+      "spikes": {
+        "DNa02": {
+          "left": 90,
+          "right": 85
+        },
+        "AN04B003": {
+          "left": 3,
+          "right": 5
+        },
+        "AN03A008": {
+          "left": 109,
+          "right": 91
+        },
+        "hook": {
+          "left": 2009,
+          "right": 2537
+        },
+        "claw": {
+          "left": 759,
+          "right": 696
+        },
+        "club": {
+          "left": 4458,
+          "right": 3853
+        },
+        "touch": {
+          "left": 18101,
+          "right": 16559
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "arm": "straight",
+      "yaw_deg_s": 32.42387762110971,
+      "spikes": {
+        "DNa02": {
+          "left": 103,
+          "right": 76
+        },
+        "AN04B003": {
+          "left": 6,
+          "right": 6
+        },
+        "AN03A008": {
+          "left": 116,
+          "right": 80
+        },
+        "hook": {
+          "left": 1906,
+          "right": 2517
+        },
+        "claw": {
+          "left": 817,
+          "right": 690
+        },
+        "club": {
+          "left": 4457,
+          "right": 4057
+        },
+        "touch": {
+          "left": 19297,
+          "right": 14780
+        }
+      }
+    }
+  ]
+}

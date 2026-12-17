@@ -222,6 +222,7 @@ class FlyGymBody:
             )
         )
         self.sim.warmup()
+        self._leg_sampler = None
         self._thorax_idx = self.fly.get_bodysegs_order().index(BodySegment("c_thorax"))
         self._antenna_indices = [
             self.fly.get_bodysegs_order().index(BodySegment(s))
@@ -454,6 +455,14 @@ class FlyGymBody:
         q = self.sim.get_joint_angles(self.fly.name)
         return tuple(float(q[all_dofs.index(self._dof_order[i])]) for i in self._foreleg_indices)
 
+    def enable_leg_sampling(self) -> None:
+        from .leg_feedback import LegSampler
+
+        self._leg_sampler = LegSampler(self)
+
+    def leg_samples(self):
+        return self._leg_sampler.samples()
+
     def advance_command(self, duration_s: float, command: MotorCommand) -> None:
         if command.behavior == "walk":
             self.advance(duration_s, (command.left, command.right))
@@ -488,6 +497,8 @@ class FlyGymBody:
                 adhesion[[0, 3]] = False
             self._apply(LocomotionAction(angles, adhesion))
             self.sim.step()
+            if self._leg_sampler is not None:
+                self._leg_sampler.record_contact()
             self._steps += 1
             if self._render and self.sim.render_as_needed():
                 self._frame_times_s.append(self._steps * self.timestep)
@@ -519,6 +530,8 @@ class FlyGymBody:
             action = step(drive_array, obs)
             self._apply(action)
             self.sim.step()
+            if self._leg_sampler is not None:
+                self._leg_sampler.record_contact()
             self._steps += 1
             if self._render and self.sim.render_as_needed():
                 self._frame_times_s.append(self._steps * self.timestep)

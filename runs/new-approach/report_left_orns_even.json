@@ -1,0 +1,18 @@
+{
+ "cells": 167174,
+ "twins_added": 8508,
+ "pairs": 78862,
+ "own_twin": 942,
+ "changed_per_round": [
+  0.9434720710158279,
+  0.4887781592831421,
+  0.198057114144544,
+  0.11379760010527953,
+  0.08694533838994102
+ ],
+ "connections_before": 24720314,
+ "connections_after": 38331055,
+ "synapses_before": 121233188.00044206,
+ "synapses_after": 121233188.00044206,
+ "synapses_shared_with_mirror": 0.5398993205676574
+}

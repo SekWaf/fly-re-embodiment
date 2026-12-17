@@ -1,0 +1,5 @@
+The female map’s crossing input to PS234 and PS261 was nearly even at **161/159 synapses**, compared with **232/160** in the male map.
+
+In the 16 saved female no-smell trials, the PS322 counterpart CB0564 was silent. PS019 and PS059 produced just two and three left-side spikes in total, respectively, with zero on the right. That near-silence offers little evidence of a resting imbalance, even though female DNa02 averaged **51.25 left versus 32.75 right** spikes per trial.
+
+The [report](<C:/My Projects (AW)/fly-re-embodiment/runs/orchestra/r6/answer-C-female.md>) includes the side-by-side wiring, provisional PS196 subtype matches, and exact rerun commands for the [wiring script](<C:/My Projects (AW)/fly-re-embodiment/scripts/female_loop_check.py>) and [resting-count script](<C:/My Projects (AW)/fly-re-embodiment/scripts/female_loop_check_rest.py>). No new simulations were run. The saved male and female trials used different conditions, so the firing comparison cannot isolate a map effect.

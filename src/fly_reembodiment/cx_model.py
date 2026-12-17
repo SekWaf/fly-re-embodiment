@@ -481,9 +481,17 @@ def factory(config: dict, dataset, circuit) -> list:
     unknown = set(spec) - allowed
     if unknown:
         raise ValueError(f"cx_model: unknown keys {sorted(unknown)}")
-    table = al.load_annotations(dataset)
+    male_cns = config.get("connectome") == "malecns-v1.0"
+    if male_cns:
+        from .brain import malecns
+
+        table = malecns.annotations(dataset)
+    else:
+        table = al.load_annotations(dataset)
     ct = table.cell_type.fillna("")
-    if source == "pn":  # the circuit's vinegar projection neurons (DM1, VA2)
+    if source == "pn" and male_cns:  # the vinegar projection neurons (DM1, VA2)
+        odor_ids = sorted(table.index[ct.isin(("DM1_lPN", "VA2_adPN"))])
+    elif source == "pn":  # the circuit's vinegar projection neurons (DM1, VA2)
         labels = circuit.get("readout_labels", {})
         odor_ids = sorted(k for k, v in labels.items() if "PN" in v)
     elif source == "fb5ab":

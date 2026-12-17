@@ -1,0 +1,31 @@
+C:\My Projects (AW)\fly-re-embodiment\src\fly_reembodiment\brain\ratemodel.py:102: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:855.)
+  return torch.sparse_csr_tensor(
+C:\My Projects (AW)\fly-re-embodiment\src\fly_reembodiment\brain\ratemodel.py:102: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\SparseCsrTensorImpl.cpp:51.)
+  return torch.sparse_csr_tensor(
+{"it": 0, "total": 279.8475, "olsen": 0.6199, "gaudry": 0.0649, "rest": 0.0001, "lh": 1.1887, "mbon": 1.0089, "kc_rest": 273.1243, "dna02_rest": 3.609, "sat": 0.2283, "reg": 0.0034, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.0003, "s": 2}
+{"it": 25, "total": 12.0729, "olsen": 0.811, "gaudry": 0.0506, "rest": 0.0237, "lh": 1.2809, "mbon": 0.9266, "kc_rest": 6.6724, "dna02_rest": 0.0655, "sat": 2.1295, "reg": 0.1127, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00202, "s": 38}
+{"it": 50, "total": 6.0849, "olsen": 0.7675, "gaudry": 0.041, "rest": 0.0273, "lh": 1.069, "mbon": 0.9923, "kc_rest": 1.5567, "dna02_rest": 0.0413, "sat": 1.449, "reg": 0.1408, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00111, "s": 75}
+{"it": 60, "rollback_to": 3.532, "lr": 0.025}
+{"it": 75, "total": 7.9662, "olsen": 0.716, "gaudry": 0.0416, "rest": 0.0265, "lh": 0.8241, "mbon": 1.8612, "kc_rest": 2.8472, "dna02_rest": 0.042, "sat": 1.4941, "reg": 0.1134, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00117, "s": 131}
+{"it": 79, "rollback_to": 3.532, "lr": 0.0125}
+{"it": 100, "total": 5.8052, "olsen": 0.7352, "gaudry": 0.0415, "rest": 0.0262, "lh": 0.7592, "mbon": 0.8097, "kc_rest": 1.79, "dna02_rest": 0.0008, "sat": 1.5334, "reg": 0.1093, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.0012, "s": 186}
+{"it": 121, "rollback_to": 3.532, "lr": 0.00625}
+{"it": 125, "total": 3.8511, "olsen": 0.7773, "gaudry": 0.0425, "rest": 0.0269, "lh": 1.0561, "mbon": 0.1413, "kc_rest": 0.4667, "dna02_rest": 0.0045, "sat": 1.204, "reg": 0.1317, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00096, "s": 241}
+{"it": 150, "total": 4.6092, "olsen": 0.7372, "gaudry": 0.043, "rest": 0.0255, "lh": 0.7668, "mbon": 0.3407, "kc_rest": 1.2146, "dna02_rest": 0.0, "sat": 1.3708, "reg": 0.1105, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00106, "s": 278}
+{"it": 175, "total": 5.9325, "olsen": 0.7227, "gaudry": 0.0374, "rest": 0.0274, "lh": 0.7916, "mbon": 0.8185, "kc_rest": 1.9911, "dna02_rest": 0.0022, "sat": 1.4251, "reg": 0.1164, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00115, "s": 316}
+{"it": 189, "rollback_to": 3.532, "lr": 0.003125}
+{"it": 200, "total": 3.9573, "olsen": 0.7719, "gaudry": 0.0435, "rest": 0.0265, "lh": 1.0558, "mbon": 0.1451, "kc_rest": 0.5538, "dna02_rest": 0.0068, "sat": 1.2252, "reg": 0.1286, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00096, "s": 371}
+{"it": 225, "total": 3.9813, "olsen": 0.7457, "gaudry": 0.0439, "rest": 0.0256, "lh": 0.9305, "mbon": 0.1532, "kc_rest": 0.7247, "dna02_rest": 0.0007, "sat": 1.2426, "reg": 0.1144, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00097, "s": 408}
+{"it": 250, "total": 5.5042, "olsen": 0.7296, "gaudry": 0.0415, "rest": 0.0266, "lh": 0.7591, "mbon": 0.6673, "kc_rest": 1.706, "dna02_rest": 0.0, "sat": 1.4644, "reg": 0.1097, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00115, "s": 446}
+{"it": 275, "total": 5.7697, "olsen": 0.7261, "gaudry": 0.0382, "rest": 0.0273, "lh": 0.7443, "mbon": 0.7364, "kc_rest": 1.9237, "dna02_rest": 0.0289, "sat": 1.4317, "reg": 0.113, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00129, "s": 484}
+{"it": 300, "total": 5.7192, "olsen": 0.7289, "gaudry": 0.0337, "rest": 0.0293, "lh": 0.7842, "mbon": 0.6958, "kc_rest": 1.9151, "dna02_rest": 0.0024, "sat": 1.4101, "reg": 0.1196, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00118, "s": 522}
+{"it": 325, "total": 9.1916, "olsen": 0.7162, "gaudry": 0.0359, "rest": 0.0284, "lh": 0.7543, "mbon": 2.4464, "kc_rest": 3.5093, "dna02_rest": 0.001, "sat": 1.5804, "reg": 0.1196, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00134, "s": 560}
+{"it": 333, "rollback_to": 3.5258, "lr": 0.0015625}
+{"it": 350, "total": 3.8915, "olsen": 0.7739, "gaudry": 0.0433, "rest": 0.0266, "lh": 1.0528, "mbon": 0.1415, "kc_rest": 0.5064, "dna02_rest": 0.0031, "sat": 1.2146, "reg": 0.1291, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00096, "s": 616}
+{"it": 375, "total": 3.9194, "olsen": 0.761, "gaudry": 0.0443, "rest": 0.0256, "lh": 0.9824, "mbon": 0.143, "kc_rest": 0.6112, "dna02_rest": 0.0, "sat": 1.2323, "reg": 0.1195, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00096, "s": 654}
+{"it": 399, "total": 4.1491, "olsen": 0.7494, "gaudry": 0.0437, "rest": 0.0257, "lh": 0.8998, "mbon": 0.1811, "kc_rest": 0.8483, "dna02_rest": 0.0, "sat": 1.2874, "reg": 0.1138, "scale": 1.0, "max_rate": 283.2, "frac>100": 0.00101, "s": 690}
+Traceback (most recent call last):
+  File "C:\My Projects (AW)\fly-re-embodiment\runs\rate-fit\fit2.py", line 220, in <module>
+    print(json.dumps({"fit_total": log[-1]["total"]}))  # held-out verdict only in the saved file
+                                   ~~~~~~~^^^^^^^^^
+KeyError: 'total'

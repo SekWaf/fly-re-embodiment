@@ -1,0 +1,15 @@
+**Recommended download: 314,238,599 bytes (314.24 MB)** for the first two files below. This is the smallest verified publication set I found that preserves one- and two-synapse connections and supplies side and cross-dataset matches. BANC covers **one adult female**. The 2025 preprint used v626 and the 2026 paper used v888. No dataset files were downloaded. [2025 release](https://doi.org/10.7910/DVN/8TFGGB) · [2026 release](https://doi.org/10.7910/DVN/7WTH1N)
+
+| File | Exact bytes | Contents |
+|---|---:|---|
+| [banc_supplemental_data.zip](https://dataverse.harvard.edu/api/access/datafile/13917709) | 8,988,221 | Table 2 gives BANC root ID, cell type, side, proofreading flags and FlyWire, hemibrain and MANC match IDs. Tables 3–4 supply FlyWire and MANC names. |
+| [banc_888_edgelist_simple_v2.feather](https://dataverse.harvard.edu/api/access/datafile/13992792) | 305,250,378 | Paper’s directed neuron-pair counts. No minimum synapse count per pair. |
+| [banc_888_meta.feather](https://dataverse.harvard.edu/api/access/datafile/14033740) | 57,550,610 | Fuller per-neuron metadata and cross-dataset type matches in one table. |
+| [connections_princeton.csv.gz](https://storage.googleapis.com/flywire-data/codex/data/banc/888/connections_princeton.csv.gz) | 29,164,674 | Smaller Codex connection export. Omitted weak edges make it unsuitable for distinguishing a weak partner from zero. |
+| [banc_888_synapses_v2_enriched.parquet](https://dataverse.harvard.edu/api/access/datafile/13992863) | 17,146,564,854 | Individual synapses with coordinates and neuropil, if anatomical synapse location matters. |
+
+**Type coverage:** I verified BANC v888 records for 13 of 15 requested types through Virtual Fly Brain annotations or ontology assignments: CB0404 (AMMC012), PS234, PS261, PS235, AL-AST1, CB0492, CB0316, DNae005, DNa02, CB0564 (PS322), PS019, PS059 and AN04B003. **CB0295 and AN03A008 remain UNVERIFIED.** Neither returned a BANC match in those lookups. Presence of each requested edge and recovery of both homologues also remain **UNVERIFIED**. [VFB BANC index](https://www.virtualflybrain.org/docs/data/em/banc/) · [Codex name crosswalk](https://codex.flywire.ai/cell_type_rosetta)
+
+**Tracing by side:** Dissection damaged **both antennal nerves**, impairing recovery and typing of Johnston’s organ neurons and nearby central neurons. Figure 1c reports completeness by region. Equal left/right recovery for these pathways is **UNVERIFIED**. [Bates et al., 2026, Methods and Fig. 1c](https://www.nature.com/articles/s41586-026-10735-w)
+
+**Access:** The recommended Dataverse files are public without login under **CC BY 4.0**, which requires attribution. Interactive Codex searches require Google sign-in. [Dataverse terms](https://doi.org/10.7910/DVN/7WTH1N) · [Codex access](https://codex.flywire.ai/?dataset=banc)

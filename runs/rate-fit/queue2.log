@@ -1,0 +1,16 @@
+seed 10 start 18:57
+seed 10 FAIL
+KeyError: 'total'
+seed 11 start 19:09
+seed 11 FAIL
+KeyError: 'total'
+seed 12 start 19:21
+seed 12 FAIL
+KeyError: 'total'
+seed 13 start 19:33
+seed 13 FAIL
+KeyError: 'total'
+seed 14 start 19:45
+seed 14 FAIL
+KeyError: 'total'
+ALL DONE 19:57

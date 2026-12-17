@@ -1,0 +1,1 @@
+SYNTHETIC ONLY: echo fails, fixture passes, missing mirror fails; max field discrepancies [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]

@@ -58,7 +58,7 @@ Read: full-text XML (text and legends) and the Figure 5 and Figure 2 images. Not
 - So the literature I could reach gives no measured statement that very slow or stationary flies turn by speeding the outer legs; the outer-leg lengthening above
   was measured at moderate speeds (DeAngelis 15-20 mm/s; Yang free-walking bouts and ball walking at about 5-10 mm/s).
 
-## Downloaded files (C:\Users\chese\.cache\fly-reembodiment\data\lit-dng13\)
+## Downloaded files (~\.cache\fly-reembodiment\data\lit-dng13\)
 - yang2024_PMC12778575.xml, 333,940 bytes (NCBI efetch full text)
 - yang2024_nihms-2118063-f0005.jpg, 1,072,744 bytes (Fig 5)
 - yang2024_nihms-2118063-f0002.jpg, 932,146 bytes (Fig 2, not used for numbers: calcium)

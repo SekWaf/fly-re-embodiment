@@ -1,0 +1,17 @@
+{
+ "cells": 166700,
+ "edges>=5": 6099860,
+ "orns": 2635,
+ "steer DNa01/02 cells": 4,
+ "steer DNa01/02 hops from ORN": 3,
+ "walk P9/oDN1/DNg13 cells": 8,
+ "walk P9/oDN1/DNg13 hops from ORN": 3,
+ "feeding MN9 cells": 2,
+ "feeding MN9 hops from ORN": 3,
+ "pathway cells, path <= 4 hops": 10764,
+ "pathway cells, path <= 5 hops": 39319,
+ "pathway cells, path <= 6 hops": 72550,
+ "pathway cells, path <= 7 hops": 121762,
+ "rate model pathway K=6: wall s per simulated s": 12.818,
+ "rate model whole CNS: wall s per simulated s": 29.98
+}

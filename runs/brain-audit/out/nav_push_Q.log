@@ -1,0 +1,5 @@
+PFL3 cells [('left', 12), ('right', 12)]
+Q31 {'expected_direction': 18.4, 'left_push': -18.4, 'right_push': 18.4, 'held_only': 0.0, 'pfl3_base': 21.2}
+Q32 {'expected_direction': 33.8, 'left_push': -33.8, 'right_push': 33.8, 'held_only': 0.0, 'pfl3_base': 31.4}
+Q33 {'expected_direction': 32.8, 'left_push': -32.7, 'right_push': 32.8, 'held_only': 0.0, 'pfl3_base': 19.7}
+Q34 {'expected_direction': 41.3, 'left_push': -41.3, 'right_push': 41.3, 'held_only': 0.0, 'pfl3_base': 32.5}

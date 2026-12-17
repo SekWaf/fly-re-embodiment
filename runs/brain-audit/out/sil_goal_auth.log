@@ -1,0 +1,33 @@
+   authors' angles against mine: agreement {'eb': 0.99, 'fsb_upper': 0.97} lengths {'eb': 18067, 'fsb_upper': 18067} 18067
+fly 1: 1807 s, smell from 47299 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.67 (other sign 0.37); FC2 vs EPG sign 1 0.49 (0.38); pre-smell FC2-EPG spread R 0.54, heading there -32 deg R 0.30
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.74
+   lean {'lean': 0.08, 'early': 0.07, 'late': 0.1, 'planted_upwind': 1.03, 'planted_heading': 0.02, 'shift': 0.28, 'out_lean': -0.07, 'n_s': 22.1, 'entries': 83.0} chance 5-95% [-0.23, 0.84] returns 38
+   authors' angles against mine: agreement {'eb': 0.98, 'fsb_upper': 0.87} lengths {'eb': 19072, 'fsb_upper': 19072} 19072
+fly 2: 1907 s, smell from 68136 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.68 (other sign 0.41); FC2 vs EPG sign 1 0.55 (0.40); pre-smell FC2-EPG spread R 0.42, heading there -44 deg R 0.52
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.72
+   lean {'lean': 0.46, 'early': 0.16, 'late': 0.55, 'planted_upwind': 0.21, 'planted_heading': -0.78, 'shift': 0.45, 'out_lean': 0.08, 'n_s': 105.5, 'entries': 138.0} chance 5-95% [0.15, 0.71] returns 40
+   authors' angles against mine: agreement {'eb': 0.98, 'fsb_upper': 0.94} lengths {'eb': 18114, 'fsb_upper': 18114} 18114
+fly 3: 1811 s, smell from 57692 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.83 (other sign 0.65); FC2 vs EPG sign 1 0.62 (0.57); pre-smell FC2-EPG spread R 0.31, heading there -28 deg R 0.57
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.71
+   lean {'lean': -0.53, 'early': -0.53, 'late': -0.52, 'planted_upwind': 1.08, 'planted_heading': 0.24, 'shift': -0.82, 'out_lean': 0.25, 'n_s': 39.8, 'entries': 104.0} chance 5-95% [-1.0, -0.51] returns 35
+   authors' angles against mine: agreement {'eb': 1.0, 'fsb_upper': 0.97} lengths {'eb': 9861, 'fsb_upper': 9861} 9861
+fly 4: 986 s, smell from 59661 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.86 (other sign 0.51); FC2 vs EPG sign 1 0.61 (0.48); pre-smell FC2-EPG spread R 0.85, heading there -32 deg R 0.66
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.74
+   lean {'lean': -0.19, 'early': -0.19, 'late': nan, 'planted_upwind': 1.3, 'planted_heading': 0.29, 'shift': 0.62, 'out_lean': 0.27, 'n_s': 21.3, 'entries': 79.0} chance 5-95% [-0.35, 2.0] returns 35
+   authors' angles against mine: agreement {'eb': 0.96, 'fsb_upper': 0.98} lengths {'eb': 19997, 'fsb_upper': 19997} 19997
+fly 5: 2000 s, smell from 65374 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.85 (other sign 0.65); FC2 vs EPG sign 1 0.63 (0.57); pre-smell FC2-EPG spread R 0.86, heading there 4 deg R 0.68
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.83
+   lean {'lean': -0.31, 'early': -0.36, 'late': 0.09, 'planted_upwind': 0.78, 'planted_heading': -0.28, 'shift': 0.25, 'out_lean': 0.37, 'n_s': 16.9, 'entries': 53.0} chance 5-95% [-1.0, 2.0] returns 28
+   authors' angles against mine: agreement {'eb': 0.98, 'fsb_upper': 0.88} lengths {'eb': 20293, 'fsb_upper': 20293} 20293
+fly 6: 2029 s, smell from 56253 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.84 (other sign 0.51); FC2 vs EPG sign 1 0.59 (0.45); pre-smell FC2-EPG spread R 0.69, heading there -62 deg R 0.69
+   heading sign against sideways position: 1.0 share of walking samples agreeing 0.84
+   lean {'lean': 0.18, 'early': 0.18, 'late': nan, 'planted_upwind': 1.55, 'planted_heading': 0.54, 'shift': 0.79, 'out_lean': 0.08, 'n_s': 54.0, 'entries': 192.0} chance 5-95% [0.48, 1.23] returns 122
+lean             n 6 mean -0.05 SD 0.36 95% -0.43 to 0.33
+early            n 6 mean -0.11 SD 0.29 95% -0.42 to 0.20
+late             n 4 mean 0.06 SD 0.44 95% -0.64 to 0.75
+planted_upwind   n 6 mean 0.99 SD 0.46 95% 0.51 to 1.48
+planted_heading  n 6 mean 0.01 SD 0.47 95% -0.49 to 0.50
+shift            n 6 mean 0.26 SD 0.57 95% -0.33 to 0.86
+out_lean         n 6 mean 0.16 SD 0.16 95% -0.00 to 0.33
+n_s              n 6 mean 43.27 SD 33.54 95% 8.06 to 78.47
+entries          n 6 mean 108.17 SD 49.93 95% 55.77 to 160.56

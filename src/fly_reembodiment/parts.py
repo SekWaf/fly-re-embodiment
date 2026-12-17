@@ -20,6 +20,67 @@ from .senses import ExtraSenses, WindSense, ommatidium_bands
 MEASURED_ORN_REST_HZ = 8.0  # mean spontaneous ORN rate, Wilson 2013 review (runs/al-depression)
 
 
+@dataclass(frozen=True)
+class RestingFiring:
+    """Measured resting rate applied as a separate input to every cell of a type."""
+
+    cell_type: str
+    hz: float
+    source: str
+    ids: tuple
+    name = "resting_firing"
+
+    @property
+    def provenance(self) -> Provenance:
+        return Provenance(
+            "measured",
+            f"{self.cell_type} resting firing target {self.hz:g} Hz per cell; independent Poisson drive",
+            self.source,
+        )
+
+    @classmethod
+    def from_config(cls, entries, table):
+        if not isinstance(entries, list):
+            raise TypeError("resting_firing must be a list")
+        if entries and table is None:
+            raise ValueError("resting_firing requires the fast MaleCNS model")
+        parts, seen = [], set()
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"type", "hz", "source"}:
+                raise ValueError("resting_firing entries require type, hz and source")
+            cell_type, hz, source = entry["type"], entry["hz"], entry["source"]
+            if not isinstance(cell_type, str) or not cell_type.strip() or cell_type in seen:
+                raise ValueError("resting_firing types must be nonempty and unique")
+            if type(hz) not in (int, float) or not math.isfinite(hz) or hz < 0:
+                raise ValueError("resting_firing hz must be finite and nonnegative")
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError("resting_firing requires a source for each rate")
+            ids = tuple(table.index[table.cell_type.eq(cell_type)])
+            if not ids:
+                raise ValueError(f"resting_firing type {cell_type!r} has no MaleCNS cells")
+            seen.add(cell_type)
+            if hz:
+                parts.append(cls(cell_type, float(hz), source, ids))
+        return parts
+
+    def attach(self, brain, body) -> None:
+        table = getattr(brain, "mirrored_orn_annotations", None)
+        ids = self.ids
+        if table is not None and self.cell_type.startswith("ORN_"):
+            ids = tuple(table.index[table.cell_type.eq(self.cell_type)])
+        brain.add_resting_firing(ids, self.hz)
+
+    def stimulus(self, ctx: StepContext) -> dict:
+        # The brain applies this stream separately from the merged sensory rates.
+        return {}
+
+    def row(self) -> dict:
+        return {}
+
+    def reset(self) -> None:
+        pass
+
+
 def turn_to_drive(turn: float, forward: float, max_reverse: float) -> tuple[float, float]:
     """Hand-made legs rule: the inner side slows and steps backward for sharp turns
     (FlyGym's controller reverses a side for a negative drive). ``turn`` > 0 turns left."""
@@ -37,7 +98,9 @@ def orn_resting_rates(dataset: Path, brain, hz: float) -> dict:
         return {}
     from .brain import antennal_lobe
 
-    table = antennal_lobe.load_annotations(dataset)
+    table = getattr(brain, "mirrored_orn_annotations", None)
+    if table is None:
+        table = antennal_lobe.load_annotations(dataset)
     ids = table.index[table.cell_type.fillna("").str.startswith("ORN_")]
     simulated = set(brain.neuron_ids)
     return {i: hz for i in ids if i in simulated}

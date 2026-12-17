@@ -1,0 +1,1517 @@
+target_side	sign	group	superclass	class	type	flywireType	nt	rank_by_side_sign	cells	seeds	mean_hz	seed_sd_hz	min_seed_hz	max_seed_hz	silent_cells	exc_weight	inh_weight	exc_weight_from_silent
+left	+	ascending	ascending_neuron		AN03A008		acetylcholine	1	1	12	0	0	0	0	1	741	0	741
+left	+	ascending	ascending_neuron		AN04B003	AN_IPS_GNG_7	acetylcholine	2	3	12	0	0	0	0	3	425	0	425
+left	+	PFL	cb_intrinsic	CX	PFL3	PFL3	acetylcholine	3	12	12	0.00347222222	0.008109364	0	0.0208333333	12	356	0	356
+left	+	other	cb_intrinsic		GNG521	CB0441	acetylcholine	4	1	12	0	0	0	0	1	311	0	311
+left	+	descending	descending_neuron		DNae005	DNae005	acetylcholine	5	1	12	0.770833333	0.821987152	0	2.5	0	293	0	0
+left	+	other	cb_intrinsic		AOTU015	AOTU015	acetylcholine	6	4	12	0	0	0	0	4	291	0	291
+left	+	LAL	cb_intrinsic		LAL179	LAL179a	acetylcholine	7	2	12	0	0	0	0	2	286	0	286
+left	+	other	cb_intrinsic		PS230	PS230,PLP242	acetylcholine	8	2	12	0	0	0	0	2	277	0	277
+left	+	other	cb_intrinsic		PS013	PS013	acetylcholine	9	1	12	0.0833333333	0.123091491	0	0.25	1	276	0	276
+left	+	LAL	cb_intrinsic		LAL304m		acetylcholine	10	3	12	0	0	0	0	3	264	0	264
+left	+	other	cb_intrinsic		VES072	VES072	acetylcholine	11	1	12	0	0	0	0	1	263	0	263
+left	+	descending	descending_neuron		DNa03	DNa03	acetylcholine	12	1	12	1.27083333	0.979670244	0.25	3.5	0	255	0	0
+left	+	LAL	cb_intrinsic		LAL018	LAL018	acetylcholine	13	1	12	0.479166667	0.376260508	0	1.25	1	244	0	244
+left	+	other	cb_intrinsic		CB0431	CB0431	acetylcholine	14	1	12	0	0	0	0	1	234	0	234
+left	+	descending	descending_neuron		DNa11	DNa11	acetylcholine	15	1	12	2.29166667	1.58413058	0.25	5	0	224	0	0
+left	+	other	cb_intrinsic		SAD085	SAD085	acetylcholine	16	1	12	0.0208333333	0.0721687836	0	0.25	1	221	0	221
+left	+	other	cb_intrinsic		AOTU012	AOTU012	acetylcholine	17	1	12	0	0	0	0	1	218	0	218
+left	+	other	cb_intrinsic		AOTU001	CB3127	acetylcholine	18	4	12	0	0	0	0	4	208	0	208
+left	+	other	cb_intrinsic		AOTU025	AOTU025	acetylcholine	19	1	12	0	0	0	0	1	205	0	205
+left	+	LAL	cb_intrinsic		LAL300m		acetylcholine	20	2	12	0	0	0	0	2	204	0	204
+left	+	descending	descending_neuron		DNae007	DNae007	acetylcholine	21	1	12	1.75	0.846114112	0.75	3.25	0	195	0	0
+left	+	other	visual_projection		LLPC1	LLPC1	acetylcholine	22	45	12	0	0	0	0	45	193	0	193
+left	+	other	cb_intrinsic		PS011	PS011	acetylcholine	23	1	12	0	0	0	0	1	192	0	192
+left	+	LAL	cb_intrinsic		LAL010	LAL010	acetylcholine	24	1	12	0	0	0	0	1	190	0	190
+left	+	other	cb_intrinsic		PS183	PS183	acetylcholine	25	1	12	0	0	0	0	1	190	0	190
+left	+	LAL	cb_intrinsic		LAL081	LAL081	acetylcholine	26	1	12	0.0208333333	0.0721687836	0	0.25	1	178	0	178
+left	+	LAL	cb_intrinsic		LAL301m		acetylcholine	27	2	12	0	0	0	0	2	165	0	165
+left	+	descending	descending_neuron		DNpe024	DNpe024	acetylcholine	28	1	12	0	0	0	0	1	162	0	162
+left	+	LAL	cb_intrinsic		LAL011	LAL011	acetylcholine	29	1	12	0.916666667	0.342672208	0.5	1.75	0	160	0	0
+left	+	other	cb_intrinsic		VES071	VES071	acetylcholine	30	2	12	0	0	0	0	2	155	0	155
+left	+	other	cb_intrinsic		VES070	VES070	acetylcholine	31	1	12	0	0	0	0	1	153	0	153
+left	+	other	cb_intrinsic		GNG100	CB0415	acetylcholine	32	1	12	0.520833333	0.310028102	0	1	0	139	0	0
+left	+	other	cb_intrinsic		IB068	IB068	acetylcholine	33	1	12	0	0	0	0	1	127	0	127
+left	+	LAL	cb_intrinsic		LAL302m		acetylcholine	34	4	12	0	0	0	0	4	122	0	122
+left	+	other	cb_intrinsic		PS034	PS034	acetylcholine	35	3	12	0	0	0	0	3	120	0	120
+left	+	other	cb_intrinsic		GNG569	CB0132	acetylcholine	36	1	12	0	0	0	0	1	118	0	118
+left	+	other	cb_intrinsic		PS018_a	PS018a	acetylcholine	37	1	12	1.58333333	1.18864578	0	4	0	118	0	0
+left	+	other	cb_intrinsic		PLP228	PLP228	acetylcholine	38	1	12	0	0	0	0	1	117	0	117
+left	+	other	cb_intrinsic		VES074	VES074	acetylcholine	39	1	12	0	0	0	0	1	117	0	117
+left	+	LAL	cb_intrinsic		LAL029_a	LAL028,LAL029	acetylcholine	40	1	12	0	0	0	0	1	114	0	114
+left	+	ascending	ascending_neuron		ANXXX049	AN_GNG_22	acetylcholine	41	2	12	0.322916667	0.172369296	0	0.5	1	112	0	72
+left	+	other	cb_intrinsic		CRE015	CRE015	acetylcholine	42	1	12	0	0	0	0	1	112	0	112
+left	+	other	cb_intrinsic		VES073	VES073	acetylcholine	43	1	12	0	0	0	0	1	111	0	111
+left	+	LAL	cb_intrinsic		LAL028	LAL028,LAL029	acetylcholine	44	1	12	0	0	0	0	1	103	0	103
+left	+	LAL	cb_intrinsic		LAL303m		acetylcholine	45	2	12	0	0	0	0	2	102	0	102
+left	+	other	cb_intrinsic		SAD005	SAD005,SAD006	acetylcholine	46	2	12	0	0	0	0	2	97	0	97
+left	+	LAL	cb_intrinsic		LAL175	LAL175	acetylcholine	47	2	12	0	0	0	0	2	95	0	95
+left	+	other	cb_intrinsic		AVLP299_d	AVLP299_c	acetylcholine	48	2	12	0	0	0	0	2	93	0	93
+left	+	descending	descending_neuron		DNg75	DNg75	acetylcholine	49	2	12	2.1875	1.10846433	0.875	4.5	1	92	0	6
+left	+	LAL	cb_intrinsic		LAL029_c	LAL028,LAL029	acetylcholine	50	1	12	0	0	0	0	1	88	0	88
+left	+	other	cb_intrinsic		PVLP201m_c		acetylcholine	51	1	12	0	0	0	0	1	87	0	87
+left	+	LAL	cb_intrinsic		LAL026_a	CB2418,LAL026	acetylcholine	52	1	12	0	0	0	0	1	86	0	86
+left	+	LAL	cb_intrinsic		LAL030_a	LAL030b	acetylcholine	53	2	12	1.08333333	0.396480731	0.625	1.875	0	84	0	0
+left	+	other	cb_intrinsic		AOTU016_a	CB0359	acetylcholine	54	1	12	0	0	0	0	1	83	0	83
+left	+	other	cb_intrinsic		CB0356	CB0356	acetylcholine	55	1	12	0.0625	0.113066754	0	0.25	1	83	0	83
+left	+	LAL	cb_intrinsic		LAL029_e	LAL028,LAL029	acetylcholine	56	1	12	0	0	0	0	1	79	0	79
+left	+	other	cb_intrinsic		PLP012	PLP012	acetylcholine	57	1	12	0.9375	0.613531136	0.25	2	0	77	0	0
+left	+	other	cb_intrinsic		PVLP203m		acetylcholine	58	4	12	0	0	0	0	4	77	0	77
+left	+	LAL	cb_intrinsic		LAL170	LAL170	acetylcholine	59	2	12	0.229166667	0.175432366	0	0.5	2	76	0	76
+left	+	other	cb_intrinsic		AVLP746m		acetylcholine	60	5	12	0	0	0	0	5	76	0	76
+left	+	other	cb_intrinsic		AOTU005	AOTUv3B_P02	acetylcholine	61	1	12	0	0	0	0	1	73	0	73
+left	+	descending	descending_neuron		DNg09_a	DNg09	acetylcholine	62	3	12	0	0	0	0	3	72	0	72
+left	+	LAL	cb_intrinsic		LAL026_b	CB2418,LAL026	acetylcholine	63	1	12	0	0	0	0	1	71	0	71
+left	+	LAL	cb_intrinsic		LAL013	LAL013	acetylcholine	64	1	12	0.125	0.168549966	0	0.5	1	69	0	69
+left	+	LAL	cb_intrinsic		LAL027	AOTU015b,LAL027	acetylcholine	65	1	12	0	0	0	0	1	69	0	69
+left	+	other	cb_intrinsic		SAD006	SAD005,SAD006	acetylcholine	66	2	12	0	0	0	0	2	68	0	68
+left	+	LAL	cb_intrinsic		LAL029_d	LAL028,LAL029	acetylcholine	67	1	12	0	0	0	0	1	67	0	67
+left	+	other	cb_intrinsic		CB2551b	CB2551b	acetylcholine	68	2	12	0.0625	0.065279121	0	0.125	2	67	0	67
+left	+	LAL	cb_intrinsic		LAL024	LAL024	acetylcholine	69	1	12	0	0	0	0	1	65	0	65
+left	+	LAL	cb_intrinsic		LAL173	LAL173,LAL174	acetylcholine	70	2	12	0.15625	0.220568738	0	0.75	2	65	0	65
+left	+	other	cb_intrinsic		PVLP202m		acetylcholine	71	3	12	0	0	0	0	3	65	0	65
+left	+	other	cb_intrinsic		VES007	VES007	acetylcholine	72	1	12	0	0	0	0	1	65	0	65
+left	+	other	cb_intrinsic		VES078	VES078	acetylcholine	73	1	12	0	0	0	0	1	65	0	65
+left	+	descending	descending_neuron		DNde003	DNde003	acetylcholine	74	2	12	0.09375	0.177778271	0	0.625	2	64	0	64
+left	+	other	cb_intrinsic		AOTU027	AOTU027	acetylcholine	75	1	12	0	0	0	0	1	63	0	63
+left	+	LAL	cb_intrinsic		LAL171	LAL171,LAL172	acetylcholine	76	2	12	0.21875	0.131911213	0	0.375	2	60	0	60
+left	+	LAL	cb_intrinsic		LAL181	LAL181	acetylcholine	77	1	12	0.0208333333	0.0721687836	0	0.25	1	59	0	59
+left	+	other	cb_intrinsic		AOTU017	CB1294	acetylcholine	78	2	12	0	0	0	0	2	59	0	59
+left	+	other	cb_intrinsic		CB3098	CB3098	acetylcholine	79	1	12	0	0	0	0	1	59	0	59
+left	+	ascending	ascending_neuron		AN08B057	AN_GNG_LAL_1	acetylcholine	80	1	12	0	0	0	0	1	58	0	58
+left	+	other	cb_intrinsic		AVLP299_c	AVLP299_a	acetylcholine	81	2	12	0	0	0	0	2	58	0	58
+left	+	LAL	cb_intrinsic		LAL172	LAL171,LAL172	acetylcholine	82	1	12	0.145833333	0.167139481	0	0.5	1	57	0	57
+left	+	other	cb_intrinsic		CL327	CL327	acetylcholine	83	1	12	0	0	0	0	1	57	0	57
+left	+	other	cb_intrinsic		PVLP214m		acetylcholine	84	5	12	0	0	0	0	5	55	0	55
+left	+	other	cb_intrinsic		AOTU002_a	CB2070	acetylcholine	85	3	12	0	0	0	0	3	54	0	54
+left	+	other	cb_intrinsic		AOTU018	AOTU018,AOTU031	acetylcholine	86	2	12	0	0	0	0	2	54	0	54
+left	+	other	cb_intrinsic		PVLP141	PVLP141	acetylcholine	87	1	12	0.958333333	0.562394771	0.25	1.75	0	54	0	0
+left	+	LAL	cb_intrinsic		LAL029_b	LAL028,LAL029	acetylcholine	88	1	12	0	0	0	0	1	53	0	53
+left	+	other	cb_intrinsic		PS020	PS020	acetylcholine	89	1	12	0	0	0	0	1	53	0	53
+left	+	other	cb_intrinsic		PS261	PS261,CB0295	acetylcholine	90	2	12	0.958333333	0.572408521	0	1.75	0	52	0	0
+left	+	other	cb_intrinsic		AVLP752m		acetylcholine	91	3	12	0	0	0	0	3	51	0	51
+left	+	other	cb_intrinsic		PS209	PS209c	acetylcholine	92	1	12	0	0	0	0	1	51	0	51
+left	+	descending	descending_neuron		DNa13	DNa13	acetylcholine	93	2	12	1.57291667	1.15115843	0.25	3.75	0	50	0	0
+left	+	descending	descending_neuron		DNa06	DNa06	acetylcholine	94	1	12	6.0625	2.80244414	3	11.25	0	47	0	0
+left	+	other	visual_projection		HSS	HSS	acetylcholine	95	1	12	0	0	0	0	1	47	0	47
+left	+	other	cb_intrinsic		PVLP201m_b		acetylcholine	96	1	12	0	0	0	0	1	46	0	46
+left	+	other	cb_intrinsic		PVLP209m		acetylcholine	97	5	12	0	0	0	0	5	46	0	46
+left	+	descending	descending_neuron		DNp09	DNp09	acetylcholine	98	1	12	0.145833333	0.198240365	0	0.5	1	45	0	45
+left	+	LAL	cb_intrinsic		LAL196	LAL196	acetylcholine	99	3	12	0	0	0	0	3	44	0	44
+left	+	LAL	cb_intrinsic		LAL157	LAL157	acetylcholine	100	1	12	1.625	0.938446492	0.25	3.25	0	41	0	0
+left	+	LAL	cb_intrinsic		LAL030_b	LAL030a	acetylcholine	101	1	12	0.625	0.291937104	0.25	1	0	40	0	0
+left	+	other	cb_intrinsic		GNG307	CB0045	acetylcholine	102	2	12	2.26041667	0.850231141	0.875	3.75	0	40	0	0
+left	+	other	cb_intrinsic		PS018_b	PS018b	acetylcholine	103	1	12	0.0416666667	0.097312368	0	0.25	1	39	0	39
+left	+	LAL	cb_intrinsic		LAL035	LAL035	acetylcholine	104	2	12	0.291666667	0.283711868	0	1	2	38	0	38
+left	+	LAL	cb_intrinsic		LAL144	LAL144b	acetylcholine	105	3	12	2.29861111	0.532359828	1.66666667	3.58333333	0	38	0	0
+left	+	other	cb_intrinsic		PS022	PS022	acetylcholine	106	2	12	0	0	0	0	2	38	0	38
+left	+	LAL	cb_intrinsic		LAL025	LAL025	acetylcholine	107	3	12	0	0	0	0	3	37	0	37
+left	+	LAL	cb_intrinsic		LAL030_b	LAL030d	acetylcholine	108	2	12	0.34375	0.226917336	0	0.75	1	37	0	8
+left	+	other	cb_intrinsic		AVLP706m		acetylcholine	109	3	12	0	0	0	0	3	37	0	37
+left	+	other	cb_intrinsic		GNG548	CB0226	acetylcholine	110	1	12	0	0	0	0	1	37	0	37
+left	+	other	cb_intrinsic		PS026	PS026	acetylcholine	111	2	12	0	0	0	0	2	36	0	36
+left	+	other	visual_projection		LC19	LC19	acetylcholine	112	4	12	0	0	0	0	4	36	0	36
+left	+	other	cb_intrinsic		CL322	CL322	acetylcholine	113	1	12	0.479166667	0.327843043	0	1	1	35	0	35
+left	+	other	cb_intrinsic		CRE014	CB1721	acetylcholine	114	2	12	0	0	0	0	2	35	0	35
+left	+	other	cb_intrinsic		PVLP213m		acetylcholine	115	2	12	0	0	0	0	2	35	0	35
+left	+	other	cb_intrinsic		AOTU026	AOTU026	acetylcholine	116	1	12	0	0	0	0	1	34	0	34
+left	+	other	cb_intrinsic		VES005	VES005	acetylcholine	117	1	12	2.3125	0.723980474	1.25	3.75	0	33	0	0
+left	+	other	cb_intrinsic		VES077	VES077	acetylcholine	118	1	12	0	0	0	0	1	33	0	33
+left	+	sensory	vnc_sensory	mechanosensory_proprioceptive	SNpp45		acetylcholine	119	11	12	0	0	0	0	11	32	0	32
+left	+	other	cb_intrinsic		GNG532	CB0362	acetylcholine	120	1	12	0	0	0	0	1	31	0	31
+left	+	other	cb_intrinsic		AVLP316	AVLP316	acetylcholine	121	3	12	0	0	0	0	3	29	0	29
+left	+	other	cb_intrinsic		AVLP370_a	AVLP370a	acetylcholine	122	1	12	0	0	0	0	1	29	0	29
+left	+	other	cb_intrinsic		GNG580	CB0080	acetylcholine	123	1	12	0	0	0	0	1	29	0	29
+left	+	LAL	cb_intrinsic		LAL030_a	LAL030c	acetylcholine	124	1	12	0.770833333	0.310028102	0.25	1.25	0	28	0	0
+left	+	LAL	cb_intrinsic		LAL145	LAL145	acetylcholine	125	2	12	0	0	0	0	2	28	0	28
+left	+	other	cb_intrinsic		PLP301m		acetylcholine	126	2	12	0	0	0	0	2	28	0	28
+left	+	other	cb_intrinsic		SIP022	SIP022	acetylcholine	127	1	12	2.29166667	0.572408521	1.25	3.25	0	28	0	0
+left	+	other	cb_intrinsic		WED069	WED069	acetylcholine	128	1	12	0	0	0	0	1	28	0	28
+left	+	LAL	cb_intrinsic		LAL003	LAL003,LAL044	acetylcholine	129	2	12	0	0	0	0	2	26	0	26
+left	+	other	cb_intrinsic		SAD008	SAD008c	acetylcholine	130	1	12	0	0	0	0	1	26	0	26
+left	+	other	cb_intrinsic		CB2497	CB2497	acetylcholine	131	2	12	0	0	0	0	2	25	0	25
+left	+	other	cb_intrinsic		IB076	IB076	acetylcholine	132	2	12	0	0	0	0	2	24	0	24
+left	+	LAL	cb_intrinsic		LAL204	CB0100	acetylcholine	133	1	12	0	0	0	0	1	23	0	23
+left	+	other	cb_intrinsic		PS233	PS233	acetylcholine	134	4	12	0.00520833333	0.0180421959	0	0.0625	4	23	0	23
+left	+	other	visual_projection		H2	H2	acetylcholine	135	1	12	0	0	0	0	1	23	0	23
+left	+	LAL	cb_intrinsic		LAL152	LAL152	acetylcholine	136	2	12	0	0	0	0	2	22	0	22
+left	+	other	cb_intrinsic		CB0297	CB0297	acetylcholine	137	1	12	0	0	0	0	1	22	0	22
+left	+	other	cb_intrinsic		PS209	PS209d	acetylcholine	138	1	12	0	0	0	0	1	22	0	22
+left	+	other	cb_intrinsic		PVLP138	PVLP138	acetylcholine	139	1	12	0.0833333333	0.162834737	0	0.5	1	22	0	22
+left	+	other	cb_intrinsic			CB1378,CB3114	acetylcholine	140	1	12	0.0208333333	0.0721687836	0	0.25	1	22	0	22
+left	+	LAL	cb_intrinsic		LAL012	LAL012	acetylcholine	141	1	12	0	0	0	0	1	21	0	21
+left	+	LAL	cb_intrinsic		LAL186	LAL186	acetylcholine	142	1	12	0	0	0	0	1	21	0	21
+left	+	descending	descending_neuron		DNae001	DNae001	acetylcholine	143	1	12	0.0416666667	0.097312368	0	0.25	1	21	0	21
+left	+	descending	descending_neuron		DNg88	DNg88	acetylcholine	144	1	12	1.16666667	0.984731928	0	2.75	0	21	0	0
+left	+	descending	descending_neuron		DNpe023	DNpe023	acetylcholine	145	2	12	2.21875	1.46563378	0.125	4.625	0	21	0	0
+left	+	other	cb_intrinsic		AVLP299_a	AVLP299_a	acetylcholine	146	1	12	0	0	0	0	1	21	0	21
+left	+	other	cb_intrinsic		ICL002m		acetylcholine	147	1	12	0	0	0	0	1	21	0	21
+left	+	LAL	cb_intrinsic		LAL019	LAL019	acetylcholine	148	2	12	0.4375	0.411137557	0	1.25	2	20	0	20
+left	+	LAL	cb_intrinsic		LAL021	LAL021	acetylcholine	149	3	12	0.0138888889	0.032437456	0	0.0833333333	3	20	0	20
+left	+	ascending	ascending_neuron		ANXXX131	AN_GNG_IPS_6	acetylcholine	150	1	12	0.645833333	0.597897199	0	1.5	0	20	0	0
+left	+	other	cb_intrinsic		AVLP721m		acetylcholine	151	2	12	0	0	0	0	2	20	0	20
+left	+	other	cb_intrinsic		CL321	CL321	acetylcholine	152	1	12	0	0	0	0	1	20	0	20
+left	+	other	cb_intrinsic		PVLP201m_a		acetylcholine	153	1	12	0	0	0	0	1	20	0	20
+left	+	LAL	cb_intrinsic		LAL023	LAL023	acetylcholine	154	2	12	0.739583333	0.326214224	0.25	1.375	0	19	0	0
+left	+	LAL	cb_intrinsic		LAL136_a	CB2341	acetylcholine	155	3	12	0	0	0	0	3	19	0	19
+left	+	ascending	ascending_neuron		IN17A037		acetylcholine	156	1	12	0	0	0	0	1	19	0	19
+left	+	other	cb_intrinsic		PLP300m		acetylcholine	157	2	12	0	0	0	0	2	19	0	19
+left	+	other	cb_intrinsic		PS021	PS021	acetylcholine	158	2	12	0	0	0	0	2	19	0	19
+left	+	other	cb_intrinsic		PS240	PS240,PS264	acetylcholine	159	3	12	0	0	0	0	3	19	0	19
+left	+	other	cb_intrinsic		PVLP114	PVLP114	acetylcholine	160	1	12	0	0	0	0	1	19	0	19
+left	+	ascending	ascending_neuron		AN10B021	AN_IPS_GNG_7	acetylcholine	161	1	12	0	0	0	0	1	18	0	18
+left	+	other	cb_intrinsic		PS029	PS029	acetylcholine	162	1	12	0.895833333	0.718729413	0	2.25	0	18	0	0
+left	+	other	cb_intrinsic		SAD007	SAD007a	acetylcholine	163	1	12	0	0	0	0	1	18	0	18
+left	+	other	cb_intrinsic		AOTU002_c	CB1080	acetylcholine	164	2	12	0	0	0	0	2	17	0	17
+left	+	other	cb_intrinsic		GNG494	CB0603	acetylcholine	165	1	12	0	0	0	0	1	17	0	17
+left	+	other	cb_intrinsic		PS239	PS239	acetylcholine	166	2	12	0.3125	0.284545091	0	0.75	2	17	0	17
+left	+	other	cb_intrinsic			CB2544,CB2841	acetylcholine	167	3	12	0	0	0	0	3	17	0	17
+left	+	LAL	cb_intrinsic		LAL014	LAL014	acetylcholine	168	1	12	1.1875	0.936173304	0	3.5	0	16	0	0
+left	+	other	cb_intrinsic		PS019	PS019	acetylcholine	169	2	12	2.90625	1.43922821	1.125	5.375	0	16	0	0
+left	+	other	cb_intrinsic		SIP004	AOTUv3B_P06	acetylcholine	170	1	12	0.0625	0.113066754	0	0.25	1	16	0	16
+left	+	LAL	cb_intrinsic		LAL135	LAL135	acetylcholine	171	1	12	0.125	0.199431009	0	0.5	1	15	0	15
+left	+	other	cb_intrinsic		AOTU016_c	CB0007,CB0739	acetylcholine	172	2	12	0	0	0	0	2	15	0	15
+left	+	other	cb_intrinsic		CB2270	CB2270	acetylcholine	173	2	12	0.59375	0.358044722	0	1.25	1	15	0	9
+left	+	other	cb_intrinsic		CB4166	CB4166	acetylcholine	174	1	12	0	0	0	0	1	15	0	15
+left	+	other	cb_intrinsic		SIP110m_b		acetylcholine	175	1	12	0	0	0	0	1	15	0	15
+left	+	other	visual_projection		HSE	HSE	acetylcholine	176	1	12	0	0	0	0	1	15	0	15
+left	+	ascending	ascending_neuron		AN08B026	AN_multi_57	acetylcholine	177	1	12	0	0	0	0	1	14	0	14
+left	+	descending	descending_neuron		DNpe012_b	DNpe012	acetylcholine	178	1	12	0	0	0	0	1	14	0	14
+left	+	descending	descending_neuron		pIP1		acetylcholine	179	1	12	0	0	0	0	1	14	0	14
+left	+	other	cb_intrinsic		CB2117	CB2117	acetylcholine	180	2	12	0	0	0	0	2	14	0	14
+left	+	other	cb_intrinsic		CB2985	CB2985	acetylcholine	181	1	12	0	0	0	0	1	14	0	14
+left	+	other	cb_intrinsic		CB3376	CB3376	acetylcholine	182	2	12	0	0	0	0	2	14	0	14
+left	+	other	cb_intrinsic		IB023	IB023	acetylcholine	183	1	12	0.354166667	0.327843043	0	1	1	14	0	14
+left	+	other	cb_intrinsic		IB069	IB069	acetylcholine	184	1	12	0	0	0	0	1	14	0	14
+left	+	LAL	cb_intrinsic		LAL015	LAL015	acetylcholine	185	1	12	2.35416667	1.39991206	0.5	5	0	13	0	0
+left	+	ascending	ascending_neuron		IN17A051		acetylcholine	186	1	12	0	0	0	0	1	13	0	13
+left	+	descending	descending_neuron		DNp57	DNp57	acetylcholine	187	1	12	1.375	0.644028514	0.25	2.25	0	13	0	0
+left	+	other	cb_intrinsic		CB1852	CB1852	acetylcholine	188	5	12	0	0	0	0	5	13	0	13
+left	+	other	visual_projection		LT82a	LT82	acetylcholine	189	2	12	0	0	0	0	2	13	0	13
+left	+	other	cb_intrinsic		CB1956	CB1956	acetylcholine	190	2	12	0	0	0	0	2	12	0	12
+left	+	other	cb_intrinsic		GNG583	CB0065	acetylcholine	191	2	12	0	0	0	0	2	12	0	12
+left	+	other	cb_intrinsic		PS234	PS234	acetylcholine	192	1	12	0	0	0	0	1	12	0	12
+left	+	other	cb_intrinsic		PVLP204m		acetylcholine	193	3	12	0	0	0	0	3	12	0	12
+left	+	other	cb_intrinsic		SIP110m_a		acetylcholine	194	1	12	0	0	0	0	1	12	0	12
+left	+	ascending	ascending_neuron		AN07B035	AN_IPS_GNG_3	acetylcholine	195	1	12	0	0	0	0	1	11	0	11
+left	+	other	cb_intrinsic		AVLP749m		acetylcholine	196	1	12	0	0	0	0	1	11	0	11
+left	+	other	vnc_intrinsic		IN03A080		acetylcholine	197	1	12	0	0	0	0	1	11	0	11
+left	+	other	vnc_intrinsic		IN04B074		acetylcholine	198	6	12	0.03125	0.0402211375	0	0.125	6	11	0	11
+left	+	descending	descending_neuron		DNge124	DNge124	acetylcholine	199	2	12	0.177083333	0.216232812	0	0.75	2	10	0	10
+left	+	other	cb_intrinsic		PS221	PS221	acetylcholine	200	3	12	0.833333333	0.480687639	0	1.58333333	1	10	0	1
+left	+	other	cb_intrinsic		WED125	WED125	acetylcholine	201	1	12	0	0	0	0	1	10	0	10
+left	+	LAL	cb_intrinsic		LAL130	LAL130	acetylcholine	202	1	12	0	0	0	0	1	9	0	9
+left	+	LAL	cb_intrinsic		LAL136_b	CB1355	acetylcholine	203	2	12	0	0	0	0	2	9	0	9
+left	+	LAL	cb_intrinsic		LAL179	CB0220,LAL179b	acetylcholine	204	1	12	0	0	0	0	1	9	0	9
+left	+	other	cb_intrinsic		AOTU008	AOTU008	acetylcholine	205	4	12	0	0	0	0	4	9	0	9
+left	+	other	cb_intrinsic		CB1131	CB1131	acetylcholine	206	3	12	0.0763888889	0.0830170767	0	0.25	3	9	0	9
+left	+	other	cb_intrinsic		CB1550	CB1550	acetylcholine	207	1	12	0	0	0	0	1	9	0	9
+left	+	other	cb_intrinsic		CB4105	CB4105	acetylcholine	208	2	12	0	0	0	0	2	9	0	9
+left	+	other	cb_intrinsic		GNG390	CB2551a	acetylcholine	209	1	12	0	0	0	0	1	9	0	9
+left	+	other	cb_intrinsic		GNG499	CB0595	acetylcholine	210	1	12	0.104166667	0.167139481	0	0.5	1	9	0	9
+left	+	other	cb_intrinsic		pC1_15c		acetylcholine	211	1	12	0	0	0	0	1	9	0	9
+left	+	LAL	cb_intrinsic		LAL165	LAL165	acetylcholine	212	1	12	0	0	0	0	1	8	0	8
+left	+	ascending	ascending_neuron		AN07B035	AN_IPS_WED_1	acetylcholine	213	1	12	0.125	0.168549966	0	0.5	1	8	0	8
+left	+	ascending	ascending_neuron		AN08B020		acetylcholine	214	2	12	0	0	0	0	2	8	0	8
+left	+	ascending	ascending_neuron		AN08B026	AN_multi_52	acetylcholine	215	1	12	0	0	0	0	1	8	0	8
+left	+	ascending	ascending_neuron		AN10B018	AN_multi_58	acetylcholine	216	1	12	0.354166667	0.270906167	0	0.75	1	8	0	8
+left	+	other	cb_intrinsic		CB2143	CB2143	acetylcholine	217	3	12	0	0	0	0	3	8	0	8
+left	+	other	cb_intrinsic		SAD084	SAD084	acetylcholine	218	1	12	0.0208333333	0.0721687836	0	0.25	1	8	0	8
+left	+	ascending	ascending_neuron		AN08B026	AN_multi_42	acetylcholine	219	1	12	0	0	0	0	1	7	0	7
+left	+	descending	descending_neuron		DNge042	DNge042	acetylcholine	220	1	12	0	0	0	0	1	7	0	7
+left	+	descending	descending_neuron		DNp15	DNp15	acetylcholine	221	1	12	0	0	0	0	1	7	0	7
+left	+	other	cb_intrinsic		CB0285	CB0285	acetylcholine	222	1	12	0.583333333	0.325669474	0	1.25	0	7	0	0
+left	+	other	cb_intrinsic		CB2033	CB2033	acetylcholine	223	1	12	0	0	0	0	1	7	0	7
+left	+	other	cb_intrinsic		CB2846	CB2846	acetylcholine	224	2	12	0	0	0	0	2	7	0	7
+left	+	other	cb_intrinsic		GNG512	CB0508	acetylcholine	225	1	12	0	0	0	0	1	7	0	7
+left	+	other	cb_intrinsic		PS252	PS252	acetylcholine	226	1	12	0	0	0	0	1	7	0	7
+left	+	other	cb_intrinsic		PVLP201m_d		acetylcholine	227	1	12	0	0	0	0	1	7	0	7
+left	+	other	cb_intrinsic		WED127	WED127	acetylcholine	228	2	12	0	0	0	0	2	7	0	7
+left	+	other	visual_projection		LC31b	LC31b,LC31c	acetylcholine	229	1	12	0	0	0	0	1	7	0	7
+left	+	other	visual_projection		LoVP18	LTe64	acetylcholine	230	1	12	0	0	0	0	1	7	0	7
+left	+	descending	descending_neuron		DNa16	DNa16	acetylcholine	231	1	12	2.3125	1.15858946	0.75	4.5	0	6	0	0
+left	+	descending	descending_neuron		DNae002	DNae002	acetylcholine	232	1	12	0.0208333333	0.0721687836	0	0.25	1	6	0	6
+left	+	other	cb_intrinsic	MBON	MBON26	MBON26	acetylcholine	233	1	12	0.0208333333	0.0721687836	0	0.25	1	6	0	6
+left	+	other	cb_intrinsic		AOTU006	AOTUv3B_P01	acetylcholine	234	1	12	0	0	0	0	1	6	0	6
+left	+	other	cb_intrinsic		CB1268	CB1268	acetylcholine	235	1	12	0	0	0	0	1	6	0	6
+left	+	other	cb_intrinsic		CB1977	CB1977	acetylcholine	236	1	12	0.416666667	0.325669474	0	1	1	6	0	6
+left	+	other	cb_intrinsic		PS220	PS220	acetylcholine	237	2	12	1.6875	1.00778222	0.125	3.5	0	6	0	0
+left	+	other	cb_intrinsic		SIP111m		acetylcholine	238	1	12	0	0	0	0	1	6	0	6
+left	+	other	cb_intrinsic		SMP184	SMP184	acetylcholine	239	1	12	0.0416666667	0.097312368	0	0.25	1	6	0	6
+left	+	other	cb_intrinsic			CB2618,CB3317	acetylcholine	240	1	12	0	0	0	0	1	6	0	6
+left	+	other	visual_projection		LoVP93	LCe06	acetylcholine	241	3	12	0	0	0	0	3	6	0	6
+left	+	LAL	cb_intrinsic		LAL119	LAL119	acetylcholine	242	1	12	0.145833333	0.24905123	0	0.75	1	5	0	5
+left	+	ascending	ascending_neuron		AN07B024	AN_multi_37	acetylcholine	243	1	12	0	0	0	0	1	5	0	5
+left	+	ascending	ascending_neuron				acetylcholine	244	1	12	0	0	0	0	1	5	0	5
+left	+	descending	descending_neuron		DNg04	DNg04	acetylcholine	245	2	12	0.604166667	0.513547525	0	1.625	1	5	0	2
+left	+	descending	descending_neuron		DNg35	DNg35	acetylcholine	246	1	12	6.5625	1.04514571	4.5	7.75	0	5	0	0
+left	+	descending	descending_neuron		DNge113	DNge113	acetylcholine	247	2	12	0	0	0	0	2	5	0	5
+left	+	descending	descending_neuron		DNp03	DNp03	acetylcholine	248	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic		AOTU007	AOTU007	acetylcholine	249	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic		AVLP501	AVLP501	acetylcholine	250	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic		CB0244	CB0244	acetylcholine	251	1	12	0.791666667	0.278660215	0.5	1.5	0	5	0	0
+left	+	other	cb_intrinsic		CB2000	CB2000	acetylcholine	252	1	12	0.458333333	0.278660215	0	1	1	5	0	5
+left	+	other	cb_intrinsic		CB4102	CB4102	acetylcholine	253	2	12	0	0	0	0	2	5	0	5
+left	+	other	cb_intrinsic		GNG563	CB0170	acetylcholine	254	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic		GNG667	CB0655	acetylcholine	255	1	12	1.08333333	0.456435465	0.5	2	0	5	0	0
+left	+	other	cb_intrinsic		PLP208	PLP208	acetylcholine	256	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic		SIP109m		acetylcholine	257	1	12	0	0	0	0	1	5	0	5
+left	+	other	cb_intrinsic				acetylcholine	258	1	12	0	0	0	0	1	5	0	5
+left	+	other	vnc_intrinsic		IN04B081		acetylcholine	259	4	12	0.0572916667	0.0562710398	0	0.125	4	5	0	5
+left	+	descending	descending_neuron		DNde005	DNde005	acetylcholine	260	1	12	1.85416667	0.686379942	1	3.25	0	4	0	0
+left	+	descending	descending_neuron		DNp18	DNp18	acetylcholine	261	1	12	1.14583333	0.821987152	0.25	3	0	4	0	0
+left	+	descending	descending_neuron		DNpe013	DNpe013	acetylcholine	262	1	12	2.1875	0.840217775	0.75	4.25	0	4	0	0
+left	+	other	cb_intrinsic	MBON	MBON27	MBON27	acetylcholine	263	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		AOTU016_b	CB0007,CB0739	acetylcholine	264	3	12	0	0	0	0	3	4	0	4
+left	+	other	cb_intrinsic		CB1883	CB1883	acetylcholine	265	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		CB2514	CB2514	acetylcholine	266	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		CB3014	CB3014	acetylcholine	267	2	12	0	0	0	0	2	4	0	4
+left	+	other	cb_intrinsic		CB4103	CB4103	acetylcholine	268	3	12	0	0	0	0	3	4	0	4
+left	+	other	cb_intrinsic		PLP245	PLP245	acetylcholine	269	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		PS027	PS027	acetylcholine	270	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		PS231	PS231	acetylcholine	271	2	12	0	0	0	0	2	4	0	4
+left	+	other	cb_intrinsic		SAD007	SAD007b	acetylcholine	272	2	12	0	0	0	0	2	4	0	4
+left	+	other	cb_intrinsic		SAD007	SAD007c	acetylcholine	273	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		SCL001m		acetylcholine	274	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		SIP135m		acetylcholine	275	2	12	0	0	0	0	2	4	0	4
+left	+	other	cb_intrinsic		WED124	WED124	acetylcholine	276	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic		pC1_10a		acetylcholine	277	1	12	0	0	0	0	1	4	0	4
+left	+	other	cb_intrinsic			CB1468,CB1790	acetylcholine	278	1	12	0	0	0	0	1	4	0	4
+left	+	other	visual_projection		HSN	HSN	acetylcholine	279	1	12	0	0	0	0	1	4	0	4
+left	+	other	visual_projection		LT84	LT84	acetylcholine	280	1	12	0	0	0	0	1	4	0	4
+left	+	other	visual_projection		LoVP92		acetylcholine	281	2	12	0	0	0	0	2	4	0	4
+left	+	other	vnc_intrinsic		IN03A084		acetylcholine	282	2	12	0	0	0	0	2	4	0	4
+left	+	other	vnc_intrinsic		IN12A054		acetylcholine	283	2	12	0.270833333	0.265611074	0	0.875	2	4	0	4
+left	+	LAL	cb_intrinsic		LAL016	LAL016	acetylcholine	284	1	12	2.25	1.33143805	0.25	4.5	0	3	0	0
+left	+	LAL	cb_intrinsic		LAL037	LAL037	acetylcholine	285	2	12	0.65625	0.514353632	0.125	1.75	0	3	0	0
+left	+	LAL	cb_intrinsic		LAL153	LAL153	acetylcholine	286	1	12	0.125	0.199431009	0	0.5	1	3	0	3
+left	+	ascending	ascending_neuron		AN05B097	AN_multi_88	acetylcholine	287	1	12	0	0	0	0	1	3	0	3
+left	+	ascending	ascending_neuron		AN08B022	AN_multi_43	acetylcholine	288	1	12	0	0	0	0	1	3	0	3
+left	+	ascending	ascending_neuron		AN09B011	AN_multi_20	acetylcholine	289	1	12	0	0	0	0	1	3	0	3
+left	+	ascending	ascending_neuron		AN09B012	AN_AVLP_PVLP_9	acetylcholine	290	1	12	0	0	0	0	1	3	0	3
+left	+	ascending	ascending_neuron		AN12A003	AN_GNG_79	acetylcholine	291	1	12	2.125	1.68043555	0.25	4.75	0	3	0	0
+left	+	descending	descending_neuron		DNa01	DNa01	acetylcholine	292	1	12	0.0416666667	0.097312368	0	0.25	1	3	0	3
+left	+	descending	descending_neuron		DNa15	DNa15	acetylcholine	293	1	12	0.979166667	0.815045546	0	2.5	0	3	0	0
+left	+	descending	descending_neuron		DNp26	DNp26	acetylcholine	294	1	12	1.52083333	0.913648613	0.25	3	0	3	0	0
+left	+	descending	descending_neuron		aSP22	aSP22	acetylcholine	295	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		AOTU002_b	CB1080	acetylcholine	296	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		CB0259	CB0259	acetylcholine	297	1	12	0.541666667	0.234359217	0.25	1	0	3	0	0
+left	+	other	cb_intrinsic		CB1222	CB1222	acetylcholine	298	1	12	0.916666667	0.577350269	0	2	0	3	0	0
+left	+	other	cb_intrinsic		CB3127	CB3127	acetylcholine	299	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		PLP092	PLP092	acetylcholine	300	1	12	0.5	0.261116484	0	1	0	3	0	0
+left	+	other	cb_intrinsic		PS023	PS023	acetylcholine	301	2	12	0.15625	0.161007129	0	0.5	2	3	0	3
+left	+	other	cb_intrinsic		PS024	PS024	acetylcholine	302	2	12	0.177083333	0.188130254	0	0.625	2	3	0	3
+left	+	other	cb_intrinsic		PS047_a	PS047a	acetylcholine	303	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		PS047_b	PS047b	acetylcholine	304	1	12	0.270833333	0.291125038	0	0.75	1	3	0	3
+left	+	other	cb_intrinsic		PS048_b	PS048a	acetylcholine	305	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		PS124	PS124	acetylcholine	306	1	12	0.854166667	0.344738592	0.25	1.5	0	3	0	0
+left	+	other	cb_intrinsic		PS208	PS208a	acetylcholine	307	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		SAD006	SAD007d	acetylcholine	308	1	12	0.1875	0.18844459	0	0.5	1	3	0	3
+left	+	other	cb_intrinsic		SAD008	SAD008a	acetylcholine	309	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		SIP108m		acetylcholine	310	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		VES204m		acetylcholine	311	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		VES205m		acetylcholine	312	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		WED157	CB2826	acetylcholine	313	1	12	0	0	0	0	1	3	0	3
+left	+	other	cb_intrinsic		pC1_14a		acetylcholine	314	1	12	0	0	0	0	1	3	0	3
+left	+	other	vnc_intrinsic		IN03A010		acetylcholine	315	1	12	2.64583333	1.64613298	1	5.5	0	3	0	0
+left	+	LAL	cb_intrinsic		LAL009	LAL009	acetylcholine	316	1	12	0	0	0	0	1	2	0	2
+left	+	LAL	cb_intrinsic		LAL020	LAL020	acetylcholine	317	1	12	0.104166667	0.167139481	0	0.5	1	2	0	2
+left	+	LAL	cb_intrinsic		LAL030d	LAL030d	acetylcholine	318	1	12	0.0208333333	0.0721687836	0	0.25	1	2	0	2
+left	+	LAL	cb_intrinsic		LAL199	LAL199	acetylcholine	319	1	12	0	0	0	0	1	2	0	2
+left	+	ascending	ascending_neuron		AN06B011	AN_multi_10	acetylcholine	320	1	12	0.270833333	0.198240365	0	0.5	1	2	0	2
+left	+	ascending	ascending_neuron		AN08B022	AN_multi_45	acetylcholine	321	1	12	0.0208333333	0.0721687836	0	0.25	1	2	0	2
+left	+	ascending	ascending_neuron		AN09B002	AN_AVLP_PVLP_2,AN_AVLP_PVLP_7	acetylcholine	322	1	12	0	0	0	0	1	2	0	2
+left	+	ascending	ascending_neuron		ANXXX071		acetylcholine	323	1	12	0	0	0	0	1	2	0	2
+left	+	descending	descending_neuron		DNae008	DNae008	acetylcholine	324	1	12	0	0	0	0	1	2	0	2
+left	+	descending	descending_neuron		DNg01_b	DNg01	acetylcholine	325	1	12	1.08333333	0.828013322	0	2.5	0	2	0	0
+left	+	descending	descending_neuron		DNg91	DNg91	acetylcholine	326	1	12	1.5	0.825722824	0.25	2.75	0	2	0	0
+left	+	descending	descending_neuron		DNpe003	DNpe003	acetylcholine	327	1	12	0.0416666667	0.097312368	0	0.25	1	2	0	2
+left	+	descending	descending_neuron		MDN	MDN	acetylcholine	328	2	12	2.0625	1.3478729	0.125	4.5	0	2	0	0
+left	+	other	cb_intrinsic		AOTU033	AOTU033	acetylcholine	329	1	12	1.14583333	0.548327346	0.25	1.75	0	2	0	0
+left	+	other	cb_intrinsic		AVLP285	CB4166	acetylcholine	330	2	12	0	0	0	0	2	2	0	2
+left	+	other	cb_intrinsic		AVLP299_b	AVLP299_b	acetylcholine	331	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		AVLP704m		acetylcholine	332	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		AVLP709m		acetylcholine	333	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		AVLP718m		acetylcholine	334	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		AVLP729m		acetylcholine	335	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		CRE011	CRE011	acetylcholine	336	1	12	3	1.08711461	1.75	5.25	0	2	0	0
+left	+	other	cb_intrinsic		GNG624	CB1021	acetylcholine	337	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		PS025	PS025	acetylcholine	338	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		PS031	PS031	acetylcholine	339	1	12	1.29166667	0.803637563	0	2.25	0	2	0	0
+left	+	other	cb_intrinsic		PS208	PS208b	acetylcholine	340	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		PS274	PS274	acetylcholine	341	1	12	2.16666667	0.943478413	1	4.5	0	2	0	0
+left	+	other	cb_intrinsic		PVLP137	PVLP137	acetylcholine	342	1	12	0.895833333	0.391069822	0.25	1.5	0	2	0	0
+left	+	other	cb_intrinsic		PVLP149	PVLP149	acetylcholine	343	2	12	0	0	0	0	2	2	0	2
+left	+	other	cb_intrinsic		PVLP200m_b		acetylcholine	344	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		PVLP206m		acetylcholine	345	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		PVLP211m_a		acetylcholine	346	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		SAD008	SAD008b	acetylcholine	347	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		SAD009	SAD009	acetylcholine	348	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		VES057	VES057	acetylcholine	349	1	12	0	0	0	0	1	2	0	2
+left	+	other	cb_intrinsic		VES076	VES076	acetylcholine	350	1	12	0	0	0	0	1	2	0	2
+left	+	other	visual_projection		LoVP26	LTe65	acetylcholine	351	1	12	0	0	0	0	1	2	0	2
+left	+	other	vnc_intrinsic		IN01A028		acetylcholine	352	1	12	1.29166667	0.934401445	0.25	3	0	2	0	0
+left	+	other	vnc_intrinsic		IN03A047		acetylcholine	353	1	12	1.08333333	0.606155296	0	2.25	0	2	0	0
+left	+	other	vnc_intrinsic		IN03A066		acetylcholine	354	2	12	0.604166667	0.543121589	0	1.5	1	2	0	1
+left	+	other	vnc_intrinsic		IN11A003		acetylcholine	355	1	12	0	0	0	0	1	2	0	2
+left	+	other	vnc_intrinsic		IN17A052		acetylcholine	356	1	12	0.8125	0.441137476	0.25	1.75	0	2	0	0
+left	+	other	vnc_intrinsic		IN21A012		acetylcholine	357	1	12	0.104166667	0.167139481	0	0.5	1	2	0	2
+left	+	other	vnc_intrinsic		IN23B001		acetylcholine	358	1	12	13.9583333	0.767473225	12.75	15	0	2	0	0
+left	+	LAL	cb_intrinsic		LAL007	LAL007	acetylcholine	359	1	12	0	0	0	0	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL017	LAL017	acetylcholine	360	1	12	1.1875	0.819679816	0	2.5	0	1	0	0
+left	+	LAL	cb_intrinsic		LAL110	LAL110	acetylcholine	361	1	12	0	0	0	0	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL117	LAL117	acetylcholine	362	1	12	0.1875	0.18844459	0	0.5	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL164	LAL163,LAL164	acetylcholine	363	1	12	0	0	0	0	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL177	LAL176,LAL177	acetylcholine	364	1	12	0	0	0	0	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL183	LAL183	acetylcholine	365	1	12	0.0416666667	0.097312368	0	0.25	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL185	LAL185	acetylcholine	366	1	12	0.291666667	0.278660215	0	0.75	1	1	0	1
+left	+	LAL	cb_intrinsic		LAL194	LAL194	acetylcholine	367	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN07B072_d	AN_GNG_172	acetylcholine	368	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN07B082_b		acetylcholine	369	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN08B032	AN_multi_55	acetylcholine	370	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN08B086	AN_GNG_SAD_32	acetylcholine	371	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN19B015	AN_GNG_6	acetylcholine	372	1	12	0	0	0	0	1	1	0	1
+left	+	ascending	ascending_neuron		AN19B017	AN_multi_14	acetylcholine	373	1	12	0.270833333	0.24905123	0	0.75	1	1	0	1
+left	+	descending	descending_neuron		DNa05	DNa05	acetylcholine	374	1	12	1	0.69084928	0	2.25	0	1	0	0
+left	+	descending	descending_neuron		DNae004	DNae004	acetylcholine	375	1	12	1.83333333	1.0298573	0.25	3.5	0	1	0	0
+left	+	descending	descending_neuron		DNae010	DNae010	acetylcholine	376	1	12	2.04166667	1.31785524	0	4.25	0	1	0	0
+left	+	descending	descending_neuron		DNg01_a	DNg01	acetylcholine	377	1	12	0.0625	0.15539539	0	0.5	1	1	0	1
+left	+	descending	descending_neuron		DNg09_b	DNg09	acetylcholine	378	1	12	0	0	0	0	1	1	0	1
+left	+	descending	descending_neuron		DNg101	DNg101	acetylcholine	379	1	12	0	0	0	0	1	1	0	1
+left	+	descending	descending_neuron		DNg12_d	DNg12_d	acetylcholine	380	1	12	0.1875	0.15539539	0	0.5	1	1	0	1
+left	+	descending	descending_neuron		DNge116	DNge116	acetylcholine	381	1	12	0	0	0	0	1	1	0	1
+left	+	descending	descending_neuron		DNp56	DNp56	acetylcholine	382	1	12	0	0	0	0	1	1	0	1
+left	+	descending	descending_neuron		DNp63	DNp63	acetylcholine	383	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		AVLP370_b	AVLP370b	acetylcholine	384	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		AVLP491	AVLP491	acetylcholine	385	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CB0122	CB0122	acetylcholine	386	1	12	1.125	0.65279121	0.25	2	0	1	0	0
+left	+	other	cb_intrinsic		CB1339	CB1339	acetylcholine	387	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CB4101	CB4101	acetylcholine	388	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CB4106	CB4106	acetylcholine	389	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CL112	CL112	acetylcholine	390	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CL123_b	CL123,CRE061	acetylcholine	391	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CL131	CL131	acetylcholine	392	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		CL335	CL335	acetylcholine	393	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		GNG122	CB0292	acetylcholine	394	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		GNG507	CB0528	acetylcholine	395	1	12	1.64583333	0.757225298	0.75	3.25	0	1	0	0
+left	+	other	cb_intrinsic		GNG553	CB0202	acetylcholine	396	1	12	0.4375	0.241326825	0	0.75	1	1	0	1
+left	+	other	cb_intrinsic		GNG659	CB2415	acetylcholine	397	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		IB024	IB024	acetylcholine	398	1	12	0.583333333	0.374368155	0	1.25	0	1	0	0
+left	+	other	cb_intrinsic		LHPV3a1	LHPV3a1_a	acetylcholine	399	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		PLP093	PLP093	acetylcholine	400	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		PS010	PS010	acetylcholine	401	1	12	1.95833333	1.28290036	0.25	4.25	0	1	0	0
+left	+	other	cb_intrinsic		PS033_a	CB1014	acetylcholine	402	1	12	0.375	0.31079078	0	0.75	1	1	0	1
+left	+	other	cb_intrinsic		PS037	PS037	acetylcholine	403	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		PS042	CB1766	acetylcholine	404	1	12	1.91666667	1.24011241	0	4	0	1	0	0
+left	+	other	cb_intrinsic		PS048_a	PS048b	acetylcholine	405	1	12	0.270833333	0.270906167	0	0.75	1	1	0	1
+left	+	other	cb_intrinsic		PS180	PS180	acetylcholine	406	1	12	1.1875	0.585089348	0.25	2	0	1	0	0
+left	+	other	cb_intrinsic		PS203	PS203a	acetylcholine	407	1	12	1.875	1.11549011	0.25	4	0	1	0	0
+left	+	other	cb_intrinsic		PS232	PS232	acetylcholine	408	1	12	2.6875	1.72917808	0	5.5	0	1	0	0
+left	+	other	cb_intrinsic		PS260	PS260	acetylcholine	409	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		PS311	CB0215	acetylcholine	410	1	12	0.145833333	0.198240365	0	0.5	1	1	0	1
+left	+	other	cb_intrinsic		PVLP207m		acetylcholine	411	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		PVLP211m_c		acetylcholine	412	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		SMP110	CB3441	acetylcholine	413	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		VES053	VES053	acetylcholine	414	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+left	+	other	cb_intrinsic		VES059	VES059	acetylcholine	415	1	12	0.125	0.130558242	0	0.25	1	1	0	1
+left	+	other	cb_intrinsic		VES075	VES075	acetylcholine	416	1	12	0.125	0.130558242	0	0.25	1	1	0	1
+left	+	other	cb_intrinsic		VES093_b	CB2265b	acetylcholine	417	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		WED002	WED002	acetylcholine	418	1	12	0.0625	0.113066754	0	0.25	1	1	0	1
+left	+	other	cb_intrinsic		WED072	WED072	acetylcholine	419	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		aIPg1	CB2131	acetylcholine	420	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		pC1_2c		acetylcholine	421	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic		pC1_9a		acetylcholine	422	1	12	0	0	0	0	1	1	0	1
+left	+	other	cb_intrinsic			CB1045,CB1588	acetylcholine	423	1	12	0	0	0	0	1	1	0	1
+left	+	other	visual_centrifugal		MeVC11	cM15	acetylcholine	424	1	12	4.91666667	0.828013322	3.25	6.25	0	1	0	0
+left	+	other	visual_projection		Nod5	Nod5	acetylcholine	425	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN01A052_b		acetylcholine	426	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN04B015		acetylcholine	427	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN07B012		acetylcholine	428	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN07B079		acetylcholine	429	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN08B008		acetylcholine	430	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN08B072		acetylcholine	431	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN09B038		acetylcholine	432	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN11A048		acetylcholine	433	1	12	0.0625	0.15539539	0	0.5	1	1	0	1
+left	+	other	vnc_intrinsic		IN12A003		acetylcholine	434	1	12	1.97916667	1.1254208	0.5	4	0	1	0	0
+left	+	other	vnc_intrinsic		IN12A008		acetylcholine	435	1	12	0.1875	0.241326825	0	0.75	1	1	0	1
+left	+	other	vnc_intrinsic		IN12A010		acetylcholine	436	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN12A043_a		acetylcholine	437	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		IN18B014		acetylcholine	438	1	12	0	0	0	0	1	1	0	1
+left	+	other	vnc_intrinsic		INXXX126		acetylcholine	439	1	12	0.0416666667	0.097312368	0	0.25	1	1	0	1
+left	+	sensory	vnc_sensory	mechanosensory_proprioceptive	SNpp19		acetylcholine	440	1	12	0	0	0	0	1	1	0	1
+left	-	other	cb_intrinsic		PS049	PS049	gaba	1	1	12	1.54166667	0.681186576	0.25	2.75	0	0	-492	0
+left	-	other	cb_intrinsic		PS059	PS059	gaba	2	2	12	6.20833333	2.37370379	3.25	10.25	0	0	-476	0
+left	-	LAL	cb_intrinsic		LAL126	LAL126	glutamate	3	2	12	0	0	0	0	2	0	-318	0
+left	-	LAL	cb_intrinsic		LAL083	CB0757	glutamate	4	4	12	0.708333333	0.320171001	0.25	1.3125	1	0	-312	0
+left	-	other	cb_intrinsic		VES052	VES051,VES052	glutamate	5	2	12	0	0	0	0	2	0	-308	0
+left	-	other	cb_intrinsic		AOTU019	AOTU019	gaba	6	1	12	1.02083333	0.516306081	0.25	2.25	0	0	-297	0
+left	-	other	cb_intrinsic		VES051	VES051,VES052	glutamate	7	2	12	0	0	0	0	2	0	-292	0
+left	-	LAL	cb_intrinsic		LAL124	LAL124	glutamate	8	2	12	0.75	0.369274473	0.25	1.375	1	0	-209	0
+left	-	LAL	cb_intrinsic		LAL046	LAL046	gaba	9	1	12	1.41666667	1.10439892	0.25	3.5	0	0	-198	0
+left	-	other	cb_intrinsic		PVLP048	CB1544	gaba	10	8	12	0	0	0	0	8	0	-197	0
+left	-	other	cb_intrinsic		GNG562	CB0172	gaba	11	2	12	3.48958333	1.59318357	1	5.625	0	0	-193	0
+left	-	LAL	cb_intrinsic		LAL120_a	LAL120	glutamate	12	1	12	1.70833333	1.24240115	0	4	0	0	-168	0
+left	-	other	cb_intrinsic		GNG515	CB0497	gaba	13	1	12	0.6875	0.46618617	0	1.5	0	0	-166	0
+left	-	other	cb_intrinsic		PS186	PS186	glutamate	14	1	12	0	0	0	0	1	0	-156	0
+left	-	other	visual_projection		LT51	LT51	glutamate	15	7	12	0.306547619	0.196477759	0	0.607142857	4	0	-155	0
+left	-	other	cb_intrinsic		PS077	CB1042	gaba	16	5	12	0.0125	0.0433012702	0	0.15	5	0	-143	0
+left	-	other	cb_intrinsic		PS322	CB0564	glutamate	17	2	12	1.53125	0.770782144	0.75	2.875	1	0	-142	0
+left	-	other	cb_intrinsic		VES202m		glutamate	18	4	12	0	0	0	0	4	0	-129	0
+left	-	LAL	cb_intrinsic		LAL051	LAL051	glutamate	19	1	12	0.416666667	0.268271685	0	1	1	0	-125	0
+left	-	other	cb_intrinsic		GNG284	CB0083	gaba	20	1	12	0	0	0	0	1	0	-120	0
+left	-	other	cb_intrinsic		PS137	PS137	glutamate	21	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-118	0
+left	-	other	cb_intrinsic		PS306	CB0527	gaba	22	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-112	0
+left	-	other	vnc_intrinsic		IN12B014		gaba	23	1	12	0.145833333	0.167139481	0	0.5	1	0	-112	0
+left	-	LAL	cb_intrinsic		LAL040	LAL040	gaba	24	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-111	0
+left	-	other	cb_intrinsic		PLP029	PLP029	glutamate	25	1	12	0.125	0.168549966	0	0.5	1	0	-106	0
+left	-	LAL	cb_intrinsic		LAL094	LAL094c	glutamate	26	2	12	0	0	0	0	2	0	-81	0
+left	-	other	cb_intrinsic		VES087	CB0865	gaba	27	4	12	0.515625	0.221572697	0.125	0.8125	3	0	-75	0
+left	-	other	cb_intrinsic		GNG502	CB0556	gaba	28	1	12	0.1875	0.18844459	0	0.5	1	0	-68	0
+left	-	other	cb_intrinsic		PS090	PS090b	gaba	29	1	12	0	0	0	0	1	0	-67	0
+left	-	other	cb_intrinsic		PLP009	PLP009	glutamate	30	3	12	0	0	0	0	3	0	-64	0
+left	-	other	cb_intrinsic		PS077	CB2697	gaba	31	2	12	0	0	0	0	2	0	-61	0
+left	-	other	cb_intrinsic		SAD013	SAD013	gaba	32	2	12	0	0	0	0	2	0	-61	0
+left	-	other	vnc_intrinsic		IN14B004		glutamate	33	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-61	0
+left	-	other	cb_intrinsic		AVLP712m		glutamate	34	2	12	0.15625	0.177778271	0	0.5	2	0	-58	0
+left	-	other	cb_intrinsic	MBON	MBON32	MBON32	gaba	35	1	12	0.8125	0.622723125	0	1.75	0	0	-55	0
+left	-	other	vnc_intrinsic		IN19A003		gaba	36	3	12	11.2430556	2.17378154	8.75	15	0	0	-54	0
+left	-	other	cb_intrinsic		CB0677	CB0677	gaba	37	1	12	2.52083333	1.36705695	0.25	5	0	0	-51	0
+left	-	LAL	cb_intrinsic		LAL113	LAL113	gaba	38	2	12	1.07291667	0.655956825	0.25	2.375	0	0	-49	0
+left	-	ascending	ascending_neuron		AN07B013	AN_GNG_60	glutamate	39	2	12	0.208333333	0.208711777	0	0.5	2	0	-48	0
+left	-	other	cb_intrinsic		PS356	CB2126	gaba	40	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-48	0
+left	-	other	vnc_intrinsic		IN03B021		gaba	41	2	12	0	0	0	0	2	0	-46	0
+left	-	LAL	cb_intrinsic		LAL053	LAL053	glutamate	42	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-44	0
+left	-	LAL	cb_intrinsic		LAL112	LAL112	gaba	43	2	12	6.26041667	1.52484941	4.25	9.875	0	0	-43	0
+left	-	other	vnc_intrinsic		IN16B045		glutamate	44	6	12	0.0381944444	0.0546405071	0	0.166666667	6	0	-42	0
+left	-	LAL	cb_intrinsic		LAL060_a	CB1750	gaba	45	4	12	0	0	0	0	4	0	-41	0
+left	-	other	cb_intrinsic		CRE021	CRE021	gaba	46	2	12	0.645833333	0.383736613	0.25	1.375	1	0	-39	0
+left	-	other	visual_projection		LPT22	LPT22	gaba	47	1	12	0.416666667	0.430820218	0	1.25	1	0	-37	0
+left	-	other	cb_intrinsic		ICL013m_b		glutamate	48	1	12	0	0	0	0	1	0	-36	0
+left	-	other	cb_intrinsic		CRE013	CRE013	gaba	49	1	12	0.4375	0.303857772	0	1	1	0	-34	0
+left	-	LAL	cb_intrinsic		LAL060_b	CB2460	gaba	50	3	12	0	0	0	0	3	0	-31	0
+left	-	other	cb_intrinsic		CRE012	CRE012	gaba	51	1	12	2.625	1.44796095	0.25	5.25	0	0	-31	0
+left	-	other	cb_intrinsic		CB1958	CB1958	glutamate	52	2	12	0	0	0	0	2	0	-30	0
+left	-	other	cb_intrinsic			CB1761,CB2741	gaba	53	3	12	0	0	0	0	3	0	-30	0
+left	-	other	cb_intrinsic		CB2066	CB2066	gaba	54	4	12	0.0208333333	0.0407086842	0	0.125	4	0	-29	0
+left	-	LAL	cb_intrinsic		LAL094	LAL094b	glutamate	55	2	12	0	0	0	0	2	0	-28	0
+left	-	descending	descending_neuron		DNg60	DNg60	gaba	56	1	12	0	0	0	0	1	0	-28	0
+left	-	other	cb_intrinsic	MBON	MBON31	MBON31	gaba	57	1	12	1.29166667	0.601450267	0.5	2.5	0	0	-28	0
+left	-	other	visual_projection		LC33	LC33	glutamate	58	3	12	0	0	0	0	3	0	-27	0
+left	-	other	cb_intrinsic		PS304	CB0021	gaba	59	1	12	0.75	0.319801075	0.25	1.25	0	0	-26	0
+left	-	other	cb_intrinsic		VES200m		glutamate	60	5	12	0	0	0	0	5	0	-26	0
+left	-	other	vnc_intrinsic		IN06A008		gaba	61	1	12	0.583333333	0.403582442	0	1.25	0	0	-26	0
+left	-	other	cb_intrinsic		PS072	CB1693	gaba	62	2	12	0.0208333333	0.048656184	0	0.125	2	0	-24	0
+left	-	LAL	cb_intrinsic		LAL074	LAL074,LAL084	glutamate	63	2	12	0.479166667	0.300725134	0	1	1	0	-23	0
+left	-	other	vnc_intrinsic		IN19A013		gaba	64	2	12	0	0	0	0	2	0	-23	0
+left	-	LAL	cb_intrinsic		LAL084	LAL074,LAL084	glutamate	65	2	12	0.375	0.291937104	0	1	2	0	-22	0
+left	-	descending	descending_neuron		DNg108	DNg108	gaba	66	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-22	0
+left	-	LAL	cb_intrinsic		LAL120_b	LAL120	glutamate	67	1	12	0.875	0.794154782	0	2.25	0	0	-21	0
+left	-	other	cb_intrinsic		CB0540	CB0540	gaba	68	1	12	1.04166667	0.752521016	0	2.25	0	0	-21	0
+left	-	other	cb_intrinsic		PVLP047	CB3335	gaba	69	2	12	0	0	0	0	2	0	-21	0
+left	-	other	cb_intrinsic			CB1892,CB2009	glutamate	70	5	12	0	0	0	0	5	0	-21	0
+left	-	ascending	ascending_neuron		AN03B094	AN_multi_38	gaba	71	1	12	0	0	0	0	1	0	-20	0
+left	-	other	cb_intrinsic		VES022	VES022	gaba	72	4	12	0	0	0	0	4	0	-20	0
+left	-	LAL	cb_intrinsic		LAL054	LAL054	glutamate	73	1	12	0.354166667	0.225084159	0	0.75	1	0	-19	0
+left	-	ascending	ascending_neuron		AN06B004		gaba	74	2	12	3.14583333	1.37327716	0.5	5.5	0	0	-19	0
+left	-	other	cb_intrinsic		VES106	CB0543	gaba	75	1	12	1.16666667	0.855020822	0	2.75	0	0	-18	0
+left	-	other	vnc_intrinsic		IN06B022		gaba	76	1	12	0.1875	0.241326825	0	0.5	1	0	-18	0
+left	-	LAL	cb_intrinsic		LAL094	LAL094a	glutamate	77	3	12	0	0	0	0	3	0	-17	0
+left	-	descending	descending_neuron		DNg74_b	DNg74_b	gaba	78	1	12	0	0	0	0	1	0	-17	0
+left	-	other	cb_intrinsic		GNG567	CB0155	gaba	79	1	12	0	0	0	0	1	0	-15	0
+left	-	other	cb_intrinsic		PS072	CB3560,CB3177	gaba	80	1	12	0	0	0	0	1	0	-15	0
+left	-	other	cb_intrinsic		CL122_b	CB3978	gaba	81	2	12	0	0	0	0	2	0	-14	0
+left	-	other	cb_intrinsic		PS072	CB2473	gaba	82	1	12	0	0	0	0	1	0	-14	0
+left	-	ascending	ascending_neuron		AN06A015	AN_multi_39	gaba	83	1	12	0	0	0	0	1	0	-13	0
+left	-	other	cb_intrinsic		GNG663	CB2695	gaba	84	2	12	0	0	0	0	2	0	-13	0
+left	-	other	vnc_intrinsic		IN06A024		gaba	85	1	12	0	0	0	0	1	0	-13	0
+left	-	LAL	cb_intrinsic		LAL067	CB1761,CB2741	gaba	86	3	12	0	0	0	0	3	0	-12	0
+left	-	descending	descending_neuron		DNge026	DNge026	glutamate	87	1	12	1.72916667	0.616610358	0.75	3	0	0	-11	0
+left	-	descending	descending_neuron		DNge068	DNge068	glutamate	88	1	12	0	0	0	0	1	0	-11	0
+left	-	other	vnc_intrinsic		INXXX140		gaba	89	1	12	0.145833333	0.128732163	0	0.25	1	0	-11	0
+left	-	ascending	ascending_neuron		AN06B088	AN_GNG_IPS_5	gaba	90	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-10	0
+left	-	other	cb_intrinsic		GNG093	CB0781	gaba	91	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-10	0
+left	-	other	cb_intrinsic		PS057	PS057	glutamate	92	1	12	0.104166667	0.225084159	0	0.75	1	0	-10	0
+left	-	other	cb_intrinsic		PS307	CB0567	glutamate	93	2	12	0	0	0	0	2	0	-10	0
+left	-	LAL	cb_intrinsic		LAL121	LAL121	glutamate	94	2	12	0.375	0.238365647	0	0.75	1	0	-9	0
+left	-	other	cb_intrinsic		PS192	PS192	glutamate	95	2	12	0	0	0	0	2	0	-9	0
+left	-	other	cb_intrinsic		PS353	CB2872	gaba	96	3	12	0.305555556	0.312478956	0	1.08333333	2	0	-9	0
+left	-	other	cb_intrinsic		SMP148	AOTUv1A_T01	gaba	97	2	12	0	0	0	0	2	0	-9	0
+left	-	other	cb_intrinsic			CB3749,CB3804	gaba	98	2	12	1.53125	0.732998589	0.75	3	0	0	-9	0
+left	-	LAL	cb_intrinsic		LAL076	LAL076	glutamate	99	1	12	0	0	0	0	1	0	-8	0
+left	-	ascending	ascending_neuron		AN06B089	AN_IPS_GNG_1	gaba	100	1	12	0	0	0	0	1	0	-8	0
+left	-	other	cb_intrinsic		PLP249	PLP249	gaba	101	1	12	0	0	0	0	1	0	-8	0
+left	-	other	cb_intrinsic		PS164	PS164,PS165	gaba	102	2	12	1.02083333	0.412287595	0.125	1.5	0	0	-8	0
+left	-	other	visual_projection		LT78	LT78	glutamate	103	3	12	0.0138888889	0.032437456	0	0.0833333333	3	0	-8	0
+left	-	other	vnc_intrinsic		IN06B012		gaba	104	2	12	0	0	0	0	2	0	-8	0
+left	-	LAL	cb_intrinsic		LAL127	LAL127	gaba	105	2	12	0.822916667	0.620342495	0	1.875	0	0	-7	0
+left	-	LAL	cb_intrinsic		LAL138	LAL138	gaba	106	1	12	2.64583333	1.42405604	0.75	6	0	0	-7	0
+left	-	ascending	ascending_neuron		AN06B009	AN_multi_11	gaba	107	2	12	0	0	0	0	2	0	-7	0
+left	-	descending	descending_neuron		DNg74_a	DNg74_a	gaba	108	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-7	0
+left	-	other	cb_intrinsic		CB2245	CB2245	gaba	109	2	12	0	0	0	0	2	0	-7	0
+left	-	other	cb_intrinsic		CB3992	CB3992	glutamate	110	3	12	0	0	0	0	3	0	-7	0
+left	-	other	cb_intrinsic		GNG589	CB0036	glutamate	111	1	12	0.6875	0.565333771	0	1.75	0	0	-7	0
+left	-	other	cb_intrinsic		PS100	PS100	gaba	112	1	12	14.7291667	2.60344687	11	20	0	0	-7	0
+left	-	other	cb_intrinsic		PS337	CB3794	glutamate	113	1	12	0	0	0	0	1	0	-7	0
+left	-	ascending	ascending_neuron		AN12B019	AN_VES_GNG_1	gaba	114	1	12	0	0	0	0	1	0	-6	0
+left	-	descending	descending_neuron		DNg111	DNg111	glutamate	115	2	12	0.770833333	0.372466187	0.375	1.75	0	0	-6	0
+left	-	other	cb_intrinsic		ATL007	CREa1A_T01	glutamate	116	1	12	0	0	0	0	1	0	-6	0
+left	-	other	cb_intrinsic		CL248	CL248	gaba	117	1	12	0	0	0	0	1	0	-6	0
+left	-	other	cb_intrinsic		VES041	VES041	gaba	118	2	12	2.20833333	1.02709505	0.75	4	0	0	-6	0
+left	-	other	vnc_intrinsic		IN08A006		gaba	119	3	12	14.4583333	1.80959145	11.5833333	17.5	0	0	-6	0
+left	-	other	vnc_intrinsic		IN08A022		glutamate	120	1	12	0	0	0	0	1	0	-6	0
+left	-	LAL	cb_intrinsic		LAL052	LAL052	glutamate	121	1	12	0.166666667	0.162834737	0	0.5	1	0	-5	0
+left	-	LAL	cb_intrinsic		PS060	LAL111,PS060	gaba	122	1	12	0.854166667	0.607325857	0	1.75	0	0	-5	0
+left	-	descending	descending_neuron		DNg44	DNg44	glutamate	123	1	12	0.479166667	0.405338429	0	1.25	1	0	-5	0
+left	-	descending	descending_neuron		DNge040	DNge040	glutamate	124	1	12	0.395833333	0.225084159	0	0.75	1	0	-5	0
+left	-	other	cb_intrinsic		AVLP016	AVLP016	glutamate	125	1	12	1.02083333	0.505181486	0.25	2	0	0	-5	0
+left	-	other	cb_intrinsic		ICL013m_a		glutamate	126	1	12	0	0	0	0	1	0	-5	0
+left	-	other	cb_intrinsic		PS070	CB2473	gaba	127	1	12	0	0	0	0	1	0	-5	0
+left	-	other	cb_intrinsic		PS090	PS090a	gaba	128	1	12	0.854166667	0.63477209	0	2	0	0	-5	0
+left	-	other	cb_intrinsic		PS308	CB0679	gaba	129	1	12	1.29166667	0.437364698	0.75	2.25	0	0	-5	0
+left	-	other	cb_intrinsic		PS316	CB2825	gaba	130	1	12	1.5	0.783349452	0.75	3	0	0	-5	0
+left	-	other	cb_intrinsic		PVLP034	CB2278	gaba	131	4	12	0.0364583333	0.0562710398	0	0.125	4	0	-5	0
+left	-	other	vnc_intrinsic		IN14B003		gaba	132	1	12	0.875	0.54875893	0.25	2	0	0	-5	0
+left	-	other	vnc_intrinsic		IN21A013		glutamate	133	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-5	0
+left	-	LAL	cb_intrinsic		LAL099	LAL099	gaba	134	1	12	2.52083333	1.19401126	1	4.5	0	0	-4	0
+left	-	ascending	ascending_neuron		AN02A025	AN_multi_48	glutamate	135	1	12	0.229166667	0.225084159	0	0.5	1	0	-4	0
+left	-	ascending	ascending_neuron		AN27X008	MsAHN	histamine	136	2	12	0	0	0	0	2	0	-4	0
+left	-	descending	descending_neuron		DNge135	DNge135	gaba	137	1	12	0	0	0	0	1	0	-4	0
+left	-	other	cb_intrinsic		GNG124	CB0358	gaba	138	1	12	0.3125	0.263822427	0	1	1	0	-4	0
+left	-	other	cb_intrinsic		GNG315	CB0049	gaba	139	1	12	0.770833333	0.376260508	0.25	1.5	0	0	-4	0
+left	-	other	cb_intrinsic		GNG498	CB0597	glutamate	140	1	12	0	0	0	0	1	0	-4	0
+left	-	other	cb_intrinsic		GNG565	CB0163	gaba	141	1	12	0.291666667	0.234359217	0	0.75	1	0	-4	0
+left	-	other	cb_intrinsic		PS065	PS065	gaba	142	1	12	2.3125	1.40261525	0.5	4.75	0	0	-4	0
+left	-	other	cb_intrinsic		PS072	CB3177,CB3560	gaba	143	1	12	0	0	0	0	1	0	-4	0
+left	-	other	cb_intrinsic		VES104	CB0283	gaba	144	1	12	2.47916667	1.30757554	0.5	4.5	0	0	-4	0
+left	-	other	vnc_intrinsic		IN08A023		glutamate	145	3	12	0	0	0	0	3	0	-4	0
+left	-	LAL	cb_intrinsic		LAL088	LAL088	glutamate	146	1	12	0	0	0	0	1	0	-3	0
+left	-	LAL	cb_intrinsic		LAL094	CB3990	glutamate	147	1	12	0	0	0	0	1	0	-3	0
+left	-	LAL	cb_intrinsic		LAL104	LAL104,LAL105	gaba	148	2	12	0.864583333	0.456824306	0.25	1.5	0	0	-3	0
+left	-	LAL	cb_intrinsic		LAL111	LAL111,PS060	gaba	149	1	12	1	0.699025295	0	2.25	0	0	-3	0
+left	-	LAL	cb_intrinsic		LAL133_b	LAL133a	glutamate	150	1	12	0	0	0	0	1	0	-3	0
+left	-	LAL	cb_intrinsic		LAL205	CB0688	gaba	151	1	12	0.229166667	0.198240365	0	0.5	1	0	-3	0
+left	-	ascending	ascending_neuron		AN06B007	AN_multi_100	gaba	152	1	12	0	0	0	0	1	0	-3	0
+left	-	descending	descending_neuron		DNb02	DNb02	glutamate	153	2	12	1.13541667	0.481056878	0.5	2	1	0	-3	0
+left	-	descending	descending_neuron		DNg31	DNg31	gaba	154	1	12	0	0	0	0	1	0	-3	0
+left	-	descending	descending_neuron		DNge134	DNge134	glutamate	155	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic	CX	ExR6	ExR6	glutamate	156	1	12	0.729166667	0.726591774	0	2	0	0	-3	0
+left	-	other	cb_intrinsic		AOTU052	AOTU052a	gaba	157	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		AVLP710m		gaba	158	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		CB0671	CB0671	gaba	159	1	12	0.583333333	0.403582442	0	1.25	0	0	-3	0
+left	-	other	cb_intrinsic		CL120	CL120a	gaba	160	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		CRE040	CRE040	gaba	161	1	12	0.270833333	0.327843043	0	1	1	0	-3	0
+left	-	other	cb_intrinsic		GNG306	CB0486	gaba	162	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		GNG529	CB0402	gaba	163	1	12	7.97916667	0.821987152	6.5	9	0	0	-3	0
+left	-	other	cb_intrinsic		GNG584	CB0057	gaba	164	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		GNG637	CB0399	gaba	165	1	12	1.52083333	0.527195984	0.75	2.25	0	0	-3	0
+left	-	other	cb_intrinsic		ICL003m		glutamate	166	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		PS194	PS194	glutamate	167	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		PS353	CB2160	gaba	168	2	12	0.40625	0.350020292	0	1.125	2	0	-3	0
+left	-	other	cb_intrinsic		PVLP034	CB3582	gaba	169	1	12	0	0	0	0	1	0	-3	0
+left	-	other	cb_intrinsic		PVLP140	PVLP140	gaba	170	1	12	0.145833333	0.198240365	0	0.5	1	0	-3	0
+left	-	other	visual_projection		MeVP60	MTe39	glutamate	171	1	12	0.0416666667	0.097312368	0	0.25	1	0	-3	0
+left	-	other	vnc_intrinsic		IN08A019		glutamate	172	2	12	0	0	0	0	2	0	-3	0
+left	-	other	vnc_intrinsic		IN08A036		glutamate	173	1	12	0	0	0	0	1	0	-3	0
+left	-	other	vnc_intrinsic		IN13A050		gaba	174	3	12	0	0	0	0	3	0	-3	0
+left	-	LAL	cb_intrinsic		LAL090	LAL090a	glutamate	175	1	12	0	0	0	0	1	0	-2	0
+left	-	LAL	cb_intrinsic		LAL096	LAL096,LAL097	glutamate	176	1	12	0	0	0	0	1	0	-2	0
+left	-	LAL	cb_intrinsic		LAL125	LAL125,LAL108	glutamate	177	2	12	0.65625	0.439928326	0.125	1.375	1	0	-2	0
+left	-	LAL	cb_intrinsic		LAL131	LAL131b	glutamate	178	1	12	0.9375	0.355556542	0.5	1.75	0	0	-2	0
+left	-	ascending	ascending_neuron		AN06B040	AN_multi_6	gaba	179	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-2	0
+left	-	descending	descending_neuron		DNg71	DNg71	glutamate	180	1	12	0.583333333	0.492365964	0	1.5	0	0	-2	0
+left	-	descending	descending_neuron		DNge033	DNge033	gaba	181	1	12	7.375	3.26569636	3.75	13	0	0	-2	0
+left	-	descending	descending_neuron		DNge046	DNge046	gaba	182	2	12	3.27083333	1.14543726	1.875	5.625	0	0	-2	0
+left	-	descending	descending_neuron		DNge101	DNge101	gaba	183	1	12	0	0	0	0	1	0	-2	0
+left	-	descending	descending_neuron		DNge123	DNge123	glutamate	184	1	12	0.458333333	0.208711777	0	0.75	1	0	-2	0
+left	-	other	cb_intrinsic		ATL005	CREa1A_T01	glutamate	185	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		CB0079	CB0079	gaba	186	1	12	2.27083333	1.07902699	0.25	4.25	0	0	-2	0
+left	-	other	cb_intrinsic		CB0164	CB0164	glutamate	187	1	12	1.1875	0.873375115	0	2.75	0	0	-2	0
+left	-	other	cb_intrinsic		CB0374	CB0374	glutamate	188	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		CB0751	CB0751	glutamate	189	2	12	0	0	0	0	2	0	-2	0
+left	-	other	cb_intrinsic		CB2430	CB2430	gaba	190	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		CB2784	CB2784	gaba	191	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		CB2953	CB2953	glutamate	192	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		CRE042	CRE042	gaba	193	1	12	0.104166667	0.128732163	0	0.25	1	0	-2	0
+left	-	other	cb_intrinsic		GNG011	CB0009	gaba	194	1	12	4.25	1.47709789	2.25	6.75	0	0	-2	0
+left	-	other	cb_intrinsic		GNG146	CB0606	gaba	195	1	12	0.0833333333	0.194624736	0	0.5	1	0	-2	0
+left	-	other	cb_intrinsic		GNG581	CB0076	gaba	196	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		PLP018	PLP018	gaba	197	1	12	0.0625	0.113066754	0	0.25	1	0	-2	0
+left	-	other	cb_intrinsic		PLP019	PLP019	gaba	198	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		PS191	PS191	glutamate	199	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		PS321	CB0268	gaba	200	2	12	0.0833333333	0.110953171	0	0.25	2	0	-2	0
+left	-	other	cb_intrinsic		PVLP005	PVLP004,PVLP005	glutamate	201	2	12	0	0	0	0	2	0	-2	0
+left	-	other	cb_intrinsic		PVLP022	PVLP022	gaba	202	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		PVLP047	CB3483	gaba	203	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		SIP118m		glutamate	204	1	12	0	0	0	0	1	0	-2	0
+left	-	other	cb_intrinsic		SIP119m		glutamate	205	1	12	0	0	0	0	1	0	-2	0
+left	-	other	visual_centrifugal		LoVC12	cL22c	gaba	206	1	12	0.8125	0.489955935	0.25	1.5	0	0	-2	0
+left	-	other	vnc_intrinsic		IN03B042		gaba	207	1	12	0.3125	0.241326825	0	0.75	1	0	-2	0
+left	-	other	vnc_intrinsic		IN06A020		gaba	208	2	12	0.5625	0.397077391	0	1.375	1	0	-2	0
+left	-	other	vnc_intrinsic		IN08A024		glutamate	209	1	12	0	0	0	0	1	0	-2	0
+left	-	other	vnc_intrinsic		IN08A026		glutamate	210	2	12	0	0	0	0	2	0	-2	0
+left	-	other	vnc_intrinsic		IN11B011		gaba	211	1	12	0.583333333	0.374368155	0	1.25	0	0	-2	0
+left	-	other	vnc_intrinsic		IN13A060		gaba	212	2	12	0	0	0	0	2	0	-2	0
+left	-	other	vnc_intrinsic		IN16B082		glutamate	213	2	12	0.0416666667	0.0814173684	0	0.25	2	0	-2	0
+left	-	other	vnc_intrinsic		IN19A123		gaba	214	1	12	0	0	0	0	1	0	-2	0
+left	-	LAL	cb_intrinsic		LAL056	LAL056a	gaba	215	1	12	0	0	0	0	1	0	-1	0
+left	-	LAL	cb_intrinsic		LAL072	LAL072	glutamate	216	1	12	4.08333333	1.01876336	3	6.25	0	0	-1	0
+left	-	LAL	cb_intrinsic		LAL073	LAL073	glutamate	217	1	12	0.3125	0.284545091	0	0.75	1	0	-1	0
+left	-	LAL	cb_intrinsic		LAL122	LAL122	glutamate	218	1	12	1.375	0.458505477	0.75	2.25	0	0	-1	0
+left	-	LAL	cb_intrinsic		LAL206	CB0149,CB0663	glutamate	219	1	12	1.08333333	0.547030551	0.25	2	0	0	-1	0
+left	-	ascending	ascending_neuron		AN02A002	AN_multi_12	glutamate	220	1	12	0.541666667	0.298354071	0	1	0	0	-1	0
+left	-	ascending	ascending_neuron		AN06A010		gaba	221	1	12	0	0	0	0	1	0	-1	0
+left	-	ascending	ascending_neuron		AN06B075	AN_LAL_1	gaba	222	1	12	0.145833333	0.198240365	0	0.5	1	0	-1	0
+left	-	ascending	ascending_neuron		AN11B012		gaba	223	1	12	0	0	0	0	1	0	-1	0
+left	-	ascending	ascending_neuron		AN14A003	AN_GNG_180	glutamate	224	1	12	0.729166667	0.470231245	0	1.5	0	0	-1	0
+left	-	ascending	ascending_neuron		AN16B078_a		glutamate	225	1	12	0	0	0	0	1	0	-1	0
+left	-	ascending	ascending_neuron		ANXXX002	AN_GNG_19	gaba	226	1	12	0.0833333333	0.123091491	0	0.25	1	0	-1	0
+left	-	descending	descending_neuron		DNb01	DNb01	glutamate	227	1	12	0	0	0	0	1	0	-1	0
+left	-	descending	descending_neuron		DNg41	DNg41	glutamate	228	1	12	0.0416666667	0.097312368	0	0.25	1	0	-1	0
+left	-	descending	descending_neuron		DNge054	DNge054	gaba	229	1	12	0	0	0	0	1	0	-1	0
+left	-	descending	descending_neuron		DNge064	DNge064	glutamate	230	1	12	0	0	0	0	1	0	-1	0
+left	-	descending	descending_neuron		DNge103	DNge103	gaba	231	1	12	0.145833333	0.225084159	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic	CX	LCNOpm	LCNOpm	glutamate	232	1	12	0.0833333333	0.123091491	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic	CX	LNO1	LNO1	gaba	233	1	12	0.104166667	0.225084159	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic	CX	LNO2	LNO2	glutamate	234	1	12	3.5	1.6955825	1.25	6.75	0	0	-1	0
+left	-	other	cb_intrinsic		AOTU042	AOTU042	gaba	235	1	12	0.0625	0.15539539	0	0.5	1	0	-1	0
+left	-	other	cb_intrinsic		AVLP080	AVLP080	gaba	236	1	12	2.6875	0.995015989	0.75	4.25	0	0	-1	0
+left	-	other	cb_intrinsic		AVLP734m		gaba	237	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		CB0194	CB0194	gaba	238	1	12	0.104166667	0.128732163	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		CB0206	CB0206	glutamate	239	1	12	0.0625	0.15539539	0	0.5	1	0	-1	0
+left	-	other	cb_intrinsic		CB0625	CB0625	gaba	240	1	12	2.22916667	0.962113756	1	4.25	0	0	-1	0
+left	-	other	cb_intrinsic		CB3748	CB3748	gaba	241	1	12	0.541666667	0.350864733	0	1	0	0	-1	0
+left	-	other	cb_intrinsic		CL117	CB2338,CB3321	gaba	242	1	12	0.354166667	0.24905123	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		CL121_b	CB3978	gaba	243	1	12	0.0833333333	0.123091491	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		CL287	CL287	gaba	244	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		CRE039	CB1251	glutamate	245	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		GNG006	CB3887	gaba	246	1	12	3.54166667	1.68830649	1	6	0	0	-1	0
+left	-	other	cb_intrinsic		GNG115	CB0480	gaba	247	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		GNG127	CB0013	gaba	248	1	12	3.8125	1.42272546	1	6	0	0	-1	0
+left	-	other	cb_intrinsic		GNG302	CB0442	gaba	249	1	12	0.270833333	0.327843043	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		GNG411	CB1845	glutamate	250	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		GNG444	CB1229	glutamate	251	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		GNG527	CB0408	gaba	252	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		GNG547	CB0231	gaba	253	1	12	0.0625	0.113066754	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		GNG554	CB0200	glutamate	254	1	12	0.3125	0.241326825	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		GNG577	CB0095	gaba	255	1	12	0.0833333333	0.162834737	0	0.5	1	0	-1	0
+left	-	other	cb_intrinsic		GNG590	CB0030	gaba	256	1	12	1.75	0.674199862	1	3.25	0	0	-1	0
+left	-	other	cb_intrinsic		GNG594	CB0005	gaba	257	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		IPS001	CB1438,CB1496,CB2949	gaba	258	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PLP034	PLP034	glutamate	259	1	12	0.729166667	0.376260508	0.25	1.25	0	0	-1	0
+left	-	other	cb_intrinsic		PLP060	PLP060	gaba	260	1	12	2.8125	1.78734503	0.25	5.5	0	0	-1	0
+left	-	other	cb_intrinsic		PLP214	PLP214	glutamate	261	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PS074	CB2697	gaba	262	1	12	0.354166667	0.24905123	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		PS098	PS098	gaba	263	1	12	0.1875	0.263822427	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		PS099_b	PS099a	glutamate	264	1	12	1.125	0.559016994	0.25	2	0	0	-1	0
+left	-	other	cb_intrinsic		PS106	PS106	gaba	265	1	12	0.375	0.34542464	0	1	1	0	-1	0
+left	-	other	cb_intrinsic		PS112	PS112	glutamate	266	1	12	1.5625	0.866845116	0.25	3	0	0	-1	0
+left	-	other	cb_intrinsic		PS118	PS118	glutamate	267	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PS187	PS187	glutamate	268	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PS193	PS193a	glutamate	269	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PS320	CB0681	glutamate	270	1	12	0.145833333	0.167139481	0	0.5	1	0	-1	0
+left	-	other	cb_intrinsic		PS323	CB4068	gaba	271	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PS336	CB0784	glutamate	272	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PVLP004	PVLP004,PVLP005	glutamate	273	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		PVLP011	PVLP011	gaba	274	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		PVLP030	PVLP030	gaba	275	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		SAD036	SAD036	glutamate	276	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		SAD075	CB3643,SAD075	gaba	277	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		SMP147	SMP147	gaba	278	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		SMP442	SMP442	glutamate	279	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		SMP554	SMP554	gaba	280	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		VES045	VES045	gaba	281	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+left	-	other	cb_intrinsic		WED071	WED071	glutamate	282	1	12	0	0	0	0	1	0	-1	0
+left	-	other	cb_intrinsic		WED203	CB0344	gaba	283	1	12	0.208333333	0.234359217	0	0.75	1	0	-1	0
+left	-	other	cb_intrinsic		mALD4	mALD4	gaba	284	1	12	0.75	0.426401433	0	1.25	0	0	-1	0
+left	-	other	visual_centrifugal		LoVC11	cL22b	gaba	285	1	12	2.0625	1.44255534	0.25	4.5	0	0	-1	0
+left	-	other	visual_projection		MeVPMe2	MeMe_e07	glutamate	286	1	12	1.70833333	0.789370674	0.75	3.25	0	0	-1	0
+left	-	other	vnc_intrinsic		IN02A029		glutamate	287	1	12	2.1875	0.512624708	1.5	3.25	0	0	-1	0
+left	-	other	vnc_intrinsic		IN06A083		gaba	288	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN06A132		gaba	289	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN06B033		gaba	290	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN06B040		gaba	291	1	12	2.6875	1.3061263	1.25	5	0	0	-1	0
+left	-	other	vnc_intrinsic		IN06B066		gaba	292	1	12	0.5	0.412861412	0	1	0	0	-1	0
+left	-	other	vnc_intrinsic		IN06B088		gaba	293	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN08A016		glutamate	294	1	12	0.6875	0.414578099	0	1.5	0	0	-1	0
+left	-	other	vnc_intrinsic		IN08A017		glutamate	295	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN08A047		glutamate	296	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN09A004		gaba	297	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN09A010		gaba	298	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN12B021		gaba	299	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN13A057		gaba	300	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN16B040		glutamate	301	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN16B097		glutamate	302	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		IN19A016		gaba	303	1	12	8.16666667	1.65945409	6	11	0	0	-1	0
+left	-	other	vnc_intrinsic		IN19A037		gaba	304	1	12	0.416666667	0.403582442	0	1.5	1	0	-1	0
+left	-	other	vnc_intrinsic		IN19A052		gaba	305	1	12	0	0	0	0	1	0	-1	0
+left	-	other	vnc_intrinsic		INXXX471		gaba	306	1	12	1.75	0.790569415	0.25	2.75	0	0	-1	0
+left	-	other	vnc_motor		MNhm42		glutamate	307	1	12	2.85416667	1.06311257	1.25	5.5	0	0	-1	0
+right	+	ascending	ascending_neuron		AN03A008		acetylcholine	1	1	12	0	0	0	0	1	717	0	717
+right	+	PFL	cb_intrinsic	CX	PFL3	PFL3	acetylcholine	2	12	12	0	0	0	0	12	380	0	380
+right	+	ascending	ascending_neuron		AN04B003	AN_IPS_GNG_7	acetylcholine	3	3	12	0.0347222222	0.0557131603	0	0.166666667	3	339	0	339
+right	+	other	visual_projection		LLPC1	LLPC1	acetylcholine	4	59	12	0	0	0	0	59	330	0	330
+right	+	LAL	cb_intrinsic		LAL018	LAL018	acetylcholine	5	1	12	0.0833333333	0.162834737	0	0.5	1	319	0	319
+right	+	other	cb_intrinsic		CB0431	CB0431	acetylcholine	6	1	12	0	0	0	0	1	307	0	307
+right	+	LAL	cb_intrinsic		LAL179	LAL179a	acetylcholine	7	4	12	0	0	0	0	4	304	0	304
+right	+	descending	descending_neuron		DNa03	DNa03	acetylcholine	8	1	12	0.625	0.808337238	0	3	0	297	0	0
+right	+	LAL	cb_intrinsic		LAL304m		acetylcholine	9	4	12	0	0	0	0	4	281	0	281
+right	+	other	cb_intrinsic		AOTU015	AOTU015	acetylcholine	10	4	12	0	0	0	0	4	281	0	281
+right	+	other	cb_intrinsic		PS230	PS230,PLP242	acetylcholine	11	2	12	0	0	0	0	2	270	0	270
+right	+	other	cb_intrinsic		PS013	PS013	acetylcholine	12	1	12	0.541666667	0.278660215	0	1	0	266	0	0
+right	+	LAL	cb_intrinsic		LAL300m		acetylcholine	13	2	12	0	0	0	0	2	258	0	258
+right	+	descending	descending_neuron		DNae005	DNae005	acetylcholine	14	1	12	0.104166667	0.167139481	0	0.5	1	255	0	255
+right	+	other	cb_intrinsic		VES072	VES072	acetylcholine	15	1	12	0	0	0	0	1	243	0	243
+right	+	other	cb_intrinsic		GNG521	CB0441	acetylcholine	16	1	12	0	0	0	0	1	229	0	229
+right	+	other	cb_intrinsic		AOTU001	CB3127	acetylcholine	17	4	12	0	0	0	0	4	215	0	215
+right	+	other	cb_intrinsic		SAD085	SAD085	acetylcholine	18	1	12	0	0	0	0	1	208	0	208
+right	+	other	cb_intrinsic		AOTU025	AOTU025	acetylcholine	19	1	12	0	0	0	0	1	196	0	196
+right	+	descending	descending_neuron		DNae007	DNae007	acetylcholine	20	1	12	0.25	0.282038037	0	0.75	1	186	0	186
+right	+	other	cb_intrinsic		VES071	VES071	acetylcholine	21	2	12	0	0	0	0	2	186	0	186
+right	+	descending	descending_neuron		DNa11	DNa11	acetylcholine	22	1	12	0.166666667	0.268271685	0	0.75	1	185	0	185
+right	+	LAL	cb_intrinsic		LAL011	LAL011	acetylcholine	23	1	12	0.416666667	0.194624736	0	0.75	1	179	0	179
+right	+	LAL	cb_intrinsic		LAL301m		acetylcholine	24	2	12	0	0	0	0	2	176	0	176
+right	+	LAL	cb_intrinsic		LAL028	LAL028,LAL029	acetylcholine	25	2	12	0	0	0	0	2	172	0	172
+right	+	other	cb_intrinsic		PS011	PS011	acetylcholine	26	1	12	0	0	0	0	1	169	0	169
+right	+	LAL	cb_intrinsic		LAL010	LAL010	acetylcholine	27	1	12	0	0	0	0	1	167	0	167
+right	+	other	cb_intrinsic		AOTU012	AOTU012	acetylcholine	28	1	12	0	0	0	0	1	164	0	164
+right	+	other	cb_intrinsic		PS183	PS183	acetylcholine	29	1	12	0	0	0	0	1	160	0	160
+right	+	LAL	cb_intrinsic		LAL081	LAL081	acetylcholine	30	1	12	0.416666667	0.342672208	0	1	1	157	0	157
+right	+	other	cb_intrinsic		SAD005	SAD005,SAD006	acetylcholine	31	3	12	0	0	0	0	3	146	0	146
+right	+	descending	descending_neuron		DNpe024	DNpe024	acetylcholine	32	1	12	0	0	0	0	1	145	0	145
+right	+	other	cb_intrinsic		VES074	VES074	acetylcholine	33	1	12	0	0	0	0	1	142	0	142
+right	+	other	cb_intrinsic		PS018_a	PS018a	acetylcholine	34	1	12	2.14583333	1.37946932	0	4.25	0	136	0	0
+right	+	other	cb_intrinsic		GNG100	CB0415	acetylcholine	35	1	12	0.458333333	0.257464325	0	0.75	1	135	0	135
+right	+	LAL	cb_intrinsic		LAL303m		acetylcholine	36	3	12	0	0	0	0	3	132	0	132
+right	+	other	cb_intrinsic		PVLP201m_c		acetylcholine	37	1	12	0	0	0	0	1	127	0	127
+right	+	other	cb_intrinsic		PS034	PS034	acetylcholine	38	3	12	0	0	0	0	3	120	0	120
+right	+	other	cb_intrinsic		PLP228	PLP228	acetylcholine	39	1	12	0	0	0	0	1	116	0	116
+right	+	other	cb_intrinsic		VES073	VES073	acetylcholine	40	1	12	0	0	0	0	1	114	0	114
+right	+	other	cb_intrinsic		AOTU016_a	CB0359	acetylcholine	41	1	12	0	0	0	0	1	106	0	106
+right	+	other	cb_intrinsic		VES070	VES070	acetylcholine	42	1	12	0	0	0	0	1	102	0	102
+right	+	LAL	cb_intrinsic		LAL175	LAL175	acetylcholine	43	3	12	0	0	0	0	3	101	0	101
+right	+	ascending	ascending_neuron		ANXXX049	AN_GNG_22	acetylcholine	44	2	12	0	0	0	0	2	100	0	100
+right	+	LAL	cb_intrinsic		LAL302m		acetylcholine	45	4	12	0	0	0	0	4	95	0	95
+right	+	other	cb_intrinsic		IB068	IB068	acetylcholine	46	1	12	0	0	0	0	1	94	0	94
+right	+	LAL	cb_intrinsic		LAL029_a	LAL028,LAL029	acetylcholine	47	1	12	0	0	0	0	1	92	0	92
+right	+	LAL	cb_intrinsic		LAL029_e	LAL028,LAL029	acetylcholine	48	1	12	0	0	0	0	1	92	0	92
+right	+	LAL	cb_intrinsic		LAL170	LAL170	acetylcholine	49	2	12	0.229166667	0.175432366	0	0.5	2	91	0	91
+right	+	descending	descending_neuron		DNde003	DNde003	acetylcholine	50	2	12	0	0	0	0	2	91	0	91
+right	+	descending	descending_neuron		DNg75	DNg75	acetylcholine	51	1	12	0.375	0.25	0	0.75	1	83	0	83
+right	+	LAL	cb_intrinsic		LAL171	LAL171,LAL172	acetylcholine	52	1	12	0.25	0.184637236	0	0.5	1	82	0	82
+right	+	other	cb_intrinsic		PVLP141	PVLP141	acetylcholine	53	1	12	0.895833333	0.391069822	0.25	1.5	0	81	0	0
+right	+	other	cb_intrinsic		PVLP201m_b		acetylcholine	54	1	12	0	0	0	0	1	80	0	80
+right	+	other	cb_intrinsic		CRE015	CRE015	acetylcholine	55	1	12	0	0	0	0	1	78	0	78
+right	+	LAL	cb_intrinsic		LAL024	LAL024	acetylcholine	56	1	12	0	0	0	0	1	77	0	77
+right	+	other	cb_intrinsic		AVLP746m		acetylcholine	57	6	12	0	0	0	0	6	77	0	77
+right	+	LAL	cb_intrinsic		LAL013	LAL013	acetylcholine	58	1	12	0.0416666667	0.097312368	0	0.25	1	76	0	76
+right	+	other	cb_intrinsic		PLP301m		acetylcholine	59	4	12	0	0	0	0	4	75	0	75
+right	+	LAL	cb_intrinsic		LAL029_b	LAL028,LAL029	acetylcholine	60	1	12	0	0	0	0	1	74	0	74
+right	+	LAL	cb_intrinsic		LAL030_a	LAL030b	acetylcholine	61	2	12	0.59375	0.320355804	0	1.25	0	74	0	0
+right	+	other	cb_intrinsic		PLP012	PLP012	acetylcholine	62	1	12	0.729166667	0.405338429	0	1.5	0	74	0	0
+right	+	other	cb_intrinsic		VES078	VES078	acetylcholine	63	1	12	0	0	0	0	1	74	0	74
+right	+	other	cb_intrinsic		PS261	PS261,CB0295	acetylcholine	64	2	12	0.78125	0.488867546	0	1.75	0	73	0	0
+right	+	LAL	cb_intrinsic		LAL029_d	LAL028,LAL029	acetylcholine	65	1	12	0	0	0	0	1	71	0	71
+right	+	other	cb_intrinsic		CB2551b	CB2551b	acetylcholine	66	2	12	0.0208333333	0.048656184	0	0.125	2	71	0	71
+right	+	other	cb_intrinsic		AVLP299_d	AVLP299_c	acetylcholine	67	2	12	0	0	0	0	2	68	0	68
+right	+	other	cb_intrinsic		AVLP706m		acetylcholine	68	3	12	0	0	0	0	3	68	0	68
+right	+	other	cb_intrinsic		SAD006	SAD005,SAD006	acetylcholine	69	2	12	0	0	0	0	2	68	0	68
+right	+	LAL	cb_intrinsic		LAL026_b	CB2418,LAL026	acetylcholine	70	1	12	0	0	0	0	1	66	0	66
+right	+	LAL	cb_intrinsic		LAL172	LAL171,LAL172	acetylcholine	71	1	12	0.1875	0.15539539	0	0.5	1	66	0	66
+right	+	descending	descending_neuron		DNa13	DNa13	acetylcholine	72	2	12	1	0.84106264	0	2.5	0	66	0	0
+right	+	descending	descending_neuron		DNa06	DNa06	acetylcholine	73	1	12	0.645833333	0.391069822	0	1.25	0	65	0	0
+right	+	LAL	cb_intrinsic		LAL025	LAL025	acetylcholine	74	2	12	0	0	0	0	2	60	0	60
+right	+	LAL	cb_intrinsic		LAL027	AOTU015b,LAL027	acetylcholine	75	1	12	0	0	0	0	1	60	0	60
+right	+	LAL	cb_intrinsic		LAL157	LAL157	acetylcholine	76	1	12	0.9375	0.60419932	0	2	0	60	0	0
+right	+	other	cb_intrinsic		CL327	CL327	acetylcholine	77	1	12	0	0	0	0	1	60	0	60
+right	+	LAL	cb_intrinsic		LAL026_a	CB2418,LAL026	acetylcholine	78	1	12	0	0	0	0	1	59	0	59
+right	+	other	cb_intrinsic		GNG569	CB0132	acetylcholine	79	1	12	0	0	0	0	1	59	0	59
+right	+	LAL	cb_intrinsic		LAL029_c	LAL028,LAL029	acetylcholine	80	1	12	0	0	0	0	1	58	0	58
+right	+	other	cb_intrinsic		PVLP203m		acetylcholine	81	4	12	0	0	0	0	4	58	0	58
+right	+	other	cb_intrinsic		WED069	WED069	acetylcholine	82	1	12	0	0	0	0	1	58	0	58
+right	+	ascending	ascending_neuron		AN08B057	AN_GNG_LAL_1	acetylcholine	83	1	12	0	0	0	0	1	56	0	56
+right	+	other	cb_intrinsic		PVLP213m		acetylcholine	84	2	12	0	0	0	0	2	56	0	56
+right	+	LAL	cb_intrinsic		LAL173	LAL173,LAL174	acetylcholine	85	2	12	0.0208333333	0.0721687836	0	0.25	2	52	0	52
+right	+	other	cb_intrinsic		AOTU005	AOTUv3B_P02	acetylcholine	86	1	12	0	0	0	0	1	51	0	51
+right	+	other	cb_intrinsic		CB3098	CB3098	acetylcholine	87	1	12	0	0	0	0	1	51	0	51
+right	+	other	cb_intrinsic		CL322	CL322	acetylcholine	88	1	12	0.0625	0.113066754	0	0.25	1	51	0	51
+right	+	other	cb_intrinsic		PS020	PS020	acetylcholine	89	1	12	0	0	0	0	1	50	0	50
+right	+	other	cb_intrinsic		IB076	IB076	acetylcholine	90	2	12	0	0	0	0	2	49	0	49
+right	+	other	cb_intrinsic			CB1378,CB3114	acetylcholine	91	2	12	0.0208333333	0.048656184	0	0.125	2	49	0	49
+right	+	LAL	cb_intrinsic		LAL030_b	LAL030d	acetylcholine	92	2	12	0.3125	0.17271232	0	0.625	1	47	0	25
+right	+	LAL	cb_intrinsic		LAL196	LAL196	acetylcholine	93	3	12	0.00694444444	0.0240562612	0	0.0833333333	3	47	0	47
+right	+	other	cb_intrinsic		AOTU027	AOTU027	acetylcholine	94	1	12	0	0	0	0	1	47	0	47
+right	+	LAL	cb_intrinsic		LAL021	LAL021	acetylcholine	95	4	12	0	0	0	0	4	46	0	46
+right	+	other	cb_intrinsic		VES007	VES007	acetylcholine	96	1	12	0.0833333333	0.123091491	0	0.25	1	46	0	46
+right	+	other	cb_intrinsic		WED125	WED125	acetylcholine	97	2	12	0	0	0	0	2	45	0	45
+right	+	other	cb_intrinsic		WED072	WED072	acetylcholine	98	3	12	0	0	0	0	3	44	0	44
+right	+	descending	descending_neuron		DNae001	DNae001	acetylcholine	99	1	12	0	0	0	0	1	43	0	43
+right	+	other	cb_intrinsic		CRE014	CB1721	acetylcholine	100	2	12	0	0	0	0	2	42	0	42
+right	+	other	cb_intrinsic		PS022	PS022	acetylcholine	101	2	12	0	0	0	0	2	42	0	42
+right	+	other	cb_intrinsic		PVLP209m		acetylcholine	102	4	12	0	0	0	0	4	42	0	42
+right	+	descending	descending_neuron		DNg09_a	DNg09	acetylcholine	103	3	12	0	0	0	0	3	40	0	40
+right	+	other	cb_intrinsic		PVLP202m		acetylcholine	104	3	12	0	0	0	0	3	40	0	40
+right	+	other	cb_intrinsic		CB0356	CB0356	acetylcholine	105	1	12	0.145833333	0.167139481	0	0.5	1	39	0	39
+right	+	other	cb_intrinsic		PS018_b	PS018b	acetylcholine	106	1	12	0	0	0	0	1	38	0	38
+right	+	other	cb_intrinsic		PVLP214m		acetylcholine	107	5	12	0	0	0	0	5	38	0	38
+right	+	other	cb_intrinsic		SAD007	SAD007a	acetylcholine	108	1	12	0	0	0	0	1	38	0	38
+right	+	other	cb_intrinsic		AOTU026	AOTU026	acetylcholine	109	1	12	0	0	0	0	1	37	0	37
+right	+	other	cb_intrinsic		PS026	PS026	acetylcholine	110	2	12	0	0	0	0	2	37	0	37
+right	+	other	visual_projection		HSS	HSS	acetylcholine	111	1	12	0	0	0	0	1	36	0	36
+right	+	LAL	cb_intrinsic		LAL035	LAL035	acetylcholine	112	2	12	0.260416667	0.188130254	0	0.5	2	34	0	34
+right	+	other	cb_intrinsic		AVLP721m		acetylcholine	113	2	12	0	0	0	0	2	33	0	33
+right	+	other	cb_intrinsic		PS209	PS209c	acetylcholine	114	2	12	0	0	0	0	2	32	0	32
+right	+	other	cb_intrinsic		GNG532	CB0362	acetylcholine	115	1	12	0	0	0	0	1	31	0	31
+right	+	LAL	cb_intrinsic		LAL204	CB0100	acetylcholine	116	1	12	0	0	0	0	1	30	0	30
+right	+	other	cb_intrinsic		CB0297	CB0297	acetylcholine	117	1	12	0	0	0	0	1	30	0	30
+right	+	LAL	cb_intrinsic		LAL030_a	LAL030c	acetylcholine	118	1	12	0.541666667	0.334278962	0	1.25	0	29	0	0
+right	+	ascending	ascending_neuron		AN10B021	AN_IPS_GNG_7	acetylcholine	119	1	12	0	0	0	0	1	29	0	29
+right	+	other	cb_intrinsic		AVLP299_c	AVLP299_a	acetylcholine	120	1	12	0	0	0	0	1	29	0	29
+right	+	other	cb_intrinsic		AVLP316	AVLP316	acetylcholine	121	3	12	0	0	0	0	3	29	0	29
+right	+	other	cb_intrinsic		GNG494	CB0603	acetylcholine	122	1	12	0	0	0	0	1	29	0	29
+right	+	LAL	cb_intrinsic		LAL003	LAL003,LAL044	acetylcholine	123	2	12	0	0	0	0	2	28	0	28
+right	+	LAL	cb_intrinsic		LAL144	LAL144b	acetylcholine	124	3	12	2.0625	0.471571893	1.58333333	3.33333333	0	27	0	0
+right	+	other	cb_intrinsic		AVLP370_a	AVLP370a	acetylcholine	125	1	12	0.0416666667	0.144337567	0	0.5	1	27	0	27
+right	+	other	cb_intrinsic		GNG307	CB0045	acetylcholine	126	2	12	2.26041667	0.850231141	0.875	3.75	0	27	0	0
+right	+	other	cb_intrinsic		PS019	PS019	acetylcholine	127	2	12	0.239583333	0.268932725	0	0.875	2	26	0	26
+right	+	LAL	cb_intrinsic		LAL012	LAL012	acetylcholine	128	1	12	0	0	0	0	1	25	0	25
+right	+	descending	descending_neuron		DNp57	DNp57	acetylcholine	129	1	12	2.77083333	0.888425147	1.5	4.25	0	25	0	0
+right	+	other	cb_intrinsic		PS209	PS209d	acetylcholine	130	1	12	0	0	0	0	1	25	0	25
+right	+	LAL	cb_intrinsic		LAL015	LAL015	acetylcholine	131	1	12	0.6875	0.523591183	0	2	0	23	0	0
+right	+	other	cb_intrinsic		AVLP299_d		acetylcholine	132	1	12	0	0	0	0	1	23	0	23
+right	+	other	cb_intrinsic		PVLP201m_a		acetylcholine	133	1	12	0	0	0	0	1	23	0	23
+right	+	other	cb_intrinsic		VES077	VES077	acetylcholine	134	1	12	0	0	0	0	1	23	0	23
+right	+	other	cb_intrinsic		AOTU016_c	CB0007,CB0739	acetylcholine	135	2	12	0	0	0	0	2	22	0	22
+right	+	other	visual_projection		HSE	HSE	acetylcholine	136	1	12	0	0	0	0	1	22	0	22
+right	+	ascending	ascending_neuron		ANXXX131	AN_GNG_IPS_6	acetylcholine	137	1	12	0.0208333333	0.0721687836	0	0.25	1	21	0	21
+right	+	other	cb_intrinsic		AVLP285	CB4166	acetylcholine	138	1	12	0	0	0	0	1	21	0	21
+right	+	other	visual_projection		H2	H2	acetylcholine	139	1	12	0	0	0	0	1	21	0	21
+right	+	LAL	cb_intrinsic		LAL014	LAL014	acetylcholine	140	1	12	1.35416667	1.13045814	0	3.75	0	20	0	0
+right	+	other	cb_intrinsic		CB2497	CB2497	acetylcholine	141	2	12	0	0	0	0	2	20	0	20
+right	+	other	cb_intrinsic		CB3376	CB3376	acetylcholine	142	2	12	0.03125	0.0776976951	0	0.25	2	20	0	20
+right	+	other	cb_intrinsic		SIP022	SIP022	acetylcholine	143	1	12	1.04166667	0.552199459	0	2.25	0	20	0	0
+right	+	LAL	cb_intrinsic		LAL030_b	LAL030a	acetylcholine	144	1	12	0.5625	0.322014257	0	1.25	0	19	0	0
+right	+	descending	descending_neuron		DNae010	DNae010	acetylcholine	145	1	12	1.41666667	1.01876336	0	3.5	0	19	0	0
+right	+	descending	descending_neuron		DNpe023	DNpe023	acetylcholine	146	2	12	2.21875	1.46563378	0.125	4.625	0	19	0	0
+right	+	other	cb_intrinsic		AOTU002_a	CB2070	acetylcholine	147	2	12	0	0	0	0	2	19	0	19
+right	+	other	cb_intrinsic		AVLP749m		acetylcholine	148	4	12	0	0	0	0	4	19	0	19
+right	+	other	cb_intrinsic		GNG548	CB0226	acetylcholine	149	1	12	0	0	0	0	1	19	0	19
+right	+	other	visual_projection		LoVP18	LTe64	acetylcholine	150	3	12	0	0	0	0	3	19	0	19
+right	+	LAL	cb_intrinsic		LAL181	LAL181	acetylcholine	151	1	12	0	0	0	0	1	18	0	18
+right	+	other	cb_intrinsic		AVLP752m		acetylcholine	152	3	12	0	0	0	0	3	18	0	18
+right	+	other	cb_intrinsic		PS221	PS221	acetylcholine	153	3	12	0.444444444	0.341441784	0	1	2	18	0	12
+right	+	other	cb_intrinsic		pC1_15c		acetylcholine	154	2	12	0	0	0	0	2	18	0	18
+right	+	ascending	ascending_neuron		AN09B012	AN_AVLP_PVLP_9	acetylcholine	155	1	12	0	0	0	0	1	16	0	16
+right	+	descending	descending_neuron		DNg88	DNg88	acetylcholine	156	1	12	0.0625	0.113066754	0	0.25	1	16	0	16
+right	+	other	cb_intrinsic		PLP300m		acetylcholine	157	2	12	0	0	0	0	2	16	0	16
+right	+	other	cb_intrinsic		PS231	PS231	acetylcholine	158	2	12	0	0	0	0	2	16	0	16
+right	+	other	cb_intrinsic		pC1_17a		acetylcholine	159	2	12	0	0	0	0	2	16	0	16
+right	+	LAL	cb_intrinsic		LAL135	LAL135	acetylcholine	160	1	12	0	0	0	0	1	15	0	15
+right	+	LAL	cb_intrinsic		LAL186	LAL186	acetylcholine	161	1	12	0	0	0	0	1	15	0	15
+right	+	other	cb_intrinsic		AOTU002_c		acetylcholine	162	1	12	0	0	0	0	1	15	0	15
+right	+	other	cb_intrinsic		VES005	VES005	acetylcholine	163	1	12	1.1875	0.303857772	0.75	1.75	0	15	0	0
+right	+	sensory	vnc_sensory	mechanosensory_proprioceptive	SNpp45		acetylcholine	164	8	12	0	0	0	0	8	15	0	15
+right	+	LAL	cb_intrinsic		LAL019	LAL019	acetylcholine	165	2	12	0	0	0	0	2	14	0	14
+right	+	descending	descending_neuron		pIP1		acetylcholine	166	1	12	0	0	0	0	1	14	0	14
+right	+	other	cb_intrinsic		CB1852	CB1852	acetylcholine	167	4	12	0	0	0	0	4	14	0	14
+right	+	other	cb_intrinsic		CB4105	CB4105	acetylcholine	168	3	12	0	0	0	0	3	14	0	14
+right	+	other	cb_intrinsic		ICL002m		acetylcholine	169	1	12	0	0	0	0	1	14	0	14
+right	+	other	visual_projection		LC19	LC19	acetylcholine	170	3	12	0	0	0	0	3	14	0	14
+right	+	LAL	cb_intrinsic		LAL136_a	CB2341	acetylcholine	171	2	12	0	0	0	0	2	13	0	13
+right	+	LAL	cb_intrinsic		LAL136_b	CB1355	acetylcholine	172	2	12	0	0	0	0	2	13	0	13
+right	+	other	cb_intrinsic		CB2117	CB2117	acetylcholine	173	3	12	0.00694444444	0.0240562612	0	0.0833333333	3	13	0	13
+right	+	other	cb_intrinsic		CL321	CL321	acetylcholine	174	1	12	0	0	0	0	1	13	0	13
+right	+	other	cb_intrinsic		IB023	IB023	acetylcholine	175	1	12	0.520833333	0.53786545	0	1.75	0	13	0	0
+right	+	other	cb_intrinsic		SAD008	SAD008c	acetylcholine	176	1	12	0	0	0	0	1	13	0	13
+right	+	other	visual_projection		HSN	HSN	acetylcholine	177	1	12	0	0	0	0	1	13	0	13
+right	+	LAL	cb_intrinsic		LAL145	LAL145	acetylcholine	178	2	12	0	0	0	0	2	12	0	12
+right	+	ascending	ascending_neuron		AN08B020		acetylcholine	179	2	12	0	0	0	0	2	12	0	12
+right	+	other	cb_intrinsic		CB4166	CB4166	acetylcholine	180	1	12	0	0	0	0	1	12	0	12
+right	+	other	cb_intrinsic		GNG583	CB0065	acetylcholine	181	2	12	0	0	0	0	2	12	0	12
+right	+	other	cb_intrinsic		PS021	PS021	acetylcholine	182	1	12	0	0	0	0	1	12	0	12
+right	+	other	cb_intrinsic		PS234	PS234	acetylcholine	183	1	12	0	0	0	0	1	12	0	12
+right	+	other	cb_intrinsic		PS239	PS239	acetylcholine	184	2	12	0.229166667	0.286204261	0	0.75	2	12	0	12
+right	+	other	cb_intrinsic		WED124	WED124	acetylcholine	185	1	12	0	0	0	0	1	12	0	12
+right	+	LAL	cb_intrinsic		LAL023	LAL023	acetylcholine	186	2	12	0.604166667	0.300725134	0	1.25	0	11	0	0
+right	+	other	cb_intrinsic		AOTU018	AOTU018,AOTU031	acetylcholine	187	2	12	0	0	0	0	2	11	0	11
+right	+	other	cb_intrinsic		AVLP718m		acetylcholine	188	1	12	0	0	0	0	1	11	0	11
+right	+	other	cb_intrinsic		SIP004	AOTUv3B_P06	acetylcholine	189	1	12	0.0833333333	0.123091491	0	0.25	1	11	0	11
+right	+	other	cb_intrinsic		AOTU017	CB1294	acetylcholine	190	1	12	0	0	0	0	1	10	0	10
+right	+	other	cb_intrinsic		GNG285	CB0581	acetylcholine	191	1	12	1.89583333	0.800981879	0.75	3.25	0	10	0	0
+right	+	other	cb_intrinsic		GNG580	CB0080	acetylcholine	192	1	12	0	0	0	0	1	10	0	10
+right	+	other	cb_intrinsic		PS025	PS025	acetylcholine	193	1	12	0	0	0	0	1	10	0	10
+right	+	other	cb_intrinsic		PVLP201m_d		acetylcholine	194	1	12	0	0	0	0	1	10	0	10
+right	+	other	cb_intrinsic		SIP108m		acetylcholine	195	2	12	0	0	0	0	2	10	0	10
+right	+	descending	descending_neuron		DNp09	DNp09	acetylcholine	196	1	12	0.125	0.168549966	0	0.5	1	9	0	9
+right	+	other	cb_intrinsic		CB1131	CB1131	acetylcholine	197	2	12	0	0	0	0	2	9	0	9
+right	+	other	cb_intrinsic		PVLP138	PVLP138	acetylcholine	198	1	12	0.0208333333	0.0721687836	0	0.25	1	9	0	9
+right	+	other	cb_intrinsic		SCL001m		acetylcholine	199	3	12	0	0	0	0	3	9	0	9
+right	+	other	cb_intrinsic		SIP111m		acetylcholine	200	1	12	0	0	0	0	1	9	0	9
+right	+	LAL	cb_intrinsic		LAL117	LAL117	acetylcholine	201	3	12	0.291666667	0.208711777	0	0.583333333	2	8	0	7
+right	+	ascending	ascending_neuron		ANXXX218	AN_GNG_WED_1	acetylcholine	202	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		CB0244	CB0244	acetylcholine	203	1	12	0.520833333	0.310028102	0	1.25	0	8	0	0
+right	+	other	cb_intrinsic		CB1956	CB1956	acetylcholine	204	3	12	0	0	0	0	3	8	0	8
+right	+	other	cb_intrinsic		CB2093	CB2093	acetylcholine	205	1	12	0.604166667	0.376260508	0	1.25	0	8	0	0
+right	+	other	cb_intrinsic		CB2985	CB2985	acetylcholine	206	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		CB3127	CB3127	acetylcholine	207	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		CB3469	CB3469	acetylcholine	208	2	12	0	0	0	0	2	8	0	8
+right	+	other	cb_intrinsic		GNG512	CB0508	acetylcholine	209	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		PLP245	PLP245	acetylcholine	210	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		PS029	PS029	acetylcholine	211	1	12	1.20833333	0.877971146	0	3	0	8	0	0
+right	+	other	cb_intrinsic		PS233	PS233	acetylcholine	212	4	12	0.00520833333	0.0180421959	0	0.0625	4	8	0	8
+right	+	other	cb_intrinsic		SIP110m_a		acetylcholine	213	1	12	0	0	0	0	1	8	0	8
+right	+	other	cb_intrinsic		SIP110m_b		acetylcholine	214	2	12	0	0	0	0	2	8	0	8
+right	+	other	vnc_intrinsic		IN04B074		acetylcholine	215	5	12	0.00416666667	0.0144337567	0	0.05	5	8	0	8
+right	+	ascending	ascending_neuron		AN18B022	AN_multi_36	acetylcholine	216	1	12	0	0	0	0	1	7	0	7
+right	+	descending	descending_neuron		DNge124	DNge124	acetylcholine	217	1	12	0.0625	0.15539539	0	0.5	1	7	0	7
+right	+	descending	descending_neuron		MDN	MDN	acetylcholine	218	2	12	2.04166667	1.34029904	0	4.125	0	7	0	0
+right	+	other	cb_intrinsic		AOTU002_c	CB1080	acetylcholine	219	1	12	0	0	0	0	1	7	0	7
+right	+	other	cb_intrinsic		AVLP709m		acetylcholine	220	3	12	0	0	0	0	3	7	0	7
+right	+	other	cb_intrinsic		CL310	CL310	acetylcholine	221	2	12	0	0	0	0	2	7	0	7
+right	+	other	cb_intrinsic		GNG563	CB0170	acetylcholine	222	1	12	0	0	0	0	1	7	0	7
+right	+	other	cb_intrinsic		PS042	CB1270	acetylcholine	223	1	12	0.0416666667	0.097312368	0	0.25	1	7	0	7
+right	+	other	cb_intrinsic		PS208	PS208b	acetylcholine	224	2	12	0	0	0	0	2	7	0	7
+right	+	other	cb_intrinsic		PS232	PS232	acetylcholine	225	1	12	2.64583333	1.68029466	0	5.5	0	7	0	0
+right	+	other	cb_intrinsic		aIPg1	CB2131	acetylcholine	226	4	12	0	0	0	0	4	7	0	7
+right	+	other	vnc_intrinsic		IN04B081		acetylcholine	227	6	12	0	0	0	0	6	7	0	7
+right	+	LAL	cb_intrinsic		LAL030d	LAL030d	acetylcholine	228	1	12	0	0	0	0	1	6	0	6
+right	+	LAL	cb_intrinsic		LAL152	LAL152	acetylcholine	229	1	12	0	0	0	0	1	6	0	6
+right	+	ascending	ascending_neuron		AN08B026	AN_multi_57	acetylcholine	230	1	12	0	0	0	0	1	6	0	6
+right	+	descending	descending_neuron		DNae008	DNae008	acetylcholine	231	1	12	0	0	0	0	1	6	0	6
+right	+	descending	descending_neuron		DNg09_b	DNg09	acetylcholine	232	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		AVLP299_a	AVLP299_a	acetylcholine	233	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		GNG442	CB1264	acetylcholine	234	3	12	0.00694444444	0.0240562612	0	0.0833333333	3	6	0	6
+right	+	other	cb_intrinsic		IB069	IB069	acetylcholine	235	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		PS024	PS024	acetylcholine	236	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		PS240	PS240,PS264	acetylcholine	237	2	12	0	0	0	0	2	6	0	6
+right	+	other	cb_intrinsic		PVLP204m		acetylcholine	238	2	12	0	0	0	0	2	6	0	6
+right	+	other	cb_intrinsic		PVLP206m		acetylcholine	239	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		SAD008	SAD008b	acetylcholine	240	1	12	0	0	0	0	1	6	0	6
+right	+	other	cb_intrinsic		pC1_10c		acetylcholine	241	1	12	0	0	0	0	1	6	0	6
+right	+	LAL	cb_intrinsic		LAL179	CB0220,LAL179b	acetylcholine	242	1	12	0	0	0	0	1	5	0	5
+right	+	PFL	cb_intrinsic	CX	PFL2	PFL2	acetylcholine	243	4	12	0.00520833333	0.0180421959	0	0.0625	4	5	0	5
+right	+	ascending	ascending_neuron		AN07B035	AN_IPS_WED_1	acetylcholine	244	1	12	0.666666667	0.503773638	0	1.75	0	5	0	0
+right	+	ascending	ascending_neuron		AN08B099_g	AN_GNG_159	acetylcholine	245	2	12	0.125	0.106600358	0	0.25	2	5	0	5
+right	+	ascending	ascending_neuron		AN10B018	AN_multi_58	acetylcholine	246	1	12	0.3125	0.322014257	0	1	1	5	0	5
+right	+	descending	descending_neuron		DNa01	DNa01	acetylcholine	247	1	12	0.0625	0.113066754	0	0.25	1	5	0	5
+right	+	descending	descending_neuron		DNa15	DNa15	acetylcholine	248	1	12	0.166666667	0.221906341	0	0.5	1	5	0	5
+right	+	descending	descending_neuron		aSP22	aSP22	acetylcholine	249	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic	ALIN	ALIN3	ALIN3	acetylcholine	250	2	12	17.9791667	0.198240365	17.625	18.375	1	5	0	2
+right	+	other	cb_intrinsic		CB2896	CB2896	acetylcholine	251	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic		GNG499	CB0595	acetylcholine	252	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic		PS010	PS010	acetylcholine	253	1	12	0.458333333	0.3667011	0	1	1	5	0	5
+right	+	other	cb_intrinsic		PS047_a	PS047a	acetylcholine	254	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic		PS220	PS220	acetylcholine	255	2	12	1.22916667	0.7902699	0	2.75	0	5	0	0
+right	+	other	cb_intrinsic		PS274	PS274	acetylcholine	256	1	12	1.33333333	0.468718433	0.5	1.75	0	5	0	0
+right	+	other	cb_intrinsic		SIP024	SIP024b	acetylcholine	257	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic		WED127	WED127	acetylcholine	258	1	12	0	0	0	0	1	5	0	5
+right	+	other	cb_intrinsic			CB1045,CB1588	acetylcholine	259	2	12	0	0	0	0	2	5	0	5
+right	+	other	visual_projection		LT82a	LT82	acetylcholine	260	1	12	0	0	0	0	1	5	0	5
+right	+	other	visual_projection		LoVP93	LCe06	acetylcholine	261	2	12	0	0	0	0	2	5	0	5
+right	+	other	vnc_intrinsic		IN03A047		acetylcholine	262	2	12	0.364583333	0.359364707	0	1.25	1	5	0	3
+right	+	LAL	cb_intrinsic		LAL159	LAL159	acetylcholine	263	2	12	2.66666667	1.30158703	0.375	4.875	0	4	0	0
+right	+	LAL	cb_intrinsic		LAL165	LAL165	acetylcholine	264	1	12	0	0	0	0	1	4	0	4
+right	+	ascending	ascending_neuron		AN06B011	AN_multi_10	acetylcholine	265	1	12	0.520833333	0.270906167	0	1	0	4	0	0
+right	+	ascending	ascending_neuron		AN09B002	AN_AVLP_PVLP_2,AN_AVLP_PVLP_7	acetylcholine	266	1	12	0	0	0	0	1	4	0	4
+right	+	descending	descending_neuron		DNg04	DNg04	acetylcholine	267	2	12	0.864583333	0.66027356	0	2.25	0	4	0	0
+right	+	descending	descending_neuron		DNg97	DNg97	acetylcholine	268	1	12	0.5	0.533001791	0	1.5	0	4	0	0
+right	+	descending	descending_neuron		DNpe013	DNpe013	acetylcholine	269	1	12	1.85416667	0.694608566	1	3	0	4	0	0
+right	+	other	cb_intrinsic		AOTU006	AOTUv3B_P01	acetylcholine	270	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		AVLP713m		acetylcholine	271	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		CB1550	CB1550	acetylcholine	272	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		CB1688	CB1688	acetylcholine	273	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		CB2846	CB2846	acetylcholine	274	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		CRE011	CRE011	acetylcholine	275	2	12	4.72916667	1.16510989	3.375	7.625	0	4	0	0
+right	+	other	cb_intrinsic		PVLP114	PVLP114	acetylcholine	276	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		SAD007	SAD007c	acetylcholine	277	1	12	0	0	0	0	1	4	0	4
+right	+	other	cb_intrinsic		VES205m		acetylcholine	278	2	12	0	0	0	0	2	4	0	4
+right	+	other	visual_projection		LT82b	LT82	acetylcholine	279	1	12	0	0	0	0	1	4	0	4
+right	+	other	vnc_intrinsic		IN03A010		acetylcholine	280	1	12	0.1875	0.15539539	0	0.5	1	4	0	4
+right	+	other	vnc_intrinsic		IN12A003		acetylcholine	281	2	12	0.104166667	0.104355889	0	0.25	2	4	0	4
+right	+	LAL	cb_intrinsic		LAL194	LAL194	acetylcholine	282	1	12	0	0	0	0	1	3	0	3
+right	+	LAL	cb_intrinsic		LAL198	LAL198	acetylcholine	283	1	12	0.1875	0.241326825	0	0.75	1	3	0	3
+right	+	ascending	ascending_neuron		AN07B035	AN_IPS_GNG_3	acetylcholine	284	1	12	0	0	0	0	1	3	0	3
+right	+	ascending	ascending_neuron		AN08B022	AN_multi_45	acetylcholine	285	1	12	0	0	0	0	1	3	0	3
+right	+	ascending	ascending_neuron		AN08B026	AN_multi_52	acetylcholine	286	1	12	0	0	0	0	1	3	0	3
+right	+	descending	descending_neuron		DNg13	DNg13	acetylcholine	287	1	12	0.479166667	0.405338429	0	1.5	1	3	0	3
+right	+	descending	descending_neuron		DNge113	DNge113	acetylcholine	288	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		AOTU002_b	CB1080	acetylcholine	289	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		AOTU008	AOTU008	acetylcholine	290	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		AOTU016_b	CB0007,CB0739	acetylcholine	291	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		AVLP716m		acetylcholine	292	2	12	0	0	0	0	2	3	0	3
+right	+	other	cb_intrinsic		CB0285	CB0285	acetylcholine	293	1	12	0.208333333	0.234359217	0	0.75	1	3	0	3
+right	+	other	cb_intrinsic		CB1268	CB1268	acetylcholine	294	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		CB1487	CB1487	acetylcholine	295	2	12	0	0	0	0	2	3	0	3
+right	+	other	cb_intrinsic		CB2000	CB2000	acetylcholine	296	2	12	0.447916667	0.303662929	0	0.875	1	3	0	2
+right	+	other	cb_intrinsic		CB2127	CB2127	acetylcholine	297	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		CB2270	CB2270	acetylcholine	298	2	12	0.614583333	0.343189971	0	1	1	3	0	2
+right	+	other	cb_intrinsic		CB2347	CB2347	acetylcholine	299	1	12	0.583333333	0.342672208	0	1	0	3	0	0
+right	+	other	cb_intrinsic		CB4102	CB4102	acetylcholine	300	2	12	0	0	0	0	2	3	0	3
+right	+	other	cb_intrinsic		GNG390	CB2551a	acetylcholine	301	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		PLP221	PLP221	acetylcholine	302	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		PS031	PS031	acetylcholine	303	1	12	0.583333333	0.503773638	0	1.5	0	3	0	0
+right	+	other	cb_intrinsic		PS042	CB1766	acetylcholine	304	1	12	1.10416667	0.77208641	0	2.75	0	3	0	0
+right	+	other	cb_intrinsic		PS252	PS252	acetylcholine	305	2	12	0	0	0	0	2	3	0	3
+right	+	other	cb_intrinsic		PVLP217m		acetylcholine	306	2	12	0	0	0	0	2	3	0	3
+right	+	other	cb_intrinsic		SAD007	SAD007b	acetylcholine	307	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		SMP184	SMP184	acetylcholine	308	1	12	0.104166667	0.128732163	0	0.25	1	3	0	3
+right	+	other	cb_intrinsic		VES059	VES059	acetylcholine	309	1	12	0.1875	0.113066754	0	0.25	1	3	0	3
+right	+	other	cb_intrinsic		WED020_b	WED020_b	acetylcholine	310	1	12	0.583333333	0.358870281	0	1.25	0	3	0	0
+right	+	other	cb_intrinsic		pC1_14a		acetylcholine	311	1	12	0	0	0	0	1	3	0	3
+right	+	other	cb_intrinsic		pC1_16a		acetylcholine	312	1	12	0	0	0	0	1	3	0	3
+right	+	other	visual_projection		LoVP92		acetylcholine	313	2	12	0	0	0	0	2	3	0	3
+right	+	other	vnc_intrinsic		IN08B087		acetylcholine	314	2	12	0.135416667	0.124525615	0	0.375	2	3	0	3
+right	+	LAL	cb_intrinsic		LAL009	LAL009	acetylcholine	315	1	12	0.0625	0.113066754	0	0.25	1	2	0	2
+right	+	LAL	cb_intrinsic		LAL016	LAL016	acetylcholine	316	1	12	1.72916667	1.07902699	0.25	4	0	2	0	0
+right	+	LAL	cb_intrinsic		LAL020	LAL020	acetylcholine	317	1	12	0	0	0	0	1	2	0	2
+right	+	LAL	cb_intrinsic		LAL119	LAL119	acetylcholine	318	1	12	0	0	0	0	1	2	0	2
+right	+	LAL	cb_intrinsic		LAL155	LAL155	acetylcholine	319	2	12	1.65625	0.893672517	0.25	3.375	0	2	0	0
+right	+	LAL	cb_intrinsic		LAL169	LAL169	acetylcholine	320	1	12	0	0	0	0	1	2	0	2
+right	+	LAL	cb_intrinsic		LAL183	LAL183	acetylcholine	321	1	12	0.0208333333	0.0721687836	0	0.25	1	2	0	2
+right	+	LAL	cb_intrinsic		LAL185	LAL185	acetylcholine	322	2	12	0	0	0	0	2	2	0	2
+right	+	ascending	ascending_neuron		AN09B011	AN_multi_20	acetylcholine	323	1	12	0	0	0	0	1	2	0	2
+right	+	ascending	ascending_neuron		AN19B102		acetylcholine	324	1	12	0	0	0	0	1	2	0	2
+right	+	ascending	ascending_neuron		ANXXX094	AN_multi_47	acetylcholine	325	1	12	0	0	0	0	1	2	0	2
+right	+	descending	descending_neuron		DNa04	DNa04	acetylcholine	326	1	12	0.166666667	0.162834737	0	0.5	1	2	0	2
+right	+	descending	descending_neuron		DNa16	DNa16	acetylcholine	327	1	12	0.5	0.384353057	0	1	0	2	0	0
+right	+	descending	descending_neuron		DNg101	DNg101	acetylcholine	328	1	12	0	0	0	0	1	2	0	2
+right	+	descending	descending_neuron		DNg35	DNg35	acetylcholine	329	1	12	0.854166667	0.432465623	0.25	1.75	0	2	0	0
+right	+	descending	descending_neuron		DNge148	DNge148	acetylcholine	330	1	12	0	0	0	0	1	2	0	2
+right	+	descending	descending_neuron		DNp26	DNp26	acetylcholine	331	1	12	1.875	1.06333523	0.25	3.5	0	2	0	0
+right	+	other	cb_intrinsic	MBON	MBON27	MBON27	acetylcholine	332	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		AOTU002_b	CB4184	acetylcholine	333	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		AOTU007	AOTU007	acetylcholine	334	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		AVLP299_b	AVLP299_b	acetylcholine	335	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		AVLP501	AVLP501	acetylcholine	336	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		AVLP567	AVLP567	acetylcholine	337	2	12	0	0	0	0	2	2	0	2
+right	+	other	cb_intrinsic		AVLP711m		acetylcholine	338	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB0675	CB0675	acetylcholine	339	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB1222	CB1222	acetylcholine	340	1	12	1.14583333	0.607325857	0.25	2	0	2	0	0
+right	+	other	cb_intrinsic		CB1883	CB1883	acetylcholine	341	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB1977	CB1977	acetylcholine	342	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB2143	CB2143	acetylcholine	343	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB3441	CB3441	acetylcholine	344	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		CB4106	CB4106	acetylcholine	345	2	12	0	0	0	0	2	2	0	2
+right	+	other	cb_intrinsic		GNG667	CB0655	acetylcholine	346	1	12	1.08333333	0.430820218	0.5	2	0	2	0	0
+right	+	other	cb_intrinsic		PLP013	PLP013	acetylcholine	347	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PLP032	PLP032	acetylcholine	348	1	12	0.145833333	0.128732163	0	0.25	1	2	0	2
+right	+	other	cb_intrinsic		PLP092	PLP092	acetylcholine	349	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PLP225	CB3164	acetylcholine	350	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PS038	PS038b	acetylcholine	351	2	12	0	0	0	0	2	2	0	2
+right	+	other	cb_intrinsic		PS047_b	PS047b	acetylcholine	352	1	12	0.9375	0.544862368	0	1.75	0	2	0	0
+right	+	other	cb_intrinsic		PS048_a	PS048b	acetylcholine	353	1	12	0.0416666667	0.144337567	0	0.5	1	2	0	2
+right	+	other	cb_intrinsic		PS161	PS161	acetylcholine	354	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PS197	PS198	acetylcholine	355	2	12	0	0	0	0	2	2	0	2
+right	+	other	cb_intrinsic		PS208	PS208a	acetylcholine	356	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PVLP200m_a		acetylcholine	357	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		PVLP200m_b		acetylcholine	358	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		SAD008	SAD008a	acetylcholine	359	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		SAD084	SAD084	acetylcholine	360	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		SIP135m		acetylcholine	361	1	12	0	0	0	0	1	2	0	2
+right	+	other	cb_intrinsic		WED004	WED004c	acetylcholine	362	1	12	0	0	0	0	1	2	0	2
+right	+	other	visual_projection		LC31b	LC31b,LC31c	acetylcholine	363	2	12	0	0	0	0	2	2	0	2
+right	+	other	vnc_intrinsic		IN04B101		acetylcholine	364	1	12	0	0	0	0	1	2	0	2
+right	+	other	vnc_intrinsic		IN11A036		acetylcholine	365	2	12	0	0	0	0	2	2	0	2
+right	+	other	vnc_intrinsic		IN17A079		acetylcholine	366	1	12	0	0	0	0	1	2	0	2
+right	+	other	vnc_intrinsic		IN18B051		acetylcholine	367	2	12	0	0	0	0	2	2	0	2
+right	+	other	vnc_intrinsic		IN19B035		acetylcholine	368	2	12	0	0	0	0	2	2	0	2
+right	+	LAL	cb_intrinsic		LAL130	LAL130	acetylcholine	369	1	12	0	0	0	0	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL141	LAL141	acetylcholine	370	1	12	0	0	0	0	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL153	LAL153	acetylcholine	371	1	12	0	0	0	0	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL160	LAL160,LAL161	acetylcholine	372	1	12	1.875	0.950478348	0.25	3.5	0	1	0	0
+right	+	LAL	cb_intrinsic		LAL161	LAL160,LAL161	acetylcholine	373	1	12	2.375	1.29026072	0.25	4.5	0	1	0	0
+right	+	LAL	cb_intrinsic		LAL164	LAL163,LAL164	acetylcholine	374	1	12	0	0	0	0	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL166	LAL168a	acetylcholine	375	1	12	0.333333333	0.342672208	0	1	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL176	LAL176,LAL177	acetylcholine	376	1	12	0	0	0	0	1	1	0	1
+right	+	LAL	cb_intrinsic		LAL193	LAL193	acetylcholine	377	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN01A086	AN_AVLP_12,AN_AVLP_13	acetylcholine	378	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN07B024	AN_multi_37	acetylcholine	379	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN07B072_f	AN_IPS_GNG_6	acetylcholine	380	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN08B022	AN_multi_43	acetylcholine	381	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	ascending	ascending_neuron		AN08B032	AN_multi_55	acetylcholine	382	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN19B014	AN_GNG_10	acetylcholine	383	1	12	0.0625	0.113066754	0	0.25	1	1	0	1
+right	+	ascending	ascending_neuron		AN19B060		acetylcholine	384	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		AN19B099		acetylcholine	385	1	12	0	0	0	0	1	1	0	1
+right	+	ascending	ascending_neuron		ANXXX027	AN_AVLP_PVLP_1	acetylcholine	386	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNae002	DNae002	acetylcholine	387	1	12	0.104166667	0.128732163	0	0.25	1	1	0	1
+right	+	descending	descending_neuron		DNae004	DNae004	acetylcholine	388	1	12	1.60416667	0.996917598	0	3	0	1	0	0
+right	+	descending	descending_neuron		DNb03	DNb03	acetylcholine	389	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNbe003	DNbe003	acetylcholine	390	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	descending	descending_neuron		DNbe006	DNbe006	acetylcholine	391	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNg16	DNg16	acetylcholine	392	1	12	1.29166667	0.424174778	0.5	2	0	1	0	0
+right	+	descending	descending_neuron		DNg19	DNg19	acetylcholine	393	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNge008	DNge008	acetylcholine	394	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNge092	DNge092	acetylcholine	395	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNp27	DNp27	acetylcholine	396	1	12	1.35416667	0.808044309	0.25	3	0	1	0	0
+right	+	descending	descending_neuron		DNp56	DNp56	acetylcholine	397	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNp60	DNp60	acetylcholine	398	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNpe012_a	DNpe012	acetylcholine	399	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNpe012_b	DNpe012	acetylcholine	400	1	12	0	0	0	0	1	1	0	1
+right	+	descending	descending_neuron		DNpe027	DNpe027	acetylcholine	401	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic	ALLN	lLN1_bc	lLN1_bc	acetylcholine	402	1	12	297.520833	2.29984766	292	301.5	0	1	0	0
+right	+	other	cb_intrinsic	ALPN	M_spPN5t10	M_spPN5t10	acetylcholine	403	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic	MBON	MBON26	MBON26	acetylcholine	404	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		AOTU033	AOTU033	acetylcholine	405	1	12	1.125	0.54875893	0.25	1.75	0	1	0	0
+right	+	other	cb_intrinsic		AOTU100m		acetylcholine	406	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		AVLP562	AVLP562	acetylcholine	407	1	12	0.1875	0.216506351	0	0.5	1	1	0	1
+right	+	other	cb_intrinsic		AVLP751m		acetylcholine	408	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB1339	CB1339	acetylcholine	409	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB1834	CB1834	acetylcholine	410	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB1896	CB1896	acetylcholine	411	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB1960	CB1960	acetylcholine	412	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB3316	CB3316	acetylcholine	413	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB3682	CB3682	acetylcholine	414	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB4101	CB4101	acetylcholine	415	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CB4103	CB4103	acetylcholine	416	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CL053	CL053	acetylcholine	417	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		CL335	CL335	acetylcholine	418	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		GNG122	CB0292	acetylcholine	419	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		GNG204	CB0604	acetylcholine	420	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		GNG317	CB0463	acetylcholine	421	1	12	0.0625	0.113066754	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		GNG553	CB0202	acetylcholine	422	1	12	0.458333333	0.234359217	0	0.75	1	1	0	1
+right	+	other	cb_intrinsic		GNG657	CB2461	acetylcholine	423	1	12	0.0625	0.15539539	0	0.5	1	1	0	1
+right	+	other	cb_intrinsic		IB048	IB048	acetylcholine	424	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		LHPV3a2	LHPV3a2	acetylcholine	425	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		PLP148	PLP148	acetylcholine	426	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		PS023	PS023	acetylcholine	427	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		PS027	PS027	acetylcholine	428	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		PS033_a	CB1014	acetylcholine	429	1	12	0.0416666667	0.097312368	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		PS033_b	CB1854	acetylcholine	430	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		PS041	PS041	acetylcholine	431	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		PS124	PS124	acetylcholine	432	1	12	0.770833333	0.360843918	0	1.25	0	1	0	0
+right	+	other	cb_intrinsic		PS196_a	PS196	acetylcholine	433	1	12	0.5	0.439524536	0	1.25	0	1	0	0
+right	+	other	cb_intrinsic		PS203	PS203a	acetylcholine	434	1	12	1.04166667	0.562394771	0.25	2	0	1	0	0
+right	+	other	cb_intrinsic		PVLP149	PVLP149	acetylcholine	435	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		PVLP211m_b		acetylcholine	436	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SAD006	SAD007d	acetylcholine	437	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SAD009	SAD009	acetylcholine	438	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SIP109m		acetylcholine	439	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SIP126m_a		acetylcholine	440	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SIP137m_a		acetylcholine	441	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SMP110	CB3241	acetylcholine	442	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		SMP272	SMP272	acetylcholine	443	1	12	1.60416667	1.00260078	0.25	3.5	0	1	0	0
+right	+	other	cb_intrinsic		VES011	VES011	acetylcholine	444	1	12	1.0625	0.303857772	0.75	1.75	0	1	0	0
+right	+	other	cb_intrinsic		VES053	VES053	acetylcholine	445	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	cb_intrinsic		VES204m		acetylcholine	446	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		VES206m		acetylcholine	447	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		WED011	WED011	acetylcholine	448	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		WED152	WED152	acetylcholine	449	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		WED157	CB2826	acetylcholine	450	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic		aIPg2	CB2204,CB1127	acetylcholine	451	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic			CB1468,CB1790	acetylcholine	452	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic			CB2544,CB2841	acetylcholine	453	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic			CB2618,CB3317	acetylcholine	454	1	12	0	0	0	0	1	1	0	1
+right	+	other	cb_intrinsic				acetylcholine	455	1	12	0	0	0	0	1	1	0	1
+right	+	other	visual_projection		HST	LPT04_HST	acetylcholine	456	1	12	0	0	0	0	1	1	0	1
+right	+	other	visual_projection		MeVPLp1	MeLp1	acetylcholine	457	1	12	0	0	0	0	1	1	0	1
+right	+	other	visual_projection		Nod5	Nod5	acetylcholine	458	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN03A066		acetylcholine	459	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN03A075		acetylcholine	460	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN03A084		acetylcholine	461	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN04B041		acetylcholine	462	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN04B108		acetylcholine	463	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN07B081		acetylcholine	464	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN09B038		acetylcholine	465	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN11A034		acetylcholine	466	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN12A002		acetylcholine	467	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN12A039		acetylcholine	468	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN12A054		acetylcholine	469	1	12	0.0208333333	0.0721687836	0	0.25	1	1	0	1
+right	+	other	vnc_intrinsic		IN17A052		acetylcholine	470	1	12	1.8125	0.971906514	0.5	3.5	0	1	0	0
+right	+	other	vnc_intrinsic		IN18B012		acetylcholine	471	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		IN21A017		acetylcholine	472	1	12	0	0	0	0	1	1	0	1
+right	+	other	vnc_intrinsic		INXXX122		acetylcholine	473	1	12	0	0	0	0	1	1	0	1
+right	-	other	cb_intrinsic		PS049	PS049	gaba	1	1	12	2.35416667	0.77208641	1	3.75	0	0	-528	0
+right	-	other	cb_intrinsic		PS059	PS059	gaba	2	2	12	3.13541667	1.00206936	2	5.5	0	0	-522	0
+right	-	LAL	cb_intrinsic		LAL083	CB0757	glutamate	3	2	12	0.864583333	0.560180402	0.125	2.125	0	0	-357	0
+right	-	LAL	cb_intrinsic		LAL126	LAL126	glutamate	4	2	12	0	0	0	0	2	0	-316	0
+right	-	other	cb_intrinsic		VES051	VES051,VES052	glutamate	5	2	12	0	0	0	0	2	0	-315	0
+right	-	other	cb_intrinsic		VES052	VES051,VES052	glutamate	6	2	12	0	0	0	0	2	0	-310	0
+right	-	other	cb_intrinsic		AOTU019	AOTU019	gaba	7	1	12	2.20833333	0.789370674	1	3.5	0	0	-289	0
+right	-	LAL	cb_intrinsic		LAL046	LAL046	gaba	8	1	12	1.97916667	1.51304304	0	4.5	0	0	-219	0
+right	-	LAL	cb_intrinsic		LAL124	LAL124	glutamate	9	2	12	0.75	0.369274473	0.25	1.375	1	0	-195	0
+right	-	other	cb_intrinsic		PS077	CB1042	gaba	10	6	12	0.00694444444	0.0240562612	0	0.0833333333	6	0	-182	0
+right	-	other	cb_intrinsic		GNG515	CB0497	gaba	11	1	12	1.125	0.644028514	0	2.25	0	0	-174	0
+right	-	other	visual_projection		LT51	LT51	glutamate	12	7	12	0.217261905	0.13052123	0.0357142857	0.392857143	6	0	-165	0
+right	-	other	cb_intrinsic		GNG562	CB0172	gaba	13	2	12	3.48958333	1.59318357	1	5.625	0	0	-158	0
+right	-	other	cb_intrinsic		PS186	PS186	glutamate	14	1	12	0	0	0	0	1	0	-150	0
+right	-	other	cb_intrinsic		PS306	CB0527	gaba	15	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-140	0
+right	-	other	cb_intrinsic		PS137	PS137	glutamate	16	2	12	0.364583333	0.188130254	0	0.75	1	0	-134	0
+right	-	other	cb_intrinsic		VES202m		glutamate	17	3	12	0	0	0	0	3	0	-132	0
+right	-	other	cb_intrinsic		PS322	CB0564	glutamate	18	2	12	1.53125	0.770782144	0.75	2.875	1	0	-130	0
+right	-	other	cb_intrinsic		PVLP048	CB1544	gaba	19	7	12	0	0	0	0	7	0	-121	0
+right	-	other	cb_intrinsic		PLP029	PLP029	glutamate	20	1	12	0.375	0.291937104	0	1	1	0	-120	0
+right	-	LAL	cb_intrinsic		LAL120_a	LAL120	glutamate	21	2	12	1.75	1.29355922	0	4	0	0	-119	0
+right	-	other	cb_intrinsic		AVLP712m		glutamate	22	2	12	0.15625	0.177778271	0	0.5	2	0	-117	0
+right	-	LAL	cb_intrinsic		LAL040	LAL040	gaba	23	2	12	0.0208333333	0.0721687836	0	0.25	2	0	-113	0
+right	-	other	vnc_intrinsic		IN12B014		gaba	24	1	12	0.5	0.398862018	0	1.5	0	0	-112	0
+right	-	LAL	cb_intrinsic		LAL051	LAL051	glutamate	25	1	12	0.166666667	0.162834737	0	0.5	1	0	-110	0
+right	-	other	cb_intrinsic	MBON	MBON31	MBON31	gaba	26	2	12	0.84375	0.354055241	0.375	1.625	1	0	-105	0
+right	-	other	cb_intrinsic		GNG284	CB0083	gaba	27	1	12	0	0	0	0	1	0	-105	0
+right	-	LAL	cb_intrinsic		LAL094	LAL094c	glutamate	28	3	12	0	0	0	0	3	0	-102	0
+right	-	other	cb_intrinsic		PS090	PS090b	gaba	29	1	12	0	0	0	0	1	0	-98	0
+right	-	other	cb_intrinsic		PLP009	PLP009	glutamate	30	3	12	0	0	0	0	3	0	-73	0
+right	-	other	cb_intrinsic		GNG502	CB0556	gaba	31	1	12	0.666666667	0.642556447	0	2.25	0	0	-70	0
+right	-	other	vnc_intrinsic		IN19A003		gaba	32	3	12	4.68055556	0.691610379	3.41666667	5.75	0	0	-70	0
+right	-	LAL	cb_intrinsic		LAL053	LAL053	glutamate	33	1	12	0.583333333	0.268271685	0.25	1	0	0	-69	0
+right	-	other	vnc_intrinsic		IN03B021		gaba	34	3	12	0	0	0	0	3	0	-66	0
+right	-	other	cb_intrinsic		VES087	CB0865	gaba	35	4	12	0.515625	0.221572697	0.125	0.8125	3	0	-60	0
+right	-	LAL	cb_intrinsic		LAL113	LAL113	gaba	36	2	12	1.11458333	0.677265418	0.25	2.5	0	0	-57	0
+right	-	other	vnc_intrinsic		IN14B004		glutamate	37	1	12	0.541666667	0.48656184	0	1.25	0	0	-57	0
+right	-	other	cb_intrinsic		SAD013	SAD013	gaba	38	2	12	0	0	0	0	2	0	-55	0
+right	-	other	cb_intrinsic	MBON	MBON32	MBON32	gaba	39	1	12	1.54166667	0.824575189	0.25	3	0	0	-49	0
+right	-	other	cb_intrinsic		CB0677	CB0677	gaba	40	1	12	2.85416667	1.74661469	0.5	5.5	0	0	-49	0
+right	-	LAL	cb_intrinsic		LAL112	LAL112	gaba	41	2	12	5.70833333	1.38512115	4.5	9.25	0	0	-47	0
+right	-	other	visual_projection		LPT22	LPT22	gaba	42	1	12	0.916666667	0.468718433	0	1.75	0	0	-43	0
+right	-	other	vnc_intrinsic		IN16B045		glutamate	43	6	12	1.125	0.672324477	0.333333333	2.41666667	2	0	-43	0
+right	-	ascending	ascending_neuron		AN06B089	AN_IPS_GNG_1	gaba	44	1	12	0	0	0	0	1	0	-41	0
+right	-	descending	descending_neuron		DNg60	DNg60	gaba	45	1	12	0	0	0	0	1	0	-41	0
+right	-	other	vnc_intrinsic		IN06A008		gaba	46	1	12	0.104166667	0.167139481	0	0.5	1	0	-41	0
+right	-	other	cb_intrinsic		CB1958	CB1958	glutamate	47	2	12	0	0	0	0	2	0	-39	0
+right	-	other	visual_projection		LC33	LC33	glutamate	48	3	12	0	0	0	0	3	0	-38	0
+right	-	other	cb_intrinsic		CRE013	CRE013	gaba	49	1	12	0.0625	0.113066754	0	0.25	1	0	-37	0
+right	-	LAL	cb_intrinsic		LAL060_a	CB1750	gaba	50	3	12	0	0	0	0	3	0	-34	0
+right	-	LAL	cb_intrinsic		LAL084	LAL074,LAL084	glutamate	51	2	12	0.375	0.291937104	0	1	2	0	-34	0
+right	-	other	cb_intrinsic		PS077	CB2697	gaba	52	1	12	0	0	0	0	1	0	-33	0
+right	-	other	cb_intrinsic		CRE021	CRE021	gaba	53	2	12	0.645833333	0.383736613	0.25	1.375	1	0	-32	0
+right	-	other	cb_intrinsic		PS072	CB1693	gaba	54	2	12	0	0	0	0	2	0	-31	0
+right	-	LAL	cb_intrinsic		LAL074	LAL074,LAL084	glutamate	55	2	12	0.479166667	0.300725134	0	1	1	0	-29	0
+right	-	other	cb_intrinsic		ICL013m_b		glutamate	56	1	12	0	0	0	0	1	0	-29	0
+right	-	LAL	cb_intrinsic		LAL060_b	CB1750	gaba	57	1	12	0	0	0	0	1	0	-28	0
+right	-	other	cb_intrinsic		CRE012	CRE012	gaba	58	1	12	1.72916667	1.01387159	0.25	3.75	0	0	-26	0
+right	-	other	cb_intrinsic		CB0540	CB0540	gaba	59	1	12	0.145833333	0.167139481	0	0.5	1	0	-25	0
+right	-	other	cb_intrinsic		VES200m		glutamate	60	6	12	0	0	0	0	6	0	-25	0
+right	-	other	cb_intrinsic		PS072	CB3560,CB3177	gaba	61	1	12	0	0	0	0	1	0	-24	0
+right	-	other	cb_intrinsic		PS304	CB0021	gaba	62	1	12	0.770833333	0.527195984	0	1.75	0	0	-24	0
+right	-	other	cb_intrinsic			CB1761,CB2741	gaba	63	3	12	0	0	0	0	3	0	-24	0
+right	-	ascending	ascending_neuron		AN06B004		gaba	64	2	12	3.14583333	1.37327716	0.5	5.5	0	0	-23	0
+right	-	descending	descending_neuron		DNg108	DNg108	gaba	65	1	12	0	0	0	0	1	0	-23	0
+right	-	LAL	cb_intrinsic		LAL060_b	CB2460	gaba	66	2	12	0	0	0	0	2	0	-22	0
+right	-	ascending	ascending_neuron		AN06A015	AN_multi_39	gaba	67	1	12	0.395833333	0.457988851	0	1.25	1	0	-21	0
+right	-	ascending	ascending_neuron		AN07B013	AN_GNG_60	glutamate	68	2	12	0.791666667	0.480687639	0.25	1.75	1	0	-20	0
+right	-	other	cb_intrinsic		PS057	PS057	glutamate	69	1	12	0.125	0.25	0	0.75	1	0	-19	0
+right	-	LAL	cb_intrinsic		LAL120_b	LAL120	glutamate	70	1	12	1.29166667	1.02154814	0	3.25	0	0	-17	0
+right	-	other	cb_intrinsic		ICL013m_a		glutamate	71	1	12	0	0	0	0	1	0	-17	0
+right	-	other	cb_intrinsic		VES022	VES022	gaba	72	4	12	0	0	0	0	4	0	-17	0
+right	-	ascending	ascending_neuron		AN03B094	AN_multi_38	gaba	73	1	12	0	0	0	0	1	0	-16	0
+right	-	other	cb_intrinsic		GNG565	CB0163	gaba	74	1	12	0.0833333333	0.123091491	0	0.25	1	0	-16	0
+right	-	other	cb_intrinsic		PS072	CB2473	gaba	75	1	12	0	0	0	0	1	0	-16	0
+right	-	other	cb_intrinsic			CB3749,CB3804	gaba	76	2	12	0.489583333	0.195534911	0.25	0.875	1	0	-16	0
+right	-	LAL	cb_intrinsic		LAL094	LAL094b	glutamate	77	1	12	0	0	0	0	1	0	-15	0
+right	-	descending	descending_neuron		DNge123	DNge123	glutamate	78	1	12	0.333333333	0.194624736	0	0.5	1	0	-15	0
+right	-	other	cb_intrinsic		PS100	PS100	gaba	79	1	12	27.2708333	2.08745804	24	30.25	0	0	-15	0
+right	-	other	cb_intrinsic		PS356	CB2126	gaba	80	2	12	0	0	0	0	2	0	-14	0
+right	-	other	vnc_intrinsic		IN19A013		gaba	81	2	12	0	0	0	0	2	0	-14	0
+right	-	other	cb_intrinsic		CL122_b	CB3978	gaba	82	3	12	0.0416666667	0.0561833219	0	0.166666667	3	0	-13	0
+right	-	other	vnc_intrinsic		IN09A004		gaba	83	2	12	0.0208333333	0.048656184	0	0.125	2	0	-13	0
+right	-	ascending	ascending_neuron		AN06B040	AN_multi_6	gaba	84	2	12	0.145833333	0.149177035	0	0.375	2	0	-12	0
+right	-	other	cb_intrinsic		CB0625	CB0625	gaba	85	1	12	0.1875	0.216506351	0	0.5	1	0	-12	0
+right	-	other	cb_intrinsic		CB2953	CB2953	glutamate	86	1	12	0	0	0	0	1	0	-12	0
+right	-	other	cb_intrinsic		GNG306	CB0486	gaba	87	1	12	0	0	0	0	1	0	-12	0
+right	-	LAL	cb_intrinsic		LAL076	LAL076	glutamate	88	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-11	0
+right	-	LAL	cb_intrinsic		LAL094	LAL094a	glutamate	89	1	12	0	0	0	0	1	0	-11	0
+right	-	LAL	cb_intrinsic		LAL121	LAL121	glutamate	90	2	12	0.375	0.238365647	0	0.75	1	0	-11	0
+right	-	descending	descending_neuron		DNb02	DNb02	glutamate	91	4	12	1.00520833	0.443912689	0.4375	1.6875	2	0	-11	0
+right	-	other	cb_intrinsic		CB2066	CB2066	gaba	92	4	12	0	0	0	0	4	0	-11	0
+right	-	other	cb_intrinsic		GNG093	CB0781	gaba	93	1	12	0	0	0	0	1	0	-11	0
+right	-	other	cb_intrinsic		GNG663	CB2695	gaba	94	2	12	0	0	0	0	2	0	-11	0
+right	-	other	cb_intrinsic		PS164	PS164,PS165	gaba	95	3	12	1.01388889	0.362081059	0.416666667	1.58333333	0	0	-11	0
+right	-	other	cb_intrinsic		PVLP034	CB2278	gaba	96	3	12	0.0972222222	0.150056106	0	0.333333333	3	0	-11	0
+right	-	other	cb_intrinsic		PS002	PS002	gaba	97	1	12	0	0	0	0	1	0	-10	0
+right	-	other	cb_intrinsic		PS072	CB3177,CB3560	gaba	98	1	12	0	0	0	0	1	0	-10	0
+right	-	other	cb_intrinsic			CB1892,CB2009	glutamate	99	4	12	0	0	0	0	4	0	-10	0
+right	-	other	cb_intrinsic		AVLP016	AVLP016	glutamate	100	1	12	1.41666667	0.642556447	0.5	2.5	0	0	-9	0
+right	-	other	cb_intrinsic		GNG315	CB0049	gaba	101	1	12	0	0	0	0	1	0	-9	0
+right	-	other	visual_projection		LT78	LT78	glutamate	102	4	12	0	0	0	0	4	0	-9	0
+right	-	LAL	cb_intrinsic		LAL111	LAL111,PS060	gaba	103	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-8	0
+right	-	LAL	cb_intrinsic		LAL138	LAL138	gaba	104	1	12	2.77083333	1.05775455	1.5	4.5	0	0	-8	0
+right	-	LAL	cb_intrinsic		PS060	LAL111,PS060	gaba	105	1	12	0.0416666667	0.097312368	0	0.25	1	0	-8	0
+right	-	other	cb_intrinsic		GNG577	CB0095	gaba	106	1	12	0.0833333333	0.162834737	0	0.5	1	0	-8	0
+right	-	other	cb_intrinsic		PLP018	PLP018	gaba	107	2	12	0.0104166667	0.0360843918	0	0.125	2	0	-8	0
+right	-	other	cb_intrinsic		PS321	CB0268	gaba	108	1	12	0.0625	0.15539539	0	0.5	1	0	-8	0
+right	-	other	cb_intrinsic		PS353	CB2872	gaba	109	3	12	0.6875	0.558593336	0	1.83333333	1	0	-8	0
+right	-	other	cb_intrinsic		PVLP034	CB3582	gaba	110	1	12	0.145833333	0.225084159	0	0.5	1	0	-8	0
+right	-	other	cb_intrinsic		PVLP140	PVLP140	gaba	111	1	12	1.25	0.621581561	0.25	2.25	0	0	-8	0
+right	-	other	cb_intrinsic		SIP118m		glutamate	112	2	12	0	0	0	0	2	0	-8	0
+right	-	other	vnc_intrinsic		IN14B003		gaba	113	1	12	11.5208333	1.06844371	10	13.5	0	0	-8	0
+right	-	other	vnc_intrinsic		IN21A013		glutamate	114	3	12	0.0347222222	0.0429107209	0	0.0833333333	3	0	-8	0
+right	-	LAL	cb_intrinsic		LAL054	LAL054	glutamate	115	1	12	0.625	0.25	0.25	1	0	0	-7	0
+right	-	descending	descending_neuron		DNg111	DNg111	glutamate	116	2	12	0.770833333	0.372466187	0.375	1.75	0	0	-7	0
+right	-	other	cb_intrinsic		CL117	CB2338,CB3321	gaba	117	3	12	0.215277778	0.164602112	0	0.583333333	3	0	-7	0
+right	-	other	cb_intrinsic		CL248	CL248	gaba	118	1	12	0	0	0	0	1	0	-7	0
+right	-	other	cb_intrinsic		GNG637	CB0399	gaba	119	1	12	1.52083333	0.607325857	0.5	2.25	0	0	-7	0
+right	-	other	cb_intrinsic		PS074	CB2697	gaba	120	1	12	0	0	0	0	1	0	-7	0
+right	-	other	cb_intrinsic		VES041	VES041	gaba	121	2	12	2.20833333	1.02709505	0.75	4	0	0	-7	0
+right	-	LAL	cb_intrinsic		LAL088	LAL088	glutamate	122	2	12	0	0	0	0	2	0	-6	0
+right	-	LAL	cb_intrinsic		LAL206	CB0149,CB0663	glutamate	123	2	12	0.0208333333	0.048656184	0	0.125	2	0	-6	0
+right	-	ascending	ascending_neuron		AN02A002	AN_multi_12	glutamate	124	2	12	0.635416667	0.347304283	0	1.125	0	0	-6	0
+right	-	descending	descending_neuron		DNge026	DNge026	glutamate	125	1	12	0.3125	0.216506351	0	0.5	1	0	-6	0
+right	-	other	cb_intrinsic		ATL007	CREa1A_T01	glutamate	126	1	12	0	0	0	0	1	0	-6	0
+right	-	other	cb_intrinsic		AVLP710m		gaba	127	1	12	0	0	0	0	1	0	-6	0
+right	-	other	cb_intrinsic		CB0164	CB0164	glutamate	128	1	12	1.47916667	0.979670244	0	3	0	0	-6	0
+right	-	other	cb_intrinsic		GNG466	CB0814	gaba	129	1	12	0	0	0	0	1	0	-6	0
+right	-	other	cb_intrinsic		PPM1204	PPM1204,PS139	glutamate	130	1	12	0.0416666667	0.097312368	0	0.25	1	0	-6	0
+right	-	other	cb_intrinsic		PS187	PS187	glutamate	131	1	12	0	0	0	0	1	0	-6	0
+right	-	other	cb_intrinsic		PS191	PS191	glutamate	132	1	12	0	0	0	0	1	0	-6	0
+right	-	other	cb_intrinsic		VES106	CB0543	gaba	133	2	12	0.583333333	0.427510411	0	1.375	1	0	-6	0
+right	-	other	vnc_intrinsic		IN06B022		gaba	134	1	12	0	0	0	0	1	0	-6	0
+right	-	other	vnc_intrinsic		IN08A022		glutamate	135	2	12	0	0	0	0	2	0	-6	0
+right	-	other	vnc_intrinsic		IN08A024		glutamate	136	2	12	0	0	0	0	2	0	-6	0
+right	-	LAL	cb_intrinsic		LAL067	CB1761,CB2741	gaba	137	2	12	0	0	0	0	2	0	-5	0
+right	-	LAL	cb_intrinsic		LAL090	LAL090a	glutamate	138	1	12	0	0	0	0	1	0	-5	0
+right	-	LAL	cb_intrinsic		LAL125	LAL125,LAL108	glutamate	139	2	12	0.65625	0.439928326	0.125	1.375	1	0	-5	0
+right	-	ascending	ascending_neuron		AN06B009	AN_multi_11	gaba	140	2	12	0	0	0	0	2	0	-5	0
+right	-	ascending	ascending_neuron		AN09B017d		glutamate	141	1	12	0	0	0	0	1	0	-5	0
+right	-	descending	descending_neuron		DNg74_b	DNg74_b	gaba	142	1	12	0	0	0	0	1	0	-5	0
+right	-	descending	descending_neuron		DNge068	DNge068	glutamate	143	1	12	0	0	0	0	1	0	-5	0
+right	-	descending	descending_neuron		DNge119	DNge119	glutamate	144	1	12	0.291666667	0.234359217	0	0.75	1	0	-5	0
+right	-	other	cb_intrinsic		CB0751	CB0751	glutamate	145	2	12	0	0	0	0	2	0	-5	0
+right	-	other	cb_intrinsic		CL366	CB0580	gaba	146	1	12	4.29166667	1.85507086	1.75	7.25	0	0	-5	0
+right	-	other	cb_intrinsic		CRE040	CRE040	gaba	147	1	12	0.229166667	0.198240365	0	0.5	1	0	-5	0
+right	-	other	cb_intrinsic		GNG011	CB0009	gaba	148	1	12	2.72916667	1.00825194	1.5	4.25	0	0	-5	0
+right	-	other	cb_intrinsic		GNG567	CB0155	gaba	149	1	12	0	0	0	0	1	0	-5	0
+right	-	other	cb_intrinsic		GNG589	CB0036	glutamate	150	1	12	0.583333333	0.557320429	0	1.5	0	0	-5	0
+right	-	other	cb_intrinsic		PVLP047	CB3335	gaba	151	2	12	0	0	0	0	2	0	-5	0
+right	-	other	cb_intrinsic		WED074	CB1944	gaba	152	1	12	0	0	0	0	1	0	-5	0
+right	-	LAL	cb_intrinsic		LAL052	LAL052	glutamate	153	1	12	0.166666667	0.123091491	0	0.25	1	0	-4	0
+right	-	LAL	cb_intrinsic		LAL127	LAL127	gaba	154	2	12	0.552083333	0.456824306	0	1.5	1	0	-4	0
+right	-	ascending	ascending_neuron		AN12B019	AN_VES_GNG_1	gaba	155	1	12	0	0	0	0	1	0	-4	0
+right	-	ascending	ascending_neuron		ANXXX002	AN_GNG_19	gaba	156	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-4	0
+right	-	other	cb_intrinsic		ATL005	CREa1A_T01	glutamate	157	1	12	0	0	0	0	1	0	-4	0
+right	-	other	cb_intrinsic		CB1792	CB1792	gaba	158	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-4	0
+right	-	other	cb_intrinsic		CB3992	CB3992	glutamate	159	2	12	0	0	0	0	2	0	-4	0
+right	-	other	cb_intrinsic		CRE039	CB1251	glutamate	160	1	12	0	0	0	0	1	0	-4	0
+right	-	other	cb_intrinsic		GNG498	CB0597	glutamate	161	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-4	0
+right	-	other	cb_intrinsic		GNG554	CB0200	glutamate	162	2	12	0.0416666667	0.0814173684	0	0.25	2	0	-4	0
+right	-	other	cb_intrinsic		PS192	PS192	glutamate	163	2	12	0	0	0	0	2	0	-4	0
+right	-	other	cb_intrinsic		PS193	PS193a	glutamate	164	1	12	0	0	0	0	1	0	-4	0
+right	-	other	cb_intrinsic		PS194	PS194	glutamate	165	2	12	0	0	0	0	2	0	-4	0
+right	-	other	cb_intrinsic		PS307	CB0567	glutamate	166	2	12	0	0	0	0	2	0	-4	0
+right	-	other	cb_intrinsic		PS308	CB0679	gaba	167	1	12	0.958333333	0.3667011	0.25	1.75	0	0	-4	0
+right	-	other	cb_intrinsic		PS328	CB2825	gaba	168	1	12	1.47916667	0.568674029	0.75	2.5	0	0	-4	0
+right	-	other	cb_intrinsic		PS336	CB0784	glutamate	169	1	12	0	0	0	0	1	0	-4	0
+right	-	other	visual_centrifugal		LoVC11	cL22b	gaba	170	1	12	1.33333333	0.943478413	0	3.25	0	0	-4	0
+right	-	other	vnc_intrinsic		IN08A006		gaba	171	2	12	6.70833333	0.882811452	5.25	8.5	0	0	-4	0
+right	-	LAL	cb_intrinsic		LAL059	LAL059b	gaba	172	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-3	0
+right	-	LAL	cb_intrinsic		LAL207	CB0689	gaba	173	1	12	1.72916667	0.607325857	0.75	2.75	0	0	-3	0
+right	-	ascending	ascending_neuron		AN06B088	AN_GNG_IPS_5	gaba	174	1	12	1.52083333	1.02501848	0	3.25	0	0	-3	0
+right	-	other	cb_intrinsic		CB0194	CB0194	gaba	175	1	12	0.104166667	0.128732163	0	0.25	1	0	-3	0
+right	-	other	cb_intrinsic		GNG584	CB0057	gaba	176	1	12	0	0	0	0	1	0	-3	0
+right	-	other	cb_intrinsic		ICL003m		glutamate	177	1	12	0	0	0	0	1	0	-3	0
+right	-	other	cb_intrinsic		ICL004m_a		glutamate	178	1	12	0	0	0	0	1	0	-3	0
+right	-	other	cb_intrinsic		PS070	CB2473	gaba	179	1	12	0	0	0	0	1	0	-3	0
+right	-	other	cb_intrinsic		PS099_b	PS099a	glutamate	180	1	12	1.125	0.559016994	0.25	2	0	0	-3	0
+right	-	other	cb_intrinsic		PS316	CB2825	gaba	181	2	12	0.65625	0.277596216	0.125	1.125	1	0	-3	0
+right	-	other	cb_intrinsic			CB2557,CB3471	gaba	182	2	12	0.53125	0.465042154	0	1.625	1	0	-3	0
+right	-	other	vnc_intrinsic		IN03B042		gaba	183	2	12	0.0208333333	0.048656184	0	0.125	2	0	-3	0
+right	-	other	vnc_intrinsic		IN13A057		gaba	184	2	12	0	0	0	0	2	0	-3	0
+right	-	other	vnc_intrinsic		INXXX140		gaba	185	1	12	0.0625	0.113066754	0	0.25	1	0	-3	0
+right	-	LAL	cb_intrinsic		LAL073	LAL073	glutamate	186	1	12	0.625	0.226133508	0.25	1	0	0	-2	0
+right	-	LAL	cb_intrinsic		LAL099	LAL099	gaba	187	1	12	0.604166667	0.405338429	0	1.25	0	0	-2	0
+right	-	LAL	cb_intrinsic		LAL131	LAL131b	glutamate	188	1	12	0.541666667	0.298354071	0	1	0	0	-2	0
+right	-	ascending	ascending_neuron		AN06B007	AN_multi_100	gaba	189	1	12	0	0	0	0	1	0	-2	0
+right	-	ascending	ascending_neuron		AN27X008	MsAHN	histamine	190	1	12	0	0	0	0	1	0	-2	0
+right	-	descending	descending_neuron		DNg44	DNg44	glutamate	191	1	12	0.708333333	0.591928026	0	2	0	0	-2	0
+right	-	descending	descending_neuron		DNge040	DNge040	glutamate	192	1	12	1.14583333	0.527195984	0.5	2.25	0	0	-2	0
+right	-	descending	descending_neuron		DNge046	DNge046	gaba	193	1	12	2.22916667	0.749684277	1.25	3.75	0	0	-2	0
+right	-	descending	descending_neuron		DNge101	DNge101	gaba	194	1	12	0	0	0	0	1	0	-2	0
+right	-	descending	descending_neuron		DNge134	DNge134	glutamate	195	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		AOTU051	AOTU051	gaba	196	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		AVLP080	AVLP080	gaba	197	1	12	3.04166667	1.08099982	1	4.5	0	0	-2	0
+right	-	other	cb_intrinsic		CB2245	CB2245	gaba	198	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		CL049	CB2312	glutamate	199	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		GNG115	CB0480	gaba	200	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		GNG124	CB0358	gaba	201	1	12	0.75	0.412861412	0.25	1.5	0	0	-2	0
+right	-	other	cb_intrinsic		GNG382	CB2804	glutamate	202	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		GNG556	CB0195	gaba	203	1	12	1.33333333	0.624621097	0.5	2.75	0	0	-2	0
+right	-	other	cb_intrinsic		GNG590	CB0030	gaba	204	1	12	1.0625	0.441137476	0.25	1.75	0	0	-2	0
+right	-	other	cb_intrinsic		PLP019	PLP019	gaba	205	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		PLP060	PLP060	gaba	206	1	12	1.22916667	0.888425147	0	3	0	0	-2	0
+right	-	other	cb_intrinsic		PS055	PS055	gaba	207	2	12	0	0	0	0	2	0	-2	0
+right	-	other	cb_intrinsic		PS065	PS065	gaba	208	1	12	0.604166667	0.527195984	0	1.75	0	0	-2	0
+right	-	other	cb_intrinsic		PVLP060	PVLP060	gaba	209	2	12	0	0	0	0	2	0	-2	0
+right	-	other	cb_intrinsic		SAD047	SAD047	glutamate	210	2	12	0	0	0	0	2	0	-2	0
+right	-	other	cb_intrinsic		VES049	VES049	glutamate	211	1	12	0	0	0	0	1	0	-2	0
+right	-	other	cb_intrinsic		VES104	CB0283	gaba	212	1	12	1.25	0.665719023	0	2.25	0	0	-2	0
+right	-	other	cb_intrinsic		WED203	CB0344	gaba	213	1	12	0.4375	0.478218759	0	1.5	1	0	-2	0
+right	-	other	visual_centrifugal		LPT114	cLP03	gaba	214	1	12	0	0	0	0	1	0	-2	0
+right	-	other	visual_centrifugal		LoVC9	cL06	gaba	215	1	12	0	0	0	0	1	0	-2	0
+right	-	other	visual_projection		MeVP60	MTe39	glutamate	216	1	12	0	0	0	0	1	0	-2	0
+right	-	other	vnc_intrinsic		IN06A077		gaba	217	1	12	0	0	0	0	1	0	-2	0
+right	-	other	vnc_intrinsic		IN08A019		glutamate	218	1	12	0	0	0	0	1	0	-2	0
+right	-	other	vnc_intrinsic		IN13A068		gaba	219	1	12	0	0	0	0	1	0	-2	0
+right	-	LAL	cb_intrinsic		LAL043_d	LAL043c	gaba	220	1	12	0	0	0	0	1	0	-1	0
+right	-	LAL	cb_intrinsic		LAL045	LAL045	gaba	221	1	12	0.208333333	0.144337567	0	0.5	1	0	-1	0
+right	-	LAL	cb_intrinsic		LAL050	CB3033	gaba	222	1	12	0	0	0	0	1	0	-1	0
+right	-	LAL	cb_intrinsic		LAL056	LAL056b	gaba	223	1	12	0	0	0	0	1	0	-1	0
+right	-	LAL	cb_intrinsic		LAL085	LAL085	glutamate	224	1	12	0	0	0	0	1	0	-1	0
+right	-	LAL	cb_intrinsic		LAL133_e	LAL133a	glutamate	225	1	12	0	0	0	0	1	0	-1	0
+right	-	ascending	ascending_neuron		AN02A025	AN_multi_48	glutamate	226	1	12	0	0	0	0	1	0	-1	0
+right	-	ascending	ascending_neuron		AN06B012	AN_multi_41	gaba	227	1	12	0	0	0	0	1	0	-1	0
+right	-	ascending	ascending_neuron		AN06B015		gaba	228	1	12	0	0	0	0	1	0	-1	0
+right	-	descending	descending_neuron		DNg41	DNg41	glutamate	229	1	12	0.0416666667	0.097312368	0	0.25	1	0	-1	0
+right	-	descending	descending_neuron		DNg74_a	DNg74_a	gaba	230	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+right	-	descending	descending_neuron		DNge033	DNge033	gaba	231	1	12	7.375	3.26569636	3.75	13	0	0	-1	0
+right	-	descending	descending_neuron		DNge086	DNge086	gaba	232	1	12	2.72916667	1.53170409	1.25	5.75	0	0	-1	0
+right	-	descending	descending_neuron		DNp36	DNp36	glutamate	233	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		AVLP734m		gaba	234	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		CB0206	CB0206	glutamate	235	1	12	0.0625	0.15539539	0	0.5	1	0	-1	0
+right	-	other	cb_intrinsic		CB2469	CB2469	gaba	236	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		CB3065	CB3065	gaba	237	1	12	1.02083333	0.405338429	0.5	2	0	0	-1	0
+right	-	other	cb_intrinsic		CB3740	CB3740	gaba	238	1	12	0.354166667	0.270906167	0	0.75	1	0	-1	0
+right	-	other	cb_intrinsic		CB3984	CB3984	glutamate	239	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		CB4247	CB4247	gaba	240	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		CL118	CL118	gaba	241	1	12	0.708333333	0.396480731	0	1.25	0	0	-1	0
+right	-	other	cb_intrinsic		CRE041	CRE041	gaba	242	1	12	0.875	0.661437828	0	2	0	0	-1	0
+right	-	other	cb_intrinsic		CRE044	CRE044	gaba	243	1	12	0.5625	0.428063823	0	1.5	0	0	-1	0
+right	-	other	cb_intrinsic		GNG150	CB0605	gaba	244	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		GNG411	CB1845	glutamate	245	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		GNG497	CB0599	gaba	246	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		GNG529	CB0402	gaba	247	1	12	7.97916667	0.821987152	6.5	9	0	0	-1	0
+right	-	other	cb_intrinsic		GNG541	CB0256	glutamate	248	1	12	2.39583333	1.36705695	0	4.5	0	0	-1	0
+right	-	other	cb_intrinsic		GNG581	CB0076	gaba	249	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		GNG700m		glutamate	250	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PLP214	PLP214	glutamate	251	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PLP249	PLP249	gaba	252	1	12	0.770833333	0.516306081	0	1.5	0	0	-1	0
+right	-	other	cb_intrinsic		PS072	CB1792	gaba	253	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PS090	PS090a	gaba	254	1	12	1	0.722998805	0	2.5	0	0	-1	0
+right	-	other	cb_intrinsic		PS108	PS108	glutamate	255	1	12	0.166666667	0.194624736	0	0.5	1	0	-1	0
+right	-	other	cb_intrinsic		PS118	PS118	glutamate	256	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PS188	PS188	glutamate	257	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PS324	CB1342	gaba	258	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PVLP005	PVLP004,PVLP005	glutamate	259	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PVLP011	PVLP011	gaba	260	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PVLP019	PVLP019	gaba	261	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		PVLP020	PVLP020	gaba	262	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		SIP115m		glutamate	263	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		SMP543	SMP543	gaba	264	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+right	-	other	cb_intrinsic		SMP554	SMP554	gaba	265	1	12	0.0208333333	0.0721687836	0	0.25	1	0	-1	0
+right	-	other	cb_intrinsic		VES010	VES010	gaba	266	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		WED038	WED038a	glutamate	267	1	12	0	0	0	0	1	0	-1	0
+right	-	other	cb_intrinsic		mAL_m1		gaba	268	1	12	0	0	0	0	1	0	-1	0
+right	-	other	visual_centrifugal		LT42	LT42	gaba	269	1	12	0	0	0	0	1	0	-1	0
+right	-	other	visual_centrifugal		LoVC17	LT38	gaba	270	1	12	0	0	0	0	1	0	-1	0
+right	-	other	visual_projection		LoVP76	LC10f	glutamate	271	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN03B022		gaba	272	1	12	1.35416667	0.457988851	0.5	2	0	0	-1	0
+right	-	other	vnc_intrinsic		IN06A022		gaba	273	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN06A024		gaba	274	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN06B035		gaba	275	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN08A016		glutamate	276	1	12	0.791666667	0.462617716	0	1.5	0	0	-1	0
+right	-	other	vnc_intrinsic		IN08A026		glutamate	277	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN08A031		glutamate	278	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN08A037		glutamate	279	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN08A045		glutamate	280	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN08A050		glutamate	281	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN09A010		gaba	282	1	12	0.1875	0.15539539	0	0.5	1	0	-1	0
+right	-	other	vnc_intrinsic		IN11B017_a		gaba	283	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN11B017_b		gaba	284	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN12A012		gaba	285	1	12	1.0625	0.860265551	0	3.25	0	0	-1	0
+right	-	other	vnc_intrinsic		IN13A050		gaba	286	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN16B100_c		glutamate	287	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN19A001		gaba	288	1	12	5.5	1.80277564	3.5	9.25	0	0	-1	0
+right	-	other	vnc_intrinsic		IN19A037		gaba	289	1	12	0.145833333	0.167139481	0	0.5	1	0	-1	0
+right	-	other	vnc_intrinsic		IN19A108		gaba	290	1	12	0	0	0	0	1	0	-1	0
+right	-	other	vnc_intrinsic		IN21A001		glutamate	291	1	12	2.1875	0.453834672	1.25	2.75	0	0	-1	0
+right	-	other	vnc_intrinsic		INXXX003		gaba	292	1	12	0.0416666667	0.144337567	0	0.5	1	0	-1	0
+right	-	other	vnc_intrinsic		INXXX471		gaba	293	1	12	3.125	0.956437519	1.75	5	0	0	-1	0
+right	-	other	vnc_motor		MNhm03		glutamate	294	1	12	0.479166667	0.432465623	0	1.25	1	0	-1	0
+right	-	other	vnc_motor		MNhm42		glutamate	295	1	12	0.8125	0.322014257	0.25	1.5	0	0	-1	0
+right	-	other	vnc_motor		i1 MN		glutamate	296	1	12	1.16666667	0.807164885	0.25	2.5	0	0	-1	0

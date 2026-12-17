@@ -1,0 +1,86 @@
+[
+  {
+    "part": "resting_firing",
+    "kind": "measured",
+    "what": "CB0257 resting firing target 6 Hz per cell; independent Poisson drive",
+    "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+  },
+  {
+    "part": "smell",
+    "kind": "measured",
+    "what": "odor -> every receptor type's response to ACV components (DoOR), with filter, divisive and subtractive adaptation, resting rate 8 Hz; half-maximal concentration and adaptation time constants hand-set",
+    "source": "DoOR 2.0 (Muench & Galizia 2016); Nagel & Wilson 2011; Gorur-Shandilya et al. 2017; Martelli et al. 2013; Faucher et al. 2013 for the components"
+  },
+  {
+    "part": "labellum_taste",
+    "kind": "measured",
+    "what": "local contact -> 80 Hz sugar and 40 Hz bitter; sugar uses one representative sensillum across the mapped cells. Bitter rate is assumed",
+    "source": "Wang et al. 2022, eLife 11:e81703, Figure 3 supplement 1"
+  },
+  {
+    "part": "leg_sugar_receptors",
+    "kind": "measured",
+    "what": "sugar at each tarsus -> its LgLG4 and LgAG2 receptor groups at 120 Hz, based on one representative foreleg sensillum",
+    "source": "Tastekin et al. Cell 2026, doi:10.1016/j.cell.2026.08.016 and Wang et al. 2022, eLife 11:e81703, Figure 3 supplement 1"
+  },
+  {
+    "part": "leg_mechanosensation",
+    "kind": "stand-in",
+    "what": "FlyGym FeTi angle, signed rate and prior-window front tarsus contact. Measured claw shape and bristle train with borrowed scales and subtype assumptions.",
+    "source": "docs/tracks/leg-senses-PLAN.md"
+  },
+  {
+    "part": "feeding",
+    "kind": "brain",
+    "what": "eat when MN11D/V pharyngeal pumps fires >= 3 spikes in 0.2 s; additional readout hold 0 s",
+    "source": ""
+  },
+  {
+    "part": "proboscis",
+    "kind": "brain",
+    "what": "proboscis extension from the 8 proboscis motor neurons' spike rate (full at 40 Hz; lag 0.15/0.2 s: hand-set); joint ranges from the flybody model, spring return; MN9/MN4a/MN6 drive one shared extension channel",
+    "source": "flybody joints.yaml; McKellar et al. 2020 eLife 9:e54978 (motor neuron names)"
+  },
+  {
+    "part": "neck_pitch",
+    "kind": "brain",
+    "what": "CvN7 spike output biases the pitch servo from neutral toward 15 degrees down; the linear scale saturates at 40 pooled Hz and uses a 0.135 s filter. This is a one-axis approximation to the measured proprioceptive convergence",
+    "source": "Gorko et al. 2024 Nat 628:596, Fig. 1 and Extended Data Fig. 5"
+  },
+  {
+    "part": "leg_spike_monitor",
+    "kind": "brain",
+    "what": "Bilateral spike counts for mapped leg afferents and relays.",
+    "source": ""
+  },
+  {
+    "part": "steering",
+    "kind": "measured",
+    "what": "yaw rate = DNa02 4 and DNa01 1 (deg/s per spike/s) x filtered left-minus-right rate (150 ms lag, gamma kernels), then legs from the body's calibration (199 deg/s per unit of outer-minus-inner drive); the DN gains were read by eye from figures, kernel shapes matched by eye",
+    "source": "Rayshubskiy et al. eLife 102230 Figs 1E, 2D, 3C; Yang et al. 2024 PMC12778575 Fig. 4"
+  },
+  {
+    "part": "speed",
+    "kind": "brain",
+    "what": "forward drive = base x (1 + (mean rate of DNg97+DNg100 - 2.28571 Hz rest) / 2.28571 Hz), clipped to [0, 1] (span, floor and ceiling hand-set; which neurons and the sign are from the literature or model screen)",
+    "source": "Dallmann et al. bioRxiv 2026.01.04.697356 (RRN); Bidaye et al. 2020 Neuron (P9, BPN); Sapkal et al. 2024 (oDN1)"
+  },
+  {
+    "part": "eating_rule",
+    "kind": "brain",
+    "what": "eating starts on the brain's eat signal (feeding motor neurons); meal length 0.4 s scoring interval",
+    "source": "runs/feed-calibration (threshold), Sapkal et al. 2024 (halting is in the nerve cord)"
+  },
+  {
+    "part": "world",
+    "kind": "hand-made",
+    "what": "odor: puff plume carried by wind (hand-set parameters)",
+    "source": ""
+  },
+  {
+    "part": "world",
+    "kind": "stand-in",
+    "what": "joint trajectories: FlyGym six-leg pattern generator driven by decoded leg drives",
+    "source": ""
+  }
+]

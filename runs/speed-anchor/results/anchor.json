@@ -1,0 +1,1485 @@
+{
+  "kind": "REGISTERED",
+  "provenance": "owner-approved anchor (D-FLY-10 A, 2026-12-10)",
+  "target_mm_s": 7.0,
+  "base_drive": 0.43,
+  "C_anchor": 6.296875,
+  "C_anchor_hz_summary": {
+    "n": 8,
+    "mean": 6.296875,
+    "sd": 1.9943418848260266,
+    "values": [
+      6.625,
+      7.5,
+      2.0,
+      8.375,
+      5.375,
+      7.5,
+      5.75,
+      7.25
+    ]
+  },
+  "D_end": 0.43,
+  "S_end": 7.115291874266165,
+  "span_hz": 6.400586217252822,
+  "speed_ceiling": 1.0,
+  "native_forward_curve": {
+    "actuator_drive": [
+      0.0,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.125,
+      0.15,
+      0.175,
+      0.2,
+      0.2127694058822781,
+      0.225,
+      0.25,
+      0.275,
+      0.3,
+      0.35,
+      0.4,
+      0.43
+    ],
+    "speed_mm_s": [
+      0.0,
+      0.0036867559360971706,
+      0.03296254758846571,
+      0.27452942071830877,
+      0.6964217048658142,
+      1.1074031535591036,
+      1.5244326228293843,
+      1.952060698274464,
+      2.4028979106892137,
+      2.61677953401082,
+      3.185631208571493,
+      3.685744281792,
+      4.199019556204933,
+      4.818520361800463,
+      5.721938668076948,
+      6.614157685674883,
+      7.115291874266165
+    ]
+  },
+  "decoder_config": {
+    "speed_span_hz": 6.400586217252822,
+    "speed_ceiling": 1.0,
+    "native_forward_curve": {
+      "actuator_drive": [
+        0.0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.2127694058822781,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.35,
+        0.4,
+        0.43
+      ],
+      "speed_mm_s": [
+        0.0,
+        0.0036867559360971706,
+        0.03296254758846571,
+        0.27452942071830877,
+        0.6964217048658142,
+        1.1074031535591036,
+        1.5244326228293843,
+        1.952060698274464,
+        2.4028979106892137,
+        2.61677953401082,
+        3.185631208571493,
+        3.685744281792,
+        4.199019556204933,
+        4.818520361800463,
+        5.721938668076948,
+        6.614157685674883,
+        7.115291874266165
+      ]
+    }
+  },
+  "stage_a": {
+    "stage": "A",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "duration_s": 4.0,
+    "settle_s": 1.0,
+    "coupling_s": 0.02,
+    "speed_measure": "horizontal thorax path length from 1 to 4 s / 3 s",
+    "provenance": [
+      {
+        "path": "runs/leg-loop/results/legs_on_active-24204-left/manifest.json",
+        "sha256": "dd3d398b038a312dad47a21d9307d5035e3a6fcd866b34aba5ddf38f03ad052c"
+      },
+      {
+        "path": "runs/brain-feeding/native-continuation/calibrate_small_gait_commands.py",
+        "sha256": "1ff5b4238c31c2d4bb1ac4485b9e3387961a9f4243fe5ca81fa344d8c2d84fd5"
+      },
+      {
+        "path": "runs/brain-feeding/native-continuation/small-gait-command-envelope.json",
+        "sha256": "f759292bdb7ba5d8663b43802648245a5b2341b6f321451a2755efeac6e9da87"
+      },
+      {
+        "path": "runs/brain-feeding/native-continuation/forward_gait_calibration.py",
+        "sha256": "eb5c9ac7cc142da906a0135cd4d972cffb2795396d645bd5ba09c408b6750e02"
+      },
+      {
+        "path": "runs/brain-feeding/native-continuation/sapkal-fig3-walking-summary.json",
+        "sha256": "03069a4cafa80387329a032e2ec70682a74cedfb3fe74ddf0747b03af88e9d7b"
+      },
+      {
+        "path": "runs/speed-anchor/body_curve.py",
+        "sha256": "07055354cb9e1bc08c2da41d11a214db128f594d04c19072764071073da63c27"
+      }
+    ],
+    "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+    "original_curve": {
+      "speed_mm_s": [
+        0.0,
+        0.0036867559360971706,
+        0.03296254758846571,
+        0.27452942071830877,
+        0.6964217048658142,
+        1.1074031535591036,
+        1.5244326228293843,
+        1.952060698274464,
+        2.4028979106892137,
+        2.61677953401082
+      ],
+      "actuator_drive": [
+        0.0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.2127694058822781
+      ]
+    },
+    "measurements": [
+      {
+        "drive": 0.0,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 0.06787418845777868,
+          "sd": 0.014288568004849869,
+          "values": [
+            0.07513979230039647,
+            0.051412847015899925,
+            0.07706992605703962
+          ]
+        }
+      },
+      {
+        "drive": 0.025,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 0.21871915856849258,
+          "sd": 0.0286067765715546,
+          "values": [
+            0.1860159797622356,
+            0.23104281577391306,
+            0.23909868016932911
+          ]
+        }
+      },
+      {
+        "drive": 0.05,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 0.4234791139154873,
+          "sd": 0.027785351077735818,
+          "values": [
+            0.3915053257841376,
+            0.44176457033874666,
+            0.43716744562357773
+          ]
+        }
+      },
+      {
+        "drive": 0.075,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 0.6823027125241691,
+          "sd": 0.0349434457960531,
+          "values": [
+            0.6430073828189664,
+            0.7098846197237916,
+            0.6940161350297492
+          ]
+        }
+      },
+      {
+        "drive": 0.1,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 0.9029347657946182,
+          "sd": 0.014048594309627889,
+          "values": [
+            0.8868675684216155,
+            0.9129040500209844,
+            0.9090326789412545
+          ]
+        }
+      },
+      {
+        "drive": 0.125,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 1.2382990529865143,
+          "sd": 0.0011071985195308196,
+          "values": [
+            1.2376329686360885,
+            1.2395771545726848,
+            1.2376870357507694
+          ]
+        }
+      },
+      {
+        "drive": 0.15,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 1.6436869428088767,
+          "sd": 0.0016799360211290182,
+          "values": [
+            1.6422044007957284,
+            1.6455116052126497,
+            1.6433448224182523
+          ]
+        }
+      },
+      {
+        "drive": 0.175,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 2.1326642270430134,
+          "sd": 0.01257324315312039,
+          "values": [
+            2.1184181317586828,
+            2.13736384318216,
+            2.1422107061881968
+          ]
+        }
+      },
+      {
+        "drive": 0.2,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 2.633272245069115,
+          "sd": 0.0014427765345464349,
+          "values": [
+            2.6322230175477332,
+            2.6349175484991254,
+            2.632676169160487
+          ]
+        }
+      },
+      {
+        "drive": 0.225,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 3.185631208571493,
+          "sd": 0.005569913154361606,
+          "values": [
+            3.1792593566702423,
+            3.188059797042173,
+            3.1895744720020627
+          ]
+        }
+      },
+      {
+        "drive": 0.25,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 3.685744281792,
+          "sd": 0.00046947631665771863,
+          "values": [
+            3.686242587529643,
+            3.685310259899877,
+            3.6856799979464796
+          ]
+        }
+      },
+      {
+        "drive": 0.275,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 4.199019556204933,
+          "sd": 0.05137020618066451,
+          "values": [
+            4.25829903385512,
+            4.167547952159718,
+            4.171211682599959
+          ]
+        }
+      },
+      {
+        "drive": 0.3,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 4.818520361800463,
+          "sd": 0.006313541255695543,
+          "values": [
+            4.811237767918807,
+            4.821872395965397,
+            4.822450921517185
+          ]
+        }
+      },
+      {
+        "drive": 0.35,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 5.721938668076948,
+          "sd": 0.0009668100476722997,
+          "values": [
+            5.721740459479477,
+            5.721086322596559,
+            5.722989222154808
+          ]
+        }
+      },
+      {
+        "drive": 0.4,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 6.614157685674883,
+          "sd": 0.0020123868267192158,
+          "values": [
+            6.612931733552006,
+            6.613061134964181,
+            6.616480188508461
+          ]
+        }
+      },
+      {
+        "drive": 0.43,
+        "speed_mm_s": {
+          "n": 3,
+          "mean": 7.115291874266165,
+          "sd": 0.001550136414136429,
+          "values": [
+            7.115785451973853,
+            7.1135550489405235,
+            7.116535121884119
+          ]
+        }
+      }
+    ],
+    "native_forward_curve": {
+      "actuator_drive": [
+        0.0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.2127694058822781,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.35,
+        0.4,
+        0.43
+      ],
+      "speed_mm_s": [
+        0.0,
+        0.0036867559360971706,
+        0.03296254758846571,
+        0.27452942071830877,
+        0.6964217048658142,
+        1.1074031535591036,
+        1.5244326228293843,
+        1.952060698274464,
+        2.4028979106892137,
+        2.61677953401082,
+        3.185631208571493,
+        3.685744281792,
+        4.199019556204933,
+        4.818520361800463,
+        5.721938668076948,
+        6.614157685674883,
+        7.115291874266165
+      ]
+    }
+  },
+  "stage_b": [
+    {
+      "seed": 61045001,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 15,
+          "right": 30
+        },
+        "DNg100": {
+          "left": 18,
+          "right": 17
+        },
+        "DNg97": {
+          "left": 9,
+          "right": 9
+        },
+        "DNp09": {
+          "left": 1,
+          "right": 2
+        },
+        "DNa02": {
+          "left": 13,
+          "right": 9
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13918,
+          "right": 21237
+        },
+        "ORN_DM1_VA2": {
+          "left": 1103,
+          "right": 1257
+        }
+      },
+      "forward_drive_mean": 0.13517272968413047,
+      "forward_drive_final": 0.12665592810559392,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 15.33416930000385
+    },
+    {
+      "seed": 61045002,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 13,
+          "right": 23
+        },
+        "DNg100": {
+          "left": 21,
+          "right": 17
+        },
+        "DNg97": {
+          "left": 10,
+          "right": 12
+        },
+        "DNp09": {
+          "left": 1,
+          "right": 1
+        },
+        "DNa02": {
+          "left": 18,
+          "right": 9
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 1,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13891,
+          "right": 21175
+        },
+        "ORN_DM1_VA2": {
+          "left": 1049,
+          "right": 1288
+        }
+      },
+      "forward_drive_mean": 0.14159551461062325,
+      "forward_drive_final": 0.16944643000922754,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 15.48567550000007
+    },
+    {
+      "seed": 61045003,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 25,
+          "right": 12
+        },
+        "DNg100": {
+          "left": 6,
+          "right": 4
+        },
+        "DNg97": {
+          "left": 3,
+          "right": 3
+        },
+        "DNp09": {
+          "left": 0,
+          "right": 0
+        },
+        "DNa02": {
+          "left": 4,
+          "right": 2
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13822,
+          "right": 21214
+        },
+        "ORN_DM1_VA2": {
+          "left": 1134,
+          "right": 1288
+        }
+      },
+      "forward_drive_mean": 0.07356544852570499,
+      "forward_drive_final": 0.014359472954873224,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 10.541398000001209
+    },
+    {
+      "seed": 61045004,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 22,
+          "right": 21
+        },
+        "DNg100": {
+          "left": 23,
+          "right": 20
+        },
+        "DNg97": {
+          "left": 12,
+          "right": 12
+        },
+        "DNp09": {
+          "left": 0,
+          "right": 1
+        },
+        "DNa02": {
+          "left": 15,
+          "right": 14
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13902,
+          "right": 21540
+        },
+        "ORN_DM1_VA2": {
+          "left": 1104,
+          "right": 1238
+        }
+      },
+      "forward_drive_mean": 0.15001421080324914,
+      "forward_drive_final": 0.20176007217434325,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 17.263206299998274
+    },
+    {
+      "seed": 61045005,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 26,
+          "right": 20
+        },
+        "DNg100": {
+          "left": 14,
+          "right": 10
+        },
+        "DNg97": {
+          "left": 8,
+          "right": 11
+        },
+        "DNp09": {
+          "left": 1,
+          "right": 1
+        },
+        "DNa02": {
+          "left": 12,
+          "right": 5
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13932,
+          "right": 21309
+        },
+        "ORN_DM1_VA2": {
+          "left": 1046,
+          "right": 1328
+        }
+      },
+      "forward_drive_mean": 0.11397269767734831,
+      "forward_drive_final": 0.13159381825664357,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 13.109547599997313
+    },
+    {
+      "seed": 61045006,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 17,
+          "right": 24
+        },
+        "DNg100": {
+          "left": 21,
+          "right": 19
+        },
+        "DNg97": {
+          "left": 9,
+          "right": 11
+        },
+        "DNp09": {
+          "left": 0,
+          "right": 2
+        },
+        "DNa02": {
+          "left": 16,
+          "right": 8
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 14040,
+          "right": 21173
+        },
+        "ORN_DM1_VA2": {
+          "left": 1131,
+          "right": 1291
+        }
+      },
+      "forward_drive_mean": 0.14325794382369772,
+      "forward_drive_final": 0.15817503265266428,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 14.231156400004693
+    },
+    {
+      "seed": 61045007,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 32,
+          "right": 13
+        },
+        "DNg100": {
+          "left": 16,
+          "right": 14
+        },
+        "DNg97": {
+          "left": 7,
+          "right": 9
+        },
+        "DNp09": {
+          "left": 1,
+          "right": 0
+        },
+        "DNa02": {
+          "left": 11,
+          "right": 9
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 1,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13948,
+          "right": 21154
+        },
+        "ORN_DM1_VA2": {
+          "left": 993,
+          "right": 1211
+        }
+      },
+      "forward_drive_mean": 0.1239457613035952,
+      "forward_drive_final": 0.12309962663989019,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 13.584368100004212
+    },
+    {
+      "seed": 61045008,
+      "hz": 11.8,
+      "smell": "none",
+      "duration_s": 2.0,
+      "spike_counts": {
+        "RRN": {
+          "left": 28,
+          "right": 28
+        },
+        "DNg100": {
+          "left": 18,
+          "right": 18
+        },
+        "DNg97": {
+          "left": 11,
+          "right": 11
+        },
+        "DNp09": {
+          "left": 2,
+          "right": 4
+        },
+        "DNa02": {
+          "left": 14,
+          "right": 6
+        },
+        "CL208": {
+          "left": 0,
+          "right": 0
+        },
+        "CL209": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP459": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP460": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP461": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP467": {
+          "left": 0,
+          "right": 0
+        },
+        "SMP468": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      "odor_input_spikes": {
+        "ORN": {
+          "left": 13902,
+          "right": 21443
+        },
+        "ORN_DM1_VA2": {
+          "left": 1070,
+          "right": 1294
+        }
+      },
+      "forward_drive_mean": 0.14110619909178898,
+      "forward_drive_final": 0.12314012357312842,
+      "decoder_span_hz": 25.0,
+      "cells": {
+        "DNg100": {
+          "left": [
+            "10045"
+          ],
+          "right": [
+            "10056"
+          ]
+        },
+        "DNg97": {
+          "left": [
+            "13805"
+          ],
+          "right": [
+            "230783"
+          ]
+        },
+        "RRN": {
+          "left": [
+            "558868"
+          ],
+          "right": [
+            "525015"
+          ]
+        }
+      },
+      "resting_firing": [
+        {
+          "part": "resting_firing",
+          "kind": "measured",
+          "what": "CB0257 resting firing target 11.8 Hz per cell; independent Poisson drive",
+          "source": "Dallmann et al. (2026), Fig. 4b\u2013e, https://doi.org/10.64898/2026.01.04.697356"
+        }
+      ],
+      "odor_level": 0.0,
+      "sources": [
+        {
+          "path": "runs/rrn-rest/run.py",
+          "sha256": "7f6219793c87837df2a0e182a2930b845720fcf5929d939203819f2e468bc3dc"
+        },
+        {
+          "path": "runs/hungry-pilot/active-24001/manifest.json",
+          "sha256": "3ca5186916496288a3e3522a7eca0da23dae677f9838b660e2374f1ff9f8eac5"
+        },
+        {
+          "path": "runs/speed-anchor/anchor_hold.py",
+          "sha256": "dd8131d194bfb23e7b2241a57cdcf1fc8bd5f9738fd0b905ff627ac36219cd3f"
+        }
+      ],
+      "model_source_sha256": "50b373eefedd36e9ca3113163bd34778662d13082a3e1fa7f517d29dd3d8b87c",
+      "wall_s": 14.478275899993605
+    }
+  ],
+  "stage_b_trial_seeds": [
+    61045001,
+    61045002,
+    61045003,
+    61045004,
+    61045005,
+    61045006,
+    61045007,
+    61045008
+  ],
+  "stage_b_rrn_gate_hz": [
+    9.4,
+    14.2
+  ],
+  "stage_b_rrn_by_side": {
+    "left": {
+      "n": 8,
+      "mean": 11.125,
+      "sd": 3.3567628964311944,
+      "values": [
+        7.5,
+        6.5,
+        12.5,
+        11.0,
+        13.0,
+        8.5,
+        16.0,
+        14.0
+      ],
+      "pass": true
+    },
+    "right": {
+      "n": 8,
+      "mean": 10.6875,
+      "sd": 3.206438834595165,
+      "values": [
+        15.0,
+        11.5,
+        6.0,
+        10.5,
+        10.0,
+        12.0,
+        6.5,
+        14.0
+      ],
+      "pass": true
+    }
+  },
+  "inputs": [
+    {
+      "path": "runs/speed-anchor/results/body_curve.json",
+      "sha256": "7549242bc5cea3562e8231d784f502b2e86919edbb994bf7d837efd898317e70"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045001.json",
+      "sha256": "62d9317896b68d50b3e20abd11f4e97d634bbbbbe02776023cba7f63cb94bb35"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045002.json",
+      "sha256": "b475ee6d9a9b616dcab393319cd677550643d83c3c9731774030c1f9a6cb77dc"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045003.json",
+      "sha256": "c61babf824a868811581b3183b5b72d1e320240c738c859897e6196e10531d81"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045004.json",
+      "sha256": "0b3281a4d68250711be6293561a2d0cc579015d0b3d235b820c1f2a21e6e2825"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045005.json",
+      "sha256": "8aa54140c36f12e28960bbe6b14b08a6ef23cbc1ec9ac7f91cb782efebc8a110"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045006.json",
+      "sha256": "e3d2c9c441f2fbcd607bde401ec5f761fca62381f51115b42c686b418a0d1d1e"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045007.json",
+      "sha256": "66f976eb797cb5cc895fc5c949c2ab582f32699604c5bbebd70981066add46ec"
+    },
+    {
+      "path": "runs/speed-anchor/results/hold/61045008.json",
+      "sha256": "a8cd3f1db05fa6ca28d02cdf368a3534fa11a1e318c714ba7b2ac0944e30568e"
+    },
+    {
+      "path": "runs/leg-loop/results/legs_on_active-24204-left/manifest.json",
+      "sha256": "dd3d398b038a312dad47a21d9307d5035e3a6fcd866b34aba5ddf38f03ad052c"
+    },
+    {
+      "path": "docs/tracks/speed-anchor-walk-PLAN.md",
+      "sha256": "dc91051cf07d8ff56420045efe971abb9698f651a51cd1f8c77f7065854b864d"
+    },
+    {
+      "path": "runs/speed-anchor/anchor.py",
+      "sha256": "ba6424771fcb2c20c2a36c0821aa5bcf502f56931a01c5eafce48206b3410c2d"
+    }
+  ]
+}

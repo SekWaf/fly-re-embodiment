@@ -1,0 +1,21 @@
+fly 1: 1807 s, smell from 47299 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.69 (other sign 0.38); FC2 vs EPG sign 1 0.49 (0.40); pre-smell FC2-EPG spread R 0.51, heading there -32 deg R 0.30
+   lean {'lean': 0.07, 'early': 0.03, 'late': 0.15, 'planted_upwind': 1.04, 'planted_heading': 0.01, 'shift': 0.28, 'out_lean': 0.0, 'n_s': 22.1, 'entries': 83.0} chance 5-95% [-0.15, 0.72] returns 38
+fly 2: 1907 s, smell from 68136 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.72 (other sign 0.43); FC2 vs EPG sign 1 0.60 (0.46); pre-smell FC2-EPG spread R 0.66, heading there -44 deg R 0.52
+   lean {'lean': 1.1, 'early': 1.03, 'late': 1.15, 'planted_upwind': 1.0, 'planted_heading': 0.0, 'shift': 0.91, 'out_lean': -0.14, 'n_s': 105.5, 'entries': 138.0} chance 5-95% [0.77, 1.06] returns 40
+fly 3: 1811 s, smell from 57692 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.87 (other sign 0.71); FC2 vs EPG sign 1 0.65 (0.61); pre-smell FC2-EPG spread R 0.37, heading there -28 deg R 0.57
+   lean {'lean': -1.0, 'early': -1.0, 'late': -1.0, 'planted_upwind': 0.94, 'planted_heading': 0.07, 'shift': 1.48, 'out_lean': 0.01, 'n_s': 39.8, 'entries': 104.0} chance 5-95% [-1.0, 2.0] returns 35
+fly 4: 986 s, smell from 59661 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.86 (other sign 0.52); FC2 vs EPG sign 1 0.65 (0.51); pre-smell FC2-EPG spread R 0.88, heading there -32 deg R 0.66
+   lean {'lean': -0.3, 'early': -0.3, 'late': nan, 'planted_upwind': 1.01, 'planted_heading': -0.02, 'shift': 0.17, 'out_lean': 0.4, 'n_s': 21.3, 'entries': 79.0} chance 5-95% [-0.31, 0.86] returns 35
+fly 5: 2000 s, smell from 65374 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.91 (other sign 0.73); FC2 vs EPG sign 1 0.67 (0.61); pre-smell FC2-EPG spread R 0.92, heading there 4 deg R 0.68
+   lean {'lean': -0.12, 'early': -0.16, 'late': 0.11, 'planted_upwind': 1.05, 'planted_heading': 0.0, 'shift': 0.26, 'out_lean': 0.34, 'n_s': 16.9, 'entries': 53.0} chance 5-95% [-1.0, 2.0] returns 28
+fly 6: 2029 s, smell from 56253 s, regions ['eb', 'fsb_lower', 'fsb_upper'], EPG vs heading sign 1 steadiness 0.87 (other sign 0.54); FC2 vs EPG sign 1 0.62 (0.53); pre-smell FC2-EPG spread R 0.46, heading there -62 deg R 0.69
+   lean {'lean': -0.89, 'early': -0.89, 'late': nan, 'planted_upwind': 1.0, 'planted_heading': 0.01, 'shift': -0.53, 'out_lean': 0.45, 'n_s': 54.0, 'entries': 192.0} chance 5-95% [-0.67, -0.35] returns 122
+lean             n 6 mean -0.19 SD 0.76 95% -0.99 to 0.61
+early            n 6 mean -0.21 SD 0.73 95% -0.99 to 0.56
+late             n 4 mean 0.10 SD 0.88 95% -1.30 to 1.50
+planted_upwind   n 6 mean 1.01 SD 0.04 95% 0.97 to 1.05
+planted_heading  n 6 mean 0.01 SD 0.03 95% -0.02 to 0.04
+shift            n 6 mean 0.43 SD 0.69 95% -0.29 to 1.15
+out_lean         n 6 mean 0.18 SD 0.25 95% -0.09 to 0.44
+n_s              n 6 mean 43.27 SD 33.54 95% 8.06 to 78.47
+entries          n 6 mean 108.17 SD 49.93 95% 55.77 to 160.56

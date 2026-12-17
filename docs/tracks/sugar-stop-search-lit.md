@@ -1,6 +1,6 @@
 # Sugar stop and local search: literature check (2026-11-29)
 
-Source files: C:\Users\chese\.cache\fly-reembodiment\data\lit-check\ (thoma.xml, supp/, corfas_pmc.html). Status tags: READ = full text read; UNVERIFIED = not in the text.
+Source files: ~\.cache\fly-reembodiment\data\lit-check\ (thoma.xml, supp/, corfas_pmc.html). Status tags: READ = full text read; UNVERIFIED = not in the text.
 
 ## A) Thoma et al. 2016 Nat Commun 7:10678 (PMC4762887) - READ (full text and Supplementary PDF searched)
 

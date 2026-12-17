@@ -1,0 +1,26 @@
+{
+ "front smell x1": {
+  "n": 1000,
+  "in12": 0.505,
+  "in60": 0.505,
+  "median_s": 1.32
+ },
+ "front no smell x1": {
+  "n": 1000,
+  "in12": 0.0,
+  "in60": 0.0,
+  "median_s": NaN
+ },
+ "behind smell x1": {
+  "n": 1000,
+  "in12": 0.0,
+  "in60": 0.0,
+  "median_s": NaN
+ },
+ "behind no smell x1": {
+  "n": 1000,
+  "in12": 0.0,
+  "in60": 0.0,
+  "median_s": NaN
+ }
+}

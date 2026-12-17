@@ -1,0 +1,465 @@
+{
+ "per_seed": {
+  "20": {
+   "L strong: left minus right": 6.09,
+   "R strong: left minus right": -3.847,
+   "EQUAL: left minus right": 1.096,
+   "L only": 10.505,
+   "R only": -8.689,
+   "left_arm_pass": true,
+   "right_arm_pass": true,
+   "pass": true
+  },
+  "21": {
+   "L strong: left minus right": 6.618,
+   "R strong: left minus right": -4.01,
+   "EQUAL: left minus right": 1.214,
+   "L only": 11.32,
+   "R only": -9.18,
+   "left_arm_pass": true,
+   "right_arm_pass": true,
+   "pass": true
+  },
+  "22": {
+   "L strong: left minus right": 7.345,
+   "R strong: left minus right": -2.234,
+   "EQUAL: left minus right": 2.511,
+   "L only": 11.379,
+   "R only": -7.291,
+   "left_arm_pass": true,
+   "right_arm_pass": false,
+   "pass": false
+  },
+  "23": {
+   "L strong: left minus right": 6.976,
+   "R strong: left minus right": -2.3,
+   "EQUAL: left minus right": 2.312,
+   "L only": 10.563,
+   "R only": -7.074,
+   "left_arm_pass": true,
+   "right_arm_pass": false,
+   "pass": false
+  },
+  "24": {
+   "L strong: left minus right": 6.381,
+   "R strong: left minus right": -4.123,
+   "EQUAL: left minus right": 1.156,
+   "L only": 10.976,
+   "R only": -9.39,
+   "left_arm_pass": true,
+   "right_arm_pass": true,
+   "pass": true
+  }
+ },
+ "n_pass": 3,
+ "VERDICT": "FAIL",
+ "mean_sd": {
+  "L strong: left minus right": [
+   6.68,
+   0.49
+  ],
+  "R strong: left minus right": [
+   -3.3,
+   0.95
+  ],
+  "EQUAL: left minus right": [
+   1.66,
+   0.69
+  ],
+  "L only": [
+   10.95,
+   0.41
+  ],
+  "R only": [
+   -8.32,
+   1.08
+  ]
+ },
+ "input_check": {
+  "NONE": {
+   "ORN sum left": 10487.0,
+   "ORN sum right": 10358.0
+  },
+  "L strong": {
+   "ORN sum left": 72098.2,
+   "ORN sum right": 40605.6
+  },
+  "R strong": {
+   "ORN sum left": 41292.6,
+   "ORN sum right": 70853.1
+  },
+  "EQUAL": {
+   "ORN sum left": 56695.4,
+   "ORN sum right": 55729.4
+  },
+  "L only": {
+   "ORN sum left": 72098.2,
+   "ORN sum right": 10358.0
+  },
+  "R only": {
+   "ORN sum left": 10487.0,
+   "ORN sum right": 70853.1
+  }
+ },
+ "fit_ray": {
+  "20": {
+   "DNa02 smell left": {
+    "DNa02 left": 13.99,
+    "DNa02 right": 3.53
+   },
+   "DNa02 smell right": {
+    "DNa02 left": 2.67,
+    "DNa02 right": 13.91
+   },
+   "DNa01 smell left": {
+    "DNa01 left": 5.1,
+    "DNa01 right": -4.65
+   },
+   "DNa01 smell right": {
+    "DNa01 left": -5.38,
+    "DNa01 right": 5.08
+   }
+  },
+  "21": {
+   "DNa02 smell left": {
+    "DNa02 left": 13.81,
+    "DNa02 right": 2.99
+   },
+   "DNa02 smell right": {
+    "DNa02 left": 2.93,
+    "DNa02 right": 14.2
+   },
+   "DNa01 smell left": {
+    "DNa01 left": 5.17,
+    "DNa01 right": -4.9
+   },
+   "DNa01 smell right": {
+    "DNa01 left": -5.02,
+    "DNa01 right": 5.19
+   }
+  },
+  "22": {
+   "DNa02 smell left": {
+    "DNa02 left": 13.64,
+    "DNa02 right": 3.79
+   },
+   "DNa02 smell right": {
+    "DNa02 left": 3.24,
+    "DNa02 right": 14.08
+   },
+   "DNa01 smell left": {
+    "DNa01 left": 5.2,
+    "DNa01 right": -5.02
+   },
+   "DNa01 smell right": {
+    "DNa01 left": -4.8,
+    "DNa01 right": 4.62
+   }
+  },
+  "23": {
+   "DNa02 smell left": {
+    "DNa02 left": 14.74,
+    "DNa02 right": 3.25
+   },
+   "DNa02 smell right": {
+    "DNa02 left": 3.3,
+    "DNa02 right": 13.63
+   },
+   "DNa01 smell left": {
+    "DNa01 left": 5.56,
+    "DNa01 right": -5.24
+   },
+   "DNa01 smell right": {
+    "DNa01 left": -5.41,
+    "DNa01 right": 4.87
+   }
+  },
+  "24": {
+   "DNa02 smell left": {
+    "DNa02 left": 14.59,
+    "DNa02 right": 3.79
+   },
+   "DNa02 smell right": {
+    "DNa02 left": 2.86,
+    "DNa02 right": 14.68
+   },
+   "DNa01 smell left": {
+    "DNa01 left": 4.96,
+    "DNa01 right": -4.92
+   },
+   "DNa01 smell right": {
+    "DNa01 left": -4.98,
+    "DNa01 right": 5.06
+   }
+  }
+ },
+ "fit_best_total": {
+  "20": 5.8617,
+  "21": 5.205,
+  "22": 5.3352,
+  "23": 5.0218,
+  "24": 5.648
+ },
+ "olsen": {
+  "olsen DM1 10": {
+   "target": 13.7,
+   "model_range": [
+    2.2,
+    2.8
+   ]
+  },
+  "olsen DM1 30": {
+   "target": 51.0,
+   "model_range": [
+    6.6,
+    8.3
+   ]
+  },
+  "olsen DM1 100": {
+   "target": 110.8,
+   "model_range": [
+    21.8,
+    27.6
+   ]
+  },
+  "olsen DM4 10": {
+   "target": 55.2,
+   "model_range": [
+    6.8,
+    19.5
+   ]
+  },
+  "olsen DM4 30": {
+   "target": 121.4,
+   "model_range": [
+    20.2,
+    58.6
+   ]
+  },
+  "olsen DM4 100": {
+   "target": 159.5,
+   "model_range": [
+    67.1,
+    121.8
+   ]
+  },
+  "olsen DL5 10": {
+   "target": 73.2,
+   "model_range": [
+    5.8,
+    8.0
+   ]
+  },
+  "olsen DL5 30": {
+   "target": 134.0,
+   "model_range": [
+    17.4,
+    23.9
+   ]
+  },
+  "olsen DL5 100": {
+   "target": 160.5,
+   "model_range": [
+    58.1,
+    79.5
+   ]
+  },
+  "olsen VM7d 10": {
+   "target": 68.5,
+   "model_range": [
+    4.4,
+    6.5
+   ]
+  },
+  "olsen VM7d 30": {
+   "target": 128.8,
+   "model_range": [
+    13.3,
+    19.4
+   ]
+  },
+  "olsen VM7d 100": {
+   "target": 156.2,
+   "model_range": [
+    44.1,
+    64.6
+   ]
+  },
+  "olsen DM4 30 + public 20": {
+   "target": 40.3,
+   "model_range": [
+    -2.3,
+    53.9
+   ]
+  }
+ },
+ "dna02_rest": {
+  "20": 18.3,
+  "21": 18.99,
+  "22": 18.49,
+  "23": 19.51,
+  "24": 18.95
+ },
+ "mbon": {
+  "20": {
+   "MBON18": {
+    "rest": [
+     1.18,
+     1.8
+    ],
+    "odor": [
+     46.4,
+     35.1
+    ]
+   },
+   "MBON11": {
+    "rest": [
+     1.64,
+     5.8
+    ],
+    "odor": [
+     55.5,
+     63.0
+    ]
+   },
+   "MBON06": {
+    "rest": [
+     5.6,
+     7.9
+    ],
+    "odor": [
+     48.1,
+     39.0
+    ]
+   }
+  },
+  "21": {
+   "MBON18": {
+    "rest": [
+     1.19,
+     1.8
+    ],
+    "odor": [
+     45.3,
+     35.1
+    ]
+   },
+   "MBON11": {
+    "rest": [
+     1.55,
+     5.8
+    ],
+    "odor": [
+     49.5,
+     63.0
+    ]
+   },
+   "MBON06": {
+    "rest": [
+     6.52,
+     7.9
+    ],
+    "odor": [
+     45.5,
+     39.0
+    ]
+   }
+  },
+  "22": {
+   "MBON18": {
+    "rest": [
+     1.15,
+     1.8
+    ],
+    "odor": [
+     50.0,
+     35.1
+    ]
+   },
+   "MBON11": {
+    "rest": [
+     1.61,
+     5.8
+    ],
+    "odor": [
+     57.3,
+     63.0
+    ]
+   },
+   "MBON06": {
+    "rest": [
+     6.44,
+     7.9
+    ],
+    "odor": [
+     45.4,
+     39.0
+    ]
+   }
+  },
+  "23": {
+   "MBON18": {
+    "rest": [
+     1.14,
+     1.8
+    ],
+    "odor": [
+     48.1,
+     35.1
+    ]
+   },
+   "MBON11": {
+    "rest": [
+     1.56,
+     5.8
+    ],
+    "odor": [
+     54.5,
+     63.0
+    ]
+   },
+   "MBON06": {
+    "rest": [
+     7.42,
+     7.9
+    ],
+    "odor": [
+     48.2,
+     39.0
+    ]
+   }
+  },
+  "24": {
+   "MBON18": {
+    "rest": [
+     1.17,
+     1.8
+    ],
+    "odor": [
+     49.3,
+     35.1
+    ]
+   },
+   "MBON11": {
+    "rest": [
+     1.38,
+     5.8
+    ],
+    "odor": [
+     53.4,
+     63.0
+    ]
+   },
+   "MBON06": {
+    "rest": [
+     6.83,
+     7.9
+    ],
+    "odor": [
+     46.0,
+     39.0
+    ]
+   }
+  }
+ }
+}

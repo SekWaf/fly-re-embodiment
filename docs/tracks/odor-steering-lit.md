@@ -1,7 +1,7 @@
 # Literature check: odor-evoked DNa02 suppression chain (2026-11-29)
 
 Method: web search + full text read of Rayshubskiy et al. eLife 102230 (v1 preprint PDF and published v2 PDF) and Aso et al. 2023 eLife 85756. Cell-type pages read on the male-CNS "cell type explorer" (reiserlab.org, neuPrint male-cns v1.0). That is a DIFFERENT dataset than FlyWire v783; types are matched across datasets but weights differ. Transmitters there are predictions, not measurements.
-Downloads (all under 100 MB, in C:\Users\chese\.cache\fly-reembodiment\data\lit-odor-steering\): aso2023_85756.pdf (13 MB), rayshubskiy_v2.pdf (5 MB), frechter2019.pdf (4.6 MB), plus text extracts aso.txt, ray2.txt, fr.txt. The v1 Rayshubskiy PDF sits only in the Claude tool-results cache.
+Downloads (all under 100 MB, in ~\.cache\fly-reembodiment\data\lit-odor-steering\): aso2023_85756.pdf (13 MB), rayshubskiy_v2.pdf (5 MB), frechter2019.pdf (4.6 MB), plus text extracts aso.txt, ray2.txt, fr.txt. The v1 Rayshubskiy PDF sits only in the Claude tool-results cache.
 
 ## 1. Cell types (male CNS pages; "NT" = predicted transmitter and confidence)
 - AOTU019 (2 cells total, 1/side), GABA 83%. Inputs: LC10a 23%, LC10d 13%, LC10c, AVLP749m, PFL3 (3.3%, 998 conns), LT51, AOTU041. Outputs: DNa15, DNa13, LAL046, DNa02 (293 conns, 3.2%), DNg04, DNa03. Mostly AOTU/LAL/SIP input, LAL/VES/SPS output. Visual (LC10 small-object motion) driven, NOT olfactory in the top inputs.

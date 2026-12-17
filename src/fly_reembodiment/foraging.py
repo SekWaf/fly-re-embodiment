@@ -26,6 +26,8 @@ import numpy as np
 
 from .control import GroomingDecoder
 from .interfaces import MotorCommand
+from .leg_feedback import LegMechanosensation, LegSpikeMonitor
+from .leg_senses import WINDOW_MS, bind_cells
 from .motor import DNA01_GAIN, DNA02_GAIN, validate_forward_curve, validate_stationary_yaw_curve
 from .parts import (
     DustSense,
@@ -33,6 +35,7 @@ from .parts import (
     GroomReadout,
     LegTasteSense,
     MouthTasteSense,
+    RestingFiring,
     SmellSense,
     SteeringReadout,
     VisionSense,
@@ -297,9 +300,29 @@ def make_brain(config: dict, dataset: Path, extra_readouts=()):
             receptor_factor=float(config.get("receptor_factor", 1.0)),
             al_feedback_scale=float(config.get("al_feedback_scale", 1.0)),
             al_gap_total=float(config.get("al_gap_total", 0.0)),
+            # owner 2026-12-04 (D-FLY-1 A): under-traced mouth motor cells get their twin mirrored
+            mirror_repair=bool(config.get("malecns_mirror_repair", True)),
+            # owner 2026-12-06: the right CB0683, missing from MaleCNS, is mirrored from the left
+            mirror_missing=bool(config.get("malecns_mirror_missing", True)),
+            mirror_extra=tuple(config.get("malecns_mirror_extra", ())),
+            # [PROPOSED] D-FLY-6 unanswered: mirrored left-antenna wind cells on the right; off by default
+            mirror_antenna_wind=bool(config.get("malecns_mirror_antenna_wind", False)),
+            # Owner D-FLY-11 A, 2026-12-10: mirror surplus right ORNs onto the left.
+            mirror_left_orns=bool(config.get("malecns_mirror_left_orns", False)),
+            # Diagnostic only (docs/tracks/lean-trace-PLAN.md); off by default.
+            mirror_all_orns=config.get("malecns_mirror_all_orns"),
         )
+        table = getattr(brain, "mirrored_orn_annotations", table)
         if depression:
             _configure_orn_depression(brain, table, depression)
+        if config.get("taste_hunger_hours") is not None:  # measured (hunger.py)
+            from .hunger import apply_taste_hunger
+
+            apply_taste_hunger(brain, table, float(config["taste_hunger_hours"]))
+        if config.get("hunger_hours") is not None:  # measured smell gains (hunger.py)
+            from .hunger import apply_smell_hunger_malecns
+
+            apply_smell_hunger_malecns(brain, table, float(config["hunger_hours"]))
         return brain, circuit
 
     circuit = json.loads(Path(config["circuit"]).read_text(encoding="utf-8"))
@@ -460,6 +483,14 @@ def validate_food_config(config: dict) -> list[FoodPatch]:
     senses = validate_senses(config.get("senses", ("smell",)))
     if male_cns and (not neural_control or config.get("engine") != "fast"):
         raise ValueError("MaleCNS requires the fast native neural loop")
+    leg_mechanosensation = config.get("leg_mechanosensation", False)
+    if not isinstance(leg_mechanosensation, bool):
+        raise ValueError("leg_mechanosensation must be a boolean")
+    if leg_mechanosensation and (
+        not male_cns or config.get("steering") != "brain"
+        or not math.isclose(config["coupling_s"], WINDOW_MS / 1000, abs_tol=1e-12)
+    ):
+        raise ValueError("leg_mechanosensation requires MaleCNS brain steering at 20 ms coupling")
     for option in ("native_measured_wind_axis", "native_head_frame_wind"):
         if config.get(option):
             wind_rate = config.get("wind_sense_hz", 0.0)
@@ -786,9 +817,17 @@ def make_wind_sense(config: dict, dataset: Path, annotations=None) -> WindSense 
     from .brain import antennal_lobe
 
     table = antennal_lobe.load_annotations(dataset) if annotations is None else annotations
+    ids = jo_wind_ids(table)
+    if config.get("malecns_mirror_antenna_wind"):  # [PROPOSED] D-FLY-6: drive the mirrored right copies
+        if config.get("connectome") != "malecns-v1.0":
+            raise ValueError("malecns_mirror_antenna_wind needs the MaleCNS connectome")
+        from .brain.malecns import MIRROR_ID_OFFSET
+
+        for zone in {z for z, _ in ids}:
+            ids[(zone, "right")] = sorted(str(MIRROR_ID_OFFSET + int(i)) for i in ids[(zone, "left")])
     if config.get("native_measured_wind_axis"):
-        return WindSense(jo_wind_ids(table), rate, axis_deg=MEASURED_WIND_AXIS_DEG)
-    return WindSense(jo_wind_ids(table), rate)
+        return WindSense(ids, rate, axis_deg=MEASURED_WIND_AXIS_DEG)
+    return WindSense(ids, rate)
 
 
 def make_dust(config: dict) -> Dust | None:
@@ -1016,6 +1055,7 @@ class Parts:
     speed: object | None = None  # motor.WalkingCommandReadout, if speed_mapping = "measured"
     dust: Dust | None = None
     feeding_ids: list = field(default_factory=list)
+    leg_sense: LegMechanosensation | None = None
 
     def all(self) -> list:
         return [*self.senses, *self.readouts, *([self.handmade] if self.handmade else [])]
@@ -1070,7 +1110,9 @@ def food_tastant(food, default: str) -> str:
 def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
     """Build every part the configuration asks for, in a fixed order, from the
     configuration alone; ``attach`` finishes them once the brain and body exist."""
+    resting_firing = config.get("resting_firing", [])
     if circuit is None:
+        RestingFiring.from_config(resting_firing, None)
         return Parts(handmade=make_handmade(config))
     parts = Parts()
     senses = validate_senses(config.get("senses", ("smell",)))
@@ -1081,6 +1123,7 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
 
         annotation_loader = malecns.annotations
         table = annotation_loader(dataset)
+    parts.senses.extend(RestingFiring.from_config(resting_firing, table))
     if config.get("orn_model") == "measured":
         from .orn import OrnSense
 
@@ -1151,8 +1194,14 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
         )
     dn_hz = float(config.get("dn_drive_hz", 0.0))
     if dn_hz > 0:
+        drive_ids = steering_ids
+        drive_types = config.get("dn_drive_types")
+        if drive_types:  # e.g. ["DNa02"]: only the cell types whose walking rate was measured
+            if motor != "measured":
+                raise ValueError("dn_drive_types needs the measured motor readout")
+            drive_ids = [i for t in drive_types for s in ("left", "right") for i in parts.steering.ids[t][s]]
         parts.senses.append(
-            WalkingStateDrive(steering_ids, dn_hz, float(config.get("dn_drive_mv", 2.0)))
+            WalkingStateDrive(drive_ids, dn_hz, float(config.get("dn_drive_mv", 2.0)))
         )
     if speed == "measured":
         from .motor import WalkingCommandDrive, WalkingCommandReadout, type_ids
@@ -1392,6 +1441,11 @@ def make_parts(config: dict, dataset: Path, circuit, plume_mode: bool) -> Parts:
                 rate_source=SUCROSE_RECORDING if measured_sucrose else None,
             )
         )
+    if config.get("leg_mechanosensation", False):
+        bindings = bind_cells(table)
+        parts.leg_sense = LegMechanosensation(bindings)
+        parts.senses.append(parts.leg_sense)
+        parts.readouts.append(LegSpikeMonitor(table, bindings))
     parts.readouts.append(parts.steering)
     if parts.speed is not None:
         parts.readouts.append(parts.speed)
@@ -1718,6 +1772,8 @@ def run_food_seeking(
             reflected_stride_curves=reflected_strides,
             **mouth_options,
         ) as body:
+            if parts.leg_sense is not None:
+                body.enable_leg_sampling()
             if replay is not None:
                 replay.attach(body)
             for part in parts.all():
@@ -1990,6 +2046,8 @@ def run_food_seeking(
                     )
                 else:
                     body.advance(dt, pending)
+                if parts.leg_sense is not None:
+                    parts.leg_sense.sample_body(body)
                 grooming = groom_pending > 0 and not eating
                 groom_pending = signals.get("groom", groom_pending)
                 row = {

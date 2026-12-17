@@ -1,0 +1,11 @@
+{
+  "failed_input_checks": [
+    "left_only_claw_recruited",
+    "right_only_claw_recruited"
+  ],
+  "predictions": {
+    "P1": "holds",
+    "P2": "descriptive",
+    "P3": "not readable"
+  }
+}

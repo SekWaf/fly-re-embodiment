@@ -1,0 +1,9 @@
+# Front tarsus contact inspection
+
+Question. Does the archived contact stay high because the front tarsi stay in contact at almost every physics step, because 20 ms bins hide gaps, or because LegSampler disagrees with the contact list?
+
+Inspect the first 3.0 s of the seed 24204, right-target legs_on_active archive. Replay the actual applied bilateral drive from each row on a fresh headless FlyGymBody with the original seed, yaw, mouth and stride setup. Replay the applied mouth commands too. The other two arms replace only the bilateral gait input with (0, 0) or (1, 1). There is no physical target in any arm and no left-versus-right effect claim. Record after each 0.1 ms physics step and call the real LegSampler at 20 ms boundaries. Require at least 12 GiB available before each arm and at every boundary. Total budget is three 3 s commands, plus normal internal initialization of each body.
+
+Resolve the raw contact feet by compiled geometry's owning body names, independently of LegSampler's segment table. Check the archived and replayed thorax positions, applied drive and sampled contacts. Require matching archive contact flags and at most 0.001 mm maximum thorax position difference before referring to the replay as a reproduction. Count raw and 20 ms touchdowns per foot, time in contact, and durations of consecutive raw gaps. Exclude initial state as a touchdown and report complete gaps separately.
+
+An uninterrupted raw contact list favors persistent contact. Raw gaps coupled with entirely full 20 ms windows directly identify the aggregation loss on this replay. Disagreement between LegSampler and raw contact OR favors checking the sampler. The zero and full-strength arms give contact baselines and check the positive response to stronger drive. Sparse gaps or a failed archive reproduction limit what can be inferred. This is an observation, not a test under AGENTS.md, since there is only one matched seed and no four-pair causal inference.

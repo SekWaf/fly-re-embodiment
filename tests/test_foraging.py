@@ -276,6 +276,25 @@ def test_malecns_applies_configured_depression_to_simulated_olfactory_receptors(
     assert calls == ([] if depression is None else [(["1"], *depression)])
 
 
+@pytest.mark.parametrize("setting, expected", [(None, True), (False, False)])
+def test_malecns_fills_in_under_traced_mouth_cells_by_default(monkeypatch, setting, expected):
+    from types import SimpleNamespace
+
+    from fly_reembodiment.brain import malecns
+    from fly_reembodiment.foraging import make_brain
+
+    seen = {}
+    brain = SimpleNamespace(neuron_ids=())
+    monkeypatch.setattr(malecns, "annotations", lambda _: None)
+    monkeypatch.setattr(malecns, "circuit", lambda _: {"readout_ids": []})
+    monkeypatch.setattr(malecns, "model", lambda *args, **kwargs: seen.update(kwargs) or brain)
+    config = {"connectome": "malecns-v1.0", "engine": "fast", "seed": 3}
+    if setting is not None:
+        config["malecns_mirror_repair"] = setting
+    make_brain(config, Path("unused"))
+    assert seen["mirror_repair"] is expected
+
+
 @pytest.mark.parametrize(
     "transport", ("off", "live", "carryover", "inlet_open", "inlet_closed", "inlet_no_swallow", "inlet_surfaces",
                   "inlet_timed"),

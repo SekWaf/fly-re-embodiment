@@ -1,0 +1,17 @@
+ring order [np.str_('R7'), np.str_('L2'), np.str_('R8'), np.str_('L1'), np.str_('R1'), np.str_('L8'), np.str_('R2'), np.str_('L7'), np.str_('R3'), np.str_('L6'), np.str_('R4'), np.str_('L5'), np.str_('R5'), np.str_('L4'), np.str_('R6'), np.str_('L3')]
+PFG: direct compass contacts 703 Delta7 contacts 1443 | hDeltaK: compass 65 Delta7 0
+Q31 PFG preference minus heading of its direct compass contacts -2 deg
+    PFG heading drive by input type (Hz toward + / against - the cell's own preference): Delta7 +2.6, PFR_b +2.2, vDeltaC +1.4, hDeltaL +1.1, hDeltaK -0.9, EPG +0.9, hDeltaB +0.4, vDeltaD +0.1, vDeltaB +0.1
+    hDeltaK heading drive by input type (Hz toward + / against - the cell's own preference): PEN_b(PEN2) +4.4, hDeltaB +2.1, PEG +0.5, hDeltaL -0.4, hDeltaK +0.4, EPG +0.2, PFR_b +0.1, PFNd +0.1, vDeltaC -0.1
+Q32 PFG preference minus heading of its direct compass contacts 4 deg
+    PFG heading drive by input type (Hz toward + / against - the cell's own preference): PFR_b +1.8, Delta7 +1.5, EPG +1.2, hDeltaK -1.1, hDeltaC -0.4, hDeltaB +0.4, FC3_b +0.4, FC1F +0.2, FC3_a +0.1
+    hDeltaK heading drive by input type (Hz toward + / against - the cell's own preference): hDeltaB +1.4, PEN_b(PEN2) +1.2, FB1G +0.5, hDeltaC +0.4, hDeltaK +0.4, EPG +0.2, PEG +0.2, PEN_a(PEN1) +0.1, hDeltaH +0.0
+Q33 PFG preference minus heading of its direct compass contacts -3 deg
+    PFG heading drive by input type (Hz toward + / against - the cell's own preference): Delta7 +1.5, EPG +1.2, PFR_b +1.1, vDeltaE -0.9, hDeltaC -0.5, hDeltaK -0.3, FC3_b +0.3, FC1F +0.2, FC1B +0.2
+    hDeltaK heading drive by input type (Hz toward + / against - the cell's own preference): PEN_b(PEN2) +3.8, hDeltaC +0.2, hDeltaB +0.2, PEG +0.2, FB1G -0.1, vDeltaE +0.1, EPG +0.1, hDeltaK +0.0, PEN_a(PEN1) +0.0
+Q34 PFG preference minus heading of its direct compass contacts 2 deg
+    PFG heading drive by input type (Hz toward + / against - the cell's own preference): EPG +1.3, PFR_b +1.3, hDeltaK -1.1, Delta7 +1.0, FC3_a +0.3, hDeltaB +0.1, hDeltaC -0.1, vDeltaB +0.1, hDeltaJ -0.0
+    hDeltaK heading drive by input type (Hz toward + / against - the cell's own preference): PEN_b(PEN2) +1.3, hDeltaB +0.9, hDeltaK +0.6, EPG +0.4, hDeltaC +0.2, PEG +0.2, PEN_a(PEN1) +0.2, FB1G +0.2, PFR_b +0.1
+d31 PFG preference minus heading of its direct compass contacts 7 deg
+    PFG heading drive by input type (Hz toward + / against - the cell's own preference): EPG +0.3, Delta7 +0.1, hDeltaK -0.0, P6-8P9 -0.0, IbSpsP +0.0, PEN_b(PEN2) +0.0, FC3_b +0.0, FB4K +0.0, vDeltaD +0.0
+    hDeltaK heading drive by input type (Hz toward + / against - the cell's own preference): PEN_b(PEN2) +0.8, EPG +0.1, PEN_a(PEN1) +0.1, PEG +0.0, hDeltaK +0.0, PFNd +0.0, ExR6 -0.0, ExR7 +0.0, ExR4 -0.0

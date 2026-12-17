@@ -1,0 +1,37 @@
+flies 27 trials 542 | flies with >= 5 usable 19 trials 271
+MADE-UP PEAKS on the real trials: share called W / D / N (40 tries)
+  noise 35 planted W {'W': 1.0, 'D': 0.0, 'N': 0.0}
+  noise 35 planted D {'W': 0.0, 'D': 1.0, 'N': 0.0}
+  noise 35 planted N {'W': 0.0, 'D': 0.075, 'N': 0.925}
+  noise 60 planted W {'W': 1.0, 'D': 0.0, 'N': 0.0}
+  noise 60 planted D {'W': 0.0, 'D': 1.0, 'N': 0.0}
+  noise 60 planted N {'W': 0.075, 'D': 0.025, 'N': 0.9}
+Q1 peak minus opposite, odor minus before (dF/F) mean over flies 0.053 SD 0.064 n 27 flies above 0: 21
+Q1 correlation peak place - heading mean over flies 0.091 SD 0.225 n 24 flies above 0: 18
+steadiness of the peak inside a trial (0-1) mean over flies 0.963 SD 0.043 n 27 flies above 0: 27
+steadiness of heading inside a trial mean over flies 0.926 SD 0.09 n 27 flies above 0: 27
+share of odor time with a peak mean over flies 0.194 SD 0.133 n 27 flies above 0: 27
+Q1 flies' mean |r| 0.198 | upwind cos: before 0.315 odor 0.52
+green {'W': 0.4983, 'W_chance': 0.2641, 'pW': 0.0001, 'D': 0.4816, 'D_other_sign': 0.4044, 'sign': 1, 'D_chance': 0.4565, 'pD': 0.1051, 'result': 'W', 'flies': 19, 'trials': 271, 'common_zero_W_p': 0.1806, 'common_zero_D_p': 0.8899}
+green minus own pre-odor level {'W': 0.4709, 'W_chance': 0.2637, 'pW': 0.0001, 'D': 0.4485, 'D_other_sign': 0.3901, 'sign': 1, 'D_chance': 0.4361, 'pD': 0.2547, 'result': 'W', 'flies': 19, 'trials': 271, 'common_zero_W_p': 0.1366, 'common_zero_D_p': 0.8788}
+red dye {'W': 0.7709, 'W_chance': 0.361, 'pW': 0.0001, 'D': 0.539, 'D_other_sign': 0.5364, 'sign': 1, 'D_chance': 0.4894, 'pD': 0.1437, 'result': 'W', 'flies': 10, 'trials': 65, 'common_zero_W_p': 0.0009, 'common_zero_D_p': 0.7809}
+red dye minus own pre-odor level {'W': 0.8107, 'W_chance': 0.36, 'pW': 0.0001, 'D': 0.5607, 'D_other_sign': 0.5457, 'sign': 1, 'D_chance': 0.4916, 'pD': 0.0688, 'result': 'W', 'flies': 10, 'trials': 65, 'common_zero_W_p': 0.0007, 'common_zero_D_p': 0.6685}
+   62617-gc7f-Apl1822_f1e4_sy {'n': 33, 'W': np.float64(0.46), 'D': np.float64(0.33), 'off': -128, 'spreadH': np.float64(0.78)} | own level removed: {'n': 33, 'W': np.float64(0.45), 'D': np.float64(0.31), 'off': -116, 'spreadH': np.float64(0.78)}
+   62617-gc7f-Apl1922_f1e3_sy {'n': 6, 'W': np.float64(0.45), 'D': np.float64(0.65), 'off': -35, 'spreadH': np.float64(0.95)} | own level removed: {'n': 6, 'W': np.float64(0.62), 'D': np.float64(0.8), 'off': -44, 'spreadH': np.float64(0.95)}
+   62617-gc7f-Apr3024_f1e3_sy {'n': 12, 'W': np.float64(0.93), 'D': np.float64(0.9), 'off': 119, 'spreadH': np.float64(0.99)} | own level removed: {'n': 12, 'W': np.float64(0.87), 'D': np.float64(0.83), 'off': 131, 'spreadH': np.float64(0.99)}
+   62617-gc7f-Aug0822_f1e5_sy {'n': 10, 'W': np.float64(0.28), 'D': np.float64(0.32), 'off': -104, 'spreadH': np.float64(0.47)} | own level removed: {'n': 10, 'W': np.float64(0.28), 'D': np.float64(0.26), 'off': -139, 'spreadH': np.float64(0.47)}
+   62617-gc7f-June1024_f1e3_s {'n': 5, 'W': np.float64(0.69), 'D': np.float64(0.39), 'off': 152, 'spreadH': np.float64(0.62)} | own level removed: {'n': 5, 'W': np.float64(0.7), 'D': np.float64(0.45), 'off': 155, 'spreadH': np.float64(0.62)}
+   62617-gc7f-June1124_f1e3_s {'n': 22, 'W': np.float64(0.28), 'D': np.float64(0.48), 'off': 143, 'spreadH': np.float64(0.78)} | own level removed: {'n': 22, 'W': np.float64(0.25), 'D': np.float64(0.41), 'off': 155, 'spreadH': np.float64(0.78)}
+   62617-gc7f-June1124_f3e23_ {'n': 10, 'W': np.float64(0.13), 'D': np.float64(0.36), 'off': -137, 'spreadH': np.float64(0.44)} | own level removed: {'n': 10, 'W': np.float64(0.1), 'D': np.float64(0.43), 'off': -140, 'spreadH': np.float64(0.44)}
+   62617-gc7f-June1224_f1e3_s {'n': 12, 'W': np.float64(0.16), 'D': np.float64(0.07), 'off': 68, 'spreadH': np.float64(0.44)} | own level removed: {'n': 12, 'W': np.float64(0.17), 'D': np.float64(0.11), 'off': 70, 'spreadH': np.float64(0.44)}
+   62617-gc7f-June1224_f2e13_ {'n': 14, 'W': np.float64(0.26), 'D': np.float64(0.31), 'off': -14, 'spreadH': np.float64(0.3)} | own level removed: {'n': 14, 'W': np.float64(0.22), 'D': np.float64(0.3), 'off': -17, 'spreadH': np.float64(0.3)}
+   62617-gc7f-Oct1222_f2e13_s {'n': 6, 'W': np.float64(0.75), 'D': np.float64(0.61), 'off': -93, 'spreadH': np.float64(0.92)} | own level removed: {'n': 6, 'W': np.float64(0.71), 'D': np.float64(0.54), 'off': -96, 'spreadH': np.float64(0.92)}
+   62617-gc7f-Oct1722_f2e14_s {'n': 22, 'W': np.float64(0.36), 'D': np.float64(0.4), 'off': -123, 'spreadH': np.float64(0.81)} | own level removed: {'n': 22, 'W': np.float64(0.4), 'D': np.float64(0.44), 'off': -134, 'spreadH': np.float64(0.81)}
+   62617-gc7f-Oct1822_f3e23_s {'n': 11, 'W': np.float64(0.82), 'D': np.float64(0.65), 'off': 24, 'spreadH': np.float64(0.79)} | own level removed: {'n': 11, 'W': np.float64(0.6), 'D': np.float64(0.43), 'off': 17, 'spreadH': np.float64(0.79)}
+   62617-gc7f-Oct2522_f2e13_s {'n': 20, 'W': np.float64(0.48), 'D': np.float64(0.56), 'off': -48, 'spreadH': np.float64(0.82)} | own level removed: {'n': 20, 'W': np.float64(0.44), 'D': np.float64(0.52), 'off': -52, 'spreadH': np.float64(0.82)}
+   62617-gc7f-Oct2522_f4e33_s {'n': 7, 'W': np.float64(0.91), 'D': np.float64(0.9), 'off': -110, 'spreadH': np.float64(0.93)} | own level removed: {'n': 7, 'W': np.float64(0.69), 'D': np.float64(0.59), 'off': -116, 'spreadH': np.float64(0.93)}
+   62617-gc7f-Sept2922_f1e3_s {'n': 8, 'W': np.float64(0.31), 'D': np.float64(0.25), 'off': -106, 'spreadH': np.float64(0.86)} | own level removed: {'n': 8, 'W': np.float64(0.27), 'D': np.float64(0.25), 'off': -98, 'spreadH': np.float64(0.86)}
+   62617-gc7f_Mar1522_f1e3_sy {'n': 22, 'W': np.float64(0.59), 'D': np.float64(0.56), 'off': 88, 'spreadH': np.float64(0.75)} | own level removed: {'n': 22, 'W': np.float64(0.64), 'D': np.float64(0.58), 'off': 78, 'spreadH': np.float64(0.75)}
+   62617-gc7f_Mar1522_f2e13_s {'n': 15, 'W': np.float64(0.84), 'D': np.float64(0.67), 'off': -48, 'spreadH': np.float64(0.72)} | own level removed: {'n': 15, 'W': np.float64(0.79), 'D': np.float64(0.63), 'off': -58, 'spreadH': np.float64(0.72)}
+   62617-gc7f_Mar1522_f3e25_s {'n': 28, 'W': np.float64(0.54), 'D': np.float64(0.41), 'off': -31, 'spreadH': np.float64(0.72)} | own level removed: {'n': 28, 'W': np.float64(0.44), 'D': np.float64(0.34), 'off': -33, 'spreadH': np.float64(0.72)}
+   62617-gc7f_Mar2322_f3e23_s {'n': 8, 'W': np.float64(0.24), 'D': np.float64(0.34), 'off': -77, 'spreadH': np.float64(0.73)} | own level removed: {'n': 8, 'W': np.float64(0.3), 'D': np.float64(0.3), 'off': -79, 'spreadH': np.float64(0.73)}

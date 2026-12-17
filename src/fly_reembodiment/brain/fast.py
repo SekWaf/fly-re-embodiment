@@ -39,6 +39,7 @@ from .data import validate_manifest
 V0, V_RST, V_TH = -52.0, -52.0, -45.0  # mV
 T_MBR, TAU = 0.020, 0.005  # s
 FORCED_MV = 68.75
+RESTING_PULSE_MV = 16.0
 W_SCALE_MV = 0.275
 DELAY_STEPS = 18  # 1.8 ms / 0.1 ms
 REFRACTORY_STEPS = 22  # 2.2 ms / 0.1 ms
@@ -94,6 +95,8 @@ def _run(
     stim_idx,
     stim_p,
     stim_w,
+    resting_idx,
+    resting_events,
     counts,
     decay_v,
     decay_g,
@@ -195,6 +198,11 @@ def _run(
                 if not silenced[i] and step >= eligible_tick[i]:
                     v[i] += stim_w[s]
                     n_active = _activate(i, active, is_active, n_active)
+        for s in range(resting_idx.shape[0]):
+            i = resting_idx[s]
+            if resting_events[step - t0, s] and not silenced[i] and step >= eligible_tick[i]:
+                v[i] += RESTING_PULSE_MV
+                n_active = _activate(i, active, is_active, n_active)
         # synapses: recurrent spikes from DELAY_STEPS ago onto g
         if step >= DELAY_STEPS:
             old = (step - DELAY_STEPS) % slots
@@ -355,6 +363,9 @@ class FastBrain:
         self._decay_v = math.exp(-self.dt_s / T_MBR)
         self._decay_g = math.exp(-self.dt_s / TAU)
         self._coupling = TAU / (TAU - T_MBR)
+        self._resting_idx = np.empty(0, dtype=np.int64)
+        self._resting_p = np.empty(0)
+        self._resting_rng = None
         self.reset(seed=seed)
 
     @property
@@ -393,6 +404,8 @@ class FastBrain:
         self._w = self._w0.copy()
         self._sync_weights()
         _seed(self._seed)
+        if self._resting_rng is not None:
+            self.seed_resting_firing(self._seed)
         self.metadata["seed"] = self._seed
         self.metadata["silenced_ids"] = []
         self.metadata["scaled_connections"] = []
@@ -448,6 +461,8 @@ class FastBrain:
             "rng": _helperlib.rnd_get_state(_helperlib.rnd_get_np_state_ptr()),
             "weights_sha256": hashlib.sha256(self._w).hexdigest(),
         }
+        if self._resting_rng is not None:
+            state["resting_rng"] = self._resting_rng.bit_generator.state
         return state
 
     def set_state(self, state: dict) -> None:
@@ -464,6 +479,35 @@ class FastBrain:
         self.last_spike_times_s = {cell: tuple(state.get("last_spike_times_s", {}).get(cell, ()))
                                   for cell in getattr(self, "_spike_time_ids", ())}
         _helperlib.rnd_set_state(_helperlib.rnd_get_np_state_ptr(), state["rng"])
+        if self._resting_rng is not None:
+            self.seed_resting_firing(self._seed)
+            if "resting_rng" in state:
+                self._resting_rng.bit_generator.state = state["resting_rng"]
+
+    def add_resting_firing(self, ids, hz):
+        """Attach an independent Poisson voltage drive with the target's refractory intact.
+
+        A pulse makes an isolated cell spike on the next tick. After a spike the
+        mean interval is 22 unavailable ticks plus a geometric wait of mean 1/p.
+        Solve for p from the requested output interval 1/(hz * dt).
+        """
+        self._validate_ids(ids, self._index)
+        period = hz * self.dt_s
+        if not 0 < period < 1 / (REFRACTORY_STEPS + 1):
+            raise ValueError("resting_firing rate must be below the isolated refractory limit")
+        idx = np.array([self._index[cell] for cell in ids], dtype=np.int64)
+        if len(set(idx)) != len(idx) or np.intersect1d(self._resting_idx, idx).size:
+            raise ValueError("a neuron may have only one resting_firing entry")
+        resting_idx = np.concatenate((self._resting_idx, idx))
+        order = np.argsort(resting_idx)
+        p = period / (1.0 - REFRACTORY_STEPS * period)
+        self._resting_idx = resting_idx[order]
+        self._resting_p = np.concatenate((self._resting_p, np.full(len(ids), p)))[order]
+        self.seed_resting_firing(self._seed)
+
+    def seed_resting_firing(self, seed):
+        """Rewind the separate drive stream for matched experiments."""
+        self._resting_rng = np.random.default_rng([int(seed), 0x52524E])
 
     def step(self, duration_s, stimulus_rates_hz):
         """Advance the network and return this window's readout rates (Hz)."""
@@ -482,6 +526,12 @@ class FastBrain:
         stim_idx = np.flatnonzero(rates > 0)
         forced = self._drive_w >= FORCED_MV - 1e-9
         rfc = np.where((rates > 0) & forced, 0, REFRACTORY_STEPS).astype(np.int64)
+        if self._resting_rng is None:
+            resting_events = np.empty((0, 0), dtype=np.bool_)
+        else:
+            resting_events = (
+                self._resting_rng.random((round(ticks), len(self._resting_idx))) < self._resting_p
+            )
         time_ids = getattr(self, "_spike_time_ids", ())
         time_columns = getattr(self, "_spike_time_columns", None)
         if time_columns is None:
@@ -507,6 +557,8 @@ class FastBrain:
             stim_idx,
             rates[stim_idx] * self.dt_s,
             self._drive_w[stim_idx],
+            self._resting_idx,
+            resting_events,
             self._counts,
             self._decay_v,
             self._decay_g,

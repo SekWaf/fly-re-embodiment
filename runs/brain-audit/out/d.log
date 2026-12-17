@@ -1,0 +1,24 @@
+31
+32
+33
+34
+                                                                    wind45           wind90       clean45      
+                                                                      mean   std       mean   std    mean   std
+brain forced                                                                                                   
+R     nothing                                                    -0.800000   0.1  -0.400000   0.1    -0.9   0.1
+T     nothing                                                    38.200001  22.6  36.900002  19.1     0.6   5.7
+R     wind relays (1 step from wind cells) <- T (1454 cells)      1.700000   4.3   2.500000   4.3    -1.8   1.3
+      wind relays (1 step from wind cells) <- T MIRRORED wind    -1.600000   4.3  -2.500000   4.3     1.9   1.3
+      smell relays (1 step from smell cells) <- T (1038 cells)   -2.500000   1.6  -1.600000   1.2    -2.3   1.4
+      smell relays (1 step from smell cells) <- T MIRRORED wind   1.200000   1.7   1.000000   1.2     0.9   1.5
+      2 steps from wind cells <- T (9476 cells)                  25.400000  13.9  24.900000   9.4    10.1  11.9
+      2 steps from wind cells <- T MIRRORED wind                -25.900000  13.9 -25.200001   9.4   -10.7  11.9
+      2 steps from turn cells <- T (18678 cells)                  5.200000   3.7   4.600000   2.6    -0.7   3.1
+      2 steps from turn cells <- T MIRRORED wind                 -6.700000   3.6  -5.300000   2.6    -0.9   3.3
+      direct inputs of the turn cells <- T (380 cells)            7.200000   4.3   7.100000   4.1    -0.5   1.4
+      direct inputs of the turn cells <- T MIRRORED wind         -8.500000   4.1  -7.500000   4.0    -0.8   1.5
+T     wind relays (1 step from wind cells) <- R (1454 cells)      6.800000   5.6   7.600000   5.1     4.1   4.9
+      smell relays (1 step from smell cells) <- R (1038 cells)   33.900002  16.9  32.500000  14.0     6.5   6.3
+      2 steps from wind cells <- R (9476 cells)                  -2.100000   1.1  -1.100000   0.7    -1.7   0.4
+      2 steps from turn cells <- R (18678 cells)                 44.400002  29.1  42.900002  27.9    12.4  14.8
+      direct inputs of the turn cells <- R (380 cells)           31.100000  18.0  30.400000  15.6     3.0   5.2

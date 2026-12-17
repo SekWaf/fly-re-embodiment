@@ -1,0 +1,20 @@
+types compared 118 | agree 99 | one of two chemicals missed 12 | wrong or unknown 7
+   WRONG EL {'octopamine': np.int64(18)} ['serotonin', 'tyramine'] 18 | our sign 0
+   WRONG FB2B_a {'unclear': np.int64(4)} ['glutamate', 'serotonin', 'tyramine'] 4 | our sign 0
+   WRONG FB6H {'unclear': np.int64(2)} ['dopamine', 'glutamate', 'serotonin'] 2 | our sign 0
+   WRONG FB7B {'unclear': np.int64(2)} ['acetylcholine', 'dopamine', 'glutamate', 'serotonin'] 2 | our sign 0
+   WRONG LPsP {'acetylcholine': np.int64(2)} ['dopamine', 'glutamate', 'serotonin'] 2 | our sign 1
+   WRONG PFGs {'unclear': np.int64(18)} ['tyramine'] 18 | our sign 0
+   WRONG PFL2 {'acetylcholine': np.int64(12)} ['tyramine'] 12 | our sign 1
+   second chemical missed Delta7 {'glutamate': np.int64(42)} ['glutamate', 'serotonin'] 42 | our sign -1
+   second chemical missed ER4m {'gaba': np.int64(11)} ['dopamine', 'gaba'] 11 | our sign -1
+   second chemical missed FB1D {'glutamate': np.int64(5)} ['acetylcholine', 'glutamate'] 5 | our sign -1
+   second chemical missed FB2B_b {'glutamate': np.int64(4)} ['glutamate', 'serotonin', 'tyramine'] 4 | our sign -1
+   second chemical missed FB4K {'glutamate': np.int64(4)} ['acetylcholine', 'glutamate'] 4 | our sign -1
+   second chemical missed FB4L {'dopamine': np.int64(4)} ['dopamine', 'tyramine'] 4 | our sign 0
+   second chemical missed FB4M {'dopamine': np.int64(4)} ['dopamine', 'serotonin'] 4 | our sign 0
+   second chemical missed FB6A {'glutamate': np.int64(6)} ['acetylcholine', 'glutamate'] 6 | our sign -1
+   second chemical missed FB8B {'glutamate': np.int64(4)} ['glutamate', 'tyramine'] 4 | our sign -1
+   second chemical missed FB8C {'glutamate': np.int64(4)} ['glutamate', 'tyramine'] 4 | our sign -1
+   second chemical missed FC3 {'acetylcholine': np.int64(52)} ['acetylcholine', 'serotonin'] 52 | our sign 1
+   second chemical missed hDeltaC {'acetylcholine': np.int64(20)} ['acetylcholine', 'serotonin'] 20 | our sign 1

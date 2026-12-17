@@ -1,0 +1,23 @@
+{
+  "kind": "SMOKE",
+  "seed": 1,
+  "simulated_s": 0.2,
+  "controller_commands": [
+    [
+      0.43,
+      0.43
+    ]
+  ],
+  "cpg_amplitudes": [
+    [
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43
+    ]
+  ],
+  "net_displacement_mm": 0.9014650495899964,
+  "wall_s": 7.113918199996988
+}

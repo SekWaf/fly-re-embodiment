@@ -1,0 +1,453 @@
+{
+ "male": {
+  "cells_by_side": {
+   "R": 1343,
+   "L": 883,
+   "unknown": 409
+  },
+  "unsided_status": {
+   "RT Hard to trace": 371,
+   "Prelim Roughly traced": 32,
+   "Reviewed": 4,
+   "PRT Orphan": 2,
+   "Unimportant": 0,
+   "Glia": 0,
+   "Hard to trace": 0,
+   "Orphan-artifact": 0,
+   "Orphan": 0,
+   "Orphan hotknife": 0,
+   "Putative Leaves": 0,
+   "Out of scope": 0,
+   "Not examined": 0,
+   "": 0,
+   "0.5assign": 0,
+   "Anchor": 0,
+   "Cleaved Anchor": 0,
+   "Will be merged": 0,
+   "Partially traced": 0,
+   "Sensory Anchor": 0,
+   "Cervical Anchor": 0,
+   "Soma Anchor": 0,
+   "Examined Soma Anchor": 0,
+   "Primary Anchor": 0,
+   "Leaves": 0,
+   "RT Orphan": 0,
+   "Roughly traced": 0,
+   "Traced in ROI": 0,
+   "Traced": 0,
+   "Finalized": 0
+  },
+  "pn_output_split_fraction": {
+   "L": {
+    "L": 0.636,
+    "R": 0.364
+   },
+   "R": {
+    "L": 0.302,
+    "R": 0.698
+   },
+   "unknown": {
+    "L": 0.301,
+    "R": 0.699
+   }
+  },
+  "median_output_synapses_per_cell": {
+   "L": 775.0,
+   "R": 859.0,
+   "unknown": 274.0
+  },
+  "all_orn_synapses_R_over_L": 1.634,
+  "vinegar_weighted_synapses_R_over_L": 1.41
+ },
+ "female": {
+  "cells_by_side": {
+   "right": 1132,
+   "left": 1116,
+   "na": 29
+  },
+  "all_orn_synapses_R_over_L": 1.009,
+  "vinegar_weighted_synapses_R_over_L": 0.994
+ },
+ "vinegar_types": [
+  {
+   "type": "VM3",
+   "acv_response": 245.7,
+   "male_cells_L": 15,
+   "male_cells_R": 22,
+   "male_syn_L": 9220,
+   "male_syn_R": 16452,
+   "female_syn_L": 1430,
+   "female_syn_R": 1403
+  },
+  {
+   "type": "VM7d",
+   "acv_response": 242.3,
+   "male_cells_L": 18,
+   "male_cells_R": 18,
+   "male_syn_L": 24326,
+   "male_syn_R": 23104,
+   "female_syn_L": 4750,
+   "female_syn_R": 4722
+  },
+  {
+   "type": "DM1",
+   "acv_response": 184.8,
+   "male_cells_L": 35,
+   "male_cells_R": 39,
+   "male_syn_L": 33482,
+   "male_syn_R": 47230,
+   "female_syn_L": 9347,
+   "female_syn_R": 8829
+  },
+  {
+   "type": "DM4",
+   "acv_response": 183.3,
+   "male_cells_L": 16,
+   "male_cells_R": 15,
+   "male_syn_L": 10249,
+   "male_syn_R": 14052,
+   "female_syn_L": 4818,
+   "female_syn_R": 4620
+  },
+  {
+   "type": "DM2",
+   "acv_response": 156.7,
+   "male_cells_L": 24,
+   "male_cells_R": 29,
+   "male_syn_L": 13654,
+   "male_syn_R": 25999,
+   "female_syn_L": 4223,
+   "female_syn_R": 4021
+  },
+  {
+   "type": "VA2",
+   "acv_response": 137.2,
+   "male_cells_L": 33,
+   "male_cells_R": 41,
+   "male_syn_L": 30434,
+   "male_syn_R": 43706,
+   "female_syn_L": 3913,
+   "female_syn_R": 4051
+  },
+  {
+   "type": "DC1",
+   "acv_response": 126.0,
+   "male_cells_L": 17,
+   "male_cells_R": 15,
+   "male_syn_L": 20085,
+   "male_syn_R": 21399,
+   "female_syn_L": 4319,
+   "female_syn_R": 3981
+  },
+  {
+   "type": "VM2",
+   "acv_response": 110.7,
+   "male_cells_L": 17,
+   "male_cells_R": 20,
+   "male_syn_L": 10143,
+   "male_syn_R": 15398,
+   "female_syn_L": 1855,
+   "female_syn_R": 1848
+  },
+  {
+   "type": "DL2d",
+   "acv_response": 107.1,
+   "male_cells_L": 7,
+   "male_cells_R": 8,
+   "male_syn_L": 17760,
+   "male_syn_R": 19270,
+   "female_syn_L": 3033,
+   "female_syn_R": 3304
+  },
+  {
+   "type": "DL2v",
+   "acv_response": 107.1,
+   "male_cells_L": 11,
+   "male_cells_R": 12,
+   "male_syn_L": 18459,
+   "male_syn_R": 30933,
+   "female_syn_L": 4284,
+   "female_syn_R": 5072
+  },
+  {
+   "type": "DP1m",
+   "acv_response": 100.0,
+   "male_cells_L": 17,
+   "male_cells_R": 14,
+   "male_syn_L": 63685,
+   "male_syn_R": 63232,
+   "female_syn_L": 16363,
+   "female_syn_R": 16011
+  },
+  {
+   "type": "VA3",
+   "acv_response": 93.4,
+   "male_cells_L": 7,
+   "male_cells_R": 13,
+   "male_syn_L": 4990,
+   "male_syn_R": 18979,
+   "female_syn_L": 2034,
+   "female_syn_R": 2302
+  },
+  {
+   "type": "DC3",
+   "acv_response": 84.8,
+   "male_cells_L": 16,
+   "male_cells_R": 18,
+   "male_syn_L": 15469,
+   "male_syn_R": 22108,
+   "female_syn_L": 2126,
+   "female_syn_R": 2876
+  },
+  {
+   "type": "V",
+   "acv_response": 75.3,
+   "male_cells_L": 16,
+   "male_cells_R": 39,
+   "male_syn_L": 8539,
+   "male_syn_R": 34746,
+   "female_syn_L": 5223,
+   "female_syn_R": 3105
+  },
+  {
+   "type": "DL5",
+   "acv_response": 62.3,
+   "male_cells_L": 23,
+   "male_cells_R": 19,
+   "male_syn_L": 22945,
+   "male_syn_R": 22951,
+   "female_syn_L": 4452,
+   "female_syn_R": 5324
+  },
+  {
+   "type": "VM5d",
+   "acv_response": 60.0,
+   "male_cells_L": 30,
+   "male_cells_R": 36,
+   "male_syn_L": 19710,
+   "male_syn_R": 28555,
+   "female_syn_L": 5169,
+   "female_syn_R": 4616
+  },
+  {
+   "type": "DA2",
+   "acv_response": 56.9,
+   "male_cells_L": 21,
+   "male_cells_R": 20,
+   "male_syn_L": 15271,
+   "male_syn_R": 16700,
+   "female_syn_L": 1432,
+   "female_syn_R": 1565
+  },
+  {
+   "type": "DC2",
+   "acv_response": 40.6,
+   "male_cells_L": 11,
+   "male_cells_R": 11,
+   "male_syn_L": 13892,
+   "male_syn_R": 16507,
+   "female_syn_L": 2059,
+   "female_syn_R": 3248
+  },
+  {
+   "type": "VA1v",
+   "acv_response": 39.9,
+   "male_cells_L": 15,
+   "male_cells_R": 73,
+   "male_syn_L": 8113,
+   "male_syn_R": 62959,
+   "female_syn_L": 2669,
+   "female_syn_R": 2108
+  },
+  {
+   "type": "DL1",
+   "acv_response": 36.2,
+   "male_cells_L": 36,
+   "male_cells_R": 40,
+   "male_syn_L": 22716,
+   "male_syn_R": 26121,
+   "female_syn_L": 4678,
+   "female_syn_R": 5266
+  },
+  {
+   "type": "VM5v",
+   "acv_response": 35.1,
+   "male_cells_L": 15,
+   "male_cells_R": 19,
+   "male_syn_L": 18548,
+   "male_syn_R": 25100,
+   "female_syn_L": 2025,
+   "female_syn_R": 3141
+  },
+  {
+   "type": "VA5",
+   "acv_response": 31.9,
+   "male_cells_L": 3,
+   "male_cells_R": 7,
+   "male_syn_L": 3353,
+   "male_syn_R": 10494,
+   "female_syn_L": 607,
+   "female_syn_R": 527
+  },
+  {
+   "type": "DM3",
+   "acv_response": 31.9,
+   "male_cells_L": 23,
+   "male_cells_R": 32,
+   "male_syn_L": 8242,
+   "male_syn_R": 13705,
+   "female_syn_L": 2652,
+   "female_syn_R": 2653
+  },
+  {
+   "type": "VC4",
+   "acv_response": 30.7,
+   "male_cells_L": 14,
+   "male_cells_R": 17,
+   "male_syn_L": 9991,
+   "male_syn_R": 12831,
+   "female_syn_L": 1751,
+   "female_syn_R": 2601
+  },
+  {
+   "type": "DA4l",
+   "acv_response": 28.1,
+   "male_cells_L": 11,
+   "male_cells_R": 15,
+   "male_syn_L": 4250,
+   "male_syn_R": 8737,
+   "female_syn_L": 1073,
+   "female_syn_R": 1028
+  },
+  {
+   "type": "VA4",
+   "acv_response": 25.9,
+   "male_cells_L": 18,
+   "male_cells_R": 16,
+   "male_syn_L": 12877,
+   "male_syn_R": 11784,
+   "female_syn_L": 1922,
+   "female_syn_R": 1959
+  },
+  {
+   "type": "DA4m",
+   "acv_response": 25.2,
+   "male_cells_L": 15,
+   "male_cells_R": 16,
+   "male_syn_L": 11325,
+   "male_syn_R": 13894,
+   "female_syn_L": 1755,
+   "female_syn_R": 1721
+  },
+  {
+   "type": "VA6",
+   "acv_response": 23.0,
+   "male_cells_L": 29,
+   "male_cells_R": 28,
+   "male_syn_L": 26192,
+   "male_syn_R": 29016,
+   "female_syn_L": 4502,
+   "female_syn_R": 4018
+  },
+  {
+   "type": "VA1d",
+   "acv_response": 22.8,
+   "male_cells_L": 23,
+   "male_cells_R": 76,
+   "male_syn_L": 9206,
+   "male_syn_R": 37378,
+   "female_syn_L": 2233,
+   "female_syn_R": 2239
+  },
+  {
+   "type": "DM6",
+   "acv_response": 22.2,
+   "male_cells_L": 22,
+   "male_cells_R": 29,
+   "male_syn_L": 14273,
+   "male_syn_R": 22210,
+   "female_syn_L": 3747,
+   "female_syn_R": 3359
+  },
+  {
+   "type": "DL4",
+   "acv_response": 13.2,
+   "male_cells_L": 12,
+   "male_cells_R": 21,
+   "male_syn_L": 3566,
+   "male_syn_R": 6027,
+   "female_syn_L": 1364,
+   "female_syn_R": 1431
+  },
+  {
+   "type": "VM7v",
+   "acv_response": 12.0,
+   "male_cells_L": 11,
+   "male_cells_R": 14,
+   "male_syn_L": 10312,
+   "male_syn_R": 13486,
+   "female_syn_L": 2701,
+   "female_syn_R": 2670
+  },
+  {
+   "type": "VC3",
+   "acv_response": 11.7,
+   "male_cells_L": 14,
+   "male_cells_R": 18,
+   "male_syn_L": 10394,
+   "male_syn_R": 18833,
+   "female_syn_L": 3495,
+   "female_syn_R": 3879
+  },
+  {
+   "type": "DL3",
+   "acv_response": 8.5,
+   "male_cells_L": 17,
+   "male_cells_R": 31,
+   "male_syn_L": 5803,
+   "male_syn_R": 8399,
+   "female_syn_L": 1519,
+   "female_syn_R": 2067
+  },
+  {
+   "type": "VC2",
+   "acv_response": 8.1,
+   "male_cells_L": 14,
+   "male_cells_R": 17,
+   "male_syn_L": 10765,
+   "male_syn_R": 14971,
+   "female_syn_L": 2111,
+   "female_syn_R": 2032
+  },
+  {
+   "type": "VA7l",
+   "acv_response": 5.3,
+   "male_cells_L": 12,
+   "male_cells_R": 16,
+   "male_syn_L": 12020,
+   "male_syn_R": 12780,
+   "female_syn_L": 952,
+   "female_syn_R": 813
+  },
+  {
+   "type": "DM5",
+   "acv_response": 5.3,
+   "male_cells_L": 10,
+   "male_cells_R": 18,
+   "male_syn_L": 4591,
+   "male_syn_R": 11537,
+   "female_syn_L": 1134,
+   "female_syn_R": 1166
+  },
+  {
+   "type": "DA3",
+   "acv_response": 3.8,
+   "male_cells_L": 9,
+   "male_cells_R": 15,
+   "male_syn_L": 2762,
+   "male_syn_R": 5673,
+   "female_syn_L": 434,
+   "female_syn_R": 657
+  }
+ ]
+}

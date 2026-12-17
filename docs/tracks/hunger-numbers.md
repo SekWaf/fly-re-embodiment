@@ -66,7 +66,7 @@ Fig 2D: sNPFR knockdown in ORNs removes the DM1 effect; DTKR (tachykinin recepto
 Fig 1B behaviour, appetitive index (% flies reaching odour source in 10 min), starved vs fed, by vinegar %: 0.5%: 21 vs 6 (*); 1%: 24 vs 6 (**); 5%: 45 vs 11 (***); 25%: 60 vs 19 (***); ~75%: 50 vs 19 (***); 100%: 40 vs 20 (*). Text: starved index rises 23 -> 60 over 0.5-25%, then declines.
 Fig 1C: sNPFR knockdown in ORNs removes the difference at 0.5-1% (5-9 = fed level) but at 5% gives 31 and 25% gives 44 (still above fed 11/19). Fig 1D DTKR knockdown: ~starved at 0.5-1% (22-23), reduced at 5-25% (25, 27, 35). Fig 1E double knockdown: ~fed level (9, 16, 22 vs fed 6, 11, 19).
 
-## Files downloaded to C:\Users\chese\.cache\fly-reembodiment\data\hunger\
+## Files downloaded to ~\.cache\fly-reembodiment\data\hunger\
 root.html, root.txt (PMC page and text); root_nihms272219f1.jpg ... root_nihms272219f7.jpg (Root Figs 1-7, ~0.7 MB total); ko.html, ko.txt; ko_elife08298f001.jpg (Ko Fig 1), ko_elife08298f002.jpg (Ko Fig 2). Source: cdn.ncbi.nlm.nih.gov/pmc/blobs. All far under 100 MB.
 
 ## Not obtained / UNVERIFIED

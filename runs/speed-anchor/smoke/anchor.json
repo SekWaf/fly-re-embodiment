@@ -1,0 +1,19 @@
+{
+  "kind": "SMOKE",
+  "decoder_config": {
+    "speed_span_hz": 2.2857142857142856,
+    "speed_ceiling": 1.0,
+    "native_forward_curve": {
+      "actuator_drive": [
+        0,
+        0.2128,
+        0.43
+      ],
+      "speed_mm_s": [
+        0,
+        2.62,
+        8
+      ]
+    }
+  }
+}

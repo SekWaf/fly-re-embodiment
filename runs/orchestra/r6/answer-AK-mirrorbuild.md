@@ -1,0 +1,5 @@
+Stopped before editing because Stage 2 cannot run as written. The plan requires the frozen anchor and unchanged Speed Anchor runner and scorer. Both enforce the anchor’s exact source fingerprint, which includes `malecns.py`, `foraging.py`, and `orn.py`. The requested edits would cause Stage 2 to reject the build even if mirror-off behavior stayed byte-identical. [Plan](<C:/My Projects (AW)/fly-re-embodiment/docs/tracks/mirror-left-orns-PLAN.md:39>) · [Runner](<C:/My Projects (AW)/fly-re-embodiment/runs/speed-anchor/walk.py:62>) · [Scorer](<C:/My Projects (AW)/fly-re-embodiment/runs/speed-anchor/score.py:137>)
+
+I verified that the two anchor copies match, the anchor pin is valid, and the saved mirror-off trial matches the frozen source fingerprint. The current workspace already differs from that fingerprint because three analysis scripts were added after calibration.
+
+No files changed, tests or smokes ran, or commits were made. There are no plan deviations, mirror totals, smoke timings, or new queue command to report. The real queue was not launched.

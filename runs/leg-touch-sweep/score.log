@@ -1,0 +1,7 @@
+{
+  "failed_input_checks": [],
+  "predictions": {
+    "P1": "passes",
+    "P2": "robustness criterion not met"
+  }
+}

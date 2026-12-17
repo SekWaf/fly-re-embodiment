@@ -1,0 +1,5 @@
+**The main source of DNa02’s sustained walking rate remains unknown.** Its firing begins to rise about **250 ms before** detectable ball movement. When the fly stops, DNa02 usually quiets, but stimulating one antenna can still evoke spikes. Feedback from completed steps therefore cannot explain the entire response. The roughly 20 Hz walking benchmark applies to DNa02. An equivalent rate for DNa01 remains unverified. [Rayshubskiy et al., Figs. 1 and 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC12279373/)
+
+**Owner-rule verdict: CHEATING** to push both turn cells toward 20 Hz whenever the model walks. **LEGITIMATE** to drive identified sensory cells from simulated leg motion. I verified a specific route on both sides of MaleCNS: middle-leg hook receptors contact cholinergic AN04B003 neurons that directly contact DNa02. The missing measurement is how active leg movement translates into receptor spikes. Until then, 20 Hz belongs on the output side as a benchmark.
+
+[Full report with six ranked sources, measured effects, and MaleCNS connection counts](</C:/My Projects (AW)/fly-re-embodiment/runs/orchestra/r6/answer-A-source.md>)

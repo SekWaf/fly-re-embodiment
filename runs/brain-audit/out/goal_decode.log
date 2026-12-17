@@ -1,0 +1,13 @@
+whole odor dff_green flies 19 trials 262 | predicts walking direction, mean cos(error): 0.335 | habitual direction: 0.685 | shuffled: 0.288 p 0.1415
+    made-up link, noise 35 deg: found in 1.0
+    made-up link, noise 60 deg: found in 1.0
+    made-up link, noise 90 deg: found in 0.725
+whole odor dff_diff flies 19 trials 262 | predicts walking direction, mean cos(error): 0.337 | habitual direction: 0.685 | shuffled: 0.289 p 0.1397
+whole odor dff_red flies 19 trials 262 | predicts walking direction, mean cos(error): 0.25 | habitual direction: 0.685 | shuffled: 0.207 p 0.1551
+last 3 s of odor dff_green flies 12 trials 144 | predicts walking direction, mean cos(error): 0.33 | habitual direction: 0.748 | shuffled: 0.308 p 0.3453
+    made-up link, noise 35 deg: found in 1.0
+    made-up link, noise 60 deg: found in 1.0
+    made-up link, noise 90 deg: found in 0.25
+last 3 s of odor dff_diff flies 12 trials 144 | predicts walking direction, mean cos(error): 0.321 | habitual direction: 0.748 | shuffled: 0.297 p 0.3481
+last 3 s of odor dff_red flies 12 trials 144 | predicts walking direction, mean cos(error): 0.389 | habitual direction: 0.748 | shuffled: 0.34 p 0.1568
+wind shift: flies 4 shifted trials with a peak before and after 2 | peak moved per deg of shift: -0.14 SD 0.64 95% CI [-5.93  5.65] | size of movement: shifted 41.0 not shifted 13.0 n 14 | [[90.0, 28.0], [90.0, -54.0]]

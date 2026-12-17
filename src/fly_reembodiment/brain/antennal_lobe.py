@@ -55,6 +55,15 @@ def receptor_ids(table: pd.DataFrame) -> set[str]:
     return set(table.index[table.cell_type.fillna("").str.startswith("ORN_")])
 
 
+# Antenna sense cells whose spikes start in the antenna and whose axon terminals sit in the
+# antennal lobe: smell (ORN), humidity (HRN, sacculus) and temperature (TRN, arista).
+ANTENNA_SENSOR_PREFIXES = ("ORN_", "HRN_", "TRN_")
+
+
+def antenna_sensor_ids(table: pd.DataFrame) -> set[str]:
+    return set(table.index[table.cell_type.fillna("").str.startswith(ANTENNA_SENSOR_PREFIXES)])
+
+
 def from_receptors(rows: pd.DataFrame, table: pd.DataFrame) -> np.ndarray:
     """Rows whose presynaptic neuron is an olfactory receptor neuron."""
     return rows.pre.isin(receptor_ids(table)).to_numpy()
@@ -93,9 +102,12 @@ def measured_exclusions(rows: pd.DataFrame, table: pd.DataFrame) -> dict[str, np
       inhibition, Olsen & Wilson 2008, Nature). Excitation onto terminals has
       no measured spiking effect, so it is removed; inhibition onto them stays as the
       model's stand-in for presynaptic inhibition. This one is an assumption.
+      It covers every antenna sense cell with terminals here: smell, humidity and
+      temperature receptor cells (owner 2026-12-06, "Yes, change it": without it the
+      humidity/temperature cells fired 57-97 Hz from brain-side excitation alone).
     """
     kind = table.cell_class.fillna("")
-    orns = receptor_ids(table)
+    sensors = antenna_sensor_ids(table)
     exc = rows.excitatory.to_numpy()
     pre_class = rows.pre.map(kind).fillna("").to_numpy()
     post_class = rows.post.map(kind).fillna("").to_numpy()
@@ -110,7 +122,7 @@ def measured_exclusions(rows: pd.DataFrame, table: pd.DataFrame) -> dict[str, np
         & (pre_glom != "")
         & (post_glom != "")
         & (pre_glom != post_glom),
-        "onto_receptors": exc & rows.post.isin(orns).to_numpy(),
+        "onto_receptors": exc & rows.post.isin(sensors).to_numpy(),
     }
 
 

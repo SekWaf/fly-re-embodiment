@@ -1,0 +1,379 @@
+{
+  "rule": "Mirror surplus right ORNs onto the left by evenly spaced output-synapse ranks, with signed counts split over contralateral partners (owner D-FLY-11 A, 2026-12-10)",
+  "copies": 474,
+  "types": {
+    "ORN_D": {
+      "nL_before": 14,
+      "nL_after": 14,
+      "nR": 14,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DA1": {
+      "nL_before": 51,
+      "nL_after": 105,
+      "nR": 105,
+      "synapses_added": 43346.571428558214,
+      "synapses_partner_kept_same_side": 16.0
+    },
+    "ORN_DA2": {
+      "nL_before": 21,
+      "nL_after": 21,
+      "nR": 20,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DA3": {
+      "nL_before": 9,
+      "nL_after": 15,
+      "nR": 15,
+      "synapses_added": 1361.0000000000082,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DA4l": {
+      "nL_before": 11,
+      "nL_after": 15,
+      "nR": 15,
+      "synapses_added": 2091.9999999999886,
+      "synapses_partner_kept_same_side": 3.0
+    },
+    "ORN_DA4m": {
+      "nL_before": 15,
+      "nL_after": 16,
+      "nR": 16,
+      "synapses_added": 773.0000000000069,
+      "synapses_partner_kept_same_side": 6.0
+    },
+    "ORN_DC1": {
+      "nL_before": 17,
+      "nL_after": 17,
+      "nR": 15,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DC2": {
+      "nL_before": 11,
+      "nL_after": 11,
+      "nR": 11,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DC3": {
+      "nL_before": 16,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 1963.2222222222235,
+      "synapses_partner_kept_same_side": 23.0
+    },
+    "ORN_DC4": {
+      "nL_before": 11,
+      "nL_after": 12,
+      "nR": 12,
+      "synapses_added": 1541.249999999999,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DL1": {
+      "nL_before": 36,
+      "nL_after": 40,
+      "nR": 40,
+      "synapses_added": 2435.3000000000156,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DL2d": {
+      "nL_before": 7,
+      "nL_after": 8,
+      "nR": 8,
+      "synapses_added": 1952.999999999998,
+      "synapses_partner_kept_same_side": 5.0
+    },
+    "ORN_DL2v": {
+      "nL_before": 11,
+      "nL_after": 12,
+      "nR": 12,
+      "synapses_added": 2222.0000000000045,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DL3": {
+      "nL_before": 17,
+      "nL_after": 31,
+      "nR": 31,
+      "synapses_added": 2734.999999999942,
+      "synapses_partner_kept_same_side": 15.0
+    },
+    "ORN_DL4": {
+      "nL_before": 12,
+      "nL_after": 21,
+      "nR": 21,
+      "synapses_added": 2057.99999999996,
+      "synapses_partner_kept_same_side": 12.0
+    },
+    "ORN_DL5": {
+      "nL_before": 23,
+      "nL_after": 23,
+      "nR": 19,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DM1": {
+      "nL_before": 35,
+      "nL_after": 39,
+      "nR": 39,
+      "synapses_added": 4144.589743589703,
+      "synapses_partner_kept_same_side": 1.0
+    },
+    "ORN_DM2": {
+      "nL_before": 24,
+      "nL_after": 29,
+      "nR": 29,
+      "synapses_added": 3984.9999999999864,
+      "synapses_partner_kept_same_side": 1.0
+    },
+    "ORN_DM3": {
+      "nL_before": 23,
+      "nL_after": 32,
+      "nR": 32,
+      "synapses_added": 2820.9999999999764,
+      "synapses_partner_kept_same_side": 10.0
+    },
+    "ORN_DM4": {
+      "nL_before": 16,
+      "nL_after": 16,
+      "nR": 15,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_DM5": {
+      "nL_before": 10,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 3462.99999999996,
+      "synapses_partner_kept_same_side": 19.0
+    },
+    "ORN_DM6": {
+      "nL_before": 22,
+      "nL_after": 29,
+      "nR": 29,
+      "synapses_added": 4655.00000000002,
+      "synapses_partner_kept_same_side": 6.0
+    },
+    "ORN_DP1l": {
+      "nL_before": 14,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 7994.2222222222335,
+      "synapses_partner_kept_same_side": 19.0
+    },
+    "ORN_DP1m": {
+      "nL_before": 17,
+      "nL_after": 17,
+      "nR": 14,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_V": {
+      "nL_before": 16,
+      "nL_after": 39,
+      "nR": 39,
+      "synapses_added": 14255.179487179677,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VA1d": {
+      "nL_before": 23,
+      "nL_after": 76,
+      "nR": 76,
+      "synapses_added": 20402.999999995212,
+      "synapses_partner_kept_same_side": 15.0
+    },
+    "ORN_VA1v": {
+      "nL_before": 15,
+      "nL_after": 73,
+      "nR": 73,
+      "synapses_added": 40209.99999999596,
+      "synapses_partner_kept_same_side": 40.0
+    },
+    "ORN_VA2": {
+      "nL_before": 33,
+      "nL_after": 41,
+      "nR": 41,
+      "synapses_added": 6487.658536585451,
+      "synapses_partner_kept_same_side": 2.0
+    },
+    "ORN_VA3": {
+      "nL_before": 7,
+      "nL_after": 13,
+      "nR": 13,
+      "synapses_added": 5483.461538461498,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VA4": {
+      "nL_before": 18,
+      "nL_after": 18,
+      "nR": 16,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VA5": {
+      "nL_before": 3,
+      "nL_after": 7,
+      "nR": 7,
+      "synapses_added": 4108.999999999964,
+      "synapses_partner_kept_same_side": 5.0
+    },
+    "ORN_VA6": {
+      "nL_before": 29,
+      "nL_after": 29,
+      "nR": 28,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VA7l": {
+      "nL_before": 12,
+      "nL_after": 16,
+      "nR": 16,
+      "synapses_added": 2276.9999999999964,
+      "synapses_partner_kept_same_side": 16.0
+    },
+    "ORN_VA7m": {
+      "nL_before": 7,
+      "nL_after": 11,
+      "nR": 11,
+      "synapses_added": 1868.9999999999918,
+      "synapses_partner_kept_same_side": 3.0
+    },
+    "ORN_VC1": {
+      "nL_before": 13,
+      "nL_after": 15,
+      "nR": 15,
+      "synapses_added": 2536.266666666658,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VC2": {
+      "nL_before": 14,
+      "nL_after": 17,
+      "nR": 17,
+      "synapses_added": 2201.9999999999945,
+      "synapses_partner_kept_same_side": 3.0
+    },
+    "ORN_VC3": {
+      "nL_before": 14,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 3239.9999999999604,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VC4": {
+      "nL_before": 14,
+      "nL_after": 17,
+      "nR": 17,
+      "synapses_added": 1760.9999999999918,
+      "synapses_partner_kept_same_side": 1.0
+    },
+    "ORN_VC5": {
+      "nL_before": 14,
+      "nL_after": 17,
+      "nR": 17,
+      "synapses_added": 3174.9999999999823,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VL1": {
+      "nL_before": 21,
+      "nL_after": 61,
+      "nR": 61,
+      "synapses_added": 15548.00000000036,
+      "synapses_partner_kept_same_side": 145.0
+    },
+    "ORN_VL2a": {
+      "nL_before": 23,
+      "nL_after": 50,
+      "nR": 50,
+      "synapses_added": 18673.160000000727,
+      "synapses_partner_kept_same_side": 27.0
+    },
+    "ORN_VL2p": {
+      "nL_before": 11,
+      "nL_after": 22,
+      "nR": 22,
+      "synapses_added": 10172.500000000222,
+      "synapses_partner_kept_same_side": 50.0
+    },
+    "ORN_VM1": {
+      "nL_before": 14,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 2259.666666666658,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VM2": {
+      "nL_before": 17,
+      "nL_after": 20,
+      "nR": 20,
+      "synapses_added": 1693.9999999999807,
+      "synapses_partner_kept_same_side": 1.0
+    },
+    "ORN_VM3": {
+      "nL_before": 15,
+      "nL_after": 22,
+      "nR": 22,
+      "synapses_added": 3318.9999999999354,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VM4": {
+      "nL_before": 12,
+      "nL_after": 47,
+      "nR": 47,
+      "synapses_added": 10683.000000000551,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VM5d": {
+      "nL_before": 30,
+      "nL_after": 36,
+      "nR": 36,
+      "synapses_added": 3910.9999999999477,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VM5v": {
+      "nL_before": 15,
+      "nL_after": 19,
+      "nR": 19,
+      "synapses_added": 4189.999999999996,
+      "synapses_partner_kept_same_side": 2.0
+    },
+    "ORN_VM6l": {
+      "nL_before": 2,
+      "nL_after": 12,
+      "nR": 12,
+      "synapses_added": 2936.9999999999845,
+      "synapses_partner_kept_same_side": 5.0
+    },
+    "ORN_VM6m": {
+      "nL_before": 10,
+      "nL_after": 14,
+      "nR": 14,
+      "synapses_added": 1148.9999999999925,
+      "synapses_partner_kept_same_side": 3.0
+    },
+    "ORN_VM6v": {
+      "nL_before": 9,
+      "nL_after": 20,
+      "nR": 20,
+      "synapses_added": 13593.000000000276,
+      "synapses_partner_kept_same_side": 15.0
+    },
+    "ORN_VM7d": {
+      "nL_before": 18,
+      "nL_after": 18,
+      "nR": 18,
+      "synapses_added": 0.0,
+      "synapses_partner_kept_same_side": 0.0
+    },
+    "ORN_VM7v": {
+      "nL_before": 11,
+      "nL_after": 14,
+      "nR": 14,
+      "synapses_added": 2209.285714285716,
+      "synapses_partner_kept_same_side": 0.0
+    }
+  },
+  "synapses_added": 287890.33422645106,
+  "synapses_partner_kept_same_side": 469.0
+}

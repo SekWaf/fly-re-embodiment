@@ -1,0 +1,50 @@
+{
+ "front smell x1": {
+  "n": 1000,
+  "in12": 0.4,
+  "in60": 0.529,
+  "median_s": 2.2
+ },
+ "front no smell x1": {
+  "n": 1000,
+  "in12": 0.138,
+  "in60": 0.168,
+  "median_s": 1.94
+ },
+ "behind smell x1": {
+  "n": 1000,
+  "in12": 0.193,
+  "in60": 0.361,
+  "median_s": 10.700000000000001
+ },
+ "behind no smell x1": {
+  "n": 1000,
+  "in12": 0.025,
+  "in60": 0.047,
+  "median_s": 9.58
+ },
+ "front smell x0.1": {
+  "n": 1000,
+  "in12": 0.276,
+  "in60": 0.346,
+  "median_s": 1.87
+ },
+ "front no smell x0.1": {
+  "n": 1000,
+  "in12": 0.138,
+  "in60": 0.168,
+  "median_s": 1.94
+ },
+ "behind smell x0.1": {
+  "n": 1000,
+  "in12": 0.1,
+  "in60": 0.175,
+  "median_s": 10.92
+ },
+ "behind no smell x0.1": {
+  "n": 1000,
+  "in12": 0.025,
+  "in60": 0.047,
+  "median_s": 9.58
+ }
+}

@@ -91,7 +91,7 @@ def test_new_puffs_start_at_the_source_and_wind_needs_20_ms_steps():
     plume = PuffPlume((0.0, 0.0), wind_to_rad=math.pi, seed=1, release_hz=500.0)
     plume.step(0.02)
     downwind = -plume.puffs[:, 0]  # wind blows toward -x
-    assert len(plume.puffs) > 0 and downwind.max() <= 40.0 * 0.02 + 0.2
+    assert len(plume.puffs) > 0 and downwind.max() <= plume.wind_mm_s * 0.02 + 0.2
     from fly_reembodiment.foraging import validate_food_config
 
     config = {
@@ -116,5 +116,5 @@ def test_wind_from_points_upwind_and_follows_the_crosswind():
 
     plume = PuffPlume((10.0, 0.0), wind_to_rad=math.pi, meander_mm_s=0.0)
     assert math.isclose(plume.wind_from_rad, 0.0, abs_tol=1e-12)  # blows toward -x, from +x
-    plume.meander = 40.0  # crosswind as strong as the wind
+    plume.meander = plume.wind_mm_s  # crosswind as strong as the wind
     assert math.isclose(abs(plume.wind_from_rad), math.pi / 4)

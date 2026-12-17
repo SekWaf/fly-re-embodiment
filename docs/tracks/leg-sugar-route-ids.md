@@ -18,7 +18,7 @@ Result: NO exact FlyWire (v783) root IDs found for any neuron on the route. Noth
 ## Not tried / next
 Codex (codex.flywire.ai, JS app, needs browser) cell-type pages; bioRxiv supplementary page; Fig 9 / S14 images (hold the weights and possibly IDs); the male CNS / BANC type tables.
 
-## Downloaded files (all in C:\Users\chese\.cache\fly-reembodiment\data\leg-sugar-route\, from https://raw.githubusercontent.com/flyconnectome/2023neckconnective/main/)
+## Downloaded files (all in ~\.cache\fly-reembodiment\data\leg-sugar-route\, from https://raw.githubusercontent.com/flyconnectome/2023neckconnective/main/)
 - Supplemental_file8_FAFB_ANs_SAs.tsv (Supplemental_files/..., 319,062 bytes)
 - Supplemental_file11_MANC_ANs.tsv (Supplemental_files/..., 212,119 bytes)
 - Supplemental_file12_AN_identification.tsv (Supplemental_files/..., 931 bytes)

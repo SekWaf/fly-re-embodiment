@@ -1,0 +1,27 @@
+{
+  "arm": "on",
+  "odor_arm": "right",
+  "seed": 61046001,
+  "odor": [
+    0.0,
+    0.01
+  ],
+  "simulated_s": 2.0,
+  "discard_s": 0.5,
+  "spikes": {
+    "ORN": {
+      "left": 16124,
+      "right": 21444
+    },
+    "PN": {
+      "left": 28,
+      "right": 49
+    },
+    "DNa02": {
+      "left": 3,
+      "right": 5
+    }
+  },
+  "wall_s": 16.242018899996765,
+  "setup_wall_s": 26.804816100004246
+}

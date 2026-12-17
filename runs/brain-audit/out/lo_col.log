@@ -1,0 +1,5 @@
+ring order [np.str_('R7'), np.str_('L2'), np.str_('R8'), np.str_('L1'), np.str_('R1'), np.str_('L8'), np.str_('R2'), np.str_('L7'), np.str_('R3'), np.str_('L6'), np.str_('R4'), np.str_('L5'), np.str_('R5'), np.str_('L4'), np.str_('R6'), np.str_('L3')]
+Q31 hDeltaK minus its PFG partners (deg, agreement): (179, 0.94) | PFG minus its hDeltaK partners: (-179, 0.94) | cells with a clear peak 32 18
+Q32 hDeltaK minus its PFG partners (deg, agreement): (180, 0.83) | PFG minus its hDeltaK partners: (179, 0.76) | cells with a clear peak 32 18
+Q33 hDeltaK minus its PFG partners (deg, agreement): (-175, 0.92) | PFG minus its hDeltaK partners: (176, 0.86) | cells with a clear peak 32 18
+Q34 hDeltaK minus its PFG partners (deg, agreement): (178, 0.89) | PFG minus its hDeltaK partners: (-178, 0.88) | cells with a clear peak 32 18
