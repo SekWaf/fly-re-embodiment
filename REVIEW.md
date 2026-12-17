@@ -1,6 +1,6 @@
 # For reviewers: where this project stands and what to attack
 
-Written 2026-12-16. Please look for mistakes in the method, the code and the conclusions, not only style.
+Written 2026-12-16. To continue the work rather than review it, see `HANDOVER.md` (setup, rules, where it stopped). Please look for mistakes in the method, the code and the conclusions, not only style.
 
 ## Goal
 A simulated fruit fly (body: NeuroMechFly in MuJoCo) driven by a model of a real fly's wiring map (MaleCNS v1.0) finds food by smell and decides to eat. Senses go into the brain as in a real fly, and the brain's descending cells give the orders. Repairs may use only values measured in real flies. Two stand-ins are allowed: the search after losing a smell, and a targeted background.
