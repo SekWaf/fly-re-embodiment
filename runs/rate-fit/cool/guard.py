@@ -12,10 +12,12 @@ class Mem(C.Structure): _fields_ = [(k, C.c_ulonglong) for k in ("total", "free"
 class Util(C.Structure): _fields_ = [("gpu", C.c_uint), ("mem", C.c_uint)]
 def read():
     t, p, m, u = C.c_uint(), C.c_uint(), Mem(), Util()
-    bad = nv.nvmlDeviceGetTemperature(dev, 0, C.byref(t)) | nv.nvmlDeviceGetMemoryInfo(dev, C.byref(m)) | nv.nvmlDeviceGetUtilizationRates(dev, C.byref(u))
+    bad = nv.nvmlDeviceGetTemperature(dev, 0, C.byref(t)) | nv.nvmlDeviceGetMemoryInfo(dev, C.byref(m))
+    try: busy = -1 if nv.nvmlDeviceGetUtilizationRates(dev, C.byref(u)) else u.gpu   # only logged; fails now and then while the card dozes (2026-12-15). Heat and memory must always be readable
+    except OSError: busy = -1   # the driver crashed inside this call once (2026-12-16 23:19)
     if nv.nvmlDeviceGetPowerUsage(dev, C.byref(p)): p.value = 0
     if bad or not 0 < t.value < 130: raise RuntimeError("card reading failed")
-    return t.value, p.value / 1000, u.gpu, m.used / 2**20
+    return t.value, p.value / 1000, busy, m.used / 2**20
 label, cmd = sys.argv[1], sys.argv[2:]
 f = open(LOG, "a", buffering=1)
 if f.tell() == 0: f.write("time,job,state,temp_C,power_W,card_busy_pct,card_mem_MiB,cpu_pct,ram_pct\n")

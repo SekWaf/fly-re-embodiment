@@ -34,7 +34,7 @@ Older files in `docs/tracks/` are history and may be superseded.
 Not in the repository: the wiring map (download MaleCNS v1.0), third-party papers and their data files, and the all-cell recordings of the trace (about 20 MB per brain). The tests therefore do not run from a fresh clone until the map is in place. `runs/brain-audit/FROZEN.sha256` also lists some files that are not included.
 
 ## Where we most want to be proved wrong
-1. **One number set per cell type.** Every cell of a type shares gain, bias and output strength, and inputs are divided by the cell's contact count. Could this model class be unable to produce the turn at all?
+1. **One number set per cell type.** Every cell of a type shares gain, bias and output strength, and inputs are divided by the cell's contact count. The model class can make the turn: three of four older brains that were taught to do it reach 34-51 deg/s, through cells outside the goal circuit (SAD005-008, DNge123 and others), with unrealistic rates and many missed recordings. Can it do so while matching the recordings?
 2. **Under-determined fit.** About 3,500 central cell types have no recording and stay at default values. The four fits agree on the recordings and disagree on the direction of the turn.
 3. **The turn score.** It is 4 x (DNa02 left - right) + 1 x (DNa01 left - right), in deg/s. Are the weights and the sign right? Are the 8 deg/s line and the use of n = 4 fits of one animal's map reasonable?
 4. **Held still.** Most tests hold the fly still for 1-2 s with the compass set by hand. Real turns may need movement feedback, hunger or dopamine, none of which is modelled.

@@ -106,3 +106,14 @@ Every number reproduced; holds, state copies and silenced cells verified in the 
 - Constant holds remove the natural timing. The two test scripts did not save the sense-cell readback; the same inputs were confirmed in the companion run (tw_on_Q.log).
 - The random control cells match in number, not in left/right balance (7/9 and 22/14), and "never recorded" was judged only by a blank class label.
 - Stage table: MBON12 and MBON13 are low, not strictly silent; in the repaired brains FB5AB and hDeltaK also fail.
+
+## Next look, written 23:25 before running it (OBSERVATION only: which route do the taught brains use?)
+The older brains ja31-34 were TAUGHT to turn upwind in smell (astra63 round 3) and did so at the held-still gate, at the cost of some recordings. So this model class can make the turn. Teaching is not an allowed repair. Their route is used only to name cell types whose recordings should be looked up.
+Run: sw_trace.py unchanged on ja31-34. Read: turn X (does the turn appear in this replay? if X < 8 in a brain, its route is not read); then types with smell x wind-side >= 2 Hz and the same sign in all turning brains, and the largest direct inputs of DNa02 and DNa01. Nothing found here may be copied into a brain unless a real-fly recording supports it.
+Result (23:51, OBSERVATION; out/sw_read_t.txt): turn X 33.6, 3.8, 50.6, 46.9 deg/s in ja31-34; three brains turn, 32 is not read. Their goal circuit is nearly silent (hDeltaK 1-2 Hz peak, PFL3 gets no X), so they do not use it. Signal at least 2 Hz with the same sign in all three: SAD005, SAD006, SAD007, SAD008, DNge123, CB0244, GNG494, LAL018, DNa11, DNa15, DNa16, PS018_a and others. Largest direct X inputs: DNa01 from DNge123 and SAD008; DNa02 from AN03A008, SAD005, SAD007, SAD008, PS018_a or DNa11, differing per brain.
+Reading: a route outside the goal circuit can carry the turn in this wiring. It is an invention of the teaching: many of these cells reach 20-120 Hz side differences, these brains miss many recordings (trace stages 1, 3-7), and they are from an older recipe, so this is no like-for-like comparison with Q31-34. Cause of the real turn: still not established.
+
+## Recordings of the taught route (2026-12-17 00:11; helper search, lit/taught/answer.md, links not re-read by me)
+Wind-direction or smell recordings: NOT FOUND for any of the 16 types. DNa11, DNa15 and DNp15 have turning data only (walking, flight and visual course correction). LNa wind answers did not change significantly with 10% vinegar (Currier 2020). No published experiment found that follows a smell-gated wind signal from the antennae to the steering cells outside the goal circuit.
+So: no measured value is available to repair the step where smell and the wind's side join. The taught route is not copied. DNa11's one-sided push (over 200 deg/s, 2026 preprint) could check the turning end, but not this step.
+This look at the taught brains and the search were not independently checked.
